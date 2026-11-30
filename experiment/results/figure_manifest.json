@@ -1,0 +1,40 @@
+{
+  "figures": [
+    {
+      "path": "experiment/figures/01_assay_coverage.png",
+      "title": "Assay coverage and eligibility",
+      "source_table": "experiment/results/tables/activity_filter_audit.csv",
+      "limitations": "Record counts measure coverage, not toxicity; eligibility requires context checks."
+    },
+    {
+      "path": "experiment/figures/02_clinical_context.png",
+      "title": "Observed PK and comparator limitations",
+      "source_table": "experiment/results/tables/clinical_measurement_ratios.csv",
+      "limitations": "Right-panel qualitative source: clinical_evidence E03. Studies cannot be treated as head-to-head; no CI was available for plotted means."
+    },
+    {
+      "path": "experiment/figures/03_metabolic_connections.png",
+      "title": "Typed metabolic evidence map",
+      "source_table": "experiment/results/tables/metabolic_gene_edges.csv",
+      "limitations": "Edge roles and study scope differ; exact pair genotype effects are not established."
+    },
+    {
+      "path": "experiment/figures/04_psychiatric_evidence.png",
+      "title": "OCD evidence classes",
+      "source_table": "experiment/results/tables/psychiatric_association_scores.csv",
+      "limitations": "Gray masked cells denote absent returned scores, distinct from numerical zero; associations do not establish drug-induced disease."
+    },
+    {
+      "path": "experiment/figures/05_source_sensitivity.png",
+      "title": "Leave-one-source-group-out coverage sensitivity",
+      "source_table": "experiment/results/tables/leave_one_source_group_out.csv",
+      "limitations": "Groups include original papers and aggregate datasets. Stable coverage does not prove causal or toxicity effects."
+    },
+    {
+      "path": "experiment/figures/06_pgx_gap.png",
+      "title": "Pharmacogenetic evidence and exact-pair gap",
+      "source_table": "experiment/results/tables/clinical_evidence_matrix.csv",
+      "limitations": "Core-pair PGx evidence comes from separate settings. Alprazolam extension measures pair PK and genotype, but not genotype-stratified clinical harm. No numerical individual risk is inferred."
+    }
+  ]
+}

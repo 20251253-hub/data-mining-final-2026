@@ -1,0 +1,765 @@
+{
+  "data": {
+    "diseaseType": {
+      "fields": [
+        {
+          "name": "descendants",
+          "args": []
+        },
+        {
+          "name": "directLocationIds",
+          "args": []
+        },
+        {
+          "name": "indirectLocationIds",
+          "args": []
+        },
+        {
+          "name": "obsoleteTerms",
+          "args": []
+        },
+        {
+          "name": "ancestors",
+          "args": []
+        },
+        {
+          "name": "isTherapeuticArea",
+          "args": []
+        },
+        {
+          "name": "id",
+          "args": []
+        },
+        {
+          "name": "dbXRefs",
+          "args": []
+        },
+        {
+          "name": "description",
+          "args": []
+        },
+        {
+          "name": "synonyms",
+          "args": []
+        },
+        {
+          "name": "name",
+          "args": []
+        },
+        {
+          "name": "therapeuticAreas",
+          "args": []
+        },
+        {
+          "name": "parents",
+          "args": []
+        },
+        {
+          "name": "children",
+          "args": []
+        },
+        {
+          "name": "directLocations",
+          "args": []
+        },
+        {
+          "name": "indirectLocations",
+          "args": []
+        },
+        {
+          "name": "similarEntities",
+          "args": [
+            {
+              "name": "additionalIds",
+              "defaultValue": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String"
+                  }
+                }
+              }
+            },
+            {
+              "name": "entityNames",
+              "defaultValue": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String"
+                  }
+                }
+              }
+            },
+            {
+              "name": "threshold",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Float",
+                "ofType": null
+              }
+            },
+            {
+              "name": "size",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "literatureOcurrences",
+          "args": [
+            {
+              "name": "additionalIds",
+              "defaultValue": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String"
+                  }
+                }
+              }
+            },
+            {
+              "name": "startYear",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "name": "startMonth",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "name": "endYear",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "name": "endMonth",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "name": "cursor",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "phenotypes",
+          "args": [
+            {
+              "name": "page",
+              "defaultValue": null,
+              "type": {
+                "kind": "INPUT_OBJECT",
+                "name": "Pagination",
+                "ofType": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "evidences",
+          "args": [
+            {
+              "name": "ensemblIds",
+              "defaultValue": null,
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "LIST",
+                  "name": null,
+                  "ofType": {
+                    "kind": "NON_NULL",
+                    "name": null
+                  }
+                }
+              }
+            },
+            {
+              "name": "enableIndirect",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Boolean",
+                "ofType": null
+              }
+            },
+            {
+              "name": "datasourceIds",
+              "defaultValue": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String"
+                  }
+                }
+              }
+            },
+            {
+              "name": "size",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "name": "cursor",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "otarProjects",
+          "args": []
+        },
+        {
+          "name": "associatedTargets",
+          "args": [
+            {
+              "name": "Bs",
+              "defaultValue": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String"
+                  }
+                }
+              }
+            },
+            {
+              "name": "enableIndirect",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Boolean",
+                "ofType": null
+              }
+            },
+            {
+              "name": "datasources",
+              "defaultValue": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "INPUT_OBJECT",
+                    "name": "DatasourceSettingsInput"
+                  }
+                }
+              }
+            },
+            {
+              "name": "facetFilters",
+              "defaultValue": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String"
+                  }
+                }
+              }
+            },
+            {
+              "name": "BFilter",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "name": "orderByScore",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            {
+              "name": "page",
+              "defaultValue": null,
+              "type": {
+                "kind": "INPUT_OBJECT",
+                "name": "Pagination",
+                "ofType": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "resolvedAncestors",
+          "args": []
+        },
+        {
+          "name": "drugAndClinicalCandidates",
+          "args": []
+        },
+        {
+          "name": "associationTimeSeries",
+          "args": [
+            {
+              "name": "ensemblId",
+              "defaultValue": null,
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "name": "isDirect",
+              "defaultValue": null,
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "Boolean",
+                  "ofType": null
+                }
+              }
+            },
+            {
+              "name": "aggregationTypes",
+              "defaultValue": null,
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "ENUM",
+                    "name": "AggregationTypeEnum"
+                  }
+                }
+              }
+            },
+            {
+              "name": "startYear",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "name": "endYear",
+              "defaultValue": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            {
+              "name": "page",
+              "defaultValue": null,
+              "type": {
+                "kind": "INPUT_OBJECT",
+                "name": "Pagination",
+                "ofType": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "evidenceType": {
+      "fields": [
+        {
+          "name": "studyCases"
+        },
+        {
+          "name": "pathways"
+        },
+        {
+          "name": "oddsRatio"
+        },
+        {
+          "name": "studyOverview"
+        },
+        {
+          "name": "mutatedSamples"
+        },
+        {
+          "name": "targetModulation"
+        },
+        {
+          "name": "biomarkerList"
+        },
+        {
+          "name": "log2FoldChangePercentileRank"
+        },
+        {
+          "name": "targetFromSource"
+        },
+        {
+          "name": "diseaseFromSource"
+        },
+        {
+          "name": "cohortId"
+        },
+        {
+          "name": "projectId"
+        },
+        {
+          "name": "geneticInteractionFDR"
+        },
+        {
+          "name": "biomarkers"
+        },
+        {
+          "name": "studyStartDate"
+        },
+        {
+          "name": "resourceScore"
+        },
+        {
+          "name": "metaTotal"
+        },
+        {
+          "name": "variantAminoacidDescriptions"
+        },
+        {
+          "name": "diseaseCellLines"
+        },
+        {
+          "name": "primaryProjectHit"
+        },
+        {
+          "name": "statisticalMethodOverview"
+        },
+        {
+          "name": "betaConfidenceIntervalUpper"
+        },
+        {
+          "name": "crisprScreenLibrary"
+        },
+        {
+          "name": "datatypeId"
+        },
+        {
+          "name": "targetInModel"
+        },
+        {
+          "name": "biosamplesFromSource"
+        },
+        {
+          "name": "diseaseModelAssociatedHumanPhenotypes"
+        },
+        {
+          "name": "datasourceId"
+        },
+        {
+          "name": "targetFromSourceId"
+        },
+        {
+          "name": "clinicalReportId"
+        },
+        {
+          "name": "validationReadouts"
+        },
+        {
+          "name": "log2FoldChangeValue"
+        },
+        {
+          "name": "betaConfidenceIntervalLower"
+        },
+        {
+          "name": "oddsRatioConfidenceIntervalUpper"
+        },
+        {
+          "name": "biologicalModelAllelicComposition"
+        },
+        {
+          "name": "contrast"
+        },
+        {
+          "name": "phenotypicConsequenceLogFoldChange"
+        },
+        {
+          "name": "clinicalStage"
+        },
+        {
+          "name": "significantDriverMethods"
+        },
+        {
+          "name": "publicationDate"
+        },
+        {
+          "name": "trialWhyStopped"
+        },
+        {
+          "name": "publicationFirstAuthor"
+        },
+        {
+          "name": "literature"
+        },
+        {
+          "name": "studyId"
+        },
+        {
+          "name": "ancestry"
+        },
+        {
+          "name": "cohortDescription"
+        },
+        {
+          "name": "cohortPhenotypes"
+        },
+        {
+          "name": "cohortShortName"
+        },
+        {
+          "name": "assays"
+        },
+        {
+          "name": "trialStopReasonCategories"
+        },
+        {
+          "name": "diseaseModelAssociatedModelPhenotypes"
+        },
+        {
+          "name": "pValueExponent"
+        },
+        {
+          "name": "qualityControls"
+        },
+        {
+          "name": "studySampleSize"
+        },
+        {
+          "name": "warningMessage"
+        },
+        {
+          "name": "confidence"
+        },
+        {
+          "name": "urls"
+        },
+        {
+          "name": "cellLineBackground"
+        },
+        {
+          "name": "studyCasesWithQualifyingVariants"
+        },
+        {
+          "name": "assessments"
+        },
+        {
+          "name": "score"
+        },
+        {
+          "name": "releaseVersion"
+        },
+        {
+          "name": "releaseDate"
+        },
+        {
+          "name": "beta"
+        },
+        {
+          "name": "evidenceDate"
+        },
+        {
+          "name": "statisticalMethod"
+        },
+        {
+          "name": "projectDescription"
+        },
+        {
+          "name": "biomarkerName"
+        },
+        {
+          "name": "diseaseFromSourceId"
+        },
+        {
+          "name": "variantRsId"
+        },
+        {
+          "name": "alleleOrigins"
+        },
+        {
+          "name": "cellType"
+        },
+        {
+          "name": "clinicalSignificances"
+        },
+        {
+          "name": "geneticInteractionType"
+        },
+        {
+          "name": "targetRole"
+        },
+        {
+          "name": "primaryProjectId"
+        },
+        {
+          "name": "id"
+        },
+        {
+          "name": "directionOnTrait"
+        },
+        {
+          "name": "interactingTargetRole"
+        },
+        {
+          "name": "statisticalTestTail"
+        },
+        {
+          "name": "biologicalModelGeneticBackground"
+        },
+        {
+          "name": "textMiningSentences"
+        },
+        {
+          "name": "directionOnTarget"
+        },
+        {
+          "name": "diseaseFromSourceMappedId"
+        },
+        {
+          "name": "ancestryId"
+        },
+        {
+          "name": "drugFromSource"
+        },
+        {
+          "name": "pValueMantissa"
+        },
+        {
+          "name": "reactionId"
+        },
+        {
+          "name": "allelicRequirements"
+        },
+        {
+          "name": "geneticInteractionScore"
+        },
+        {
+          "name": "publicationYear"
+        },
+        {
+          "name": "interactingTargetFromSourceId"
+        },
+        {
+          "name": "reactionName"
+        },
+        {
+          "name": "oddsRatioConfidenceIntervalLower"
+        },
+        {
+          "name": "phenotypicConsequencePValue"
+        },
+        {
+          "name": "biologicalModelId"
+        },
+        {
+          "name": "target"
+        },
+        {
+          "name": "disease"
+        },
+        {
+          "name": "credibleSet"
+        },
+        {
+          "name": "variant"
+        },
+        {
+          "name": "drug"
+        },
+        {
+          "name": "drugResponse"
+        },
+        {
+          "name": "variantFunctionalConsequence"
+        },
+        {
+          "name": "variantFunctionalConsequenceFromQtlId"
+        },
+        {
+          "name": "pubMedCentralIds"
+        }
+      ]
+    }
+  }
+}

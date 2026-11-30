@@ -1,0 +1,666 @@
+{
+  "source_documentation": {
+    "pubchem": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+    "chembl": "https://www.ebi.ac.uk/chembl/api/data/docs",
+    "uniprot": "https://www.uniprot.org/help/api_queries",
+    "reactome": "https://reactome.org/ContentService/",
+    "opentargets": "https://platform-docs.opentargets.org/data-access/graphql-api"
+  },
+  "limits": {
+    "network_attempts_total": 65,
+    "normalized_rows": 8000,
+    "activity_rows": 4000,
+    "concurrency": 1,
+    "timeout_seconds": 25,
+    "transient_retry_limit_per_request": 1,
+    "minimum_request_start_interval_seconds": 0.4,
+    "open_targets_evidence_rows": 400
+  },
+  "scope": {
+    "chembl_molecule_chembl_ids": [
+      "CHEMBL12",
+      "CHEMBL580",
+      "CHEMBL814",
+      "CHEMBL1409"
+    ],
+    "chembl_activity_target_organism": "Homo sapiens",
+    "chembl_activity_assay_types": [
+      "B",
+      "F"
+    ],
+    "uniprot_gene_symbols": [
+      "CYP2C19",
+      "CYP3A4",
+      "CYP2D6",
+      "UGT2B15",
+      "SLC6A4",
+      "GABRA1",
+      "GABRA2",
+      "GABRA3",
+      "GABRA5",
+      "GABRB2",
+      "GABRG2"
+    ],
+    "reactome_gene_symbols": [
+      "CYP2C19",
+      "CYP3A4",
+      "SLC6A4",
+      "GABRA1",
+      "UGT2B15"
+    ],
+    "open_targets_disease": "MONDO_0008114",
+    "open_targets_query_scope": "direct only; enableIndirect explicitly false"
+  },
+  "field_semantics": {
+    "parent_chembl_id": "Analysis linkage after exact full InChIKey verification of source form and ChEMBL-defined parent against PubChem",
+    "parent_molecule_chembl_id": "Original ChEMBL source field; retained independently of analysis linkage",
+    "target_organism": "ChEMBL target organism filter; assay organism is a separate field",
+    "target_components": "One row per target component; targets without a component are retained with blank component columns. Normalized component cross-references are limited to UniProt and HGNC, with full source cross-references retained in raw JSON",
+    "reactome": "Pathways mapped by exact reviewed human UniProt accession; mapping does not estimate enrichment",
+    "open_targets_association_score": "Source-defined direct disease/target association score; datasource scores preserved",
+    "open_targets_evidence": "Direct evidence for selected genes in API-returned order, with advertised counts and a 400-row cap",
+    "list_and_object_fields": "Serialized as compact JSON in CSV cells; empty scalar cells represent unavailable values"
+  },
+  "chembl_release": {
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "status": "UP",
+    "source_request": "12d9301594d18497",
+    "raw_path": "data/raw/public/chembl/status-12d9301594d18497.json"
+  },
+  "maleate_pubchem_search": {
+    "inchikey": "LFMYNZPAVPMEGP-PIDGMYBPSA-N",
+    "returned_cids": [
+      9560989
+    ],
+    "source_request": "0641c6c2bf55bf6a",
+    "raw_path": "data/raw/public/pubchem/maleate-cid-0641c6c2bf55bf6a.json"
+  },
+  "pubchem_counts": {
+    "requested_cids": [
+      3016,
+      3958,
+      5324346,
+      5284371,
+      4095,
+      4158,
+      2118,
+      9560989
+    ],
+    "property_records": 8,
+    "synonym_records": 8,
+    "missing_properties": [],
+    "missing_synonyms": [],
+    "cas_semantics": "Checksum-valid CAS-like depositor synonyms; registry assignment is independently adjudicated"
+  },
+  "chembl_mechanisms": {
+    "expected_total": 3,
+    "retrieved": 3,
+    "counts_by_source_form": {
+      "CHEMBL12": 1,
+      "CHEMBL580": 1,
+      "CHEMBL814": 0,
+      "CHEMBL1409": 1
+    },
+    "complete": true,
+    "source_request": "ff5e39932d862b63",
+    "raw_path": "data/raw/public/chembl/mechanisms-ff5e39932d862b63.json"
+  },
+  "chembl_activities": {
+    "expected_total": 820,
+    "pages": [
+      {
+        "offset": 0,
+        "request_limit": 500,
+        "returned": 500,
+        "advertised_total": 820,
+        "reconciled": true,
+        "source_request": "063feb51536392e8",
+        "raw_path": "data/raw/public/chembl/activities-0-063feb51536392e8.json"
+      },
+      {
+        "offset": 500,
+        "request_limit": 320,
+        "returned": 320,
+        "advertised_total": 820,
+        "reconciled": true,
+        "source_request": "1c317c152b1ac9db",
+        "raw_path": "data/raw/public/chembl/activities-500-1c317c152b1ac9db.json"
+      }
+    ],
+    "counts_by_source_form": {
+      "CHEMBL12": 397,
+      "CHEMBL580": 276,
+      "CHEMBL814": 93,
+      "CHEMBL1409": 54
+    },
+    "filter_violations": 0,
+    "duplicate_activity_ids": 0,
+    "retrieved": 820,
+    "complete": true,
+    "source_request": "4360b28b37afd9ed",
+    "raw_path": "data/raw/public/chembl/activity-count-4360b28b37afd9ed.json"
+  },
+  "chembl_target_components": {
+    "requested": 180,
+    "retrieved": 180,
+    "pages": [
+      {
+        "requested": 80,
+        "returned": 80,
+        "advertised_total": 80,
+        "source_request": "12787b7cc32dda9e",
+        "raw_path": "data/raw/public/chembl/target_components-0-12787b7cc32dda9e.json"
+      },
+      {
+        "requested": 80,
+        "returned": 80,
+        "advertised_total": 80,
+        "source_request": "33eecfcc4e83d2cc",
+        "raw_path": "data/raw/public/chembl/target_components-80-33eecfcc4e83d2cc.json"
+      },
+      {
+        "requested": 20,
+        "returned": 20,
+        "advertised_total": 20,
+        "source_request": "3074f112245152da",
+        "raw_path": "data/raw/public/chembl/target_components-160-3074f112245152da.json"
+      }
+    ],
+    "missing_ids": [],
+    "complete": true
+  },
+  "chembl_assays": {
+    "requested": 373,
+    "retrieved": 373,
+    "pages": [
+      {
+        "requested": 80,
+        "returned": 80,
+        "advertised_total": 80,
+        "source_request": "89a41e8e9c8762e4",
+        "raw_path": "data/raw/public/chembl/assays-0-89a41e8e9c8762e4.json"
+      },
+      {
+        "requested": 80,
+        "returned": 80,
+        "advertised_total": 80,
+        "source_request": "4a1ac02102982ccc",
+        "raw_path": "data/raw/public/chembl/assays-80-4a1ac02102982ccc.json"
+      },
+      {
+        "requested": 80,
+        "returned": 80,
+        "advertised_total": 80,
+        "source_request": "3aba194dddd599cf",
+        "raw_path": "data/raw/public/chembl/assays-160-3aba194dddd599cf.json"
+      },
+      {
+        "requested": 80,
+        "returned": 80,
+        "advertised_total": 80,
+        "source_request": "cb8b871fdb78c54a",
+        "raw_path": "data/raw/public/chembl/assays-240-cb8b871fdb78c54a.json"
+      },
+      {
+        "requested": 53,
+        "returned": 53,
+        "advertised_total": 53,
+        "source_request": "c1ed55162c143ef3",
+        "raw_path": "data/raw/public/chembl/assays-320-c1ed55162c143ef3.json"
+      }
+    ],
+    "missing_ids": [],
+    "complete": true
+  },
+  "chembl_documents": {
+    "requested": 61,
+    "retrieved": 61,
+    "pages": [
+      {
+        "requested": 61,
+        "returned": 61,
+        "advertised_total": 61,
+        "source_request": "fcc4b465cbe5d90d",
+        "raw_path": "data/raw/public/chembl/documents-0-fcc4b465cbe5d90d.json"
+      }
+    ],
+    "missing_ids": [],
+    "complete": true
+  },
+  "uniprot_results": {
+    "counts_by_gene": {
+      "CYP2C19": 1,
+      "CYP3A4": 1,
+      "CYP2D6": 1,
+      "UGT2B15": 1,
+      "SLC6A4": 1,
+      "GABRA1": 1,
+      "GABRA2": 1,
+      "GABRA3": 1,
+      "GABRA5": 1,
+      "GABRB2": 1,
+      "GABRG2": 1
+    },
+    "expected_result_total": 11,
+    "retrieved": 11,
+    "release": "2026_04",
+    "release_date": "04-November-2026",
+    "source_request": "138079c778be1c51",
+    "raw_path": "data/raw/public/uniprot/reviewed-human-genes-138079c778be1c51.json"
+  },
+  "reactome_accession_mappings": {
+    "CYP2C19": {
+      "accession": "P33261",
+      "returned": 5,
+      "unique_human": 5,
+      "independent_count_available": false,
+      "source_request": "9bd5c6b48f8ba059",
+      "raw_path": "data/raw/public/reactome/CYP2C19-P33261-9bd5c6b48f8ba059.json"
+    },
+    "CYP3A4": {
+      "accession": "P08684",
+      "returned": 7,
+      "unique_human": 7,
+      "independent_count_available": false,
+      "source_request": "5e32ebc7ebad0f6d",
+      "raw_path": "data/raw/public/reactome/CYP3A4-P08684-5e32ebc7ebad0f6d.json"
+    },
+    "SLC6A4": {
+      "accession": "P31645",
+      "returned": 2,
+      "unique_human": 2,
+      "independent_count_available": false,
+      "source_request": "84988f576ec93696",
+      "raw_path": "data/raw/public/reactome/SLC6A4-P31645-84988f576ec93696.json"
+    },
+    "GABRA1": {
+      "accession": "P14867",
+      "returned": 2,
+      "unique_human": 2,
+      "independent_count_available": false,
+      "source_request": "eb1d59e184e8ff1a",
+      "raw_path": "data/raw/public/reactome/GABRA1-P14867-eb1d59e184e8ff1a.json"
+    },
+    "UGT2B15": {
+      "accession": "P54855",
+      "returned": 3,
+      "unique_human": 3,
+      "independent_count_available": false,
+      "source_request": "a4d80414b7673275",
+      "raw_path": "data/raw/public/reactome/UGT2B15-P54855-a4d80414b7673275.json"
+    }
+  },
+  "open_targets_schema": {
+    "supported_association_arguments": [
+      "BFilter",
+      "Bs",
+      "datasources",
+      "enableIndirect",
+      "facetFilters",
+      "orderByScore",
+      "page"
+    ],
+    "supported_evidence_arguments": [
+      "cursor",
+      "datasourceIds",
+      "enableIndirect",
+      "ensemblIds",
+      "size"
+    ],
+    "source_request": "dd131bb753f34088",
+    "raw_path": "data/raw/public/opentargets/schema-dd131bb753f34088.json"
+  },
+  "open_targets_candidate_gene_links": {
+    "ENSG00000196620": "UGT2B15",
+    "ENSG00000165841": "CYP2C19",
+    "ENSG00000160868": "CYP3A4",
+    "ENSG00000100197": "CYP2D6",
+    "ENSG00000275211": "CYP2D6",
+    "ENSG00000108576": "SLC6A4",
+    "ENSG00000011677": "GABRA3",
+    "ENSG00000022355": "GABRA1",
+    "ENSG00000145864": "GABRB2",
+    "ENSG00000151834": "GABRA2",
+    "ENSG00000186297": "GABRA5",
+    "ENSG00000113327": "GABRG2"
+  },
+  "open_targets_associations": {
+    "advertised_total": 11,
+    "retrieved": 11,
+    "complete": true,
+    "candidate_ids_without_returned_association": [
+      "ENSG00000275211"
+    ],
+    "source_request": "6cc89390032ba992",
+    "raw_path": "data/raw/public/opentargets/direct-associations-6cc89390032ba992.json"
+  },
+  "open_targets_evidence": {
+    "advertised_total": 302,
+    "retrieved": 302,
+    "complete": true,
+    "pages": [
+      {
+        "page_index": 0,
+        "input_cursor": null,
+        "returned_cursor": "eyJpbmRleCI6MSwic2l6ZSI6MTAwfQ==",
+        "advertised_total": 302,
+        "returned": 100,
+        "source_request": "b05e9ec6738686dd",
+        "raw_path": "data/raw/public/opentargets/direct-evidence-b05e9ec6738686dd.json"
+      },
+      {
+        "page_index": 1,
+        "input_cursor": "eyJpbmRleCI6MSwic2l6ZSI6MTAwfQ==",
+        "returned_cursor": "eyJpbmRleCI6Miwic2l6ZSI6MTAwfQ==",
+        "advertised_total": 302,
+        "returned": 100,
+        "source_request": "e9e342a857f7be16",
+        "raw_path": "data/raw/public/opentargets/direct-evidence-1-e9e342a857f7be16.json"
+      },
+      {
+        "page_index": 2,
+        "input_cursor": "eyJpbmRleCI6Miwic2l6ZSI6MTAwfQ==",
+        "returned_cursor": "eyJpbmRleCI6Mywic2l6ZSI6MTAwfQ==",
+        "advertised_total": 302,
+        "returned": 100,
+        "source_request": "b29297d178522de9",
+        "raw_path": "data/raw/public/opentargets/direct-evidence-2-b29297d178522de9.json"
+      },
+      {
+        "page_index": 3,
+        "input_cursor": "eyJpbmRleCI6Mywic2l6ZSI6MTAwfQ==",
+        "returned_cursor": null,
+        "advertised_total": 302,
+        "returned": 2,
+        "source_request": "6117de9526f9c189",
+        "raw_path": "data/raw/public/opentargets/direct-evidence-3-6117de9526f9c189.json"
+      }
+    ],
+    "source_request": "b05e9ec6738686dd",
+    "raw_path": "data/raw/public/opentargets/direct-evidence-b05e9ec6738686dd.json"
+  },
+  "tables": {
+    "data/processed/public_pubchem.csv": {
+      "rows": 8,
+      "columns": [
+        "cid",
+        "input_name",
+        "iupac_name",
+        "inchikey",
+        "inchi",
+        "smiles",
+        "connectivity_smiles",
+        "molecular_formula",
+        "molecular_weight",
+        "cas_synonyms",
+        "cas_source_request",
+        "cas_raw_path",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_molecules.csv": {
+      "rows": 4,
+      "columns": [
+        "molecule_chembl_id",
+        "pref_name",
+        "molecule_type",
+        "max_phase",
+        "chembl_parent_chembl_id",
+        "parent_chembl_id",
+        "active_chembl_id",
+        "pubchem_cid",
+        "chembl_inchikey",
+        "pubchem_inchikey",
+        "identity_status",
+        "standard_inchi",
+        "canonical_smiles",
+        "molecule_synonyms",
+        "pubchem_source_request",
+        "pubchem_raw_path",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_mechanisms.csv": {
+      "rows": 3,
+      "columns": [
+        "mec_id",
+        "molecule_chembl_id",
+        "parent_chembl_id",
+        "parent_molecule_chembl_id",
+        "target_chembl_id",
+        "action_type",
+        "mechanism_of_action",
+        "direct_interaction",
+        "molecular_mechanism",
+        "disease_efficacy",
+        "mechanism_comment",
+        "selectivity_comment",
+        "binding_site_comment",
+        "site_id",
+        "record_id",
+        "mechanism_refs",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_activities.csv": {
+      "rows": 820,
+      "columns": [
+        "activity_id",
+        "molecule_chembl_id",
+        "parent_chembl_id",
+        "parent_molecule_chembl_id",
+        "target_chembl_id",
+        "target_organism",
+        "target_tax_id",
+        "target_pref_name",
+        "assay_chembl_id",
+        "assay_type",
+        "assay_description",
+        "assay_variant_accession",
+        "assay_variant_mutation",
+        "document_chembl_id",
+        "document_journal",
+        "document_year",
+        "activity_comment",
+        "text_value",
+        "relation",
+        "type",
+        "value",
+        "upper_value",
+        "units",
+        "standard_text_value",
+        "standard_relation",
+        "standard_type",
+        "standard_value",
+        "standard_upper_value",
+        "standard_units",
+        "standard_flag",
+        "pchembl_value",
+        "data_validity_comment",
+        "data_validity_description",
+        "potential_duplicate",
+        "activity_properties",
+        "src_id",
+        "record_id",
+        "bao_endpoint",
+        "bao_format",
+        "bao_label",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_target_components.csv": {
+      "rows": 224,
+      "columns": [
+        "target_chembl_id",
+        "pref_name",
+        "target_type",
+        "organism",
+        "tax_id",
+        "component_id",
+        "component_type",
+        "accession",
+        "gene_symbol",
+        "component_description",
+        "relationship",
+        "target_component_synonyms",
+        "target_component_xrefs",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_assays.csv": {
+      "rows": 373,
+      "columns": [
+        "assay_chembl_id",
+        "assay_type",
+        "assay_type_description",
+        "assay_test_type",
+        "assay_category",
+        "assay_group",
+        "description",
+        "target_chembl_id",
+        "document_chembl_id",
+        "assay_organism",
+        "assay_tax_id",
+        "assay_strain",
+        "assay_cell_type",
+        "cell_chembl_id",
+        "assay_tissue",
+        "tissue_chembl_id",
+        "assay_subcellular_fraction",
+        "confidence_score",
+        "confidence_description",
+        "relationship_type",
+        "relationship_description",
+        "bao_format",
+        "bao_label",
+        "assay_parameters",
+        "variant_sequence",
+        "src_id",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_documents.csv": {
+      "rows": 61,
+      "columns": [
+        "document_chembl_id",
+        "pubmed_id",
+        "doi",
+        "title",
+        "journal",
+        "year",
+        "doc_type",
+        "volume",
+        "issue",
+        "first_page",
+        "last_page",
+        "src_id",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_uniprot.csv": {
+      "rows": 11,
+      "columns": [
+        "gene_symbol",
+        "accession",
+        "uniprot_entry_id",
+        "entry_type",
+        "taxon_id",
+        "protein_name",
+        "protein_existence",
+        "gene_ids",
+        "ensembl_gene_ids",
+        "ensembl_xrefs",
+        "function_text",
+        "function_evidence",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_reactome.csv": {
+      "rows": 19,
+      "columns": [
+        "gene_symbol",
+        "accession",
+        "pathway_id",
+        "pathway_version",
+        "pathway_name",
+        "species",
+        "is_inferred",
+        "is_in_disease",
+        "pathway_release_date",
+        "reference_resource",
+        "record_type",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_ot_disease.csv": {
+      "rows": 1,
+      "columns": [
+        "disease_id",
+        "disease_name",
+        "description",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_ot_associations.csv": {
+      "rows": 11,
+      "columns": [
+        "disease_id",
+        "gene_symbol",
+        "ensembl_gene_id",
+        "association_scope",
+        "association_score",
+        "datasource_scores",
+        "source_request",
+        "raw_path"
+      ]
+    },
+    "data/processed/public_ot_evidence.csv": {
+      "rows": 302,
+      "columns": [
+        "evidence_id",
+        "requested_disease_id",
+        "source_disease_id",
+        "disease_from_source",
+        "gene_symbol",
+        "ensembl_gene_id",
+        "evidence_scope",
+        "datasource_id",
+        "datatype_id",
+        "score",
+        "resource_score",
+        "target_from_source_id",
+        "literature",
+        "urls",
+        "source_request",
+        "raw_path"
+      ]
+    }
+  },
+  "normalized_total": 1837,
+  "network_attempts": 31,
+  "attempts_by_source": {
+    "chembl": 15,
+    "pubchem": 3,
+    "uniprot": 1,
+    "opentargets": 7,
+    "reactome": 5
+  },
+  "request_outcomes": {
+    "json": 31
+  },
+  "retrieved_from_utc": "2026-11-30T20:16:28+00:00",
+  "retrieved_to_utc": "2026-11-30T20:23:33+00:00",
+  "request_ledger": "data/provenance/public_requests.jsonl",
+  "gaps": []
+}

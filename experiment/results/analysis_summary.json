@@ -1,0 +1,84 @@
+{
+  "status": "analysis_complete",
+  "verification_file": "experiment/results/verification.json",
+  "primary_case": "diazepam + fluvoxamine",
+  "comparator": "lorazepam + fluvoxamine (different study; not a head-to-head trial)",
+  "sources_used": [
+    "PubChem",
+    "ChEMBL",
+    "UniProt",
+    "Reactome",
+    "Open Targets",
+    "ClinPGx",
+    "CPIC",
+    "PubMed",
+    "DailyMed"
+  ],
+  "counts": {
+    "incb_rows": 373,
+    "candidate_directions": 6,
+    "human_target_BF_activities": 820,
+    "quantitative_eligible_records": 50,
+    "matched_multi_drug_assay_contexts": 0,
+    "clinical_evidence_rows": 17,
+    "pgx_annotations": 3,
+    "ocd_evidence_rows": 302
+  },
+  "claims": [
+    {
+      "id": "K01",
+      "claim": "Diazepam clearance decreased in a small within-subject fluvoxamine interaction study.",
+      "evidence_ids": [
+        "E01"
+      ],
+      "boundary": "PK effect, not measured clinical harm incidence or synergy."
+    },
+    {
+      "id": "K02",
+      "claim": "The lorazepam comparator label reports no significant PK interaction and descriptively no larger average cognitive decrement in a different small study.",
+      "evidence_ids": [
+        "E03"
+      ],
+      "boundary": "Cognitive comparison is descriptive; not equivalence, universal safety or direct comparative efficacy."
+    },
+    {
+      "id": "K03",
+      "claim": "Drug-specific pharmacogenetic evidence exists for the selected drugs.",
+      "evidence_ids": [
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "boundary": "Exact-pair genotype-stratified clinical adverse effects remain unestablished."
+    },
+    {
+      "id": "K04",
+      "claim": "Mechanism and measured assay coverage differ across source forms and endpoint/quality filters.",
+      "tables": [
+        "source_form_coverage",
+        "activity_filter_audit",
+        "quantitative_filter_sensitivity",
+        "sensitivity_matched_contexts"
+      ],
+      "boundary": "Strict-filter zero matches does not mean no comparable record under another scope or no biological effect."
+    },
+    {
+      "id": "K05",
+      "claim": "A separate alprazolam-fluvoxamine study measured CYP2C19 alleles and PK changes in 23 psychiatric outpatients.",
+      "evidence_ids": [
+        "E16"
+      ],
+      "boundary": "Genotype-group variability finding; not a quantified mean interaction coefficient or genotype-stratified clinical harm."
+    }
+  ],
+  "limitations": [
+    "Candidate-focused, non-systematic evidence search; not an exhaustive literature review.",
+    "Healthy-volunteer and separate-study evidence limits psychiatric-patient extrapolation.",
+    "No dose optimization, clinical risk prediction or proof of synergistic toxicity.",
+    "Alprazolam is a bounded literature PGx extension; its full assay dataset was not collected.",
+    "Human target does not imply human participants or human assay host.",
+    "Open Targets evidence classes include clinical precedent, text mining and nonhuman evidence; separate them.",
+    "PGx summaries overlap source studies; database counts are not independent replications.",
+    "Full original papers are not all reviewed; review_scope is retained per evidence row."
+  ]
+}
