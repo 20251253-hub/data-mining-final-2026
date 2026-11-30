@@ -27,3 +27,13 @@ python experiment/run.py
 - **정신질환과 개인차.** 강박장애 표적 근거는 적응증 맥락을 살피는 데 사용했다. 임상 선례, 문헌 및 유전 자료의 기록 수는 연구 수나 환자 수로 합산할 수 없다. Alprazolam–fluvoxamine 보조 사례에서는 정신과 외래 환자 23명의 유전형과 PK를 함께 관찰한 연구(E16)와 별도의 건강 지원자 PK·정신운동 수행 결과 연구(E17)를 분리했다. E16의 유전형군별 변동성은 평균 상호작용이나 유전형에 따른 임상 위해 발생률을 추정하는 데 사용할 수 없다. [정신질환 근거](results/tables/psychiatric_evidence_sources.csv), [PGx 자료 범위](results/tables/clinical_evidence_matrix.csv)
 
 근거를 확인하는 데 사용한 수업 요건과 선택 방법의 적용 범위는 [수업자료 점검표](course_material_audit.md)에 정리했다.
+
+## 로컬 Git 상태
+
+저장소는 로컬 `main` 브랜치로 준비했다. 원격 연결과 GitHub 업로드는 하지 않았다. 외장 드라이브가 파일 소유권을 기록하지 않아 Git의 `dubious ownership` 오류가 발생했으며, 생성한 이 저장소를 명시하는 명령별 설정으로 해결했다. 전역 Git 보안 설정은 변경하지 않았다.
+
+```powershell
+git -c safe.directory=D:/notebook/2-2_epdlxjakdlsld status
+```
+
+`.gitattributes`는 검증에 사용한 원시 응답·CSV·코드의 바이트를 보존한다. 공개 전에 출처별 재배포·인용 조건과 제출 저장소의 공개 범위를 확인한다.
