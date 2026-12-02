@@ -1,0 +1,40 @@
+{
+  "title": "Tracing chemical identity and interaction evidence",
+  "print_size_mm": {
+    "width": 178,
+    "height": 142
+  },
+  "png_dpi": 220,
+  "minimum_font_pt_at_print_size": 8.1,
+  "matplotlib_version": "3.11.2",
+  "build_script": {
+    "experiment/visualization_v2/build_lineage.py": "73ba6819491083b931cb2961331a77a263e9c0cef2fce825ca416eaff826de02"
+  },
+  "input_sha256": {
+    "experiment/results/tables/identity_audit.csv": "e486be5eea8fbcc14d51a125b2011ab86024c122f2e4d6238937bc60563e70e3",
+    "data/processed/public_molecules.csv": "bc61bc96572fbf16b195f8b1e5339ecc43824ab5472509feadd5833482aa21e9",
+    "experiment/results/tables/metabolic_gene_edges.csv": "6315a2421928ddf8665bc4380307e9f8425586a1388d0ccf9fd07e349dd83a64",
+    "data/processed/public_uniprot.csv": "3591bb2f3651c0e9ec513ca267d5aae1c7913085f23646349e57deefeb4627c2",
+    "data/processed/public_reactome.csv": "e83065641ee21e79a58f01a913a0fc30b9def844a499400514854821434b92e2",
+    "experiment/results/tables/chemical_gene_pathway_links.csv": "a64b6b83e4dbcf0e9affd1a9fca2765d4904eee18356666cc00f0a83cd820850",
+    "data/curated/clinical_evidence.csv": "04b761d10688a24e4d8c04997a668e6b33e6695526b7b72b1cb4707cb181dcad"
+  },
+  "output_sha256": {
+    "experiment/visualization_v2/output/08_evidence_lineage.png": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97",
+    "experiment/visualization_v2/output/08_evidence_lineage.pdf": "5b1b10ce30694659d7c0a700046cea2db2e0bf6e79266308a4f5e3ca3fba2f59",
+    "experiment/visualization_v2/output/lineage_sources.csv": "4900b765730e12990081e4269d2f1b3fcb5aa9113f8bd16fd4bbbe46f5d12fdd"
+  },
+  "source_map_rows": 24,
+  "method": [
+    "A: match the classroom crosswalk to PubChem, then join to ChEMBL on CID and the verified full InChIKey.",
+    "B: select five typed chemical–gene relations (C01–C05). Verify gene and reviewed human UniProt accession. Use one accession-to-Reactome membership as an example.",
+    "C: display two separate human studies. E01 and its product-label retelling E02 share a study group. E03 comes from a different observation in the same label."
+  ],
+  "limits": [
+    "Identifier agreement verifies correspondence between records within this selection.",
+    "Mechanism records have different contexts, including different partners, ex vivo probes and label summaries.",
+    "The Reactome link establishes pathway membership. Pathway activity was unmeasured here.",
+    "The human studies have different participants and protocols. No direct comparison of their effect sizes was made.",
+    "The figure selects traceable records for the two core pairs. Full evidence and omitted PGx links are available in the source tables."
+  ]
+}

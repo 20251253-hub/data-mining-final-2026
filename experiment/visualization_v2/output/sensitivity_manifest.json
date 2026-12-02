@@ -1,0 +1,56 @@
+{
+  "status": "candidate_for_Solar_report_revision",
+  "figure": "07_data_selection_sensitivity",
+  "input_sha256": {
+    "experiment/results/tables/quantitative_filter_sensitivity.csv": "da4bf66df15670b2fbb07b310b41948912040b88d199eab39d840ab73403dc8d",
+    "experiment/results/tables/activity_filter_audit.csv": "f498f11862a9de7c0a8d6b52a2639d5ab8344ca27e366801749d5d9b59284502",
+    "experiment/results/tables/leave_one_source_group_out.csv": "fdab342fb4928ba308de757260c48dbfe7c6d773556c88737b396ca2ba567096",
+    "experiment/results/tables/sensitivity_matched_contexts.csv": "5b438f000f69cf6f729024cfd7e2283a948acb37411cea88f48108966fc2895d"
+  },
+  "code_sha256": "5809f76bff06309f2a9cf861cec790ac4e38e5681d923844d51ceeef4a01d1ff",
+  "output_sha256": {
+    "07_data_selection_sensitivity.png": "3f92a2f90b4ab0e68d2d551ab08e2f5770c21ebb29819bffb74e0e50cf13be61",
+    "07_data_selection_sensitivity.pdf": "9665c576898e234709836c3774ee9ea193f1f3d3004db84249a58c70c7d610f1",
+    "filter_profile_points.csv": "da4bf66df15670b2fbb07b310b41948912040b88d199eab39d840ab73403dc8d",
+    "source_exclusion_points.csv": "fdab342fb4928ba308de757260c48dbfe7c6d773556c88737b396ca2ba567096",
+    "source_exclusion_summary.csv": "f405329baae347bf8de33e5764839de35ea910673e3b9db87be82b79cb26c8db"
+  },
+  "units": {
+    "A": "Activity-record count; separate profile-level matched-context count",
+    "B": "Unique shared screened target IDs"
+  },
+  "transformations": [
+    "Sum per-drug record counts within each alternative profile.",
+    "Use one profile-level context count, never sum the repeated drug rows.",
+    "Show every one-source-group exclusion; select and label the minimum for each pair.",
+    "Vertical point offsets separate identical values; no statistical or confidence interpretation."
+  ],
+  "source_bridge": [
+    {
+      "assay_chembl_id": "CHEMBL5291853",
+      "study_key": "PMID:37468498"
+    }
+  ],
+  "rendering": {
+    "width_inches": 7.0,
+    "height_inches": 6.1,
+    "png_dpi": 240,
+    "minimum_font_pt": 7.7,
+    "report_layout_note": "Print near 178 mm width. Increase the old 3.5-inch figure height cap for this panel figure; do not shrink it to that cap."
+  },
+  "limits": [
+    "Source dependence is not effect size, activity, toxicity, or evidence of causation.",
+    "The three filter profiles are not consecutive screening stages.",
+    "Matched contexts use separately tested drugs, not mixture experiments.",
+    "Minima are explicitly selected across tested source-group exclusions, not confidence bounds."
+  ],
+  "checks": {
+    "three_alternative_profiles": true,
+    "context_counts_deduplicated": true,
+    "context_counts_checked_against_records": true,
+    "all_exclusion_points_included": 127,
+    "no_missing_exclusion_counts": true,
+    "strict_counts_match_prior_audit": true
+  },
+  "purpose": "Replace the report Section 3 numerical enumeration with filter sensitivity and source-dependence evidence."
+}
