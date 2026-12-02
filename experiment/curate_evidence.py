@@ -27,7 +27,7 @@ def evidence():
               'independence_group','pmid','source_url','source_locator','review_scope','limitation']
     values = [
         ['E01','BZD_DIA_FVX','diazepam','fluvoxamine','','human_interaction_PK','Homo sapiens','healthy volunteers',8,
-         'apparent oral clearance; half-life','Within-subject diazepam clearance decreased; half-life increased. Active metabolite exposure also increased.',
+         'apparent oral clearance; half-life; parent-drug peak concentration','Within-subject diazepam clearance decreased; half-life increased. Active metabolite exposure also increased. Parent-drug geometric mean peak concentration did not differ significantly between conditions.',
          'PK_change_observed','not_reported','yes','PMID:7955810','7955810','https://pubmed.ncbi.nlm.nih.gov/7955810/',
          'Abstract: control versus concurrent fluvoxamine','abstract_checked','Small healthy-volunteer study; clinical harm incidence and exact-pair genotype effects not measured.'],
         ['E02','BZD_DIA_FVX','diazepam','fluvoxamine','','regulatory_label_summary','Homo sapiens','healthy volunteers',8,

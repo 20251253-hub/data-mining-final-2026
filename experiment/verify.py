@@ -132,7 +132,7 @@ def main():
              'verified_artifacts':verified_artifacts,
              'limits':['Checks validate data contracts and replay, not biological truth or clinical utility.',
                        'Original source identity and evidence interpretation still require expert scientific review.',
-                       'Final Solar Pro4 authorship and report page limit have not been tested; no final report exists.']}
+                       'This analysis verifier does not test Solar Pro4 authorship or report page count; use experiment/verify_report.py for document checks.']}
     out=ROOT/'experiment/results/verification.json'
     out.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print(json.dumps({'pass':payload['pass'],'checks':len(checks),'failed':[c for c in checks if not c['pass']],'offline_replay':replay['performed']},ensure_ascii=False))

@@ -725,7 +725,7 @@
       },
       {
         "path": "experiment/results/tables/clinical_claim_sensitivity.csv",
-        "sha256": "148bb008597ce94e50c5f74ca2ad5d4dc5da3dea089b82215d0cc6d45b1b8307",
+        "sha256": "4e2dd40432e71c26a0da09e82ef29f918c6c639479e6b004a2f5dd21eb29ed45",
         "equal": true
       },
       {
@@ -828,7 +828,7 @@
   },
   "verified_artifacts": {
     "data/curated/candidate_screen.csv": "4f93966730f59494347469c316f5b0bc97ff36312dcc2973c17adc375c3772eb",
-    "data/curated/clinical_evidence.csv": "bec1e3f655d43907d0463e9898faf8231b2e8533656571520ca852adb21d0b94",
+    "data/curated/clinical_evidence.csv": "04b761d10688a24e4d8c04997a668e6b33e6695526b7b72b1cb4707cb181dcad",
     "data/curated/clinical_measurements.csv": "cb3dbf134575fe7feb8b651da627473342b329d80de950909005b1ca78e4db27",
     "data/curated/mechanistic_edges.csv": "122cbe6cee26f46b6bc15dcc8832be6cef3fb790284a0e555485f346cd1fe9ad",
     "data/processed/clinpgx_annotations.csv": "e6ca3d2f917d89fe572e7fb5ff40b9e900e227918465b7df2fbb5e6e6423d424",
@@ -850,8 +850,8 @@
     "data/processed/selected_compounds.csv": "67544369e7331a6c587263901d8b928b34b15a4fd9a58fcdc93401fec1b00658",
     "experiment/acquire_public.py": "4908129aa24f3d12d96260aa30403ed093bcfe04c483ea7d2190d474104539d1",
     "experiment/acquire_support.py": "50311928f282c07bb9485219c24c3f8994956c4c3566ef44e0dac4536a85371d",
-    "experiment/analyze.py": "07e832d7aceb97ad628b22297798d98d43555e271721076fdd6ee472e4bf62ce",
-    "experiment/curate_evidence.py": "eea999af5af8cc2aa9ba44c3ce8d0a5eaa3682480c0e3a603aee947bcbc53631",
+    "experiment/analyze.py": "164f91324b076870c6163153d4698b645257c16dd1f5da3fb742ec0fd0dfb0d0",
+    "experiment/curate_evidence.py": "8e38196cdea20d1d5c1795507c2cddabd3d7ff2edf57edd969b77c9392833e14",
     "experiment/figures/01_assay_coverage.png": "c0d2352c6af8dc1233c94bd74a40b9dd5bbe3a0a179a242b34683b5c81734b13",
     "experiment/figures/02_clinical_context.png": "72bf9f157c3f120989c0656ee9f35ae9a5cc72dc15cd9d06376069633866f6f7",
     "experiment/figures/03_metabolic_connections.png": "deacf6a842a827e7dcb035cd44d62cd531a694b91557ae1d0ff436c3176e2c14",
@@ -860,13 +860,14 @@
     "experiment/figures/06_pgx_gap.png": "bbf15be8ccfaedba96e0a9c98d657e7bf136b62ca861561ef692d99b96965a0b",
     "experiment/http_cache.py": "6ea556030bb3afd8e8ba43051aefb9001d2eb7ae077a83c98e98b024e0a0f78f",
     "experiment/prepare_inputs.py": "49b5e5bb7f9e79512ab1342ea6b9dfc8fa2c10be3f58a79dfb95c7bc6a886076",
+    "experiment/render_report.py": "bcd349a14e4cfb9dc1565a5dcd86807cb7356c5d02e987eab360451970f94897",
     "experiment/results/analysis_summary.json": "2f7644730ba292e0f3c844da904ee3601e4201de4b8a3db49541aa93a09d535a",
     "experiment/results/figure_manifest.json": "2949c1ae4620931301f4e0e868cc0755ae4007890473e98205f623b19e3a4c29",
     "experiment/results/tables/activities_with_context.csv": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2",
     "experiment/results/tables/activity_filter_audit.csv": "f498f11862a9de7c0a8d6b52a2639d5ab8344ca27e366801749d5d9b59284502",
     "experiment/results/tables/activity_status_counts.csv": "2e1489c27777ddc97ae1b324c035a98e037ab490b508280badc7563da0f673e3",
     "experiment/results/tables/chemical_gene_pathway_links.csv": "a64b6b83e4dbcf0e9affd1a9fca2765d4904eee18356666cc00f0a83cd820850",
-    "experiment/results/tables/clinical_claim_sensitivity.csv": "148bb008597ce94e50c5f74ca2ad5d4dc5da3dea089b82215d0cc6d45b1b8307",
+    "experiment/results/tables/clinical_claim_sensitivity.csv": "4e2dd40432e71c26a0da09e82ef29f918c6c639479e6b004a2f5dd21eb29ed45",
     "experiment/results/tables/clinical_evidence_matrix.csv": "4730252bd26e813e06713b51d9791e00afeafd969fede110a8ab8a431dda25cc",
     "experiment/results/tables/clinical_measurement_ratios.csv": "c49919189da4dec180aa4ffc1bd8d7e6620aeb3342dad71eca759afa83e11b51",
     "experiment/results/tables/clinical_source_independence.csv": "0d66381deafac3d4445595959c86fb158412683e75bff351436e3d401346fd8b",
@@ -886,11 +887,12 @@
     "experiment/results/tables/target_gene_map.csv": "5093077e5e12e68b0bb9170c065aebdfec6133a23f2791c7b48046803d16669e",
     "experiment/results/tables/target_overlap.csv": "87785429475eb64b538bae65d42670df84a36e1e622663ee976538b78e63f14c",
     "experiment/run.py": "4e3526aedf5204c48e6f8f99634fd2262f8725411e8789e62b121ae9f79ba94f",
-    "experiment/verify.py": "ea1a2cbbf4c9c063872f213675622a644a74479e1497e231133bd89eb78b4289"
+    "experiment/verify.py": "0b04b6b569c43ca73240f9c8b3e93b74f8f9499c1878a0109e194d73936a2b24",
+    "experiment/verify_report.py": "193514b192037bf78e95259789d91005fcb1ac95b58af1062f0c0001f61b4e21"
   },
   "limits": [
     "Checks validate data contracts and replay, not biological truth or clinical utility.",
     "Original source identity and evidence interpretation still require expert scientific review.",
-    "Final Solar Pro4 authorship and report page limit have not been tested; no final report exists."
+    "This analysis verifier does not test Solar Pro4 authorship or report page count; use experiment/verify_report.py for document checks."
   ]
 }

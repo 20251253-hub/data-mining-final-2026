@@ -193,7 +193,7 @@ def integrate(out):
             claim_sensitivity.append(dict(scenario=scenario,claim=claim,remaining_evidence_ids=';'.join(sorted(remaining)),
                  status='source_support_retained' if remaining else 'not_supported_by_remaining_sources',
                  interpretation='Source support availability; no new effect estimate or imputation'))
-    claim_sensitivity.append(dict(scenario='exact_pair_human_observations_only',claim='core_diazepam_lorazepam_pair_genotype_clinical_outcomes',
+    claim_sensitivity.append(dict(scenario='exact_pair_human_observations_only',claim='both_core_fluvoxamine_pairs_genotype_clinical_outcomes',
           remaining_evidence_ids='',status='not_established',interpretation='E04/E05/E06 are separate drug/partner studies or synthesis; alprazolam extension cannot fill this exact-pair gap'))
     save('clinical_claim_sensitivity',claim_sensitivity)
     # Keep absence of exact-pair genotype outcomes explicit; never code as zero risk.

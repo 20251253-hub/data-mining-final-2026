@@ -1,23 +1,39 @@
-# 보고서 준비 상태
+﻿# 보고서 생성과 검수
 
-영문 최종 DOCX/PDF는 아직 없으며 Solar Pro4 호출을 수행하지 않았다. 이번 단계의 산출물은 로컬 검증 결과를 Solar Pro4에 전달하기 위한 입력 번들과 [작성 지침](../skill/SKILL.md)이다. 사용자가 모델 접근을 제공한 뒤에 최종 보고서를 생성한다.
+PowerShell OpenCode의 실제 `upstage/solar-pro4`로 작성한 [영문 PDF](final_report.pdf)와 [DOCX](final_report.docx)를 준비했다. PDF는 10쪽, 표 3개, 그림 4개이며 독립 과학 검토와 자동 보고서 검사 64개를 통과했다. 앞선 생성본은 검토에서 반려하고 skill을 수정한 뒤 Solar로 다시 작성했다. [검토 이력과 한계](review_log.md), [12월 7일 완료 계획](../PROJECT_SCHEDULE.md).
 
-## 입력 번들 생성
+## 재현 순서
 
-프로젝트 루트에서 분석·오프라인 재현 검증·선별 번들 생성을 한 번에 실행한다.
+프로젝트 루트의 현재 Python 환경에서 실행한다. 1단계는 오프라인이다. 2단계는 사용자가 설정한 OpenCode를 통해 Upstage 모델을 호출하며 계정 사용량이 발생한다. 3–6단계는 저장된 Solar 생성본을 사용한 로컬 문서 검수다.
 
-```text
+```powershell
 python experiment/run.py
+python skill/run_solar_report.py
+python experiment/render_report.py --html-output report/final_report_print.html
+& .\experiment\export_report_pdf.ps1
+python experiment/verify_report.py
+powershell -NoProfile -File experiment/render_pdf_pages.ps1 -PdfPath report/final_report.pdf -OutputDirectory report/review_pages
 ```
 
-번들 형식만 확인하려면 `python skill/prepare_solar_input.py --draft --table source_coverage.csv`로 작은 초안을 만들 수 있다. 최종 입력은 위 통합 명령이 선택하는 표를 사용한다. `--draft`는 데이터가 모두 있는 경우에도 `NOT_REPORT_READY`를 기록하며 누락·오류를 `issues`에 남긴다. 별도 경로에서는 `--root`로 프로젝트 루트를 지정한다. 정상 모드에서 실패한 경우 그 실행 전에 생성되어 있던 번들의 상태와 관계없이 제출에 사용하지 않는다.
+새 보고서 생성 없이 조판만 재현하려면 3단계부터 실행한다. 현재 생성본의 과학적 근거와 모델 기록은 공개 파일만으로 검증한다. 큰 준비용 번들은 재생성할 수 있으며 저장된 보고서 검증의 필수 파일이 아니다. 실행별 원 응답과 입력은 `private/`에 개별 보관하며 공개 Git 대상에서 제외한다.
 
-정상 번들은 `experiment/results/verification.json`의 `pass`가 JSON 불리언 `true`이고, 필수 입력과 `verified_artifacts`의 해시가 현재 파일에 일치할 때만 `REPORT_READY`를 기록한다. 이 상태는 모델에 전달할 입력 준비를 뜻하며 보고서 작성 완료를 뜻하지 않는다. 정규화·분석 변경 후 통합 명령을 다시 실행한다. 입력과 코드가 같은 경우 번들 바이트도 동일하며 각 원천 파일의 SHA-256이 기록된다. 작성 지침, 검증·분석 요약, 그림 색인, 선별 물질 및 근거·후보·결과 표의 행이 포함된다. 공개 문헌 메타데이터도 준비되어 있으면 포함한다. 전체 INCB 행과 공개 조회 정규화 CSV는 해시·열·행 수로 색인되며 필요한 실증 행은 선별 물질 및 결과 표에서 확인한다. 그림은 번들의 색인이 가리키는 로컬 이미지에서 가져온다.
+새 모델 호출은 비결정적이므로 새 보고서마다 자동 검사와 과학적 검토를 반복한다. 생성기가 표·인용 형식 오류를 발견하면 채택하지 않고 private 로그에 원 응답을 보관한다. `revise_solar_report.py`와 `correct_solar_report.py`는 이번 초안의 특정 수정 계약 및 재합성에 쓰인 이력 코드이며, 이미 수정된 보고서에 반복 실행하는 일반 재생성 명령이 아니다. 새 보고서는 위의 `run_solar_report.py`로 생성한다.
 
-기본 한도는 원천 파일당 2,000,000바이트, 출력 JSON 350,000 UTF-8 바이트다. 한도를 초과하면 오류가 발생한다. 결과 표는 기본적으로 전부 포함한다. `--table <파일명.csv>`를 반복 지정하면 지정한 표와 그림의 원천 표를 포함하며 나머지 표는 `excluded_result_tables`에 표시한다. 필수 근거 행이나 결과가 빠지면 표 선택을 수정한다. 바이트 한도는 모델 토큰 한도를 확인하는 수단과 별개이며, 실행 전에 공식 모델의 입력·출력 한도에 맞추어 전체 요청을 점검한다.
+## 입력과 저자성
 
-## 실제 Solar Pro4 생성과 검수
+- `solar_input_bundle.json`: 분석 검증을 통과하고 현재 SHA-256이 일치하는 근거 묶음이다. `REPORT_READY`는 입력 준비 상태이며 최종 보고서 완료 상태가 아니다. 검증 오류나 원천 변경이 있으면 생성기가 중단한다.
+- `solar_evidence_digest.json`: 검증된 CSV의 필요한 행·열을 값 변경 없이 선별한 입력이다. 원천 해시, skill, 24개 항목의 인용 목록과 실제 분석 결과를 포함한다. 전체 목록을 모두 보고서에서 인용해야 하는 것은 아니다.
+- `solar_report.json`: 실제 Solar 응답과 같은 모델의 수정본으로 구성한 본문·제목·표·캡션이다. 모델이 선택한 출처 ID의 인용 괄호와 서지 메타데이터는 코드로 배치한다. 다른 모델이나 사람이 서술 문장을 직접 수정하지 않는다. 오류는 원천/분석/skill에 반영한 후 다시 생성한다.
+- `solar_base.json`, `solar_revision*.json`, `solar_corrections.json`과 대응 manifest: 최초 생성본과 Solar의 교체 문장 및 수정 계보다. 검증기는 이 파일들을 다시 합성하여 최종 JSON과 동일한지 검사한다. 거절된 중간 문장은 이력 보존 목적이며 제출 보고서로 사용하지 않는다.
+- `generation_manifest.json`: 요청·응답에 기록된 provider/model, 세션 ID, 입력·출력 해시, 완료 상태, OpenCode가 보고한 사용량을 남긴다. 모델은 공식 Solar Pro4 별칭이며 특정 snapshot으로 고정했다고 주장하지 않는다.
+- 프로젝트 `opencode.json`은 `solar-report` 에이전트를 Solar에 고정하고 파일 변경·외부 탐색·다른 에이전트 호출을 제한한다. 인증 정보는 프로젝트 파일에 넣지 않는다. 출력은 JSON 모드로 요청한다.
 
-1. 사용자가 접근을 제공하면 공식 문서나 공식 모델 목록으로 **Solar Pro4**의 정확한 제공 방식, API 모델 식별자와 버전을 검증한다. `solar-pro` 이름만으로 Solar Pro4라고 판정할 수 없다. 모델 식별자를 확인할 수 없으면 생성 완료로 기록하지 않는다.
-2. `REPORT_READY` 번들과 확인된 그림으로 [구성 지시](../skill/report_brief.md)에 따라 호출한다. 요청에 사용한 지침·번들 해시, 확인된 요청 및 응답 모델 식별자, 생성일, 보관이 허용된 요청 ID를 남긴다. 인증 정보와 사적 자료는 제외한다.
-3. 생성된 영문 원문을 DOCX/PDF로 변환하고, 최종 페이지 수, 원문 보존, 그림·표·참고문헌 및 주요 주장과 반례의 근거를 검수한다. 목표 8–12쪽, 전체 상한 20쪽을 적용한다. 내용 수정은 입력·지침을 보완한 뒤 Solar Pro4로 재생성한다.
+작성 지침은 [SKILL.md](../skill/SKILL.md), [구성 지침](../skill/report_brief.md), [생성 요청](../skill/solar_request.md)이다. 실행 방법과 모델 설정은 [OpenCode 공식 CLI 안내](https://opencode.ai/docs/cli/commands/)와 [Upstage API](https://console.upstage.ai/api/chat)로 확인했다.
+
+## 문서 형식과 검증 범위
+
+`final_report.docx`와 `final_report.pdf`는 같은 Solar JSON에서 만들어진다. 이 환경에서는 Word COM 변환이 멈추는 현상이 있어, 기본 PDF 경로는 로컬 Chrome/Edge의 HTML 인쇄다. Word 경로는 별도 `-UseWord` 옵션이며 현재 환경에서 검증된 경로가 아니다. DOCX와 PDF의 페이지 배치는 서로 다를 수 있다. **제출 분량은 검증된 PDF의 전체 페이지 수로 판단한다.** 목표 8–12쪽, 상한 20쪽이다.
+
+`render_manifest.json`은 DOCX 문장·표 셀의 원문 일치와 그림 해시를 기록한다. `export_manifest.json`은 PDF 생성 경로와 페이지 수를 기록한다. `report_validation.json`은 저자성 기록, 재합성, 원천 CSV·현재 분석 결과·문서 해시, 인용 ID·서지 일치, PDF 텍스트 보존과 페이지 상한을 검사한다. 준비 번들의 과거 해시와 현재 데이터의 일치는 서로 다른 검사다. 모델 저자성은 저장된 OpenCode의 provider/model 기록에 근거하며 제공자 서버의 독립 인증을 뜻하지 않는다. 자동 검사는 과학적 해석이나 인용 문장과 원 논문의 일치까지 증명하지 않으므로 독립 검토와 PDF 페이지 육안 점검도 수행한다.
+
+`private/`의 거절된 생성본이나 `REPORT_READY` 표시만으로 최종 제출 완료를 주장하지 않는다. 현재 검수 결과와 남은 과제는 검토 이력에 기록한다.
