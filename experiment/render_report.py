@@ -25,6 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 INK = RGBColor.from_string("243643")
 ACCENT = RGBColor.from_string("24465B")
 MUTED = RGBColor.from_string("455965")
+FULL_WIDTH_FIGURES = {
+    "experiment/visualization_v2/output/08_evidence_lineage.png",
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.png",
+}
 PRINT_CSS = """
 @page { size: A4; margin: 1.7cm; @bottom-right { content: counter(page); font-size: 9pt; } }
 body { color: #243643; font: 10.5pt/1.38 Calibri, "Segoe UI", sans-serif; }
@@ -48,6 +52,12 @@ figure { margin: 4pt 0 8pt; }
 img { display: block; max-width: 100%; max-height: 3.5in; margin: 3pt auto; }
 .reference { overflow-wrap: anywhere; }
 """
+FULL_WIDTH_PRINT_CSS = """
+@page { margin-left: 16mm; margin-right: 16mm; }
+body { margin-left: 0; margin-right: 0; }
+.full-width-figure img { width: 100%; height: auto; max-height: none; }
+.reference { line-height: 1.22; margin-bottom: 5pt; }
+"""
 
 
 def string(value, field, *, allow_empty=False):
@@ -62,12 +72,13 @@ def items(value, field, *, allow_empty=False):
     return value
 
 
-def configure(document):
+def configure(document, full_width):
     section = document.sections[0]
     section.page_width = Cm(21)
     section.page_height = Cm(29.7)
     section.top_margin = section.bottom_margin = Cm(1.7)
-    section.left_margin = section.right_margin = Cm(1.7)
+    # A4 with 16 mm margins leaves the 178 mm these figures were designed for.
+    section.left_margin = section.right_margin = Cm(1.6 if full_width else 1.7)
     section.footer_distance = Cm(0.8)
 
     normal = document.styles["Normal"]
@@ -155,14 +166,19 @@ def write_atomically(path, data):
 
 def render(source, include_html=False):
     report = json.loads(source)
+    full_width = any(
+        block.get("type") == "figure" and block.get("path") in FULL_WIDTH_FIGURES
+        for section in report["sections"] for block in section["blocks"]
+    )
     document = Document()
-    width = configure(document)
+    width = configure(document, full_width)
     inventory = []
     expected_paragraphs = []
     figure_assets = []
     table_count = 0
+    print_css = PRINT_CSS + (FULL_WIDTH_PRINT_CSS if full_width else "")
     html = ['<!doctype html><html lang="en"><meta charset="utf-8">',
-            f"<title>{escape(report['title'])}</title><style>{PRINT_CSS}</style><article>"]
+            f"<title>{escape(report['title'])}</title><style>{print_css}</style><article>"]
 
     def record(value, field, *, allow_empty=False):
         value = string(value, field, allow_empty=allow_empty)
@@ -239,7 +255,8 @@ def render(source, include_html=False):
                 table_count += 1
             elif block["type"] == "figure":
                 path = string(block["path"], f"{key}.path")
-                if not re.fullmatch(r"experiment/figures/[a-zA-Z0-9_-]+\.png", path):
+                use_full_width = path in FULL_WIDTH_FIGURES
+                if not use_full_width and not re.fullmatch(r"experiment/figures/[a-zA-Z0-9_-]+\.png", path):
                     raise ValueError(f"{key}.path must identify a repository figure PNG.")
                 figure = ROOT / path
                 if figure.resolve() != figure:
@@ -253,7 +270,7 @@ def render(source, include_html=False):
                 paragraph.paragraph_format.space_before = Pt(3)
                 paragraph.paragraph_format.space_after = Pt(3)
                 picture = paragraph.add_run().add_picture(io.BytesIO(figure_bytes), width=width)
-                if picture.height > Inches(3.5):
+                if not use_full_width and picture.height > Inches(3.5):
                     picture.width = round(picture.width * Inches(3.5) / picture.height)
                     picture.height = Inches(3.5)
                 add(block["caption"], f"{key}.caption", "Report Caption")
@@ -261,7 +278,8 @@ def render(source, include_html=False):
                     html.pop()
                     encoded = b64encode(figure_bytes).decode("ascii")
                     caption = escape(block["caption"])
-                    html.append(f'<figure><img src="data:image/png;base64,{encoded}" alt=""><figcaption>{caption}</figcaption></figure>')
+                    css_class = ' class="full-width-figure"' if use_full_width else ""
+                    html.append(f'<figure{css_class}><img src="data:image/png;base64,{encoded}" alt=""><figcaption>{caption}</figcaption></figure>')
                 figure_assets.append({"path": path, "sha256": hashlib.sha256(figure_bytes).hexdigest()})
             else:
                 raise ValueError(f"{key} has an unsupported block type.")

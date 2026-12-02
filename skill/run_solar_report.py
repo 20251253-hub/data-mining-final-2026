@@ -16,6 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL = 'upstage/solar-pro4'
 FIGURES = ['03_metabolic_connections.png', '02_clinical_context.png',
            '04_psychiatric_evidence.png', '06_pgx_gap.png']
+REPORT_FIGURES = [
+    'experiment/visualization_v2/output/08_evidence_lineage.png',
+    'experiment/visualization_v2/output/07_data_selection_sensitivity.png',
+    'experiment/figures/02_clinical_context.png',
+    'experiment/figures/04_psychiatric_evidence.png',
+    'experiment/figures/06_pgx_gap.png',
+]
 
 
 def sha(path):
@@ -53,7 +60,11 @@ def verified_input():
     return path
 
 
-def validate_document(doc):
+def validate_document(doc, expected_figures=None):
+    # The default retains the historical four-figure composition contract.
+    # New generation explicitly supplies the current five-figure contract.
+    if expected_figures is None:
+        expected_figures = ['experiment/figures/'+f for f in FIGURES]
     def string(x):
         if not isinstance(x, str) or not x.strip():
             raise ValueError('Expected a nonempty report text string.')
@@ -85,7 +96,7 @@ def validate_document(doc):
                 figures.append(block.get('path'))
             else:
                 raise ValueError('Unknown report block type: '+str(kind))
-    if figures != ['experiment/figures/'+f for f in FIGURES]:
+    if figures != expected_figures:
         raise ValueError('Figure paths or order differ from the report contract.')
     refs=doc.get('references', [])
     if not refs or len({ref.get('id') for ref in refs}) != len(refs):
@@ -114,7 +125,7 @@ def main():
     run=ROOT/'report/private'/stamp
     run.mkdir(parents=True)
     prompt=ROOT/'skill/solar_request.md'
-    for source in [bundle,digest,prompt,ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'opencode.json']:
+    for source in [bundle,digest,prompt,ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json']:
         target=run/'inputs'/source.relative_to(ROOT)
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(source,target)
@@ -127,7 +138,8 @@ def main():
           'cli_documentation':'https://opencode.ai/docs/cli/commands/',
           'opencode_version':subprocess.check_output([cli,'--version'],text=True).strip(),
           'input_hashes':{str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in
-                          [bundle,digest,prompt,ROOT/'skill/build_report_digest.py',ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'opencode.json',Path(__file__)]},
+                          [bundle,digest,prompt,ROOT/'skill/build_report_digest.py',ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json',Path(__file__)]},
+          'report_figure_paths':REPORT_FIGURES,
           'private_run_directory':run.relative_to(ROOT).as_posix(),
           'model_version_pinned':False,
           'authorship_scope':'Report narrative, headings, tables, captions and references are the unedited Solar output; document rendering is mechanical.'}
@@ -164,7 +176,7 @@ def main():
         raw=''.join(c.get('text','') for c in final.get('content',[]) if c.get('type')=='text')
         (run/'solar_response.txt').write_text(raw,encoding='utf-8')
         doc=json.loads(raw)
-        validate_document(doc)
+        validate_document(doc, expected_figures=REPORT_FIGURES)
         registry={r['id']:r for r in json.loads(digest.read_text(encoding='utf-8'))['citation_registry']}
         for ref in doc['references']:
             expected=registry.get(ref['id'],{})

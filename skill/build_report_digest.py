@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+from run_solar_report import REPORT_FIGURES
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -61,10 +62,46 @@ def main():
     # Keep the minimum-coverage and baseline information for each screened pair.
     pairs=sorted({(r['drug_a'],r['drug_b']) for r in loo})
     tables['source_exclusion_examples']=[min([r for r in loo if (r['drug_a'],r['drug_b'])==pair],key=lambda r:int(r['remaining_shared_targets'])) for pair in pairs]
+    tables['sensitivity_matched_contexts']=rows('experiment/results/tables/sensitivity_matched_contexts.csv')
+    tables['metabolic_gene_edges']=rows('experiment/results/tables/metabolic_gene_edges.csv')
+    # Validate and retain the exact supplemental figure inputs/outputs. These
+    # figures are built from already-verified tables, without new observations.
+    extra_figures=[]
+    figure_dir=ROOT/'experiment/visualization_v2/output'
+    for manifest_name,image_name in [('lineage_manifest.json','08_evidence_lineage.png'),
+                                     ('sensitivity_manifest.json','07_data_selection_sensitivity.png')]:
+        manifest_path=figure_dir/manifest_name
+        info=json.loads(manifest_path.read_text(encoding='utf-8'))
+        used[manifest_path.relative_to(ROOT).as_posix()]=hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        scripts=info.get('build_script',{}) if manifest_name=='lineage_manifest.json' else {
+            'experiment/visualization_v2/build_sensitivity.py':info['code_sha256']}
+        for rel,digest in scripts.items():
+            if hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()!=digest:
+                raise ValueError('Supplemental figure build script changed: '+rel)
+            used[rel]=digest
+        for rel,digest in info['input_sha256'].items():
+            if verification['verified_artifacts'].get(rel)!=digest or hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()!=digest:
+                raise ValueError('Supplemental figure source differs from verification: '+rel)
+            used[rel]=digest
+        output_paths=set()
+        for name,digest in info['output_sha256'].items():
+            path=ROOT/name if '/' in name else figure_dir/name
+            if not path.resolve().is_relative_to(figure_dir.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                raise ValueError('Supplemental figure output changed: '+name)
+            used[path.relative_to(ROOT).as_posix()]=digest
+            output_paths.add(path.resolve())
+        required=[image_name,'lineage_sources.csv' if manifest_name=='lineage_manifest.json' else 'source_exclusion_summary.csv']
+        if not {(figure_dir/name).resolve() for name in required}.issubset(output_paths):
+            raise ValueError('Supplemental manifest omits a consumed image or source table: '+manifest_name)
+        extra_figures.append({'path':(figure_dir/image_name).relative_to(ROOT).as_posix(),'manifest':info})
+    for name in ['source_exclusion_summary','lineage_sources']:
+        with (figure_dir/(name+'.csv')).open(encoding='utf-8-sig',newline='') as source:
+            tables[name]=list(csv.DictReader(source))
     manifest=json.loads((ROOT/'experiment/results/figure_manifest.json').read_text(encoding='utf-8'))
     summary=json.loads((ROOT/'experiment/results/analysis_summary.json').read_text(encoding='utf-8'))
     out={'status':'REPORT_READY','selection_method':'Column selection and row selection only; no empirical estimates changed.',
-         'source_hashes':used,'instructions':[(ROOT/'skill/SKILL.md').read_text(encoding='utf-8'),(ROOT/'skill/report_brief.md').read_text(encoding='utf-8')],
+         'source_hashes':used,'instructions':[(ROOT/'skill/SKILL.md').read_text(encoding='utf-8'),(ROOT/'skill/report_brief.md').read_text(encoding='utf-8'),(ROOT/'skill/visualization_revision_brief.md').read_text(encoding='utf-8')],
+         'report_figure_paths':REPORT_FIGURES,'additional_figures':extra_figures,
          'citation_registry':registry,'clinical_evidence':clinical,'tables':tables,'figures':manifest['figures'],
          'analysis_summary':summary,
          'source_cautions':{'INCB':'373 classroom list rows: Yellow 197 + Green 176. Six selected INCB anchors plus one external partner; seven selected entities are not seven INCB-listed substances.',

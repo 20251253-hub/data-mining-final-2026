@@ -8,6 +8,7 @@
 
 ```text
 python experiment/run.py
+python experiment/visualization_v2/run.py
 ```
 
 검증 환경은 Windows와 Python 3.14.7이다. 실행에 사용한 pandas, NumPy, matplotlib 버전은 [requirements.txt](../requirements.txt)와 [환경 기록](environment.json)에 있다. 같은 환경에서 별도 폴더로 옮긴 발췌본과 코드로 네트워크를 차단한 재실행을 통과했다. 재실행은 결과 CSV와 분석 요약의 SHA-256을 비교한다. 그림은 본 실행에서 만들고 경로, PNG 형식, 원천 표를 확인한다. 다른 운영체제 또는 새 Python 환경에서의 의존성 설치는 이 검증에 포함되지 않았다.
@@ -27,6 +28,12 @@ python experiment/run.py
 - **정신질환과 개인차.** 강박장애 표적 근거는 적응증 맥락을 살피는 데 사용했다. 임상 선례, 문헌 및 유전 자료의 기록 수는 연구 수나 환자 수로 합산할 수 없다. Alprazolam–fluvoxamine 보조 사례에서는 정신과 외래 환자 23명의 유전형과 PK를 함께 관찰한 연구(E16)와 별도의 건강 지원자 PK·정신운동 수행 결과 연구(E17)를 분리했다. E16의 유전형군별 변동성은 평균 상호작용이나 유전형에 따른 임상 위해 발생률을 추정하는 데 사용할 수 없다. [정신질환 근거](results/tables/psychiatric_evidence_sources.csv), [PGx 자료 범위](results/tables/clinical_evidence_matrix.csv)
 
 근거를 확인하는 데 사용한 수업 요건과 선택 방법의 적용 범위는 [수업자료 점검표](course_material_audit.md)에 정리했다.
+
+## 추가 시각화와 작성 보조 도구
+
+`visualization_v2/run.py`는 저장된 분석 표에서 출처 추적과 필터·출처 민감도 그림을 재생성한다. 모든 점과 연결의 출처 CSV, 입력·출력 해시, 물리적 그림 크기를 함께 남긴다. 선정 이유와 보류한 그림은 [시각화 검토](visualization_review.md)에 기록했다.
+
+시각화 설계·검수에 Scientific Agent Skills의 `scientific-visualization`과 `matplotlib` 절차를 참고했다. 사용한 문헌은 Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026), *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*, [arXiv:2609.00065](https://doi.org/10.48550/arXiv.2609.00065)이다. 2026-12-02에 arXiv의 2026-09-02 개정 기록을 확인했다. 이 출처는 작성 보조 절차의 출처이며 약물 효과의 과학적 근거가 아니다. 최종 보고서의 영문 서술은 실제 Solar Pro4가 작성한다.
 
 ## 로컬 Git 상태
 

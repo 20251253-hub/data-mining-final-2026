@@ -33,6 +33,45 @@ def main():
     check('recorded_response_models',bool(models) and all(m.get('id')=='solar-pro4' and m.get('providerID')=='upstage' for m in models),models)
     check('completed_generation',gen.get('finish')=='stop')
     check('unedited_Solar_source',sha(REPORT/'solar_report.json')==gen.get('output_sha256'))
+    current_gen=gen
+    provenance_doc=doc
+    if gen.get('visualization_revision_sha256'):
+        sys.path.insert(0,str(ROOT/'skill'))
+        from revise_visualizations import compose as compose_visualizations, merge_repairs
+        visual_base=json.loads((REPORT/'visualization_base.json').read_text(encoding='utf-8'))
+        previous=json.loads((REPORT/'visualization_base_generation_manifest.json').read_text(encoding='utf-8'))
+        patch=json.loads((REPORT/'solar_visualization_revision.json').read_text(encoding='utf-8'))
+        if gen.get('final_text_correction_sha256'):
+            from finalize_visualization_text import merge as merge_final
+            pre_final=json.loads((REPORT/'solar_visualization_pre_final.json').read_text(encoding='utf-8'))
+            final_corrections=json.loads((REPORT/'solar_visualization_text_corrections.json').read_text(encoding='utf-8'))
+            prior=json.loads((REPORT/'visualization_pre_final_generation_manifest.json').read_text(encoding='utf-8'))
+            check('pre_final_visualization_revision_hash',sha(REPORT/'solar_visualization_pre_final.json')==gen.get('pre_final_revision_sha256')==prior.get('visualization_revision_sha256'))
+            check('pre_final_visualization_manifest_hash',sha(REPORT/'visualization_pre_final_generation_manifest.json')==gen.get('pre_final_manifest_sha256'))
+            check('pre_final_visualization_Solar_provenance',prior.get('finish')=='stop' and bool(prior.get('response_models')) and all(m.get('id')=='solar-pro4' and m.get('providerID')=='upstage' for m in prior['response_models']))
+            check('final_visualization_corrections_hash',sha(REPORT/'solar_visualization_text_corrections.json')==gen.get('final_text_correction_sha256'))
+            check('final_visualization_correction_script_hash',sha(ROOT/'skill/finalize_visualization_text.py')==gen.get('final_correction_script_sha256'))
+            check('only_three_Solar_final_corrections',merge_final(pre_final,final_corrections)==patch)
+        if gen.get('visualization_corrections_sha256'):
+            initial=json.loads((REPORT/'solar_visualization_revision_initial.json').read_text(encoding='utf-8'))
+            corrections=json.loads((REPORT/'solar_visualization_corrections.json').read_text(encoding='utf-8'))
+            check('initial_visualization_revision_hash',sha(REPORT/'solar_visualization_revision_initial.json')==gen.get('initial_visualization_revision_sha256'))
+            check('Solar_visualization_corrections_hash',sha(REPORT/'solar_visualization_corrections.json')==gen.get('visualization_corrections_sha256'))
+            initial_models=gen.get('initial_revision_response_models',[])
+            check('initial_visualization_revision_Solar_provenance',bool(initial_models) and all(m.get('id')=='solar-pro4' and m.get('providerID')=='upstage' for m in initial_models))
+            repair_result=pre_final if gen.get('final_text_correction_sha256') else patch
+            check('only_Solar_visualization_corrections',merge_repairs(initial,corrections)==repair_result)
+        registry={r['id']:r for r in json.loads((REPORT/'solar_evidence_digest.json').read_text(encoding='utf-8'))['citation_registry']}
+        check('visualization_base_hash',sha(REPORT/'visualization_base.json')==gen.get('base_report_sha256')==previous.get('output_sha256'))
+        check('visualization_previous_manifest_hash',sha(REPORT/'visualization_base_generation_manifest.json')==gen.get('base_generation_manifest_sha256'))
+        check('visualization_previous_Solar_provenance',previous.get('finish')=='stop' and bool(previous.get('response_models')) and all(m.get('id')=='solar-pro4' and m.get('providerID')=='upstage' for m in previous['response_models']))
+        check('Solar_visualization_revision_hash',sha(REPORT/'solar_visualization_revision.json')==gen.get('visualization_revision_sha256'))
+        check('visualization_composition_script_hash',sha(ROOT/'skill/revise_visualizations.py')==gen.get('composition_script_sha256'))
+        check('only_Solar_visualization_replacements',compose_visualizations(visual_base,patch,registry)==doc)
+        # Verify the earlier Solar correction/revision chain as well, rather
+        # than treating the reviewed predecessor as an unaudited new base.
+        provenance_doc=visual_base
+        gen=previous
     if gen.get('revision_sha256'):
         sys.path.insert(0,str(ROOT/'skill'))
         from revise_solar_report import compose
@@ -56,7 +95,8 @@ def main():
         check('base_manifest_hash',sha(REPORT/'solar_base_generation_manifest.json')==gen.get('base_manifest_sha256'))
         check('Solar_revision_hash',sha(REPORT/'solar_revision.json')==gen.get('revision_sha256'))
         check('composition_script_hash',sha(ROOT/'skill/revise_solar_report.py')==gen.get('composition_script_sha256'))
-        check('only_Solar_replacements_and_mechanical_citations',compose(base,revision,registry)==doc)
+        check('only_Solar_replacements_and_mechanical_citations',compose(base,revision,registry)==provenance_doc)
+    gen=current_gen
     check('render_source_hash',sha(REPORT/'solar_report.json')==render.get('source_sha256'))
     check('DOCX_hash',sha(REPORT/'final_report.docx')==render.get('docx_sha256'))
     check('DOCX_text_round_trip',render.get('text_round_trip_pass') is True)
@@ -120,7 +160,17 @@ def main():
     registry={r['id']:r for r in json.loads((REPORT/'solar_evidence_digest.json').read_text(encoding='utf-8'))['citation_registry']}
     mismatched=[r['id'] for r in doc['references'] if any(r.get(k)!=registry.get(r['id'],{}).get(k) for k in ['id','text','url'])]
     check('reference_registry_exact',not mismatched,mismatched)
-    check('four_supplied_figures',len(figure_paths)==4 and len(set(figure_paths))==4 and all((ROOT/p).is_file() for p in figure_paths))
+    expected_figures=gen.get('report_figure_paths')
+    if expected_figures:
+        sys.path.insert(0,str(ROOT/'skill'))
+        from run_solar_report import REPORT_FIGURES, validate_document
+        check('five_supplied_figures_in_order',figure_paths==expected_figures==REPORT_FIGURES and all((ROOT/p).is_file() for p in figure_paths))
+        check('figure_contract_matches_model_input',evidence.get('report_figure_paths')==expected_figures)
+        captions=[b['caption'] for s in doc['sections'] for b in s['blocks'] if b['type']=='figure']
+        check('five_sequential_figure_captions',all(c.startswith(f'Figure {i}.') for i,c in enumerate(captions,1)))
+        validate_document(doc,expected_figures=REPORT_FIGURES)
+    else:
+        check('four_supplied_figures',len(figure_paths)==4 and len(set(figure_paths))==4 and all((ROOT/p).is_file() for p in figure_paths))
     check('three_report_tables',sum(b['type']=='table' for s in doc['sections'] for b in s['blocks'])==3)
     check('no_schema_placeholders',not any(s in json.dumps(doc) for s in ['source.example','English paragraph','Optional English note']))
     alltext=' '.join(prose+[r['text'] for r in doc['references']])

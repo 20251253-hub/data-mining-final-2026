@@ -1,6 +1,6 @@
 # 데이터마이닝 기말과제: INCB 약물과 이상반응 예방
 
-**현재 단계: 실제 Solar Pro4의 영문 제출 후보본을 준비했고, 독립 과학 검토와 자동 검사를 통과했다. GitHub 업로드는 아직 하지 않았다.** 제출 기한은 12월 21일, 실질적 완성 목표는 **12월 7일**이다. [영문 PDF: 10쪽](report/final_report.pdf) · [DOCX](report/final_report.docx) · [검토 이력과 한계](report/review_log.md) · [일정과 완료 기준](PROJECT_SCHEDULE.md)
+**현재 단계: 실제 Solar Pro4의 영문 제출 후보본을 준비했고, 독립 과학 검토와 자동 검사를 통과했다. GitHub 업로드는 아직 하지 않았다.** 제출 기한은 12월 21일, 실질적 완성 목표는 **12월 7일**이다. [영문 PDF: 9쪽](report/final_report.pdf) · [DOCX](report/final_report.docx) · [검토 이력과 한계](report/review_log.md) · [일정과 완료 기준](PROJECT_SCHEDULE.md)
 
 추가 공지의 목표는 목록 물질의 위험성을 목록 자체로 판정하는 것이 아니라, 공개 데이터와 문헌을 연결하여 **해독·독성 완화 또는 상호작용 이상반응 예방에 관한 검증 가능한 가설**을 만드는 것이다. 이 프로젝트는 마지막 목표에 초점을 둔다. 표적이 겹친다는 이유만으로 상승독성을 선언하지 않는다.
 
@@ -26,7 +26,7 @@
 | `data/processed/` | INCB 373개 목록 행, 선정 성분 7개, 구조·assay·표적·단백질·경로·질환·PGx·논문 메타데이터. 373은 고유 화합물 수가 아님. |
 | `data/curated/` | 후보 비교, 출처를 검토한 근거 17행, 보고된 측정값, 방향과 역할을 구분한 기전 연결. 17은 독립 임상시험 수가 아님. |
 | `data/provenance/`, `data/raw/public/` | 요청식·조회일·버전·출처 ID·해시와 선별 API 응답. 원본 DB 전체를 받지 않음. |
-| `experiment/` | 수집·정리·분석·검증 코드, 결과 CSV, matplotlib 그림 6종의 PNG/PDF, 수업자료 점검표. |
+| `experiment/` | 수집·정리·분석·검증 코드, 결과 CSV, matplotlib 그림 8종의 PNG/PDF, 수업자료 점검표. |
 | `skill/` | 허용되는 주장, 근거·반례 규칙, 분량 제한, Solar Pro4용 입력 생성 코드. |
 | `report/` | 실제 Solar Pro4 생성본, DOCX/PDF, 모델·입력 해시, 조판·인용 검증과 검토 이력. 최종 채택 여부는 검토 이력에서 확인. |
 
@@ -52,9 +52,9 @@
 |---|---|---|
 | DB 다양성 20 | 출처별 질문·발췌 범위·사용 결과 | 출처별 커버리지와 역할 표 준비. DB 개수 자체를 성과로 주장하지 않음. |
 | 서로 다른 정보 연결 20 | 구조→assay→단백질→경로/질환/문헌 연결과 실패 기록 | ID·외래키·염 형태·근거 유형 검증. 보고서 2절에 실제 ID와 원저를 잇는 경로 제시. |
-| 시각화 20 | 원천 표가 명시된 matplotlib 그림 | 6종 생성, 보고서에 4종 선별. 표 3개와 PDF 전체 10쪽의 가독성 점검 완료. |
-| skill 재현성 20 | 고정 입력·실행 명령·핵심 결과 검증·실제 Solar Pro4 기록 | 오프라인 분석 139개, 보고서 64개 검사 통과. 모델 수정 계보와 입력/출력 해시 보존. |
-| 가산점 20 | 정신질환 맥락 + 개인차 + 간결한 보고서 | OCD 근거 유형, 정신과 환자 PGx 확장, 자료 공백을 제시. 실제 PDF 10쪽으로 20쪽 상한 충족. |
+| 시각화 20 | 원천 표가 명시된 matplotlib 그림 | 8종 생성, 보고서에 5종 선별. 표 3개와 PDF 전체 9쪽의 가독성 점검 완료. 출처 추적과 필터·출처 민감도 그림 반영. |
+| skill 재현성 20 | 고정 입력·실행 명령·핵심 결과 검증·실제 Solar Pro4 기록 | 오프라인 분석 139개, 보고서 98개 검사 통과. 모델 수정 계보와 입력/출력 해시 보존. |
+| 가산점 20 | 정신질환 맥락 + 개인차 + 간결한 보고서 | OCD 근거 유형, 정신과 환자 PGx 확장, 자료 공백을 제시. 실제 PDF 9쪽으로 20쪽 상한 충족. |
 
 이는 과제 요건을 충족하기 위한 계획이며 점수를 보장하지 않는다. [수업자료 점검](experiment/course_material_audit.md)에 강의별 필수 구분과 선택 도구를 정리했다.
 
@@ -69,6 +69,7 @@
 
 ```powershell
 python experiment/run.py
+python experiment/visualization_v2/run.py
 ```
 
 검증 결과는 [verification.json](experiment/results/verification.json), 데이터에서 허용되는 핵심 주장은 [analysis_summary.json](experiment/results/analysis_summary.json)에 있다. 상세 실행과 한계는 [실험 안내](experiment/README.md), 모델·분량 검수는 [보고서 안내](report/README.md)를 따른다.
@@ -80,3 +81,5 @@ python experiment/run.py
 Windows, Python 3.14.7에서 실행했다. 패키지 버전은 [requirements.txt](requirements.txt), 실제 환경은 [environment.json](experiment/environment.json)에 기록한다. 격리 복사본의 네트워크 차단 재실행을 검증하며, 별도 OS의 새 패키지 설치까지 검증했다는 뜻은 아니다.
 
 2026-12-02에 제출 마감일(12월 21일), 실질적 완성 목표(12월 7일), PowerShell OpenCode의 `upstage/solar-pro4` 접근을 확인했다. 제출용 GitHub 저장소와 공개 범위는 최종 업로드 전에 정한다. 최종 보고서 작성 모델을 다른 모델로 대체하지 않는다. [출처별 재사용 기록](data/SOURCES_AND_REUSE.md)
+
+현재 저장된 Solar 보고서를 공개 파일만으로 다시 만드는 검증은 `python experiment/reproduce_report.py`로 실행한다. 새 모델 호출 없이 CSV·그림·DOCX·PDF를 비교하며 [재현 결과](report/reproduction_validation.json)에 기록한다.
