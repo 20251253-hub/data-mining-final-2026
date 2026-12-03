@@ -2,7 +2,7 @@
 
 이 경로는 `report/`의 기존 원고·수정 이력·대화 기록을 사용하지 않는다. 제출 파일 중 명시된 데이터와 코드, 작성 지침만 새 폴더에 복사하고, 빈 `report/`에서 분석·그림·실제 Solar Pro4 원고·DOCX·PDF를 차례로 만든다. GitHub ZIP을 풀어 실행해도 되며 `.git`은 필요 없다.
 
-현재 [제출 저장소](https://github.com/20251253-hub/data-mining-final-2026)는 비공개다. GitHub에서 파일을 내려받으려면 접근 권한이 있는 계정으로 로그인해야 한다. 교수님 열람 설정은 실제 제출 전에 완료한다. 다운로드한 제출 내용 커밋의 파일과 실행 입력을 대조한 결과는 [GitHub 다운로드 검증](report/github_publication_validation.json)에 있다.
+현재 제출 저장소는 비공개다. ZIP을 내려받으려면 접근 권한이 있는 계정으로 로그인한다. 교수님 열람 설정은 실제 제출 전에 완료한다. [제출 저장소](https://github.com/20251253-hub/data-mining-final-2026)
 
 ## 준비
 
@@ -54,7 +54,11 @@ try {
 
 `--generate`를 생략하면 설치·Windows PDF 출력·분석·그림·입력까지 시험하며 모델 사용량은 발생하지 않는다. 기본 명령은 새 환경을 설치한다. 여러 번 모델의 독립 생성을 시험할 때만 `--venv-from <앞선 실행 폴더>`로 이미 설치 검사를 통과한 Python 환경을 재사용할 수 있다. 이 경우에도 보고서 입력 폴더와 모델 세션은 매번 새로 만들며, 환경 재사용 사실을 결과에 기록한다.
 
-2026-12-03의 [설치·ZIP 실행 시험](report/environment_reproduction_validation.json)에서 새 가상환경 설치를 포함한 기록 단계의 합은 397초였다. 현재 입력을 담은 ZIP을 풀어 설치된 환경으로 오프라인 분석을 실행한 기록은 92.9초였다. 파일 복사·압축 작업과 Solar 생성 시간은 이 합에 포함하지 않는다. 새 Python 환경 설치, ZIP 오프라인 실행, Solar 원고 생성은 같은 Windows x64 컴퓨터에서 각각 시험했다. 소요 시간은 네트워크·디스크·모델 응답에 따라 달라진다.
+비공개 GitHub의 [검증한 커밋 `70ad652`](https://github.com/20251253-hub/data-mining-final-2026/tree/70ad6523e149fc73d0ac605e6c1fe3a804859589)에서 ZIP을 직접 내려받았다. `verify/github-fresh-generation` 브랜치에서 내려받은 217개 파일을 확인했다. 새 Python 가상환경에 고정 패키지 23개를 설치하고, OpenCode 2.1.0의 새 세션에서 Solar Pro4로 영문 원고를 작성했다. 같은 실행에서 9쪽 PDF와 DOCX를 생성하고 원천 대조와 PDF 전 페이지 검수를 마쳤다. 기록 단계의 합은 809.3초였다. [전체 실행 기록](report/github_full_generation_validation.json)
+
+다른 검증 실행은 설치가 끝난 가상환경을 재사용했다. 같은 입력 79개로 새 프로젝트와 새 Solar Pro4 세션을 시작했으며 두 원고의 핵심 결론을 원천과 대조했다. 검증은 같은 Windows x64 컴퓨터에서 진행했다. 새 원고 생성에는 실행자의 Upstage API 접근이 필요하며 실행할 때마다 문장과 페이지 배치가 달라질 수 있다. [독립 생성 검토](report/fresh_generation_review.md)
+
+이전 `c3252f1` 검증은 실제 GitHub ZIP에서 모델 호출 없이 분석·그림·입력을 재생성한 기록이다. [이전 다운로드 검증](report/github_publication_validation.json) · [별도 설치·ZIP 시험](report/environment_reproduction_validation.json)
 
 ## 무엇이 같아야 하는가
 

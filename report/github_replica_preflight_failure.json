@@ -1,0 +1,26 @@
+{
+  "pass": false,
+  "classification": "Pre-provider Chrome PDF smoke failure; no model invocation.",
+  "model_attempts_started": 0,
+  "no_generated_report_files": true,
+  "no_opencode_data_directory": true,
+  "failed_step": {
+    "name": "pdf_export_preflight",
+    "exit_code": 1,
+    "timed_out": false,
+    "seconds": 73.9,
+    "stdout": "logs/pdf_export_preflight.stdout.txt",
+    "stderr": "logs/pdf_export_preflight.stderr.txt"
+  },
+  "stderr_sha256": "e62b37d896d1e93253a648e1eb8e8e9e11d4c918a39b5e6fb7d4546e9f60a707",
+  "stderr_first_line": "Exception calling \"Kill\" with \"0\" argument(s): \"Access is denied\"",
+  "private_invocation_sha256": "b65815bd4a17ea03c3f6f70aebe53338aa96f780cb90779f23ca98fd1238dc3f",
+  "matching_owned_processes_after_exit": 0,
+  "run_id": "incb_fresh_solar__exh4y7i",
+  "tested_content_commit": "e9aea3b076c6dce0896216a99adfbf8663dd5b5e",
+  "private_failure_record_sha256": "678f9fa4a981b2d7cbe08d362b72a4cc818bff7bd2f377cb208a05437fc7a276",
+  "disposition": "No model was called. A new project and browser profile using the unchanged GitHub snapshot passed preflight on the following independent run.",
+  "limits": [
+    "A single subsequent successful startup does not establish the cause of the preceding browser failure. No global browser process termination or system setting change was used."
+  ]
+}

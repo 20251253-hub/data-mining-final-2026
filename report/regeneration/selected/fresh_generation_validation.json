@@ -6,7 +6,7 @@
       "name": "installed_versions",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 4.1,
+      "seconds": 0.6,
       "stdout": "logs/installed_versions.stdout.txt",
       "stderr": "logs/installed_versions.stderr.txt"
     },
@@ -14,7 +14,7 @@
       "name": "python_network_guard",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 0.4,
+      "seconds": 0.1,
       "stdout": "logs/python_network_guard.stdout.txt",
       "stderr": "logs/python_network_guard.stderr.txt"
     },
@@ -22,7 +22,7 @@
       "name": "pdf_export_preflight",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 19.6,
+      "seconds": 16.3,
       "stdout": "logs/pdf_export_preflight.stdout.txt",
       "stderr": "logs/pdf_export_preflight.stderr.txt"
     },
@@ -30,7 +30,7 @@
       "name": "pdf_text_preflight",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 0.9,
+      "seconds": 0.4,
       "stdout": "logs/pdf_text_preflight.stdout.txt",
       "stderr": "logs/pdf_text_preflight.stderr.txt"
     },
@@ -38,7 +38,7 @@
       "name": "opencode_version_preflight",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 0.7,
+      "seconds": 0.3,
       "stdout": "logs/opencode_version_preflight.stdout.txt",
       "stderr": "logs/opencode_version_preflight.stderr.txt"
     },
@@ -46,7 +46,7 @@
       "name": "analysis",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 47.5,
+      "seconds": 13.2,
       "stdout": "logs/analysis.stdout.txt",
       "stderr": "logs/analysis.stderr.txt"
     },
@@ -54,7 +54,7 @@
       "name": "figures",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 12.6,
+      "seconds": 4.6,
       "stdout": "logs/figures.stdout.txt",
       "stderr": "logs/figures.stderr.txt"
     },
@@ -62,7 +62,7 @@
       "name": "build_digest",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 0.4,
+      "seconds": 0.2,
       "stdout": "logs/build_digest.stdout.txt",
       "stderr": "logs/build_digest.stderr.txt"
     },
@@ -70,7 +70,7 @@
       "name": "solar_generation",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 335.5,
+      "seconds": 238.6,
       "stdout": "logs/solar_generation.stdout.txt",
       "stderr": "logs/solar_generation.stderr.txt"
     },
@@ -78,7 +78,7 @@
       "name": "render",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 2.4,
+      "seconds": 0.6,
       "stdout": "logs/render.stdout.txt",
       "stderr": "logs/render.stderr.txt"
     },
@@ -86,7 +86,7 @@
       "name": "export_pdf",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 20.5,
+      "seconds": 16.7,
       "stdout": "logs/export_pdf.stdout.txt",
       "stderr": "logs/export_pdf.stderr.txt"
     },
@@ -94,7 +94,7 @@
       "name": "verify_report",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 2.8,
+      "seconds": 0.8,
       "stdout": "logs/verify_report.stdout.txt",
       "stderr": "logs/verify_report.stderr.txt"
     }
@@ -185,9 +185,9 @@
     "skill/fresh_review_contract.json": "f2714133e9f87aa913ed622299c0e16f42a719325965e5a53eb094456e99f802",
     "skill/prepare_solar_input.py": "23cecc008a0b4e3df8ac66a4688062a34f3740bd00538bb676b28041a291aa5b",
     "skill/report_brief.md": "a6ee3bd70a1ff59ea75a14f9bcaa7df20c3a7c7fc33acf864dee70fc25dce51a",
-    "skill/run_solar_report.py": "b4fadc38fe6bfbe314f5909bf5df8a71eb9a37eaf18e616a551472135a69fbe8",
+    "skill/run_solar_report.py": "ff4549422cb24f7ac4bc1181d8926a98dbdb8e60f08485cb0c107f7eac4fb719",
     "skill/SKILL.md": "4763197133ad7f4ae5a11b2c098bece594c2c437c84384e75247bebbe0b445db",
-    "skill/solar_request.md": "d47d49fa390c330883ff1527df877e28e2be36a0d4d6da8be6e522b04828358c",
+    "skill/solar_request.md": "45bc5a75dce479c4f5bff77c2c7e90cd6dfdffd677d9267143f40f9f5df1b6f9",
     "skill/visualization_revision_brief.md": "bbb4967ca8490b3d557547e70f87b0d5285f6cea3b01052a12105f9b62ec89b7"
   },
   "empty_report_before_processing": true,
@@ -200,7 +200,7 @@
     "pass": true,
     "renderer": "chrome-headless-html",
     "pages": 1,
-    "sha256": "02d2e5f22054d81a0543145ddda3b5f08fd77fda04abd6674cbc585bd89b1936",
+    "sha256": "6a885617b8c8c2f8fc8040fc8879bd0eac24b9875fa8117c0bbdde9ea7fe84ea",
     "path": "pdf_preflight/smoke.pdf",
     "text_verified": true
   },
@@ -222,12 +222,25 @@
   "finished_model": "upstage/solar-pro4",
   "finish": "stop",
   "opencode_version": "opencode v2.1.0",
-  "provider_session_id": "ses_dc5a71a50ffeJvOcQvHodlHjUu",
+  "provider_session_id": "ses_dc4b1a8edffeDldS5Uw6H6iftI",
   "exported_assistant_finishes": [
     "stop"
   ],
   "exported_synthetic_messages": 0,
-  "observed_provider_step_finish_events": [],
+  "observed_provider_step_finish_events": [
+    {
+      "disposition": "stop",
+      "tokens": {
+        "input": 39543,
+        "output": 5131,
+        "reasoning": 22404,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    }
+  ],
   "single_user_turn": true,
   "recorded_attachment_paths": [],
   "exact_inline_attachment_paths": [
@@ -237,38 +250,33 @@
   "recorded_read_paths": [],
   "generation_input_sha256": {
     "report/solar_evidence_digest.json": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab",
-    "skill/solar_request.md": "d47d49fa390c330883ff1527df877e28e2be36a0d4d6da8be6e522b04828358c"
+    "skill/solar_request.md": "45bc5a75dce479c4f5bff77c2c7e90cd6dfdffd677d9267143f40f9f5df1b6f9"
   },
-  "solar_content_sha256": "9341adb58428f82470239a6bd4aaf6b5da0b08b32153e6e3a5689e2af806604f",
+  "solar_content_sha256": "41ca277a39fe346c6ab2e3b1060236588d2a1524d88b9d0f9e58b6914ea4220c",
   "solar_content_matches_export_bytes": true,
-  "composed_report_sha256": "ab79c610b9963febe0404ecd8e2759f7adcb231c5a57f967d179b52a70516b29",
+  "composed_report_sha256": "5dcc6e2c36825bc1a3ff2be719a1bfa843f6a2a5058e6d415ca50129a7dc739e",
   "composition_script_sha256": "8c3f3aa084a4f6f083f90c24b53f35ece22c13a2200105562f095a7764fb77c2",
   "tokens": {
-    "input": 39013,
-    "output": 4876,
-    "reasoning": 22813,
+    "input": 39543,
+    "output": 5131,
+    "reasoning": 22404,
     "cache": {
       "read": 0,
       "write": 0
     }
   },
-  "reported_cost_usd": 0.0449307,
+  "reported_cost_usd": 0.044904900000000005,
   "generation_log": "logs/solar_generation.stdout.txt",
-  "model_run_started_unix": 1796275229.6077633,
+  "model_run_started_unix": 1796291316.9920583,
   "report_checks": 78,
   "pdf_pages": 9,
   "report_artifact_sha256": {
-    "solar_report.json": "ab79c610b9963febe0404ecd8e2759f7adcb231c5a57f967d179b52a70516b29",
-    "final_report.docx": "a93e933659f27baa6a578ac59cb9bedece7503db7f07f2c97e1f524f49abe9ec",
-    "final_report.pdf": "bf889bf3d678719b21c607eaead34fa2bca67b7a00f0426b37996fd542bd3ed7"
-  },
-  "fresh_layout_check": {
-    "path": "fresh_layout_check.json",
-    "sha256": "f9bce6d34e02c0bce8bcc8a594078851cc2d6a1dbe8de2c06f71ada4ae385ddf",
-    "pass": true
+    "solar_report.json": "5dcc6e2c36825bc1a3ff2be719a1bfa843f6a2a5058e6d415ca50129a7dc739e",
+    "final_report.docx": "bb8ed04aa189d99234b1348c6e76a28cf1cd25d5b663e9bff04fc9f29512b5cd",
+    "final_report.pdf": "31116e9d437861a177b62dbafac42c12f226c7c8fbe0ef17f4135b1cf4f9188a"
   },
   "independent_raw_verification": {
-    "raw_sha256": "9341adb58428f82470239a6bd4aaf6b5da0b08b32153e6e3a5689e2af806604f",
+    "raw_sha256": "41ca277a39fe346c6ab2e3b1060236588d2a1524d88b9d0f9e58b6914ea4220c",
     "exact_final_export_response": true,
     "one_user_message": true,
     "assistant_finishes": [
@@ -280,9 +288,14 @@
     ],
     "no_read_or_other_call_parts": true
   },
+  "fresh_layout_check": {
+    "path": "fresh_layout_check.json",
+    "sha256": "d8bf2a655dfdb17f7c288dfd3af0b7a57ac59684d2f4c69cb8eeeaf36517fe01",
+    "pass": true
+  },
   "cross_run_input_comparison": {
     "path": "generation_input_comparison.json",
-    "sha256": "f197e917f88ca86f943782731f536dfedf6052b2dad802bf766489197a12840d",
+    "sha256": "26c484cac18a50b39330b8459c99b839e1e18e01bd6c22ae437b79aa999470c2",
     "pass": true,
     "copied_count": 79,
     "csv_count": 23,

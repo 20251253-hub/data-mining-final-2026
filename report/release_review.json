@@ -1,8 +1,8 @@
 {
   "status": "reviewed_private_github_release",
   "reviewed_date": "2026-12-03",
-  "selected_run": "incb_fresh_solar_gl9tytoa",
-  "replica_run": "incb_fresh_solar_smfvebf2",
+  "selected_run": "incb_fresh_solar_ljrkqofj",
+  "replica_run": "incb_fresh_solar_5jj9ump4",
   "scientific_review": "Both independent fresh generations accepted with minor reservations; no material errors.",
   "scientific_reviews": [
     "report/regeneration/selected/scientific_review.json",
@@ -17,36 +17,24 @@
   "pdf_pages": 9,
   "report_figures": 5,
   "report_tables": 3,
-  "approximate_words": 3108,
+  "approximate_words": 3159,
   "artifact_sha256": {
-    "solar_content.json": "9341adb58428f82470239a6bd4aaf6b5da0b08b32153e6e3a5689e2af806604f",
-    "solar_report.json": "ab79c610b9963febe0404ecd8e2759f7adcb231c5a57f967d179b52a70516b29",
+    "solar_content.json": "41ca277a39fe346c6ab2e3b1060236588d2a1524d88b9d0f9e58b6914ea4220c",
+    "solar_report.json": "5dcc6e2c36825bc1a3ff2be719a1bfa843f6a2a5058e6d415ca50129a7dc739e",
     "solar_evidence_digest.json": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab",
-    "final_report.docx": "a93e933659f27baa6a578ac59cb9bedece7503db7f07f2c97e1f524f49abe9ec",
-    "final_report.pdf": "bf889bf3d678719b21c607eaead34fa2bca67b7a00f0426b37996fd542bd3ed7"
+    "final_report.docx": "bb8ed04aa189d99234b1348c6e76a28cf1cd25d5b663e9bff04fc9f29512b5cd",
+    "final_report.pdf": "31116e9d437861a177b62dbafac42c12f226c7c8fbe0ef17f4135b1cf4f9188a"
   },
   "selected_minor_reservations": [
-    {
-      "location": "Figure 3 and Table 3 note",
-      "finding": "?Left panels? refers to one left panel with two observed endpoint rows. Ratios and comparator groups are correct."
-    },
-    {
-      "location": "1.1",
-      "finding": "Gene-to-drug attribution and the supporting E05/CPIC sources are more explicit in ?5.2 than in this introductory paragraph. Local citation group covers direct studies rather than both drug-specific PGx sources."
-    },
-    {
-      "location": "abstract",
-      "finding": "Psychiatric follow-up comparison is phrased tersely and the direction of the hypothesis appears in full only in 6.2."
-    },
-    {
-      "location": "report",
-      "finding": "3108 words is modestly above the 3000-word soft editorial target. Nine pages satisfies the course limit."
-    }
+    "E08 reduced-metabolism phenotype is compressed to a cohort with CYP2D6-inhibiting medication; E08 used genotype and inhibitor information jointly. Section 1 does not claim all participants used inhibitors or a medication-only causal effect, and it correctly identifies the multicohort opioid scope and pain-visit endpoint.",
+    "Some source qualifications are repeated, especially the free/salt distinction; Figure 1 caption is dense. Approximate 3159 words slightly exceed the soft 3000-word target."
   ],
   "layout_minor_reservations": [
-    "Table 1 continues onto page 2 with its column headers repeated.",
-    "Page 7 has whitespace after Figure 4; Figure 5 and its complete caption remain together on page 8.",
-    "The first reference is on page 8 and the other 22 references are on page 9; none is clipped."
+    "The title occupies four lines, with the complete abstract and candidate discussion readable on page 1.",
+    "Tables 1 and 2 remain complete on page 2; Table 3 remains complete on page 5.",
+    "Pages 5 and 7 have whitespace because the next figure and its complete caption stay together on the next page.",
+    "The first two references appear on page 8; the remaining 21 appear on page 9 without clipping or overlap.",
+    "Several captions are dense and the approximate 3159 words exceed the soft 3000-word target; all figure labels and captions remain readable within nine pages."
   ],
   "material_limitations": [
     "Candidate-focused non-systematic search; not all original full texts reviewed.",
@@ -54,43 +42,51 @@
     "Genotype-stratified clinical harm remains unestablished in the included exact-pair evidence.",
     "Two independent fresh generations under the final frozen inputs were scientifically reviewed; this is observed reproducibility, not a guarantee for every future model response.",
     "New prose differs between runs. Exact wording, pagination and binary PDF identity are not guaranteed for new generation.",
-    "Tests ran on the same physical Windows machine. A separate fresh virtual-environment installation and actual ZIP extraction were tested; another physical computer was not tested.",
-    "Both final model runs reused an isolated pinned virtual environment. Fresh installation and offline ZIP tests are separately documented in report/environment_reproduction_validation.json.",
+    "Tests ran on the same physical Windows x64 machine; another physical computer was not tested.",
+    "One final run downloaded an exact private GitHub commit, installed the pinned requirements in a new isolated virtual environment, and generated a new Solar report in the same invocation. The other final run started a separate project/model session and reused that installed environment. Exact run flags record which environment was installed or reused.",
     "Solar Pro4 attribution uses OpenCode provider/model records and local export-byte checks, not independent server attestation. Private session exports, credentials and state databases are excluded from publication.",
     "Each operational run record retains its original generated_pending_scientific_review status; the later hash-bound scientific reviews and this aggregate record establish adoption.",
     "Mechanical checks and reproducible calculations do not establish scientific truth; independent source review remains required for future generated reports."
   ],
   "github_uploaded": true,
   "assignment_submitted": false,
+  "github_repository": {
+    "url": "https://github.com/20251253-hub/data-mining-final-2026",
+    "visibility": "private",
+    "branch": "main",
+    "tested_content_commit": "70ad6523e149fc73d0ac605e6c1fe3a804859589",
+    "evaluator_access_pending": true,
+    "tested_content_branch": "verify/github-fresh-generation"
+  },
+  "github_publication_evidence": {
+    "path": "report/github_publication_validation.json",
+    "sha256": "b09bd1b901caad3111fcbf6813489702b43a14a1eef126361513cc32c084a1b0"
+  },
   "regression_tests": {
-    "command": "python -m unittest discover -s experiment/tests",
-    "tests_passed": 68,
+    "command": "python -X utf8 -m unittest discover -s experiment/tests -v",
+    "tests_passed": 76,
     "failures": 0,
-    "elapsed_seconds": 20.501,
-    "scope": "Executed after selected-report promotion in the verified pinned Python environment."
+    "exit_code": 0,
+    "elapsed_seconds": 17.4,
+    "checked_at": "2026-12-03T10:03:59.186753+00:00",
+    "selected_raw_sha256": "41ca277a39fe346c6ab2e3b1060236588d2a1524d88b9d0f9e58b6914ea4220c",
+    "private_log_sha256": "a063e132f47f09de5f9eb062cf8309d7e7ca8f45b6a1078978f41d13331a8008"
+  },
+  "github_full_generation_evidence": {
+    "path": "report/github_full_generation_validation.json",
+    "sha256": "d7bc790a23c319f9ce208e7b5c9cb9b5cd3ccc490df88800616741e40ed742bb"
   },
   "saved_manuscript_replay": {
     "pass": true,
     "path": "report/reproduction_validation.json",
-    "sha256": "a6cab28d27ca0ae6e64949f59b0797cc9006f22249fb47a2f9978e5aeab904ff",
-    "solar_source_sha256": "ab79c610b9963febe0404ecd8e2759f7adcb231c5a57f967d179b52a70516b29",
+    "sha256": "ef292b224372604352abfff01e05b74a4154459a07a7cf7ec54b2dcf18babd99",
+    "solar_source_sha256": "5dcc6e2c36825bc1a3ff2be719a1bfa843f6a2a5058e6d415ca50129a7dc739e",
     "analysis_csv_count": 23,
     "plot_artifact_count": 16,
     "docx_bytes_identical": true,
     "pdf_page_count_and_extracted_text_identical": true,
     "model_called": false,
-    "public_files_copied": 215,
-    "scope": "Same installed Windows/Python/Chromium environment; published source replay, distinct from fresh model generation."
-  },
-  "github_repository": {
-    "url": "https://github.com/20251253-hub/data-mining-final-2026",
-    "visibility": "private",
-    "branch": "main",
-    "tested_content_commit": "c3252f16b347585c27095dedc93eaf4674926f5c",
-    "evaluator_access_pending": true
-  },
-  "github_publication_evidence": {
-    "path": "report/github_publication_validation.json",
-    "sha256": "b09bd1b901caad3111fcbf6813489702b43a14a1eef126361513cc32c084a1b0"
+    "public_files_copied": 230,
+    "scope": "Saved-manuscript replay in the installed Windows environment; distinct from new Solar generation."
   }
 }

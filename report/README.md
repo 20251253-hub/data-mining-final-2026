@@ -1,6 +1,6 @@
 ﻿# 보고서 생성과 검수
 
-최종 로컬 채택본은 9쪽이며 참고문헌을 포함해 약 3,108단어다. 같은 공개 입력으로 독립 생성한 9쪽 보고서에서도 핵심 결론이 유지됐다. [GitHub 저장소](https://github.com/20251253-hub/data-mining-final-2026)에 비공개 업로드했고 [다운로드본 재현 검사](github_publication_validation.json)를 통과했다. 교수님 열람 설정과 실제 과제 제출은 남아 있다. [영문 PDF](final_report.pdf) · [DOCX](final_report.docx) · [최종 검토](release_review.json) · [독립 생성](fresh_generation_review.md) · [과거 검토 이력](review_log.md)
+채택본은 영문 PDF 9쪽이며 참고문헌을 포함해 약 3,159단어다. GitHub에서 내려받아 새 Python 환경을 설치하고 Solar Pro4로 보고서 생성까지 완료했다. 교수님 열람 설정과 실제 제출은 남아 있다. [영문 PDF](final_report.pdf) · [DOCX](final_report.docx) · [전체 실행 기록](github_full_generation_validation.json) · [최종 검토](release_review.json) · [과거 검토 이력](review_log.md)
 
 ## 제출 파일에서 처음부터 생성
 
@@ -10,7 +10,7 @@
 python experiment/regenerate_report.py --generate
 ```
 
-명시한 데이터·코드·skill만 새 프로젝트로 복사한다. 빈 보고서 폴더에 분석 결과와 그림, Solar 입력을 다시 만들고, 새 OpenCode 세션에서 Solar Pro4가 원고를 작성한다. 새 가상환경의 고정 패키지 설치, PDF와 OpenCode 사전 점검, 분석, 생성, 조판, 검증을 차례로 수행한다. `.git` 없이 실행할 수 있다. 실제 공개 ZIP은 오프라인 분석과 입력 생성까지 검증했고, 두 새 모델 생성 시험에는 검증된 가상환경을 재사용했다. 출력은 새 작업 폴더의 `project/report/`에 저장한다. [환경·ZIP 검증](environment_reproduction_validation.json)
+명시한 데이터·코드·skill만 복사한 빈 프로젝트에서 분석, 그림, 신규 원고와 PDF/DOCX를 만든다. ZIP을 풀어 실행할 수 있으며 출력은 새 작업 폴더의 `project/report/`에 저장한다. 다른 검증 실행은 설치가 끝난 가상환경을 재사용했다. 같은 입력 79개로 새 프로젝트와 새 Solar Pro4 세션을 시작했으며 두 원고의 핵심 결론을 원천과 대조했다. [두 실행의 원천 검토](fresh_generation_review.md)
 
 생성물에는 본문·표·캡션의 내용 심사가 추가로 필요하다. 자동 검사는 형식·저자성·원천 해시와 알려진 오류를 확인하며 과학적 정확성 전체를 증명하지 않는다. 자동 검증 결과의 `generated_pending_scientific_review`는 내용 심사 전이라는 뜻이다. 두 독립 생성의 원천 기반 심사와 결과 비교는 [새 생성 검토 기록](fresh_generation_review.md)에 보존한다.
 
@@ -32,7 +32,7 @@ python experiment/regenerate_report.py --generate
 python experiment/reproduce_report.py
 ```
 
-이 보조 검증은 Git checkout의 공개 파일로 분석·그림을 다시 만들고, 저장 원고에서 DOCX/PDF를 조판한다. 채택본 검증에서는 공개 파일 215개를 복사했다. 모델 호출 없이 CSV 23개, 분석 요약, 그림 파일 16개, DOCX의 해시와 PDF 9쪽의 페이지별 추출 텍스트 일치를 확인했다. [저장본 재현 결과](reproduction_validation.json)
+채택본의 저장 원고도 다시 조판했다. CSV 23개와 그림 파일 16개, DOCX 해시와 PDF 9쪽의 페이지별 추출 텍스트가 일치했다. 이 재조판에는 모델 호출이 없었다. [저장본 재현 결과](reproduction_validation.json)
 
 ## 형식과 한계
 

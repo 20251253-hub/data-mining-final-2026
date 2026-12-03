@@ -3,10 +3,26 @@
   "status": "generated_pending_scientific_review",
   "steps": [
     {
+      "name": "create_venv",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 26.2,
+      "stdout": "logs/create_venv.stdout.txt",
+      "stderr": "logs/create_venv.stderr.txt"
+    },
+    {
+      "name": "install_pinned_requirements",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 256.2,
+      "stdout": "logs/install_pinned_requirements.stdout.txt",
+      "stderr": "logs/install_pinned_requirements.stderr.txt"
+    },
+    {
       "name": "installed_versions",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 3.7,
+      "seconds": 1.2,
       "stdout": "logs/installed_versions.stdout.txt",
       "stderr": "logs/installed_versions.stderr.txt"
     },
@@ -22,7 +38,7 @@
       "name": "pdf_export_preflight",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 21.4,
+      "seconds": 18.6,
       "stdout": "logs/pdf_export_preflight.stdout.txt",
       "stderr": "logs/pdf_export_preflight.stderr.txt"
     },
@@ -30,7 +46,7 @@
       "name": "pdf_text_preflight",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 1.0,
+      "seconds": 0.5,
       "stdout": "logs/pdf_text_preflight.stdout.txt",
       "stderr": "logs/pdf_text_preflight.stderr.txt"
     },
@@ -38,7 +54,7 @@
       "name": "opencode_version_preflight",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 1.0,
+      "seconds": 11.2,
       "stdout": "logs/opencode_version_preflight.stdout.txt",
       "stderr": "logs/opencode_version_preflight.stderr.txt"
     },
@@ -46,7 +62,7 @@
       "name": "analysis",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 38.7,
+      "seconds": 14.6,
       "stdout": "logs/analysis.stdout.txt",
       "stderr": "logs/analysis.stderr.txt"
     },
@@ -54,7 +70,7 @@
       "name": "figures",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 11.8,
+      "seconds": 4.6,
       "stdout": "logs/figures.stdout.txt",
       "stderr": "logs/figures.stderr.txt"
     },
@@ -62,7 +78,7 @@
       "name": "build_digest",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 0.4,
+      "seconds": 0.2,
       "stdout": "logs/build_digest.stdout.txt",
       "stderr": "logs/build_digest.stderr.txt"
     },
@@ -70,7 +86,7 @@
       "name": "solar_generation",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 509.1,
+      "seconds": 458.5,
       "stdout": "logs/solar_generation.stdout.txt",
       "stderr": "logs/solar_generation.stderr.txt"
     },
@@ -78,7 +94,7 @@
       "name": "render",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 2.8,
+      "seconds": 0.6,
       "stdout": "logs/render.stdout.txt",
       "stderr": "logs/render.stderr.txt"
     },
@@ -86,7 +102,7 @@
       "name": "export_pdf",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 22.4,
+      "seconds": 16.1,
       "stdout": "logs/export_pdf.stdout.txt",
       "stderr": "logs/export_pdf.stderr.txt"
     },
@@ -94,7 +110,7 @@
       "name": "verify_report",
       "exit_code": 0,
       "timed_out": false,
-      "seconds": 2.1,
+      "seconds": 0.7,
       "stdout": "logs/verify_report.stdout.txt",
       "stderr": "logs/verify_report.stderr.txt"
     }
@@ -185,14 +201,14 @@
     "skill/fresh_review_contract.json": "f2714133e9f87aa913ed622299c0e16f42a719325965e5a53eb094456e99f802",
     "skill/prepare_solar_input.py": "23cecc008a0b4e3df8ac66a4688062a34f3740bd00538bb676b28041a291aa5b",
     "skill/report_brief.md": "a6ee3bd70a1ff59ea75a14f9bcaa7df20c3a7c7fc33acf864dee70fc25dce51a",
-    "skill/run_solar_report.py": "b4fadc38fe6bfbe314f5909bf5df8a71eb9a37eaf18e616a551472135a69fbe8",
+    "skill/run_solar_report.py": "ff4549422cb24f7ac4bc1181d8926a98dbdb8e60f08485cb0c107f7eac4fb719",
     "skill/SKILL.md": "4763197133ad7f4ae5a11b2c098bece594c2c437c84384e75247bebbe0b445db",
-    "skill/solar_request.md": "d47d49fa390c330883ff1527df877e28e2be36a0d4d6da8be6e522b04828358c",
+    "skill/solar_request.md": "45bc5a75dce479c4f5bff77c2c7e90cd6dfdffd677d9267143f40f9f5df1b6f9",
     "skill/visualization_revision_brief.md": "bbb4967ca8490b3d557547e70f87b0d5285f6cea3b01052a12105f9b62ec89b7"
   },
   "empty_report_before_processing": true,
   "no_saved_results_figures_or_prose_copied": true,
-  "fresh_venv_installed_this_run": false,
+  "fresh_venv_installed_this_run": true,
   "pinned_dependencies_installed": 23,
   "installed_packages_log": "logs/installed_versions.stdout.txt",
   "system_site_packages_enabled": false,
@@ -200,7 +216,7 @@
     "pass": true,
     "renderer": "chrome-headless-html",
     "pages": 1,
-    "sha256": "39ccf03e58a4024f291f7a765064902ef7a7a28fccf03b6c7bb8a2d536d965b5",
+    "sha256": "23d2f09feb80a34b4c666fa97423bf4eea5d17b70668ef2426ff540b835ec1bc",
     "path": "pdf_preflight/smoke.pdf",
     "text_verified": true
   },
@@ -222,25 +238,12 @@
   "finished_model": "upstage/solar-pro4",
   "finish": "stop",
   "opencode_version": "opencode v2.1.0",
-  "provider_session_id": "ses_dc59dd880ffePRxtBiyf85dl9c",
+  "provider_session_id": "ses_dc4bcc204ffeApaCnrFgil2p7T",
   "exported_assistant_finishes": [
     "stop"
   ],
   "exported_synthetic_messages": 0,
-  "observed_provider_step_finish_events": [
-    {
-      "disposition": "stop",
-      "tokens": {
-        "input": 39013,
-        "output": 5127,
-        "reasoning": 20032,
-        "cache": {
-          "read": 0,
-          "write": 0
-        }
-      }
-    }
-  ],
+  "observed_provider_step_finish_events": [],
   "single_user_turn": true,
   "recorded_attachment_paths": [],
   "exact_inline_attachment_paths": [
@@ -250,38 +253,33 @@
   "recorded_read_paths": [],
   "generation_input_sha256": {
     "report/solar_evidence_digest.json": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab",
-    "skill/solar_request.md": "d47d49fa390c330883ff1527df877e28e2be36a0d4d6da8be6e522b04828358c"
+    "skill/solar_request.md": "45bc5a75dce479c4f5bff77c2c7e90cd6dfdffd677d9267143f40f9f5df1b6f9"
   },
-  "solar_content_sha256": "30df8e1e42c08f9bc5678bf2ac70fab8a012f66e11fc7e02c6d9396319f3e30a",
+  "solar_content_sha256": "7540ce705c0de462350d72dad88e2ad239b821664688022ba6f4924fbb721eba",
   "solar_content_matches_export_bytes": true,
-  "composed_report_sha256": "1179ba0d9639138209a98a6fa884104da034b8f8f13a5b847ff31a0e60818aae",
+  "composed_report_sha256": "557820d728375049976f5bb52abe7bc6db62221051e05b92c9d43d08b2b13697",
   "composition_script_sha256": "8c3f3aa084a4f6f083f90c24b53f35ece22c13a2200105562f095a7764fb77c2",
   "tokens": {
-    "input": 39013,
-    "output": 5127,
-    "reasoning": 20032,
+    "input": 39543,
+    "output": 5083,
+    "reasoning": 30590,
     "cache": {
       "read": 0,
       "write": 0
     }
   },
-  "reported_cost_usd": 0.0418947,
+  "reported_cost_usd": 0.0546705,
   "generation_log": "logs/solar_generation.stdout.txt",
-  "model_run_started_unix": 1796275827.85473,
+  "model_run_started_unix": 1796290583.1120603,
   "report_checks": 78,
   "pdf_pages": 9,
   "report_artifact_sha256": {
-    "solar_report.json": "1179ba0d9639138209a98a6fa884104da034b8f8f13a5b847ff31a0e60818aae",
-    "final_report.docx": "0b846f491dbc005ee49db3bddeabf7003594a53eba441a541814a355e6cca9cc",
-    "final_report.pdf": "f0059882576f21b155908ff4f02f8b15207593efebb4381b7cd3bb22062d3beb"
-  },
-  "fresh_layout_check": {
-    "path": "fresh_layout_check.json",
-    "sha256": "f9bce6d34e02c0bce8bcc8a594078851cc2d6a1dbe8de2c06f71ada4ae385ddf",
-    "pass": true
+    "solar_report.json": "557820d728375049976f5bb52abe7bc6db62221051e05b92c9d43d08b2b13697",
+    "final_report.docx": "acd1553c1938fba1f7c9f30a3ffc1a6e48af1eb7f169aa6507920e05df6bcf78",
+    "final_report.pdf": "ba2a224b10240d8f8fcbac59a12543e5e5bfe9643d3960f315be0a0c6c9e7511"
   },
   "independent_raw_verification": {
-    "raw_sha256": "30df8e1e42c08f9bc5678bf2ac70fab8a012f66e11fc7e02c6d9396319f3e30a",
+    "raw_sha256": "7540ce705c0de462350d72dad88e2ad239b821664688022ba6f4924fbb721eba",
     "exact_final_export_response": true,
     "one_user_message": true,
     "assistant_finishes": [
@@ -293,9 +291,14 @@
     ],
     "no_read_or_other_call_parts": true
   },
+  "fresh_layout_check": {
+    "path": "fresh_layout_check.json",
+    "sha256": "f9bce6d34e02c0bce8bcc8a594078851cc2d6a1dbe8de2c06f71ada4ae385ddf",
+    "pass": true
+  },
   "cross_run_input_comparison": {
     "path": "generation_input_comparison.json",
-    "sha256": "f197e917f88ca86f943782731f536dfedf6052b2dad802bf766489197a12840d",
+    "sha256": "26c484cac18a50b39330b8459c99b839e1e18e01bd6c22ae437b79aa999470c2",
     "pass": true,
     "copied_count": 79,
     "csv_count": 23,

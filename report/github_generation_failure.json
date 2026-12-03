@@ -1,0 +1,51 @@
+{
+  "pass": false,
+  "run_id": "incb_fresh_solar_csmawrrs",
+  "tested_content_commit": "19d54568971f9745ad6872bdf1c90fa6119372d4",
+  "github_archive_sha256": "649454c677ef8d91550f75ff4c3cbff9a5b4ca40d883d7d1f1979286d4d6dd8a",
+  "github_archive_files": 217,
+  "fresh_venv_installed_this_run": true,
+  "installed_exact_pins": 23,
+  "analysis_checks": 139,
+  "figure_checks": 20,
+  "model": "upstage/solar-pro4",
+  "finish": "stop",
+  "raw_sha256": "246ffb07bee19ed620173d1569d9924e734176c33dccfc19240d3f8d2ccb9578",
+  "request_sha256": "d47d49fa390c330883ff1527df877e28e2be36a0d4d6da8be6e522b04828358c",
+  "digest_sha256": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab",
+  "exact_model_response_and_inline_inputs_verified": true,
+  "validator_error": "ValueError: Section 6 must predict greater deterioration in 14-day psychomotor performance for diazepam users compared with lorazepam users in psychiatric outpatients.",
+  "material_errors": [
+    {
+      "block": "6.p2",
+      "type": "required_direction_genuinely_absent",
+      "source": "skill/fresh_review_contract.json ?6; skill/solar_request.md ?6",
+      "finding": "Neither the abstract nor the ?6 proposal predicts greater deterioration among diazepam users compared with lorazepam users. A neutral comparison followed by ?opposite-direction? does not specify direction. Correct validator rejection."
+    },
+    {
+      "block": "abstract",
+      "type": "misclassified_pharmacogenetic_evidence",
+      "source": "clinical_evidence E05; pgx_evidence_map; E04/E06; mechanistic edges C01/C02",
+      "finding": "Lists CYP3A4 among drug-specific pharmacogenetic evidence genes. E05 genotyped CYP2C19 and pharmacologically inhibited CYP3A4; selected CYP3A4 metabolic/inhibition evidence does not establish a CYP3A4 pharmacogenetic result. ?5.p2 itself correctly excludes that interpretation."
+    },
+    {
+      "block": "2.table note",
+      "type": "chemical_form_misclassification",
+      "source": "source_form_coverage; public_molecules and PubChem form records; Table 2 ChEMBL row",
+      "finding": "Two collected fluvoxamine forms are the free compound and the maleate salt, not two salts. The row lists free form + maleate correctly, contradicting the note."
+    }
+  ],
+  "unproduced_report_artifacts": [
+    "solar_content.json",
+    "solar_report.json",
+    "final_report.docx",
+    "final_report.pdf",
+    "report_validation.json"
+  ],
+  "disposition": "Rejected. No manuscript edits or approved PDF/DOCX. Prompt instructions and targeted checks were repaired before new standalone generation.",
+  "private_execution_evidence_sha256": "9807189e4b96421623e576cf074e2ddcbad035b6ecd6ee363a33ffccb2fa3b1a",
+  "private_scientific_review_sha256": "7472d3c0edaea9ecb5350ccdd49e9d7d84959f394ac3a84cfb9bbd1b79c72c0d",
+  "limits": [
+    "Hashes identify retained local evidence; private session exports and rejected raw content are not published."
+  ]
+}

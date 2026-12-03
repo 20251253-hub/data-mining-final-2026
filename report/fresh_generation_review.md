@@ -1,6 +1,6 @@
 # 새 원고 생성 검증
 
-2026-12-02–03에는 이전 보고서·수정본·채팅 이력 없이 고정 데이터와 코드·skill로 새 원고를 만들었다. 최종 입력에서 두 독립 보고서의 핵심 결론이 일치했다. 채택본은 그림 5개와 표 3개를 포함한 9쪽 영문 보고서다. [최종 검수](release_review.json)
+비공개 GitHub ZIP에서 새 가상환경 설치, 실제 Solar Pro4 원고 생성, PDF/DOCX 출력까지 검증했다. 두 개의 새 세션에서 작성한 원고를 원천과 대조한 뒤 9쪽 채택본을 골랐다. [전체 실행 기록](github_full_generation_validation.json) · [최종 검수](release_review.json)
 
 ## 이전 실행에서 발견한 오류와 반영
 
@@ -24,7 +24,7 @@
 
 새 가상환경에서 PyPI 설치, 오프라인 분석 139개 검사, 추가 그림 20개 검사를 통과했다. 직접·간접 Python 패키지 23개의 버전은 설치 기록에 따라 고정했다. 모델 반복 시험에는 이 검증된 가상환경만 재사용하고 프로젝트와 모델 상태 디렉터리는 각각 새로 만들었다. 이는 별도 OS 또는 별도 물리적 컴퓨터에서의 시험을 뜻하지 않는다. 사용자의 기존 OpenCode 2.0.18 설치·데이터베이스를 2.1.0으로 열거나 업그레이드하지 않았다.
 
-최종 입력의 공개 파일 ZIP을 실제 압축 해제한 뒤 `.git` 없이 실행한 검사도 통과했다. 현재 입력 79개와 결과 표·그림·분석 요약·digest 41개의 해시가 일치했다. 별도 가상환경 설치와 이 ZIP 실행에는 모델 호출이 없었으며, [설치·오프라인 재현 증거](environment_reproduction_validation.json)에 그 범위와 한계를 기록한다.
+당시 배포 파일 ZIP을 실제 압축 해제한 뒤 `.git` 없이 실행한 검사도 통과했다. 당시 입력 79개와 결과 표·그림·분석 요약·digest 41개의 해시가 일치했다. 별도 가상환경 설치와 이 ZIP 실행에는 모델 호출이 없었으며, [설치·오프라인 재현 증거](environment_reproduction_validation.json)에 그 범위와 한계를 기록한다.
 
 ## 마지막 개선에서 확인한 문제와 반영
 
@@ -32,19 +32,27 @@
 
 중간 생성본에서 작성 지시가 원고에 드러나거나, 한 연구 안의 비교 조건과 무작위 순서의 보고 여부를 부정확하게 서술한 경우가 있었다. 지침과 오류 검사를 수정한 뒤 각 원고를 새 세션에서 다시 작성했다. 자동 검사가 유효한 `p-values below 0.01`과 `first fourteen days`를 형식 때문에 거부한 두 경우는 원응답을 별도로 검토하고 동등한 표기를 허용하도록 검사 코드를 고쳤다. 이 두 실행은 전체 생성 검증에 포함하지 않았다.
 
-## 최종 지침으로 새로 생성한 결과
+## 이전 독립 생성과 GitHub 검증에서 확인한 오류
 
-각 OpenCode 2.1.0 세션은 같은 공개 입력 79개와 빈 보고서 폴더에서 시작했다. Solar Pro4에 요청문과 근거 자료의 본문을 전달했고, 세션에서 내보낸 최종 응답과 저장 원응답이 바이트 단위로 일치했다. 두 실행의 결과 CSV 23개, 그림 PNG/PDF 16개, 분석·검증·그림 기록과 모델 입력 6개의 SHA-256도 일치했다. 파이썬이 분석과 조판을 수행하고, Solar Pro4가 두 영문 원고의 제목·본문·표 셀·캡션을 작성했다. [입력과 결과 비교](regeneration/selected/generation_input_comparison.json) · [독립 생성 집계](fresh_generation_validation.json)
+이전 지침에서 독립 생성한 두 보고서(AJ와 AK)는 각각 9쪽이었다. 두 원고의 자동 검사와 원천 검토를 통과한 뒤 짧은 판을 채택했으며 해당 검토는 Git 기록에 남아 있다. 두 검증 모두 가상환경을 재사용했다. 이전 `c3252f1` 검증은 실제 GitHub ZIP에서 모델 호출 없이 분석·그림·입력을 재생성한 기록이다. [이전 다운로드 검증](github_publication_validation.json)
 
-| 생성본 | 원천 검토 | PDF와 분량 | 공개 증거 |
+그다음 GitHub ZIP에서 새 가상환경을 설치하고 Solar Pro4를 호출했다. 6절의 후속 가설에서 비교 방향이 빠져 검증기가 DOCX/PDF 생성을 중단했다. 원천 검토에서 초록이 CYP3A4의 효소 억제를 약물유전학 근거로 묶었고 표 주석이 플루복사민 유리형과 말레산염을 각각 염으로 적은 문제도 발견했다. 작성 지침은 6절 첫 문장에 예상 방향을 쓰고 유전자별 근거와 물질 형태를 구분하도록 고쳤다. 검증 코드에는 실제로 나타난 잘못된 표현을 잡는 회귀 검사를 추가했다. [작성 지침](../skill/solar_request.md) · [검증 코드](../skill/run_solar_report.py)
+
+수정한 커밋 `e9aea3b`의 GitHub ZIP으로 새 가상환경을 설치하고 Solar Pro4로 PDF와 DOCX를 생성했으며, 이 실행의 9쪽 보고서는 원천 검토와 전 페이지 검수를 통과했다.
+
+독립 반복 시험의 첫 시작은 브라우저 PDF 사전 검사에서 종료됐다. 모델 호출은 0회였고 보고서가 생성되지 않았다. 같은 GitHub 파일과 검증된 Python 환경을 사용하되 프로젝트와 브라우저 프로필을 새로 만든 다음 실행에서는 사전 검사를 통과했다. 첫 브라우저 실패의 원인까지 확정한 것은 아니다. [시작 단계 실패 기록](github_replica_preflight_failure.json) · [원고 검증 실패 기록](github_generation_failure.json)
+
+사전 검사를 통과한 반복본은 핵심 결론을 재현하고 자동 검사 78개를 통과했다. 원천 검토에서는 본문 문단 전체의 인용 누락, 대안 후보의 참고문헌 5개 누락, 작성 지시의 본문 노출, 초록에서 CYP3A4 억제를 약물유전학 근거와 묶은 표현을 발견해 채택하지 않았다. 기존 JSON 예시는 본문 인용 칸을 비워 뒀고 자동 검사는 필요한 근거가 제자리에 있는지 확인하지 않았다. 작성 예시에 문단별 인용 ID를 제시하고, 필수 후보 자료의 인용과 알려진 오류 표현을 검사하도록 보완했다. [반복본 원천 검토의 반려 기록](github_replica_scientific_failure.json)
+
+## 최종 지침에서 새로 생성한 두 보고서
+
+비공개 GitHub의 [검증한 커밋 `70ad652`](https://github.com/20251253-hub/data-mining-final-2026/tree/70ad6523e149fc73d0ac605e6c1fe3a804859589)에서 ZIP을 직접 내려받았다. `verify/github-fresh-generation` 브랜치에서 내려받은 217개 파일을 확인했다. 새 Python 가상환경에 고정 패키지 23개를 설치하고, OpenCode 2.1.0의 새 세션에서 Solar Pro4로 영문 원고를 작성했다. 같은 실행에서 9쪽 PDF와 DOCX를 생성하고 원천 대조와 PDF 전 페이지 검수를 마쳤다. [전체 실행 기록](github_full_generation_validation.json)
+
+다른 검증 실행은 설치가 끝난 가상환경을 재사용했다. 같은 입력 79개로 새 프로젝트와 새 Solar Pro4 세션을 시작했으며 두 원고의 핵심 결론을 원천과 대조했다. 두 실행에서 분석 CSV 23개와 그림 파일 16개, 검증 기록·모델 입력 파일 6개의 해시가 일치했다. [독립 생성 집계](fresh_generation_validation.json)
+
+| 생성본 | Python 환경 | 분량과 보고서 검사 | 증거 |
 |---|---|---|---|
-| 채택본 | 핵심 결론 재현, 중대한 오류 없음 | 9쪽, 약 3,108단어, 보고서 검사 78개 통과 | [PDF](final_report.pdf) · [실행](regeneration/selected/fresh_generation_validation.json) · [원천 검토](regeneration/selected/scientific_review.json) · [전 페이지 검수](regeneration/selected/root_visual_review.json) |
-| 독립 반복본 | 핵심 결론 재현, 중대한 오류 없음 | 9쪽, 약 3,329단어, 보고서 검사 78개 통과 | [PDF](regeneration/replica/final_report.pdf) · [실행](regeneration/replica/fresh_generation_validation.json) · [원천 검토](regeneration/replica/scientific_review.json) · [전 페이지 검수](regeneration/replica/root_visual_review.json) |
+| 채택본 | 설치한 가상환경 재사용 | 9쪽, 약 3,159단어, 검사 78개 통과 | [PDF](final_report.pdf) · [원천 검토](regeneration/selected/scientific_review.json) · [전 페이지 검수](regeneration/selected/root_visual_review.json) |
+| 독립 반복본 | 새 가상환경 설치 | 9쪽, 약 3,305단어, 검사 78개 통과 | [PDF](regeneration/replica/final_report.pdf) · [원천 검토](regeneration/replica/scientific_review.json) · [전 페이지 검수](regeneration/replica/root_visual_review.json) |
 
-두 세션에 전달한 근거 자료의 SHA-256은 `26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab`다. 각 원응답과 조판 결과의 해시는 독립 생성 집계에 기록했다. 두 편 모두 과제의 20쪽 제한을 충족했으며, 참고문헌을 포함한 단어 수는 작성 지침의 권장 목표인 3,000단어를 넘었다. [고정 근거 자료](solar_evidence_digest.json) · [독립 생성 집계](fresh_generation_validation.json)
-
-채택본의 그림 3 설명은 결과 두 줄이 있는 왼쪽 패널 하나를 복수형으로 가리킨다. 약물과 유전자의 대응 근거는 서론보다 5절에서 더 분명하고, 후속 가설의 비교 방향은 6절에 명시돼 있다. 반복본에서는 서론 일부 문장에 인용이 바로 붙어 있지 않지만 결과와 그림에서 근거 연구를 확인할 수 있다. 반복본의 초록에서 공개 화학 기록을 가리키는 표현이 모호했고 일부 그림 설명이 본문과 겹쳤다. [채택본 원천 검토](regeneration/selected/scientific_review.json) · [반복본 원천 검토](regeneration/replica/scientific_review.json)
-
-두 원고는 개별 연구에서 관찰한 약동학 변화, 별도 비교 연구에서 해석할 수 있는 범위, 유전자형별 임상 결과의 자료 공백, 정신과 외래환자의 후속 관찰 가설을 유지했다. 두 PDF를 전 페이지 검토했다. 각각 그림 5개와 전체 캡션이 같은 페이지에 놓였으며 잘림이나 겹침은 관찰되지 않았다. [채택본 조판 기록](regeneration/selected/fresh_layout_check.json) · [반복본 조판 기록](regeneration/replica/fresh_layout_check.json)
-
-새 Python 환경 설치, 공개 ZIP에서의 오프라인 재실행, 새 원고 생성은 같은 Windows x64 컴퓨터에서 각각 시험했다. 오프라인 시험의 ZIP에서 현재 실행 입력 79개의 해시가 일치했다. PDF는 Chrome으로 출력했고 두 모델 실행에는 앞서 시험한 가상환경을 재사용했다. 모델의 새 응답은 문장과 배치가 달라질 수 있으므로 자동 검사 뒤에도 인용과 해석을 원천과 대조한다. [환경·ZIP 검증](environment_reproduction_validation.json) · [저장 원고 재조판 결과](reproduction_validation.json)
+두 원고의 핵심 결론이 일치했고 원천 검토에서 중대한 오류를 발견하지 않았다. 그림과 전체 캡션은 모두 같은 페이지에 놓였으며 PDF에서 잘림이나 겹침이 관찰되지 않았다. 검증은 같은 Windows x64 컴퓨터에서 진행했다. 새 원고 생성에는 실행자의 Upstage API 접근이 필요하며 실행할 때마다 문장과 페이지 배치가 달라질 수 있다. [저장 원고 재조판 결과](reproduction_validation.json)

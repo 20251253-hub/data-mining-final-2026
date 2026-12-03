@@ -1,6 +1,6 @@
 # 데이터마이닝 기말과제: INCB 약물과 이상반응 예방
 
-**최종 로컬 제출본으로 영문 PDF 9쪽을 채택했다.** 동일한 공개 입력에서 Solar Pro4가 이전 원고나 대화 없이 두 보고서를 각각 작성했다. 두 보고서의 핵심 결론이 일치했고 독립 원천 검토를 통과했다. 제출 기한은 12월 21일, 실질적 완성 목표는 **12월 7일**이다. [GitHub 저장소](https://github.com/20251253-hub/data-mining-final-2026)에 비공개로 업로드했다. 교수님 열람 설정과 실제 과제 제출은 아직 마치지 않았다. [최종 PDF](report/final_report.pdf) · [DOCX](report/final_report.docx) · [최종 검수](report/release_review.json) · [새 원고 생성 검증](report/fresh_generation_review.md) · [재현 안내](REPRODUCING.md)
+**GitHub에서 내려받은 파일로 새 영문 보고서 생성까지 검증했다.** 채택본은 PDF 9쪽이며 참고문헌을 포함해 약 3,159단어다. 제출 기한은 12월 21일이며 실질적 완성 목표는 **12월 7일**이다. 저장소는 비공개로 유지 중이며 교수님 열람 설정과 실제 제출은 남아 있다. [GitHub 저장소](https://github.com/20251253-hub/data-mining-final-2026) · [최종 PDF](report/final_report.pdf) · [DOCX](report/final_report.docx) · [최종 검수](report/release_review.json) · [재현 안내](REPRODUCING.md)
 
 추가 공지의 목표는 목록 물질의 위험성을 목록 자체로 판정하는 것이 아니라, 공개 데이터와 문헌을 연결하여 **해독·독성 완화 또는 상호작용 이상반응 예방에 관한 검증 가능한 가설**을 만드는 것이다. 이 프로젝트는 마지막 목표에 초점을 둔다. 표적이 겹친다는 이유만으로 상승독성을 선언하지 않는다.
 
@@ -53,8 +53,8 @@
 | DB 다양성 20 | 출처별 질문·발췌 범위·사용 결과 | 출처별 커버리지와 역할 표 준비. DB 개수 자체를 성과로 주장하지 않음. |
 | 서로 다른 정보 연결 20 | 구조→assay→단백질→경로/질환/문헌 연결과 실패 기록 | ID·외래키·염 형태·근거 유형 검증. 보고서 2절에 실제 ID와 원저를 잇는 경로 제시. |
 | 시각화 20 | 원천 표가 명시된 matplotlib 그림 | 8종 중 5종을 보고서에 실었다. 출처 추적과 필터·출처 민감도 그림을 포함하며, 표 3개와 그림·캡션 배치를 최종 PDF 전 페이지에서 확인했다. |
-| skill 재현성 20 | 고정 입력·실행 명령·핵심 결과 검증·실제 Solar Pro4 기록 | 분석 139개, 추가 그림 20개, 코드 테스트 68개, 채택·반복본 각각의 보고서 검사 78개를 통과했다. 두 보고서를 빈 작업 폴더에서 각각 생성하고 원천과 대조했다. |
-| 가산점 20 | 정신질환 맥락 + 개인차 + 간결한 보고서 | OCD 근거 유형, 정신과 외래환자의 병용 PGx 자료, 확인되지 않은 임상 결과를 구분했다. 채택본은 9쪽이고 참고문헌을 포함해 약 3,108단어다. |
+| skill 재현성 20 | 고정 입력·실행 명령·핵심 결과 검증·실제 Solar Pro4 기록 | 분석 139개, 추가 그림 20개, 코드 테스트 76개, 채택본 보고서 검사 78개를 통과했다. GitHub 다운로드부터 새 보고서 생성까지 검증했다. [전체 실행 기록](report/github_full_generation_validation.json) |
+| 가산점 20 | 정신질환 맥락 + 개인차 + 간결한 보고서 | OCD 근거 유형, 정신과 외래환자의 병용 PGx 자료, 확인되지 않은 임상 결과를 구분했다. 채택본은 9쪽이고 참고문헌을 포함해 약 3,159단어다. |
 
 이는 과제 요건을 충족하기 위한 계획이며 점수를 보장하지 않는다. [수업자료 점검](experiment/course_material_audit.md)에 강의별 필수 구분과 선택 도구를 정리했다.
 
@@ -65,7 +65,7 @@
 3. **완료:** assay 필터·반례·출처 제외 민감도, PK 결과·질환·PGx 범위 구분, 그림 생성.
 4. **완료:** 고정 데이터로 분석과 그림을 재생성하고 격리 오프라인 검증과 Solar 입력 해시를 확인했다.
 5. **완료:** PowerShell OpenCode에서 두 독립 Solar Pro4 세션으로 영문 원고 전체를 생성했다. 본문·표·캡션을 원천과 대조하고 PDF 전 페이지를 검수했다. [독립 검증 결과](report/fresh_generation_review.md)
-6. **남은 제출 작업:** 비공개 GitHub 저장소의 교수님 열람 방법을 정하고 실제 과제 제출을 마친다. GitHub에서 내려받은 ZIP으로 분석·그림·입력 재생성까지 확인했다. [일정과 완료 기준](PROJECT_SCHEDULE.md)
+6. **남은 제출 작업**. 교수님 열람 방법을 정하고 과제를 제출한다. [일정과 완료 기준](PROJECT_SCHEDULE.md)
 
 처음부터 새 보고서를 만드는 진입점은 아래와 같다. 설치, Upstage 키 전달, Windows와 OpenCode 버전 조건은 [재현 안내](REPRODUCING.md)를 먼저 따른다. 실행 결과는 새 작업 폴더에 저장되고 기존 제출 문서를 덮어쓰지 않는다.
 
@@ -86,10 +86,12 @@ python experiment/visualization_v2/run.py
 
 ## 환경과 남은 확인
 
-같은 Windows 컴퓨터에서 Python 3.14.7의 새 가상환경에 고정 패키지를 설치했다. 실제 공개 ZIP을 풀어 Git 기록 없이 분석과 그림·입력 생성을 실행했고, 공개 입력 79개와 결과 41개의 일치를 확인했다. Solar 원고 두 편을 생성할 때는 검증한 가상환경을 재사용하고 각 프로젝트와 OpenCode 세션을 새로 만들었다. 새 작성에서는 표현이 달라질 수 있으며, 분석 결과와 결론이 유지되는지를 검토한다. 별도 컴퓨터나 운영체제 시험은 범위에 포함되지 않았다. [고정 버전](requirements.txt) · [환경·ZIP 검증](report/environment_reproduction_validation.json)
+비공개 GitHub의 [검증한 커밋 `70ad652`](https://github.com/20251253-hub/data-mining-final-2026/tree/70ad6523e149fc73d0ac605e6c1fe3a804859589)에서 ZIP을 직접 내려받았다. `verify/github-fresh-generation` 브랜치에서 내려받은 217개 파일을 확인했다. 새 Python 가상환경에 고정 패키지 23개를 설치하고, OpenCode 2.1.0의 새 세션에서 Solar Pro4로 영문 원고를 작성했다. 같은 실행에서 9쪽 PDF와 DOCX를 생성하고 원천 대조와 PDF 전 페이지 검수를 마쳤다. [전체 실행 기록](report/github_full_generation_validation.json)
 
-채택본은 2026-12-03에 검수했다. 출처별 공개 범위는 재사용 기록에 정리했으며, GitHub 저장소는 비공개이며 교수님 열람 설정과 제출 절차는 최종 제출 전에 확인한다. [출처별 재사용 기록](data/SOURCES_AND_REUSE.md)
+다른 검증 실행은 설치가 끝난 가상환경을 재사용했다. 같은 입력 79개로 새 프로젝트와 새 Solar Pro4 세션을 시작했으며 두 원고의 핵심 결론을 원천과 대조했다. 검증은 같은 Windows x64 컴퓨터에서 진행했다. 새 원고 생성에는 실행자의 Upstage API 접근이 필요하며 실행할 때마다 문장과 페이지 배치가 달라질 수 있다. [독립 검증 결과](report/fresh_generation_review.md)
 
-Git checkout에서 저장 원고를 재조판하는 보조 검증은 `python experiment/reproduce_report.py`로 실행한다. 채택본을 재조판했을 때 분석 CSV·그림·DOCX 해시와 9쪽 PDF의 페이지별 추출 텍스트가 일치했다. 이 검증에서는 모델을 호출하지 않는다. 원고를 처음부터 생성하는 절차는 위의 `--generate` 명령이다. [저장본 재현 결과](report/reproduction_validation.json)
+이전 `c3252f1` 검증은 실제 GitHub ZIP에서 모델 호출 없이 분석·그림·입력을 재생성한 기록이다. [이전 다운로드 검증](report/github_publication_validation.json)
 
-GitHub에서 내려받은 제출 내용 커밋의 파일 216개가 로컬 검증본과 일치했다. 그 ZIP에서 빈 작업 폴더로 실행 입력 79개를 복사해 분석 139개·그림 검사 20개를 통과했고, 결과 41개의 해시가 일치했다. 이 추가 검사는 검증된 Python 환경을 재사용했으며 Solar 모델을 호출하지 않았다. [GitHub 다운로드 검증](report/github_publication_validation.json)
+채택본의 저장 원고도 다시 조판했다. CSV 23개와 그림 파일 16개, DOCX 해시와 PDF 9쪽의 페이지별 추출 텍스트가 일치했다. 이 재조판에는 모델 호출이 없었다. [저장본 재현 결과](report/reproduction_validation.json)
+
+[출처별 재사용 기록](data/SOURCES_AND_REUSE.md)
