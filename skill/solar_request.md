@@ -10,7 +10,7 @@ Use natural, concise academic English. A factual statement must preserve its sou
 
 각 결과는 표·그림·본문 중 가장 알맞은 위치에서 한 번 충분히 설명한다. 본문은 해석, 표는 수치·설계, 캡션은 그림 읽는 법과 해당 그림의 핵심 한계에 집중한다. 인용 번호를 어디에 배치했는지에 대한 설명은 출판할 내용이 아니다. 검토해야 할 사실 목록을 모두 문장으로 나열할 필요는 없다. 아래에서 표에 배정한 사실은 표에만 쓰고 본문은 연결·해석을 담당한다.
 
-아래 절별 근거 설명은 정확성을 확인하는 기준이며 그대로 옮길 완성 문안이 아니다. 초록은 120–150단어로 연구 질문, E01의 관찰 PK 변화, E03의 별도 연구와 해석 한계, 아직 검증하지 않은 임상 결과·14일 방향 가설만 요약한다. 초록에는 유전자 목록, 전체 후보 목록, assay 필터별 세부 수치를 넣지 않는다. 유전자별 역할은 5절에서 출처와 함께 설명한다. 표에 쓴 연구별 인원·측정값과 그림에 쓴 숫자를 본문·캡션에 모두 다시 나열하지 않는다.
+아래 절별 근거 설명은 정확성을 확인하는 기준이며 그대로 옮길 완성 문안이 아니다. 초록은 120–150단어로 연구 질문, E01의 관찰 PK 변화, E03의 별도 연구와 해석 한계, 아직 검증하지 않은 임상 결과·14일 방향 가설만 요약한다. 초록에는 유전자 목록, 전체 후보 목록, assay 필터별 세부 수치를 넣지 않는다. 유전자별 역할은 5절에서 출처와 함께 설명한다. CYP3A4의 수집 근거는 약리학적 억제이며 CYP3A4를 유전형 분석·PGx 근거가 있는 유전자로 나열하지 않는다. 표에 쓴 연구별 인원·측정값과 그림에 쓴 숫자를 본문·캡션에 모두 다시 나열하지 않는다.
 
 ## Source and citation discipline
 
@@ -68,7 +68,7 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 | PubMed | 14 publication metadata records including 3 guidelines; EFetch by PMID | 25 |
 | DailyMed | 1 fluvoxamine product label | 15 |
 
-표 2 주석은 다음 두 사실을 담은 두 문장으로 한정한다: (1) 건수는 전체 데이터베이스가 아닌 이 프로젝트에 저장된 추출본이며 출처마다 집계 단위가 다르다. (2) ChEMBL 신원·assay 연결은 diazepam, lorazepam, fluvoxamine 두 형태까지이고, alprazolam은 INCB/PubChem 신원 확인과 문헌 확장만 수집했다. 그림 1A의 두 약물은 diazepam과 lorazepam이다.
+표 2 주석은 다음 두 사실을 담은 두 문장으로 한정한다: (1) 건수는 전체 데이터베이스가 아닌 이 프로젝트에 저장된 추출본이며 출처마다 집계 단위가 다르다. (2) ChEMBL 신원·assay 연결은 diazepam, lorazepam, fluvoxamine의 free form과 maleate salt까지이고, alprazolam은 INCB/PubChem 신원 확인과 문헌 확장만 수집했다. Fluvoxamine은 유리 형태 하나와 염 형태 하나로, 두 염 형태가 아니다. 그림 1A의 두 약물은 diazepam과 lorazepam이다.
 
 본문은 다음 구체적인 연결 예와 그 의미에 집중하고 출처별 개수는 표 2에서 제시한다. Classroom PD 006 -> PubChem CID 3016 -> CHEMBL12; separately LITERATURE-CURATED C01/E05 -> CYP2C19/P33261 -> Reactome R-HSA-211981 [4,16,17,18,19,23]. ChEMBL did NOT establish C01/C02's CYP metabolism relations. E05 used diltiazem; exact fluvoxamine PK is E01 [1]. Reactome supplied documented pathway membership; this project did not measure pathway activity. InChIKeys belong to the classroom crosswalk/PubChem, not the official INCB PDF.
 

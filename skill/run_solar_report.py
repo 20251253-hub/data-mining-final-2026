@@ -117,6 +117,19 @@ POOLED_DIAZEPAM_PGX = re.compile(
     r'(?:for\s+|from\s+separate\s+settings:\s*)'
     r'diazepam\s+CYP2C19\s*(?:[/&]|\band\b)\s*CYP3A4\b', re.IGNORECASE,
 )
+PGX_GENE_LIST_WITH_CYP3A4 = re.compile(
+    r'(?:^|[.!?;]\s+)\s*(?:drug[- ]specific\s+)?(?:pharmacogenetic|PGx)\s+evidence\s+'
+    r'(?:exists\s+)?for\s+'
+    r'(?:(?:CYP2C19|CYP2D6|UGT2B15)\s*(?:,\s*(?:and\s+)?|[/&]\s*|and\s+))*'
+    r'CYP3A4\b(?=\s*(?:[,.;!?\[]|$))',
+    re.IGNORECASE,
+)
+FLUVOXAMINE_TWO_SALTS = re.compile(
+    r'(?:^|[.!?;\n])(?P<context>[^.!?;\n]*?)\bfluvoxamine\s+'
+    r'(?:(?:was|is)\s+represented\s+)?(?:in|as)\s+(?:two|2)\s+salt forms\b',
+    re.IGNORECASE,
+)
+CLAUSE_NEGATION = re.compile(r"\b(?:no|not|never|cannot|\w+n[’']t)\b", re.IGNORECASE)
 MISPLACED_LABEL_RETELLING = re.compile(
     r'\bPanel B (?:shows|displays) five typed chemical[-–]gene relations:'
     r'[^.!?\n]{0,450}\band E02 retells E01\b', re.IGNORECASE,
@@ -149,8 +162,11 @@ def validate_claim_boundaries(text):
         raise ValueError('The diazepam study sample is small; the observed PK magnitude was not classified as small.')
     if UNSUPPORTED_LOCUS_STATUS.search(text):
         raise ValueError('Low or missing association scores do not establish susceptibility-locus status.')
-    if POOLED_DIAZEPAM_PGX.search(text):
+    if POOLED_DIAZEPAM_PGX.search(text) or PGX_GENE_LIST_WITH_CYP3A4.search(text):
         raise ValueError('E05 genotyped CYP2C19; CYP3A4 was pharmacologically inhibited, not genotyped.')
+    for match in FLUVOXAMINE_TWO_SALTS.finditer(text):
+        if not CLAUSE_NEGATION.search(match['context']):
+            raise ValueError('The extract contains fluvoxamine free form and maleate salt.')
     if MISPLACED_LABEL_RETELLING.search(text):
         raise ValueError('E02 retells E01 in Panel C; the five Panel B chemical-gene rows are C01 through C05.')
     if UNQUALIFIED_UNIQUE_ALPRAZOLAM_STUDY.search(text):

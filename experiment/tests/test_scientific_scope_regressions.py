@@ -177,6 +177,45 @@ class ScientificScopeRegressionTests(unittest.TestCase):
             'from the diltiazem study. In that study CYP3A4 was pharmacologically '
             'inhibited rather than genotyped.')
 
+    def test_abstract_cannot_list_inhibition_as_pgx_evidence(self):
+        root = Path(__file__).resolve().parents[2]
+        doc = json.loads((root/'report/solar_report.json').read_bytes())
+        doc['abstract'] += (
+            ' Drug-specific pharmacogenetic evidence exists for CYP2C19, CYP2D6, UGT2B15, '
+            'and CYP3A4, but exact-pair genotype-stratified clinical harm remains unestablished.')
+        with self.assertRaisesRegex(ValueError, 'CYP3A4 was pharmacologically inhibited'):
+            run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_cyp3a4_in_mixed_evidence_or_negated_pgx_list_is_allowed(self):
+        for text in [
+            'Pharmacogenetic evidence exists for CYP2C19, CYP2D6, and UGT2B15, '
+            'while CYP3A4 was pharmacologically inhibited.',
+            'Pharmacogenetic evidence exists for CYP2C19, but not CYP3A4.',
+            'No included pharmacogenetic evidence exists for CYP3A4.',
+            'We did not find pharmacogenetic evidence for CYP3A4.',
+        ]:
+            with self.subTest(text=text):
+                run_solar_report.validate_claim_boundaries(text)
+
+    def test_coverage_note_cannot_call_both_fluvoxamine_forms_salts(self):
+        root = Path(__file__).resolve().parents[2]
+        doc = json.loads((root/'report/solar_report.json').read_bytes())
+        table = next(block for block in doc['sections'][1]['blocks'] if block['type'] == 'table')
+        table['note'] = (
+            'ChEMBL identity and assay connections cover diazepam, lorazepam, and fluvoxamine '
+            'in two salt forms; alprazolam received INCB-PubChem identity confirmation and literature extension only.')
+        with self.assertRaisesRegex(ValueError, 'fluvoxamine free form and maleate salt'):
+            run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_fluvoxamine_free_form_and_maleate_salt_are_allowed(self):
+        for text in [
+            'ChEMBL represents fluvoxamine in two chemical forms, the free form and the maleate salt.',
+            'A separate database describes two salt forms for another compound.',
+            'ChEMBL does not represent fluvoxamine in two salt forms.',
+        ]:
+            with self.subTest(text=text):
+                run_solar_report.validate_claim_boundaries(text)
+
     def test_label_retelling_is_not_a_chemical_gene_edge(self):
         with self.assertRaisesRegex(ValueError, 'Panel C'):
             run_solar_report.validate_claim_boundaries(
