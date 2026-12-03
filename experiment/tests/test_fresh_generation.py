@@ -196,6 +196,8 @@ class FreshCompositionTests(unittest.TestCase):
                                     "columns": ["Label", "Value"], "rows": [[f"Fixture row {i}", "0.40"]],
                                     "note": "Fixture table note."}
             self.content["sections"].append(section)
+        self.content["sections"][3]["table"]["rows"][0][1] = (
+            "Mean clearance 0.40 to 0.14 mL/min/kg; half-life 51 to 118 hours; both p<0.01.")
         self.content["sections"][5]["paragraphs"].append({
             "text": ("Fixture prediction of greater deterioration in 14-day psychomotor performance "
                      "among psychiatric outpatients using diazepam versus lorazepam."),

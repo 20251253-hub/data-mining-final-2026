@@ -1,53 +1,53 @@
 {
   "pass": true,
-  "replay_directory": ".omx/tmp/report_reproduction_4g29v1c2",
+  "replay_directory": ".omx/tmp/report_reproduction_i4i6saph",
   "steps": [
     {
       "name": "network_guard",
       "exit_code": 0,
-      "seconds": 0.1,
+      "seconds": 0.2,
       "stdout": ".replay_logs/network_guard.stdout.txt",
       "stderr": ".replay_logs/network_guard.stderr.txt"
     },
     {
       "name": "verify_saved_without_bundle",
       "exit_code": 0,
-      "seconds": 2.5,
+      "seconds": 4.2,
       "stdout": ".replay_logs/verify_saved_without_bundle.stdout.txt",
       "stderr": ".replay_logs/verify_saved_without_bundle.stderr.txt"
     },
     {
       "name": "analysis",
       "exit_code": 0,
-      "seconds": 20.4,
+      "seconds": 54.2,
       "stdout": ".replay_logs/analysis.stdout.txt",
       "stderr": ".replay_logs/analysis.stderr.txt"
     },
     {
       "name": "figures_v2",
       "exit_code": 0,
-      "seconds": 10.0,
+      "seconds": 13.7,
       "stdout": ".replay_logs/figures_v2.stdout.txt",
       "stderr": ".replay_logs/figures_v2.stderr.txt"
     },
     {
       "name": "render",
       "exit_code": 0,
-      "seconds": 1.2,
+      "seconds": 2.2,
       "stdout": ".replay_logs/render.stdout.txt",
       "stderr": ".replay_logs/render.stderr.txt"
     },
     {
       "name": "export_pdf",
       "exit_code": 0,
-      "seconds": 11.9,
+      "seconds": 32.9,
       "stdout": ".replay_logs/export_pdf.stdout.txt",
       "stderr": ".replay_logs/export_pdf.stderr.txt"
     },
     {
       "name": "verify_rebuilt_without_bundle",
       "exit_code": 0,
-      "seconds": 1.7,
+      "seconds": 2.0,
       "stdout": ".replay_logs/verify_rebuilt_without_bundle.stdout.txt",
       "stderr": ".replay_logs/verify_rebuilt_without_bundle.stderr.txt"
     }
@@ -104,9 +104,9 @@
     "experiment/visualization_v2/output/08_evidence_lineage.png": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97"
   },
   "report_checks_passed": 78,
-  "solar_source_sha256": "b6e6b5af92e649e816059547cd016d3891a6994c8d3549e2cb1fb36f83ac2157",
-  "docx_sha256_match": "67ff19e4a0ba4a60595fdfaf47711908658d4893327e85bcd3f74b4ec41eb916",
-  "pdf_pages_match": 10,
-  "pdf_page_text_sha256_match": "ed9f75056a7c7f49ec00e977bfc9e06b391b47b4fbdbbb42f317b0cb9b10ec71",
+  "solar_source_sha256": "ab79c610b9963febe0404ecd8e2759f7adcb231c5a57f967d179b52a70516b29",
+  "docx_sha256_match": "a93e933659f27baa6a578ac59cb9bedece7503db7f07f2c97e1f524f49abe9ec",
+  "pdf_pages_match": 9,
+  "pdf_page_text_sha256_match": "18eb36d680efc8dc939f461bc0f1530f65471e1328a782ab2725cc9440d31f7f",
   "bundle_absent_for_both_report_verifications": true
 }

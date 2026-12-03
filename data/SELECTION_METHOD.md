@@ -6,7 +6,7 @@
 
 | 선택 | 질문에 기여하는 정보 | 비교 범위의 제한 |
 |---|---|---|
-| Diazepam–fluvoxamine | 직접 사람 PK 관찰과 산화 대사 근거 | 작은 건강인 연구이며 임상 위해 발생률을 측정하지 않음 |
+| Diazepam–fluvoxamine | 직접 사람 PK 관찰과 산화 대사 근거 | 작은 건강인 연구이며 초록에 임상 위해 발생률이 보고되지 않음 |
 | Lorazepam–fluvoxamine | 같은 병용 성분, 다른 대사 경로의 비교 사례 | 별도 연구의 라벨 기술; diazepam 병용군과 직접 비교하지 않음 |
 | Alprazolam–fluvoxamine | 정신과 외래환자의 유전형·병용 PK 관찰 | 별도 건강인 정신운동 결과와 합쳐 유전형별 위해를 만들 수 없음 |
 | Codeine 및 CYP2D6 억제 약물 | 대사 억제가 약효 저하 방향으로 이어질 수 있는 반례 | 네 opioid를 포함한 코호트이며 codeine 단독 CNS 결과가 아님 |

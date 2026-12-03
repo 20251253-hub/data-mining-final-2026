@@ -38,7 +38,8 @@ def main():
         ('ClinPGx. API: selected drug-gene summary annotations.','https://api.clinpgx.org/openapi.json'),
         ('CPIC. Data API documentation: pair records.','https://github.com/cpicpgx/cpic-data/wiki#pair'),
         ('INCB. Green List, 36th edition, 2025; supplied classroom INCB-PubChem crosswalk.','https://www.incb.org/incb/en/psychotropics/green-list.html'),
-        ('INCB. Yellow List, 65th edition, July 2026; supplied classroom INCB-PubChem crosswalk.','https://www.incb.org/incb/en/narcotic-drugs/Yellowlist/yellow-list.html')]
+        ('INCB. Yellow List, 65th edition, July 2026; supplied classroom INCB-PubChem crosswalk.','https://www.incb.org/incb/en/narcotic-drugs/Yellowlist/yellow-list.html'),
+        ('NCBI/NLM. Entrez Programming Utilities Help: EFetch retrieval of PubMed records by PMID in XML.','https://www.ncbi.nlm.nih.gov/sites/books/NBK25499/')]
     for title,url in sources:
         registry.append({'id':str(len(registry)+1),'text':title,'url':url})
     pmids={x['pmid']:x['id'] for x in registry if x.get('pmid')}

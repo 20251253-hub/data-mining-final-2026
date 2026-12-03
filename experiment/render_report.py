@@ -57,7 +57,9 @@ FULL_WIDTH_PRINT_CSS = """
 @page { margin-left: 16mm; margin-right: 16mm; }
 body { margin-left: 0; margin-right: 0; }
 .full-width-figure img { width: 100%; height: auto; max-height: none; }
-.reference { line-height: 1.22; margin-bottom: 5pt; }
+table:has(+ .note) { break-after: avoid-page; margin-bottom: 4pt; }
+table + .note { break-before: avoid-page; break-inside: avoid; line-height: 1.25; }
+.reference { line-height: 1.20; margin-bottom: 4pt; }
 """
 
 

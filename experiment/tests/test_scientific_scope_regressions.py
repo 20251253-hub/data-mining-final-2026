@@ -8,6 +8,75 @@ from skill import run_solar_report
 
 
 class ScientificScopeRegressionTests(unittest.TestCase):
+    def primary_measurement_document(self, finding):
+        root = Path(__file__).resolve().parents[2]
+        doc = json.loads((root/'report/solar_report.json').read_bytes())
+        for block in doc['sections'][3]['blocks']:
+            if block['type'] == 'paragraph':
+                block['text'] = 'The separate studies reported pharmacokinetic outcomes. [1, 2, 5, 15]'
+            elif block['type'] == 'figure':
+                block['caption'] = 'Figure 3. Ratios of published means, not patient observations. [1, 15]'
+        table = next(block for block in doc['sections'][3]['blocks'] if block['type'] == 'table')
+        table['rows'][0] = ['PMID 7955810 (E01)', '8 healthy volunteers, within-subject',
+                            'apparent oral clearance; elimination half-life', finding]
+        return doc
+
+    def test_primary_study_absolute_values_cannot_disappear(self):
+        doc = self.primary_measurement_document(
+            'Diazepam clearance decreased and half-life increased; active-metabolite '
+            'exposure increased; parent peak not significantly different.')
+        with self.assertRaisesRegex(ValueError, 'E01.*absolute'):
+            run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_primary_values_allow_equivalent_decimal_and_unit_notation(self):
+        for finding in [
+            'Clearance: 0.4 to 0.14 mL/min/kg. Half-life: 51 to 118 h. Both p<0.01.',
+            'Clearance 0.14 with coadministration versus 0.40 mL min−1 kg−1 at baseline; '
+            'half-life 118.0 versus 51.0 hours. Both p < 0.01.',
+            'Clearance 0.40 to 0.14 milliliters per minute per kilogram; '
+            'half-life 51 to 118 hours, both p<0.01.',
+        ]:
+            with self.subTest(finding=finding):
+                run_solar_report.validate_document(self.primary_measurement_document(finding),
+                                                   expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_wrong_primary_value_and_missing_unit_are_rejected(self):
+        for finding in [
+            'Clearance 0.40 to 0.15 mL/min/kg; half-life 51 to 118 hours; both p<0.01.',
+            'Clearance 0.40 to 0.14; half-life 51 to 118; both p<0.01.',
+        ]:
+            with self.subTest(finding=finding), self.assertRaisesRegex(ValueError, 'E01.*(?:absolute|unit)'):
+                run_solar_report.validate_document(self.primary_measurement_document(finding),
+                                                   expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_primary_values_in_results_prose_are_accepted(self):
+        doc = self.primary_measurement_document('Clearance decreased and half-life increased.')
+        paragraph = next(block for block in doc['sections'][3]['blocks'] if block['type'] == 'paragraph')
+        paragraph['text'] += (' E01 clearance changed from 0.40 to 0.14 mL/min/kg and '
+                              'half-life from 51 to 118 hours, both p<0.01.')
+        run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_original_units_in_table_headers_are_accepted(self):
+        doc = self.primary_measurement_document('Clearance 0.40 to 0.14; half-life 51 to 118; both p<0.01.')
+        table = next(block for block in doc['sections'][3]['blocks'] if block['type'] == 'table')
+        table['columns'][-1] = 'Finding: clearance (mL/min/kg); half-life (hours)'
+        run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_p_values_written_in_words_are_accepted(self):
+        for notation in ['p-values below 0.01', 'p values less than .01',
+                         'both P < 0.010', 'P-values were below 1e-2']:
+            with self.subTest(notation=notation):
+                doc = self.primary_measurement_document(
+                    'Clearance 0.40 to 0.14 mL/min/kg; half-life 51 to 118 hours; ' + notation + '.')
+                run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_missing_or_different_p_threshold_is_rejected(self):
+        for notation in ['', 'p-values below 0.05', 'p values above 0.01', 'p = 0.01']:
+            with self.subTest(notation=notation), self.assertRaisesRegex(ValueError, 'reported p-value'):
+                doc = self.primary_measurement_document(
+                    'Clearance 0.40 to 0.14 mL/min/kg; half-life 51 to 118 hours; ' + notation + '.')
+                run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
     def test_per_pair_comparison_absence_is_rejected(self):
         for text in [
             "No direct head-to-head trial effect estimate exists for any pair within this project's included evidence.",
@@ -63,9 +132,12 @@ class ScientificScopeRegressionTests(unittest.TestCase):
             'Missing values are distinct from low scores.')
 
     def test_conditional_writing_instruction_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, 'Writing instructions'):
-            run_solar_report.validate_claim_boundaries(
-                'ClinPGx annotation levels [21] are included only if discussed.')
+        for text in [
+            'ClinPGx annotation levels [21] are included only if discussed.',
+            'ClinPGx annotation levels, if used, have source [21].',
+        ]:
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Writing instructions'):
+                run_solar_report.validate_claim_boundaries(text)
 
     def test_pooled_diazepam_genotype_claim_is_rejected(self):
         with self.assertRaisesRegex(ValueError, 'CYP3A4 was pharmacologically inhibited'):
@@ -73,10 +145,37 @@ class ScientificScopeRegressionTests(unittest.TestCase):
                 'Drug-specific pharmacogenetic evidence exists for diazepam CYP2C19/CYP3A4, '
                 'lorazepam UGT2B15 and fluvoxamine CYP2D6.')
 
+    def test_reader_visible_instruction_compliance_is_rejected(self):
+        for text in [
+            'Citation policy and writing instructions are not explained in the report body.',
+            'Citation policy and these writing instructions are not explained in the report body.',
+        ]:
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Writing instructions'):
+                run_solar_report.validate_claim_boundaries(text)
+
+    def test_solar_authorship_statement_is_allowed(self):
+        run_solar_report.validate_claim_boundaries(
+            'Solar Pro4 wrote the manuscript using frozen data and supplied writing instructions. '
+            'Data curation and analysis code were prepared separately.')
+
     def test_diazepam_genotype_and_inhibition_roles_are_distinct(self):
         run_solar_report.validate_claim_boundaries(
             'The diazepam study genotyped CYP2C19; CYP3A4 was pharmacologically inhibited '
             'by diltiazem. These are separate evidence roles.')
+
+    def test_settings_list_cannot_pool_two_genes_as_pgx(self):
+        with self.assertRaisesRegex(ValueError, 'CYP3A4 was pharmacologically inhibited'):
+            run_solar_report.validate_claim_boundaries(
+                'Drug-specific pharmacogenetic evidence exists from separate settings: '
+                'diazepam CYP2C19 and CYP3A4 from a diltiazem study [4], lorazepam '
+                'UGT2B15 with valproate or rifampin [6], and fluvoxamine CYP2D6 '
+                'from CPIC guideline synthesis [10].')
+
+    def test_separate_pgx_and_enzyme_inhibition_in_one_paragraph_are_allowed(self):
+        run_solar_report.validate_claim_boundaries(
+            'Drug-specific pharmacogenetic evidence exists for diazepam CYP2C19 '
+            'from the diltiazem study. In that study CYP3A4 was pharmacologically '
+            'inhibited rather than genotyped.')
 
     def test_label_retelling_is_not_a_chemical_gene_edge(self):
         with self.assertRaisesRegex(ValueError, 'Panel C'):
@@ -84,6 +183,56 @@ class ScientificScopeRegressionTests(unittest.TestCase):
                 'Panel B shows five typed chemical-gene relations: C01 and C02 use the '
                 'diltiazem partner study, C03 is ex vivo probe inhibition, C05 is lorazepam '
                 'genotype and clearance, and E02 retells E01.')
+
+    def test_exact_pair_study_is_not_unique_without_genotype_qualification(self):
+        with self.assertRaisesRegex(ValueError, 'E16 and E17'):
+            run_solar_report.validate_claim_boundaries(
+                'E16 [5] is the only exact alprazolam–fluvoxamine pair study and '
+                'measured plasma concentrations and CYP2C19 allele groups.')
+
+    def test_genotyped_exact_pair_study_can_be_distinguished(self):
+        for text in [
+            'E16 is the only genotyped exact alprazolam–fluvoxamine pair study in this extract; '
+            'E17 also tested the exact pair but reported no genotype stratification.',
+            'E16 is the only exact alprazolam–fluvoxamine pair study with genotype data '
+            'in this extract. E17 also studied this pair.',
+        ]:
+            run_solar_report.validate_claim_boundaries(text)
+
+    def test_nonsignificant_parent_peak_is_not_unchanged(self):
+        with self.assertRaisesRegex(ValueError, 'parent peak'):
+            run_solar_report.validate_claim_boundaries(
+                'Diazepam clearance decreased and half-life increased during '
+                'fluvoxamine coadministration; parent peak unchanged')
+        run_solar_report.validate_claim_boundaries(
+            'The parent peak concentration was not significantly different; '
+            'this does not establish equal concentrations.')
+        run_solar_report.validate_claim_boundaries(
+            'The data do not establish that the parent peak was unchanged.')
+
+    def test_coverage_table_cannot_describe_false_citation_placement(self):
+        with self.assertRaisesRegex(ValueError, 'Writing instructions'):
+            run_solar_report.validate_claim_boundaries(
+                'Individual clinical papers and database APIs are cited in their '
+                'respective evidence rows, not in this coverage table.')
+        run_solar_report.validate_claim_boundaries(
+            'Record counts describe this project\'s stored extracts, not the full databases.')
+
+    def test_unreported_order_cannot_be_classified_as_nonrandomized(self):
+        with self.assertRaisesRegex(ValueError, 'randomization'):
+            run_solar_report.validate_claim_boundaries(
+                '23 Japanese psychiatric outpatients; within-patient; order not randomized')
+        run_solar_report.validate_claim_boundaries(
+            '23 Japanese psychiatric outpatients; within-patient; randomization not reported.')
+        run_solar_report.validate_claim_boundaries(
+            'The available abstract did not establish whether the order was randomized.')
+
+    def test_diazepam_conditions_do_not_become_two_different_drugs(self):
+        with self.assertRaisesRegex(ValueError, 'control and coadministration'):
+            run_solar_report.validate_claim_boundaries(
+                '8 healthy volunteers, within-subject, single diazepam versus repeated fluvoxamine')
+        run_solar_report.validate_claim_boundaries(
+            '8 healthy volunteers: diazepam alone versus diazepam during fluvoxamine treatment.')
 
     def test_typed_edges_and_provenance_have_separate_panels(self):
         run_solar_report.validate_claim_boundaries(
@@ -96,6 +245,17 @@ class ScientificScopeRegressionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'psychiatric outpatients'):
             run_solar_report.validate_directional_hypothesis(
                 {'blocks': [{'type': 'paragraph', 'text': sentence}]})
+
+    def test_fourteen_days_written_as_words_preserves_the_hypothesis(self):
+        for duration in ['14', 'fourteen']:
+            sentence = (
+                'The target population is psychiatric outpatients. The exposure is a new '
+                'fluvoxamine prescription among existing diazepam users and existing lorazepam users. '
+                f'The outcome is standardized psychomotor performance during the first {duration} days, '
+                'with the expectation of greater deterioration in diazepam users than in lorazepam users.')
+            with self.subTest(duration=duration):
+                run_solar_report.validate_directional_hypothesis(
+                    {'blocks': [{'type': 'paragraph', 'text': sentence}]})
 
 
 if __name__ == '__main__':

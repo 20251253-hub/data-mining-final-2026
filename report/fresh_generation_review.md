@@ -1,6 +1,6 @@
 # 새 원고 생성 검증
 
-2026-12-02–03에는 이전 보고서·수정본·채팅 이력 없이 고정 데이터와 코드·skill로 새 원고를 만들었다. 최종 입력에서 두 독립 보고서의 핵심 결론이 일치했고, 더 간결한 W를 채택했다. [최종 검수](release_review.json)
+2026-12-02–03에는 이전 보고서·수정본·채팅 이력 없이 고정 데이터와 코드·skill로 새 원고를 만들었다. 최종 입력에서 두 독립 보고서의 핵심 결론이 일치했다. 채택본은 그림 5개와 표 3개를 포함한 9쪽 영문 보고서다. [최종 검수](release_review.json)
 
 ## 이전 실행에서 발견한 오류와 반영
 
@@ -26,22 +26,25 @@
 
 최종 입력의 공개 파일 ZIP을 실제 압축 해제한 뒤 `.git` 없이 실행한 검사도 통과했다. 현재 입력 79개와 결과 표·그림·분석 요약·digest 41개의 해시가 일치했다. 별도 가상환경 설치와 이 ZIP 실행에는 모델 호출이 없었으며, [설치·오프라인 재현 증거](environment_reproduction_validation.json)에 그 범위와 한계를 기록한다.
 
+## 마지막 개선에서 확인한 문제와 반영
+
+이전 채택본 W와 독립 반복본 V는 당시 고정 입력으로 작성되어 원천 심사를 통과했고 각각 10쪽이었다. 이번 개선에서는 비교표의 구조와 작성 지침을 함께 수정했다. 표는 연구별 모집단, 비교 조건, 관찰 결과, 해석 범위를 나란히 제시한다. 약동학 변화는 원자료의 절대값·단위·유의수준과 계산한 비율을 함께 제시한다. 유전자형 연구와 병용 연구가 각각 보고한 내용을 구분하고, 초록에서 확인할 수 없는 항목은 미보고로 표시한다. 여섯 후보 방향의 선택과 보류 이유도 적었다.
+
+중간 생성본에서 작성 지시가 원고에 드러나거나, 한 연구 안의 비교 조건과 무작위 순서의 보고 여부를 부정확하게 서술한 경우가 있었다. 지침과 오류 검사를 수정한 뒤 각 원고를 새 세션에서 다시 작성했다. 자동 검사가 유효한 `p-values below 0.01`과 `first fourteen days`를 형식 때문에 거부한 두 경우는 원응답을 별도로 검토하고 동등한 표기를 허용하도록 검사 코드를 고쳤다. 이 두 실행은 전체 생성 검증에 포함하지 않았다.
+
 ## 최종 지침으로 새로 생성한 결과
 
-W와 V는 같은 공개 입력 79개에서 시작했다. 두 실행에서 결과 CSV 23개, 그림 PNG/PDF 16개, 분석 요약·검증·그림 manifest·digest·입력 묶음·요청문 6개의 SHA-256이 일치했다. 각 실행은 별도 OpenCode 2.1.0 세션에서 `upstage/solar-pro4`를 사용했다. 세션 export에서 요청문과 digest의 본문이 실제 전달된 것, 저장 원응답과 최종 응답의 바이트 일치, 신규 세션 한 개와 저장된 인증 행 0개를 확인했다. [입력·결과 비교](regeneration/selected/generation_input_comparison.json) · [독립 생성 집계](fresh_generation_validation.json)
+각 OpenCode 2.1.0 세션은 같은 공개 입력 79개와 빈 보고서 폴더에서 시작했다. Solar Pro4에 요청문과 근거 자료의 본문을 전달했고, 세션에서 내보낸 최종 응답과 저장 원응답이 바이트 단위로 일치했다. 두 실행의 결과 CSV 23개, 그림 PNG/PDF 16개, 분석·검증·그림 기록과 모델 입력 6개의 SHA-256도 일치했다. 파이썬이 분석과 조판을 수행하고, Solar Pro4가 두 영문 원고의 제목·본문·표 셀·캡션을 작성했다. [입력과 결과 비교](regeneration/selected/generation_input_comparison.json) · [독립 생성 집계](fresh_generation_validation.json)
 
-| 생성본 | 독립 심사 | PDF와 분량 | 공개 증거 |
+| 생성본 | 원천 검토 | PDF와 분량 | 공개 증거 |
 |---|---|---|---|
-| W · 채택본 | 핵심 결론 재현, 중대한 오류 없음, 경미한 문구·인용 유의점 | 10쪽, 약 3,242단어, 보고서 검사 78개 통과 | [PDF](final_report.pdf) · [실행 기록](regeneration/selected/fresh_generation_validation.json) · [과학 심사](regeneration/selected/scientific_review.json) · [전 페이지 검수](regeneration/selected/root_visual_review.json) |
-| V · 독립 반복본 | 핵심 결론 재현, 중대한 오류 없음, 경미한 캡션 유의점 | 10쪽, 약 3,476단어, 보고서 검사 78개 통과 | [PDF](regeneration/replica/final_report.pdf) · [실행 기록](regeneration/replica/fresh_generation_validation.json) · [과학 심사](regeneration/replica/scientific_review.json) · [전 페이지 검수](regeneration/replica/root_visual_review.json) |
+| 채택본 | 핵심 결론 재현, 중대한 오류 없음 | 9쪽, 약 3,108단어, 보고서 검사 78개 통과 | [PDF](final_report.pdf) · [실행](regeneration/selected/fresh_generation_validation.json) · [원천 검토](regeneration/selected/scientific_review.json) · [전 페이지 검수](regeneration/selected/root_visual_review.json) |
+| 독립 반복본 | 핵심 결론 재현, 중대한 오류 없음 | 9쪽, 약 3,329단어, 보고서 검사 78개 통과 | [PDF](regeneration/replica/final_report.pdf) · [실행](regeneration/replica/fresh_generation_validation.json) · [원천 검토](regeneration/replica/scientific_review.json) · [전 페이지 검수](regeneration/replica/root_visual_review.json) |
 
-| SHA-256 | W | V |
-|---|---|---|
-| Solar 원응답 | `b7d9d28e299dc5f23eaa10e39b70a98aa88046a412fc567cd96c2acbd2f86150` | `79919ee1c0d34372ff72552915a2cb54827257864adc0b9c98666c47c27d3a75` |
-| 조판 입력 JSON | `b6e6b5af92e649e816059547cd016d3891a6994c8d3549e2cb1fb36f83ac2157` | `4e37a154ecb821a60e366593609e5c9b8c8bf9cab33ac2d899a8bc040630cd04` |
+두 세션에 전달한 근거 자료의 SHA-256은 `26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab`다. 각 원응답과 조판 결과의 해시는 독립 생성 집계에 기록했다. 두 편 모두 과제의 20쪽 제한을 충족했으며, 참고문헌을 포함한 단어 수는 작성 지침의 권장 목표인 3,000단어를 넘었다. [고정 근거 자료](solar_evidence_digest.json) · [독립 생성 집계](fresh_generation_validation.json)
 
-두 세션에 전달한 digest SHA-256은 `44247bff9ddb5070aeb91609abc89b310c3f504c79fdd2bddd4b8047e6535546`이다. [고정 근거 digest](solar_evidence_digest.json)
+채택본의 그림 3 설명은 결과 두 줄이 있는 왼쪽 패널 하나를 복수형으로 가리킨다. 약물과 유전자의 대응 근거는 서론보다 5절에서 더 분명하고, 후속 가설의 비교 방향은 6절에 명시돼 있다. 반복본에서는 서론 일부 문장에 인용이 바로 붙어 있지 않지만 결과와 그림에서 근거 연구를 확인할 수 있다. 반복본의 초록에서 공개 화학 기록을 가리키는 표현이 모호했고 일부 그림 설명이 본문과 겹쳤다. [채택본 원천 검토](regeneration/selected/scientific_review.json) · [반복본 원천 검토](regeneration/replica/scientific_review.json)
 
-두 원고는 별개 연구에서 관찰한 diazepam의 약동학 변화와 lorazepam 비교 사례의 해석 범위, alprazolam 확장의 유전형별 결과, 정신과 외래환자를 대상으로 한 후속 가설의 방향을 보존했다. 독립 심사는 관찰된 수치·연구 집단·자료 공백과 두 원고의 표·그림·인용을 원천과 대조했다. W에서는 일부 인용이 문장의 여러 주장 중 일부만 뒷받침하고, 초록의 후속 질문은 비교 방향을 6절에 남겼다. V에서는 Figure 5가 PGx 근거 범주를 표시하지만 캡션이 주석의 수준을 그림에 표시한 것처럼 읽힐 수 있다. 이 유의점은 승인 기록에 그대로 남겼다. [W 과학 심사](regeneration/selected/scientific_review.json) · [V 과학 심사](regeneration/replica/scientific_review.json)
+두 원고는 개별 연구에서 관찰한 약동학 변화, 별도 비교 연구에서 해석할 수 있는 범위, 유전자형별 임상 결과의 자료 공백, 정신과 외래환자의 후속 관찰 가설을 유지했다. 두 PDF를 전 페이지 검토했다. 각각 그림 5개와 전체 캡션이 같은 페이지에 놓였으며 잘림이나 겹침은 관찰되지 않았다. [채택본 조판 기록](regeneration/selected/fresh_layout_check.json) · [반복본 조판 기록](regeneration/replica/fresh_layout_check.json)
 
-두 PDF의 모든 페이지를 확인했다. 각 보고서의 그림 5개가 약 178 mm 너비로 캡션과 함께 표시됐다. W의 마지막 쪽은 참고문헌 한 항목이며 V의 신원 확인 표는 머리글을 반복해 두 쪽에 걸친다. 모델을 사용한 두 실행은 같은 물리적 Windows 컴퓨터에서 검증한 가상환경을 재사용했다. 공개 ZIP의 오프라인 시험과 새 Python 환경 설치는 별도다. 위 결과는 실제로 관찰한 두 새 원고의 결론 재현을 입증하며, 이후 모델 응답의 문장 동일성이나 별도 컴퓨터에서의 실행 성공까지 보장하지 않는다. [조판 기록 W](regeneration/selected/fresh_layout_check.json) · [조판 기록 V](regeneration/replica/fresh_layout_check.json) · [환경·ZIP 검증](environment_reproduction_validation.json)
+새 Python 환경 설치, 공개 ZIP에서의 오프라인 재실행, 새 원고 생성은 같은 Windows x64 컴퓨터에서 각각 시험했다. 오프라인 시험의 ZIP에서 현재 실행 입력 79개의 해시가 일치했다. PDF는 Chrome으로 출력했고 두 모델 실행에는 앞서 시험한 가상환경을 재사용했다. 모델의 새 응답은 문장과 배치가 달라질 수 있으므로 자동 검사 뒤에도 인용과 해석을 원천과 대조한다. [환경·ZIP 검증](environment_reproduction_validation.json) · [저장 원고 재조판 결과](reproduction_validation.json)

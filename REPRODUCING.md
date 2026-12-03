@@ -4,7 +4,7 @@
 
 ## 준비
 
-검증 대상은 Windows, CPython 3.14.7, OpenCode CLI 2.1.0과 Chrome 또는 Edge다. Python은 [공식 배포본](https://www.python.org/downloads/release/python-3147/)을 사용할 수 있다. 다른 운영체제까지 검증했다고 주장하지 않는다.
+실행 조건은 Windows, CPython 3.14.7, OpenCode CLI 2.1.0과 Chrome 또는 Edge다. 실제 시험은 Windows x64와 Chrome에서 수행했다. Edge 출력 경로는 코드에 포함되어 있지만 별도 실행 시험은 하지 않았다. Python은 [공식 배포본](https://www.python.org/downloads/release/python-3147/)을 사용할 수 있다. 다른 운영체제까지 검증했다고 주장하지 않는다.
 
 Chrome 또는 Edge는 Windows의 표준 시스템 또는 사용자 설치 위치에서 찾는다. 실제 한 쪽짜리 PDF를 출력하고 텍스트를 읽는 사전 검사를 **Solar 호출 전에** 수행한다. PowerShell에서 이 저장소의 `.ps1`을 실행할 수 있어야 한다. 기관의 실행 정책이나 브라우저 설치 조건으로 검사가 실패하면 모델을 호출하지 않고 오류와 로그를 남긴다. 프로그램은 시스템·사용자 실행 정책을 변경하지 않는다. `Get-ExecutionPolicy -List`로 정책을 확인할 수 있다.
 
@@ -14,6 +14,8 @@ OpenCode가 없다면 Node/npm 환경에서 다음과 같이 설치한다. Power
 npm.cmd install -g @opencode/cli@2.1.0
 opencode.cmd --version
 ```
+
+여러 OpenCode 버전이 설치된 경우 사전 검사에서 실제 선택된 버전을 확인한다. 2.1.0이 아닌 버전이 선택되면 공식 2.1.0 실행 파일의 폴더를 해당 PowerShell의 `PATH` 앞에 두거나 npm 전역 설치 위치를 확인한다. Windows 실행기는 `PATH`의 `opencode.exe`를 우선하고, 없으면 사용자 npm 설치 위치를 찾는다. 이번 모델 실행에는 공식 2.1.0 단독 실행 파일을 사용했다.
 
 인증에는 실행자의 Upstage API 키와 사용 가능한 API 계정이 필요하다. [키 발급 안내](https://console.upstage.ai/docs/getting-started#get-an-api-key)를 따른다. 아래 실행은 키를 해당 PowerShell 프로세스의 `UPSTAGE_API_KEY` 환경변수로만 전달한다. 키를 명령문·로그·저장소 파일에 쓰지 않는다. 기존 OpenCode 로그인이나 대화 기록은 필요하지 않으며, 설치·분석·조판 하위 프로세스에는 키를 전달하지 않는다.
 
@@ -50,7 +52,7 @@ try {
 
 `--generate`를 생략하면 설치·Windows PDF 출력·분석·그림·입력까지 시험하며 모델 사용량은 발생하지 않는다. 기본 명령은 새 환경을 설치한다. 여러 번 모델의 독립 생성을 시험할 때만 `--venv-from <앞선 실행 폴더>`로 이미 설치 검사를 통과한 Python 환경을 재사용할 수 있다. 이 경우에도 보고서 입력 폴더와 모델 세션은 매번 새로 만들며, 환경 재사용 사실을 결과에 기록한다.
 
-2026-12-03의 [설치·ZIP 실행 시험](report/environment_reproduction_validation.json)에서 새 가상환경 설치를 포함한 기록 단계의 합은 397초였고, 설치된 환경을 재사용한 최신 ZIP의 오프라인 실행은 44.9초였다. 파일 복사·압축 작업과 Solar 생성 시간은 이 합에 포함하지 않는다. 같은 노트북·외장 드라이브에서 측정한 결과이며 네트워크·디스크·모델 응답에 따라 소요 시간은 달라진다.
+2026-12-03의 [설치·ZIP 실행 시험](report/environment_reproduction_validation.json)에서 새 가상환경 설치를 포함한 기록 단계의 합은 397초였다. 현재 입력을 담은 ZIP을 풀어 설치된 환경으로 오프라인 분석을 실행한 기록은 92.9초였다. 파일 복사·압축 작업과 Solar 생성 시간은 이 합에 포함하지 않는다. 새 Python 환경 설치, ZIP 오프라인 실행, Solar 원고 생성은 같은 Windows x64 컴퓨터에서 각각 시험했다. 소요 시간은 네트워크·디스크·모델 응답에 따라 달라진다.
 
 ## 무엇이 같아야 하는가
 

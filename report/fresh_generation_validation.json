@@ -2,14 +2,14 @@
   "pass": true,
   "status": "two_fresh_generations_scientifically_reviewed_selected_report_adopted",
   "reviewed_date": "2026-12-03",
-  "selected_run": "incb_fresh_solar_8gsue_u9",
-  "replica_run": "incb_fresh_solar_qqx6wswj",
+  "selected_run": "incb_fresh_solar_gl9tytoa",
+  "replica_run": "incb_fresh_solar_smfvebf2",
   "independent_successful_final_input_generations": 2,
   "run_records": [
     {
       "role": "selected",
-      "run_id": "incb_fresh_solar_8gsue_u9",
-      "provider_session_id": "ses_dc656bed8ffewUeeq54iNiZ6NJ",
+      "run_id": "incb_fresh_solar_gl9tytoa",
+      "provider_session_id": "ses_dc5a71a50ffeJvOcQvHodlHjUu",
       "model": "upstage/solar-pro4",
       "finish": "stop",
       "raw_matches_export_bytes": true,
@@ -25,61 +25,74 @@
         "pass": true
       },
       "hashes": {
-        "raw": "b7d9d28e299dc5f23eaa10e39b70a98aa88046a412fc567cd96c2acbd2f86150",
-        "composed": "b6e6b5af92e649e816059547cd016d3891a6994c8d3549e2cb1fb36f83ac2157",
-        "digest": "44247bff9ddb5070aeb91609abc89b310c3f504c79fdd2bddd4b8047e6535546"
+        "raw": "9341adb58428f82470239a6bd4aaf6b5da0b08b32153e6e3a5689e2af806604f",
+        "composed": "ab79c610b9963febe0404ecd8e2759f7adcb231c5a57f967d179b52a70516b29",
+        "digest": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab"
       },
-      "pdf_sha256": "a5a2ea4ff087c5707fe1af17986d8d66619e1128f2b447bb84bec765170aa14e",
-      "pdf_pages": 10,
-      "approximate_words": 3242,
+      "pdf_sha256": "bf889bf3d678719b21c607eaead34fa2bca67b7a00f0426b37996fd542bd3ed7",
+      "pdf_pages": 9,
+      "approximate_words": 3108,
       "analysis_checks": 139,
       "figure_checks": 20,
       "report_checks": 78,
-      "recorded_step_seconds": 462.4,
-      "solar_generation_step_seconds": 385.9,
+      "recorded_step_seconds": 447.4,
+      "solar_generation_step_seconds": 335.5,
       "scientific_verdict": "accept_with_minor_reservations",
       "core_conclusions_reproduced": true,
       "material_errors": [],
       "minor_reservations": [
-        "Some references are placed too broadly. In Section 2 [1] identifies one included PubMed article, not the project's 14-record corpus or its three guidelines. In the Section 6 closing paragraph [1,15] support historical scientific background, not Solar authorship or repository procedures; those are independently documented in the run and workflow. Section 1's first diazepam rationale cites [4,15] (related mechanism and label retelling) instead of directly pairing [1] with the explicit original study in that sentence. The abstract identifies PMID 7955810 and the study table and Section 4 use its correct citation. These are local attribution blemishes; all counts, methods, and historical outcomes are independently supported and no different study is claimed.",
-        "The abstract names the exact 14-day comparison but does not state which group is predicted to deteriorate more. Section 6 explicitly and unambiguously states the prespecified direction; the abstract introduces the question rather than reporting a conflicting result.",
-        "Figure 5 caption compresses external drug-specific PGx as coming from different partner settings. Section 5 identifies the fluvoxamine evidence separately as CPIC synthesis, and the figure itself shows evidence categories, not numeric levels. Repeated limitations in Sections 1/6 slightly reduce concision. There is no reader-facing conditional citation instruction or other unfilled placeholder."
+        {
+          "location": "Figure 3 and Table 3 note",
+          "finding": "?Left panels? refers to one left panel with two observed endpoint rows. Ratios and comparator groups are correct."
+        },
+        {
+          "location": "1.1",
+          "finding": "Gene-to-drug attribution and the supporting E05/CPIC sources are more explicit in ?5.2 than in this introductory paragraph. Local citation group covers direct studies rather than both drug-specific PGx sources."
+        },
+        {
+          "location": "abstract",
+          "finding": "Psychiatric follow-up comparison is phrased tersely and the direction of the hypothesis appears in full only in 6.2."
+        },
+        {
+          "location": "report",
+          "finding": "3108 words is modestly above the 3000-word soft editorial target. Nine pages satisfies the course limit."
+        }
       ],
       "evidence": {
         "fresh_generation_validation.json": {
           "path": "report/regeneration/selected/fresh_generation_validation.json",
-          "sha256": "6100c6be1bb8808f4197c71d5786cb78cc63c0eddd5488d15f6447802bea8eda"
+          "sha256": "9759519a607d9bea06526371356181a8b368f11e4cdb47a538522704d24c71d1"
         },
         "generation_input_comparison.json": {
           "path": "report/regeneration/selected/generation_input_comparison.json",
-          "sha256": "aa978e36a8619ca133fe962d1e795831eaad266db2ac49d8f825cb150da8f445"
+          "sha256": "f197e917f88ca86f943782731f536dfedf6052b2dad802bf766489197a12840d"
         },
         "fresh_layout_check.json": {
           "path": "report/regeneration/selected/fresh_layout_check.json",
-          "sha256": "d97a764495f7e96ccb042eab74d5d985629f3a6bb0aaec02b09c9f1a4ecb8d7f"
+          "sha256": "f9bce6d34e02c0bce8bcc8a594078851cc2d6a1dbe8de2c06f71ada4ae385ddf"
         },
         "scientific_review.json": {
           "path": "report/regeneration/selected/scientific_review.json",
-          "sha256": "b45c3c2d8fcd9c8340496f26f4c8c6387bdd1923816a4b1883eee52a21a97d8d"
+          "sha256": "b6c3addf438852faaf280630978aa1be6cf8e98e185b4ba15cb26e4d1cb959d2"
         },
         "root_visual_review.json": {
           "path": "report/regeneration/selected/root_visual_review.json",
-          "sha256": "0367036da7f660696ae5c2f49635927dfc47a0580c412f7e337ebb17d94d259b"
+          "sha256": "fffcc6a7c9c243d29e05ac8cca9a1448c947762b91846a7fe5f6c690b4c88f76"
         },
         "generation_manifest.json": {
           "path": "report/regeneration/selected/generation_manifest.json",
-          "sha256": "39463aecfa6e46b4d6235a108bcbe43a66f053af4240cf9a8ee3f69a4008efeb"
+          "sha256": "8c8f55e22f4b77be620f5900285c36c3d26dfa5dee9ab59982937d4d9dbb139f"
         },
         "report_validation.json": {
           "path": "report/regeneration/selected/report_validation.json",
-          "sha256": "6ef3798587f191b6a8e754564f0f94f227481164ffe24e5c7f513ebbab7ba0dc"
+          "sha256": "65a229d659ad7363fb5f6b0d7ae90e7cb3f14ebf31bab98123e5f39ad1e724e0"
         }
       }
     },
     {
       "role": "replica",
-      "run_id": "incb_fresh_solar_qqx6wswj",
-      "provider_session_id": "ses_dc663b40effeysmXRoRU0d7yr8",
+      "run_id": "incb_fresh_solar_smfvebf2",
+      "provider_session_id": "ses_dc59dd880ffePRxtBiyf85dl9c",
       "model": "upstage/solar-pro4",
       "finish": "stop",
       "raw_matches_export_bytes": true,
@@ -95,63 +108,67 @@
         "pass": true
       },
       "hashes": {
-        "raw": "79919ee1c0d34372ff72552915a2cb54827257864adc0b9c98666c47c27d3a75",
-        "composed": "4e37a154ecb821a60e366593609e5c9b8c8bf9cab33ac2d899a8bc040630cd04",
-        "digest": "44247bff9ddb5070aeb91609abc89b310c3f504c79fdd2bddd4b8047e6535546"
+        "raw": "30df8e1e42c08f9bc5678bf2ac70fab8a012f66e11fc7e02c6d9396319f3e30a",
+        "composed": "1179ba0d9639138209a98a6fa884104da034b8f8f13a5b847ff31a0e60818aae",
+        "digest": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab"
       },
-      "pdf_sha256": "f24356ab795268980094623f3ec32bf48f14cf48f1f6b2b4fe676da51c084cbf",
-      "pdf_pages": 10,
-      "approximate_words": 3476,
+      "pdf_sha256": "f0059882576f21b155908ff4f02f8b15207593efebb4381b7cd3bb22062d3beb",
+      "pdf_pages": 9,
+      "approximate_words": 3329,
       "analysis_checks": 139,
       "figure_checks": 20,
       "report_checks": 78,
-      "recorded_step_seconds": 802.2,
-      "solar_generation_step_seconds": 718.5,
+      "recorded_step_seconds": 614.5,
+      "solar_generation_step_seconds": 509.1,
       "scientific_verdict": "accept_with_minor_reservations",
       "core_conclusions_reproduced": true,
       "material_errors": [],
       "minor_reservations": [
         {
-          "block": "5.5",
-          "issue": "Figure 5 caption states ClinPGx annotation levels are shown where applicable. The displayed matrix shows categorical coverage, including available, while the actual ClinPGx levels (3, 3, 1A) appear only in the separate source table. No incorrect level is reported and conclusions do not depend on these levels."
+          "location": "1.1",
+          "finding": "Biological introductory statements on separate human observations and metabolic routes lack local citations. The corresponding source studies are correctly identified in the Results and figures."
         },
         {
-          "block": "figure captions 1-5",
-          "issue": "All five composed captions repeat their figure designation as a label and then a sentence subject. Awkward typography; source mapping, numerals and content are preserved."
+          "location": "2.1",
+          "finding": "Statement about what the text focuses on is redundant but accurate, not a leaked editorial directive."
         },
         {
-          "block": "6.1",
-          "issue": "The sentence about not appending an effect-size judgment is somewhat self-referential but makes a defensible distinction and is not an editing instruction."
+          "location": "abstract",
+          "finding": "?Publicly available INCB-listed substances? is imprecise shorthand for public chemical records. The project is clearly reported as an analysis of public data and literature elsewhere."
+        },
+        {
+          "location": "overall",
+          "finding": "3329 words exceeds the soft target; nine pages stays below the course limit. Figures 4 and 5 partly repeat their paragraphs."
         }
       ],
       "evidence": {
         "fresh_generation_validation.json": {
           "path": "report/regeneration/replica/fresh_generation_validation.json",
-          "sha256": "ef307dd563182122cbbb742ea937565bc2d44034576ad1c90b481e34559f988c"
+          "sha256": "5b25b584319aedb81569e085037e5670af4fa13168f43fb03bd8aa3ccb29f3e1"
         },
         "generation_input_comparison.json": {
           "path": "report/regeneration/replica/generation_input_comparison.json",
-          "sha256": "aa978e36a8619ca133fe962d1e795831eaad266db2ac49d8f825cb150da8f445"
+          "sha256": "f197e917f88ca86f943782731f536dfedf6052b2dad802bf766489197a12840d"
         },
         "fresh_layout_check.json": {
           "path": "report/regeneration/replica/fresh_layout_check.json",
-          "sha256": "056f6ea3fbf55f89060010774b426f7cc687b8b23b30b92d25a749dc8a0b3fe0"
+          "sha256": "f9bce6d34e02c0bce8bcc8a594078851cc2d6a1dbe8de2c06f71ada4ae385ddf"
         },
         "scientific_review.json": {
           "path": "report/regeneration/replica/scientific_review.json",
-          "sha256": "ef6573d6b5df8edb909a3e9551559d90e0f9b34d9b52bbee5f23b381daaad40f"
+          "sha256": "0268f77be632c10a4c32366c2eda26f8b0e747af282e04a63bab253420ca0eb9"
         },
         "root_visual_review.json": {
           "path": "report/regeneration/replica/root_visual_review.json",
-          "sha256": "8e1d71f954a22b7a554794a22463419aa8dc085bcda38e94bd474b92dbad56df"
+          "sha256": "c4032c7dc0b0a8da0bae3b6c331bc8875440c166da58b673a3576a0034a514d6"
         },
         "generation_manifest.json": {
           "path": "report/regeneration/replica/generation_manifest.json",
-          "sha256": "6f359ac29794388bb4a3c05d0e9caa0d41675cadfa533e9d7a6e5222ec195d34"
+          "sha256": "d6822c8d48188e11a8d7b481eb6534f31a42d4642fe195db6d8c8da54a5bd937"
         },
         "report_validation.json": {
           "path": "report/regeneration/replica/report_validation.json",
-          "sha256": "917a606f120c10e71d28e67f6b3edd8ba2642d5565de1677aee94efee71aea89"
+          "sha256": "5c40e1939929e8cb3e1eaf54fc82f0d6665908556bfd4681b12cecb6fd7d960a"
         }
       }
     }
@@ -220,7 +237,7 @@
       "experiment/analyze.py": "1e8307ce43befe5cf71c4ba1008ca04d56c8902e1aaf92ab1fea53f2c1ff556c",
       "experiment/export_report_pdf.ps1": "a87b0546b50d9b1da838fea38c3871159fe517cbd63dff84c872fda409b35088",
       "experiment/regenerate_report.py": "01d515349d56e03d972e8d0a615c9036dfcd5c425cdecf3e4f1e3a05dea23012",
-      "experiment/render_report.py": "d5ba517b90638e7e5005a349c793a33b2662aad8a5a230ebbae175d1ee14fb89",
+      "experiment/render_report.py": "050e62a98e8cb80f46b836d32525154e2842fe29065abd63e71b8796c1d1c800",
       "experiment/run.py": "4e3526aedf5204c48e6f8f99634fd2262f8725411e8789e62b121ae9f79ba94f",
       "experiment/verify.py": "0b04b6b569c43ca73240f9c8b3e93b74f8f9499c1878a0109e194d73936a2b24",
       "experiment/verify_report.py": "7a200688d2a4fab8888889618237bd1b1d992e2da9e8c32d80c1a15d26b23960",
@@ -229,19 +246,19 @@
       "experiment/visualization_v2/run.py": "9981d7b17bb5e1d8a9ce5656423ddba4f48beb48e2be082cc2564fc9f89e3984",
       "opencode.json": "96ba7c05c7eec500762924552f266385a5fee0e795f097835bf908af81e26a3b",
       "requirements.txt": "fcb52d0bffb5c76249aca606493cc3d04db9c5b97791d5c29a87f7f1c2dac944",
-      "skill/build_report_digest.py": "775232e93aa26651816853d718bd919e2f4f06b5b9417bdd6b31af9dd875b22e",
+      "skill/build_report_digest.py": "13c19796720168a592abb27179ddd90e0a4ac21b5cf2cae7e46884ab92cefa76",
       "skill/compose_report.py": "8c3f3aa084a4f6f083f90c24b53f35ece22c13a2200105562f095a7764fb77c2",
-      "skill/fresh_review_contract.json": "16e3e51b02fc016661bb954b5ec874fa10ef9c6acee25e5e6218a05ff0403ee1",
+      "skill/fresh_review_contract.json": "f2714133e9f87aa913ed622299c0e16f42a719325965e5a53eb094456e99f802",
       "skill/prepare_solar_input.py": "23cecc008a0b4e3df8ac66a4688062a34f3740bd00538bb676b28041a291aa5b",
-      "skill/report_brief.md": "cd530f0fd6cd309b07c6798448cd4b1b0ae3b808fc4e308637d170e4611bbbba",
-      "skill/run_solar_report.py": "543ed41b29cf957d32b847c22e4d13e4b1c77ea7b9493c1d75404d8008da6695",
-      "skill/SKILL.md": "184fa9c1ee81bd18855204e0527730fa7547f6e62c26d601b133869496ceb363",
-      "skill/solar_request.md": "7b44add5c603f7e928738f943bf0ddb9b4d4c6e737ee30b5a7d37ab86ce881bd",
+      "skill/report_brief.md": "a6ee3bd70a1ff59ea75a14f9bcaa7df20c3a7c7fc33acf864dee70fc25dce51a",
+      "skill/run_solar_report.py": "b4fadc38fe6bfbe314f5909bf5df8a71eb9a37eaf18e616a551472135a69fbe8",
+      "skill/SKILL.md": "4763197133ad7f4ae5a11b2c098bece594c2c437c84384e75247bebbe0b445db",
+      "skill/solar_request.md": "d47d49fa390c330883ff1527df877e28e2be36a0d4d6da8be6e522b04828358c",
       "skill/visualization_revision_brief.md": "bbb4967ca8490b3d557547e70f87b0d5285f6cea3b01052a12105f9b62ec89b7"
     },
     "generation_input_sha256": {
-      "report/solar_evidence_digest.json": "44247bff9ddb5070aeb91609abc89b310c3f504c79fdd2bddd4b8047e6535546",
-      "skill/solar_request.md": "7b44add5c603f7e928738f943bf0ddb9b4d4c6e737ee30b5a7d37ab86ce881bd"
+      "report/solar_evidence_digest.json": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab",
+      "skill/solar_request.md": "d47d49fa390c330883ff1527df877e28e2be36a0d4d6da8be6e522b04828358c"
     },
     "analysis_csv_count": 23,
     "plot_artifact_count": 16,
@@ -256,13 +273,13 @@
     "A prespecified 14-day psychiatric-outpatient observational comparison remains an untested hypothesis; no such patient cohort was collected."
   ],
   "selected_report_artifact_sha256": {
-    "solar_report.json": "b6e6b5af92e649e816059547cd016d3891a6994c8d3549e2cb1fb36f83ac2157",
-    "final_report.docx": "67ff19e4a0ba4a60595fdfaf47711908658d4893327e85bcd3f74b4ec41eb916",
-    "final_report.pdf": "a5a2ea4ff087c5707fe1af17986d8d66619e1128f2b447bb84bec765170aa14e"
+    "solar_report.json": "ab79c610b9963febe0404ecd8e2759f7adcb231c5a57f967d179b52a70516b29",
+    "final_report.docx": "a93e933659f27baa6a578ac59cb9bedece7503db7f07f2c97e1f524f49abe9ec",
+    "final_report.pdf": "bf889bf3d678719b21c607eaead34fa2bca67b7a00f0426b37996fd542bd3ed7"
   },
   "environment_evidence": {
     "path": "report/environment_reproduction_validation.json",
-    "sha256": "3bbfc949413f8eeb913be52fcb848f16e0b6d20b4d04841e4f86e61f2608467a"
+    "sha256": "038ac075d314c7da3b88522c425db07f783c4580d8d9f828c092462391cbce9a"
   },
   "limits": [
     "Two independent fresh generations under the final frozen inputs were scientifically reviewed; this is observed reproducibility, not a guarantee for every future model response.",

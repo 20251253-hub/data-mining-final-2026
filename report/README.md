@@ -1,6 +1,6 @@
 ﻿# 보고서 생성과 검수
 
-최종 로컬 채택본 W는 10쪽이며 참고문헌을 포함해 약 3,242단어다. 같은 공개 입력으로 독립 생성한 V도 원천 검토를 통과했다. GitHub 업로드와 실제 과제 제출 여부는 별도로 기록한다. [영문 PDF](final_report.pdf) · [DOCX](final_report.docx) · [최종 검토](release_review.json) · [독립 생성](fresh_generation_review.md) · [과거 검토 이력](review_log.md)
+최종 로컬 채택본은 9쪽이며 참고문헌을 포함해 약 3,108단어다. 같은 공개 입력으로 독립 생성한 9쪽 보고서에서도 핵심 결론이 유지됐다. GitHub 업로드와 실제 과제 제출 여부는 별도로 기록한다. [영문 PDF](final_report.pdf) · [DOCX](final_report.docx) · [최종 검토](release_review.json) · [독립 생성](fresh_generation_review.md) · [과거 검토 이력](review_log.md)
 
 ## 제출 파일에서 처음부터 생성
 
@@ -32,7 +32,7 @@ python experiment/regenerate_report.py --generate
 python experiment/reproduce_report.py
 ```
 
-이 보조 검증은 Git checkout의 공개 파일로 분석·그림을 다시 만들고, 저장 원고에서 DOCX/PDF를 조판한다. 채택본 검증에서는 공개 파일 215개를 복사했다. 모델 호출 없이 CSV 23개, 분석 요약, 그림 파일 16개, DOCX의 해시와 PDF 10쪽의 페이지별 추출 텍스트 일치를 확인했다. [저장본 재현 결과](reproduction_validation.json)
+이 보조 검증은 Git checkout의 공개 파일로 분석·그림을 다시 만들고, 저장 원고에서 DOCX/PDF를 조판한다. 채택본 검증에서는 공개 파일 215개를 복사했다. 모델 호출 없이 CSV 23개, 분석 요약, 그림 파일 16개, DOCX의 해시와 PDF 9쪽의 페이지별 추출 텍스트 일치를 확인했다. [저장본 재현 결과](reproduction_validation.json)
 
 ## 형식과 한계
 

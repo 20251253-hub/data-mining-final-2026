@@ -113,9 +113,9 @@
     "installer_sha256": "01d515349d56e03d972e8d0a615c9036dfcd5c425cdecf3e4f1e3a05dea23012"
   },
   "zip_execution": {
-    "run_id": "incb_fresh_solar_tl6nhumv",
-    "archive_sha256": "f8d806ee2f9e6669a118e42584e5854c5de55183b040f4e3aa0dc056308a3cde",
-    "public_files": 189,
+    "run_id": "incb_fresh_solar_z_fql_u1",
+    "archive_sha256": "75e1ff0b95d804878e91b97f4e952858029bfd3ceea2b9c2768ad61d75a22455",
+    "public_files": 216,
     "archive_bytes_preserved": true,
     "git_checkout_required": false,
     "new_project_and_empty_report": true,
@@ -126,7 +126,7 @@
       "pass": true,
       "renderer": "chrome-headless-html",
       "pages": 1,
-      "sha256": "a0b39a1bec963012536333a964827c219d30e06fa53b8888c6466ff88a685071",
+      "sha256": "f8243aa0a8b39fdc9030c066ae7ec171c25ae899258ebb792d0b616d31515efb",
       "path": "pdf_preflight/smoke.pdf",
       "text_verified": true
     },
@@ -135,7 +135,7 @@
         "name": "installed_versions",
         "exit_code": 0,
         "timed_out": false,
-        "seconds": 3.9,
+        "seconds": 4.6,
         "stdout": "logs/installed_versions.stdout.txt",
         "stderr": "logs/installed_versions.stderr.txt"
       },
@@ -151,7 +151,7 @@
         "name": "pdf_export_preflight",
         "exit_code": 0,
         "timed_out": false,
-        "seconds": 11.9,
+        "seconds": 23.1,
         "stdout": "logs/pdf_export_preflight.stdout.txt",
         "stderr": "logs/pdf_export_preflight.stderr.txt"
       },
@@ -159,7 +159,7 @@
         "name": "pdf_text_preflight",
         "exit_code": 0,
         "timed_out": false,
-        "seconds": 0.6,
+        "seconds": 0.9,
         "stdout": "logs/pdf_text_preflight.stdout.txt",
         "stderr": "logs/pdf_text_preflight.stderr.txt"
       },
@@ -167,7 +167,7 @@
         "name": "analysis",
         "exit_code": 0,
         "timed_out": false,
-        "seconds": 22.9,
+        "seconds": 52.6,
         "stdout": "logs/analysis.stdout.txt",
         "stderr": "logs/analysis.stderr.txt"
       },
@@ -175,7 +175,7 @@
         "name": "figures",
         "exit_code": 0,
         "timed_out": false,
-        "seconds": 5.4,
+        "seconds": 11.2,
         "stdout": "logs/figures.stdout.txt",
         "stderr": "logs/figures.stderr.txt"
       },
@@ -183,7 +183,7 @@
         "name": "build_digest",
         "exit_code": 0,
         "timed_out": false,
-        "seconds": 0.1,
+        "seconds": 0.4,
         "stdout": "logs/build_digest.stdout.txt",
         "stderr": "logs/build_digest.stderr.txt"
       }
@@ -251,7 +251,7 @@
       "experiment/analyze.py": "1e8307ce43befe5cf71c4ba1008ca04d56c8902e1aaf92ab1fea53f2c1ff556c",
       "experiment/export_report_pdf.ps1": "a87b0546b50d9b1da838fea38c3871159fe517cbd63dff84c872fda409b35088",
       "experiment/regenerate_report.py": "01d515349d56e03d972e8d0a615c9036dfcd5c425cdecf3e4f1e3a05dea23012",
-      "experiment/render_report.py": "d5ba517b90638e7e5005a349c793a33b2662aad8a5a230ebbae175d1ee14fb89",
+      "experiment/render_report.py": "050e62a98e8cb80f46b836d32525154e2842fe29065abd63e71b8796c1d1c800",
       "experiment/run.py": "4e3526aedf5204c48e6f8f99634fd2262f8725411e8789e62b121ae9f79ba94f",
       "experiment/verify.py": "0b04b6b569c43ca73240f9c8b3e93b74f8f9499c1878a0109e194d73936a2b24",
       "experiment/verify_report.py": "7a200688d2a4fab8888889618237bd1b1d992e2da9e8c32d80c1a15d26b23960",
@@ -260,14 +260,14 @@
       "experiment/visualization_v2/run.py": "9981d7b17bb5e1d8a9ce5656423ddba4f48beb48e2be082cc2564fc9f89e3984",
       "opencode.json": "96ba7c05c7eec500762924552f266385a5fee0e795f097835bf908af81e26a3b",
       "requirements.txt": "fcb52d0bffb5c76249aca606493cc3d04db9c5b97791d5c29a87f7f1c2dac944",
-      "skill/build_report_digest.py": "775232e93aa26651816853d718bd919e2f4f06b5b9417bdd6b31af9dd875b22e",
+      "skill/build_report_digest.py": "13c19796720168a592abb27179ddd90e0a4ac21b5cf2cae7e46884ab92cefa76",
       "skill/compose_report.py": "8c3f3aa084a4f6f083f90c24b53f35ece22c13a2200105562f095a7764fb77c2",
-      "skill/fresh_review_contract.json": "16e3e51b02fc016661bb954b5ec874fa10ef9c6acee25e5e6218a05ff0403ee1",
+      "skill/fresh_review_contract.json": "f2714133e9f87aa913ed622299c0e16f42a719325965e5a53eb094456e99f802",
       "skill/prepare_solar_input.py": "23cecc008a0b4e3df8ac66a4688062a34f3740bd00538bb676b28041a291aa5b",
-      "skill/report_brief.md": "cd530f0fd6cd309b07c6798448cd4b1b0ae3b808fc4e308637d170e4611bbbba",
-      "skill/run_solar_report.py": "543ed41b29cf957d32b847c22e4d13e4b1c77ea7b9493c1d75404d8008da6695",
-      "skill/SKILL.md": "184fa9c1ee81bd18855204e0527730fa7547f6e62c26d601b133869496ceb363",
-      "skill/solar_request.md": "7b44add5c603f7e928738f943bf0ddb9b4d4c6e737ee30b5a7d37ab86ce881bd",
+      "skill/report_brief.md": "a6ee3bd70a1ff59ea75a14f9bcaa7df20c3a7c7fc33acf864dee70fc25dce51a",
+      "skill/run_solar_report.py": "b4fadc38fe6bfbe314f5909bf5df8a71eb9a37eaf18e616a551472135a69fbe8",
+      "skill/SKILL.md": "4763197133ad7f4ae5a11b2c098bece594c2c437c84384e75247bebbe0b445db",
+      "skill/solar_request.md": "d47d49fa390c330883ff1527df877e28e2be36a0d4d6da8be6e522b04828358c",
       "skill/visualization_revision_brief.md": "bbb4967ca8490b3d557547e70f87b0d5285f6cea3b01052a12105f9b62ec89b7"
     }
   },
@@ -435,14 +435,14 @@
       "zip_run_sha256": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97"
     },
     "report/solar_evidence_digest.json": {
-      "source_sha256": "44247bff9ddb5070aeb91609abc89b310c3f504c79fdd2bddd4b8047e6535546",
-      "zip_run_sha256": "44247bff9ddb5070aeb91609abc89b310c3f504c79fdd2bddd4b8047e6535546"
+      "source_sha256": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab",
+      "zip_run_sha256": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab"
     }
   },
   "limits": [
     "The ZIP contained a pre-release public-file snapshot; the exact 79 execution inputs are hash-matched to the current project. Later documentation and fresh report proofs are outside the execution allowlist.",
-    "The installation run preceded the final evidence-wording corrections; its package pins and installer are unchanged. The actual ZIP execution used the final corrected data and instructions.",
+    "The installation run preceded the final editorial improvements; its package pins and installer are unchanged. The actual ZIP execution used the current frozen data, skills and renderer.",
     "No different OS or second physical computer was tested. Fresh model authorship and scientific review are separately recorded."
   ],
-  "tested_at_local": "2026-12-03 10:51 KST"
+  "tested_at_local": "2026-12-03 14:21 KST"
 }

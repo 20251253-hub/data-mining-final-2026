@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -73,7 +74,10 @@ EDITORIAL_LEAK = re.compile(
     r'\b(?:are|were) described in (?:two )?separate clauses\b|'
     r'\b(?:can|may|could) be stated (?:only )?once\b|'
     r'\bno additional columns (?:are|were) appended when describing\b|'
-    r'\bscores (?:are not|were not|aren[’\']t|weren[’\']t|have not been) repeated\b',
+    r'\bscores (?:are not|were not|aren[’\']t|weren[’\']t|have not been) repeated\b|'
+    r'\bcitation policy and (?:these )?writing instructions are not explained\b|'
+    r'\bannotation levels,? if used,? (?:have|use) (?:source|citation)\b|'
+    r'\b(?:clinical papers|database APIs) are cited[^.!?\n]{0,120}not in this coverage table\b',
     re.IGNORECASE,
 )
 COMBINATION_SEARCH_CLAIM = re.compile(
@@ -109,12 +113,25 @@ UNSUPPORTED_LOCUS_STATUS = re.compile(
     re.IGNORECASE,
 )
 POOLED_DIAZEPAM_PGX = re.compile(
-    r'\b(?:pharmacogenetic|PGx)\s+evidence\s+(?:exists\s+)?for\s+'
-    r'diazepam\s+CYP2C19\s*[/&]\s*CYP3A4\b', re.IGNORECASE,
+    r'\b(?:pharmacogenetic|PGx)\s+evidence\s+(?:exists\s+)?'
+    r'(?:for\s+|from\s+separate\s+settings:\s*)'
+    r'diazepam\s+CYP2C19\s*(?:[/&]|\band\b)\s*CYP3A4\b', re.IGNORECASE,
 )
 MISPLACED_LABEL_RETELLING = re.compile(
     r'\bPanel B (?:shows|displays) five typed chemical[-–]gene relations:'
     r'[^.!?\n]{0,450}\band E02 retells E01\b', re.IGNORECASE,
+)
+UNQUALIFIED_UNIQUE_ALPRAZOLAM_STUDY = re.compile(
+    r'\bE16\b[^.!?\n]{0,35}\bis the only exact alprazolam[-–— ]fluvoxamine pair study'
+    r'(?=[.;]|\s+and\b)', re.IGNORECASE,
+)
+UNCHANGED_PARENT_PEAK = re.compile(
+    r'(?:^|[.;\n])\s*(?:the )?parent(?:[- ]drug)? peak(?: concentration)? '
+    r'(?:(?:was|is|remained) )?unchanged\b', re.IGNORECASE,
+)
+UNREPORTED_ORDER_AS_NONRANDOMIZED = re.compile(r'\border not randomized\b', re.IGNORECASE)
+WRONG_DIAZEPAM_COMPARATOR = re.compile(
+    r'\bsingle diazepam (?:vs\.?|versus) repeated fluvoxamine(?=$|[.;\n])', re.IGNORECASE,
 )
 
 
@@ -136,6 +153,14 @@ def validate_claim_boundaries(text):
         raise ValueError('E05 genotyped CYP2C19; CYP3A4 was pharmacologically inhibited, not genotyped.')
     if MISPLACED_LABEL_RETELLING.search(text):
         raise ValueError('E02 retells E01 in Panel C; the five Panel B chemical-gene rows are C01 through C05.')
+    if UNQUALIFIED_UNIQUE_ALPRAZOLAM_STUDY.search(text):
+        raise ValueError('E16 and E17 both studied the exact alprazolam-fluvoxamine pair; E16 is the genotyped study.')
+    if UNCHANGED_PARENT_PEAK.search(text):
+        raise ValueError('E01 parent peak difference was nonsignificant, which does not establish unchanged concentration.')
+    if UNREPORTED_ORDER_AS_NONRANDOMIZED.search(text):
+        raise ValueError('E16 randomization was not reported; its order cannot be classified as nonrandomized.')
+    if WRONG_DIAZEPAM_COMPARATOR.search(text):
+        raise ValueError('E01 compared diazepam under control and coadministration conditions, not two separate drugs.')
     for match in SCORES_FROM_RECORD_COUNT.finditer(text):
         if not NEGATED_PREDICATE.search(match['predicate']):
             raise ValueError('Open Targets association scores were returned separately from the 302 evidence records.')
@@ -143,7 +168,7 @@ def validate_claim_boundaries(text):
 
 def validate_directional_hypothesis(section):
     """Check the stated direction of this project's prespecified hypothesis."""
-    endpoint = re.compile(r'\b(?:14|psychomotor|diazepam|lorazepam)\b', re.IGNORECASE)
+    endpoint = re.compile(r'\b(?:14|fourteen|psychomotor|diazepam|lorazepam)\b', re.IGNORECASE)
     greater_decline = re.compile(r'\bgreater\s+(?:first[-‐‑– ]14[-‐‑– ]day\s+)?deterioration\b', re.IGNORECASE)
     comparator = re.compile(
         r'\bdiazepam\b[^.!?;]*\b(?:vs\.?|versus|than|compared\s+(?:to|with))\s+[^.!?;]*\blorazepam\b',
@@ -154,7 +179,8 @@ def validate_directional_hypothesis(section):
         if block['type'] != 'paragraph':
             continue
         paragraph = block['text']
-        if len({term.lower() for term in endpoint.findall(paragraph)}) != 4:
+        terms = {'14' if term.lower() == 'fourteen' else term.lower() for term in endpoint.findall(paragraph)}
+        if len(terms) != 4:
             continue
         if not (re.search(r'\bpsychiatric\b', paragraph, re.IGNORECASE)
                 and re.search(r'\boutpatients?\b', paragraph, re.IGNORECASE)):
@@ -165,6 +191,39 @@ def validate_directional_hypothesis(section):
                 return
     raise ValueError('Section 6 must predict greater deterioration in 14-day psychomotor performance '
                      'for diazepam users compared with lorazepam users in psychiatric outpatients.')
+
+
+def validate_primary_measurement_coverage(section):
+    """Preserve source quantities in Results; this does not replace semantic review."""
+    fields = []
+    for block in section['blocks']:
+        fields.extend(block[key] for key in ('text', 'caption', 'note') if key in block)
+        fields.extend(block.get('columns', []))
+        fields.extend(cell for row in block.get('rows', []) for cell in row)
+    text = ' '.join(fields)
+    values = {float(value) for value in re.findall(r'(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?', text)}
+    with (ROOT/'data/curated/clinical_measurements.csv').open(encoding='utf-8-sig', newline='') as source:
+        measurements = [row for row in csv.DictReader(source) if row['evidence_id'] == 'E01']
+    if {row['measure_id'] for row in measurements} != {'M01', 'M02'}:
+        raise ValueError('E01 primary measurement source rows are missing or unexpected.')
+    for row in measurements:
+        if not {float(row['baseline']), float(row['coadministration'])}.issubset(values):
+            raise ValueError(f"E01 absolute values for {row['endpoint']} must appear in Results text or table.")
+        if row['units'] == 'mL/min/kg':
+            units_present = all(re.search(pattern, text, re.IGNORECASE) for pattern in [
+                r'\b(?:mL|millilit(?:er|re)s?)\b', r'\b(?:min|minutes?)\b', r'\b(?:kg|kilograms?)\b'])
+        elif row['units'] == 'hours':
+            units_present = re.search(r'\b(?:hours?|hrs?|h)\b', text, re.IGNORECASE)
+        else:
+            raise ValueError('E01 source uses an unsupported measurement unit.')
+        if not units_present:
+            raise ValueError(f"E01 original unit {row['units']} must accompany the absolute measurements.")
+        p_values = re.findall(
+            r'\bp(?:[-\s]values?)?\s*(?:(?:are|were|of)\s+)?'
+            r'(?:<|below\b|less\s+than\b)\s*'
+            r'((?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)', text, re.IGNORECASE)
+        if not any(float(value) == float(row['published_p'].split('<')[1]) for value in p_values):
+            raise ValueError('E01 reported p-value must appear with the primary results.')
 
 
 def validate_document(doc, expected_figures=None):
@@ -247,6 +306,7 @@ def validate_document(doc, expected_figures=None):
         raise ValueError('All reference IDs must appear in the text and resolve to the registry.')
     if current_contract:
         validate_directional_hypothesis(doc['sections'][5])
+        validate_primary_measurement_coverage(doc['sections'][3])
 
 
 def main():

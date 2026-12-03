@@ -1,40 +1,52 @@
 {
-  "status": "reviewed_fresh_report_ready_for_local_submission_package",
+  "status": "reviewed_local_release_ready",
   "reviewed_date": "2026-12-03",
-  "selected_run": "incb_fresh_solar_8gsue_u9",
-  "replica_run": "incb_fresh_solar_qqx6wswj",
+  "selected_run": "incb_fresh_solar_gl9tytoa",
+  "replica_run": "incb_fresh_solar_smfvebf2",
   "scientific_review": "Both independent fresh generations accepted with minor reservations; no material errors.",
   "scientific_reviews": [
     "report/regeneration/selected/scientific_review.json",
     "report/regeneration/replica/scientific_review.json"
   ],
   "fresh_generation_evidence": "report/fresh_generation_validation.json",
-  "layout_review": "All ten selected PDF pages visually inspected by root; five figures and their complete captions share pages; no clipping or overlap observed.",
+  "layout_review": "All 9 selected PDF pages visually inspected by root; five figures and their complete captions share pages; no clipping or overlap observed.",
   "layout_evidence": "report/regeneration/selected/root_visual_review.json",
   "analysis_checks_passed": 139,
   "figure_checks_passed": 20,
   "report_checks_passed": 78,
-  "pdf_pages": 10,
+  "pdf_pages": 9,
   "report_figures": 5,
   "report_tables": 3,
-  "approximate_words": 3242,
+  "approximate_words": 3108,
   "artifact_sha256": {
-    "solar_content.json": "b7d9d28e299dc5f23eaa10e39b70a98aa88046a412fc567cd96c2acbd2f86150",
-    "solar_report.json": "b6e6b5af92e649e816059547cd016d3891a6994c8d3549e2cb1fb36f83ac2157",
-    "solar_evidence_digest.json": "44247bff9ddb5070aeb91609abc89b310c3f504c79fdd2bddd4b8047e6535546",
-    "final_report.docx": "67ff19e4a0ba4a60595fdfaf47711908658d4893327e85bcd3f74b4ec41eb916",
-    "final_report.pdf": "a5a2ea4ff087c5707fe1af17986d8d66619e1128f2b447bb84bec765170aa14e"
+    "solar_content.json": "9341adb58428f82470239a6bd4aaf6b5da0b08b32153e6e3a5689e2af806604f",
+    "solar_report.json": "ab79c610b9963febe0404ecd8e2759f7adcb231c5a57f967d179b52a70516b29",
+    "solar_evidence_digest.json": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab",
+    "final_report.docx": "a93e933659f27baa6a578ac59cb9bedece7503db7f07f2c97e1f524f49abe9ec",
+    "final_report.pdf": "bf889bf3d678719b21c607eaead34fa2bca67b7a00f0426b37996fd542bd3ed7"
   },
   "selected_minor_reservations": [
-    "Some references are placed too broadly. In Section 2 [1] identifies one included PubMed article, not the project's 14-record corpus or its three guidelines. In the Section 6 closing paragraph [1,15] support historical scientific background, not Solar authorship or repository procedures; those are independently documented in the run and workflow. Section 1's first diazepam rationale cites [4,15] (related mechanism and label retelling) instead of directly pairing [1] with the explicit original study in that sentence. The abstract identifies PMID 7955810 and the study table and Section 4 use its correct citation. These are local attribution blemishes; all counts, methods, and historical outcomes are independently supported and no different study is claimed.",
-    "The abstract names the exact 14-day comparison but does not state which group is predicted to deteriorate more. Section 6 explicitly and unambiguously states the prespecified direction; the abstract introduces the question rather than reporting a conflicting result.",
-    "Figure 5 caption compresses external drug-specific PGx as coming from different partner settings. Section 5 identifies the fluvoxamine evidence separately as CPIC synthesis, and the figure itself shows evidence categories, not numeric levels. Repeated limitations in Sections 1/6 slightly reduce concision. There is no reader-facing conditional citation instruction or other unfilled placeholder."
+    {
+      "location": "Figure 3 and Table 3 note",
+      "finding": "?Left panels? refers to one left panel with two observed endpoint rows. Ratios and comparator groups are correct."
+    },
+    {
+      "location": "1.1",
+      "finding": "Gene-to-drug attribution and the supporting E05/CPIC sources are more explicit in ?5.2 than in this introductory paragraph. Local citation group covers direct studies rather than both drug-specific PGx sources."
+    },
+    {
+      "location": "abstract",
+      "finding": "Psychiatric follow-up comparison is phrased tersely and the direction of the hypothesis appears in full only in 6.2."
+    },
+    {
+      "location": "report",
+      "finding": "3108 words is modestly above the 3000-word soft editorial target. Nine pages satisfies the course limit."
+    }
   ],
   "layout_minor_reservations": [
-    "Table 1 and its note remain together on page 2.",
-    "Table 2 is complete on page 2; its note begins page 3.",
-    "The long clinical-results paragraph continues from page 4 to page 5 without clipping.",
-    "Page 10 contains the final reference and substantial whitespace."
+    "Table 1 continues onto page 2 with its column headers repeated.",
+    "Page 7 has whitespace after Figure 4; Figure 5 and its complete caption remain together on page 8.",
+    "The first reference is on page 8 and the other 22 references are on page 9; none is clipped."
   ],
   "material_limitations": [
     "Candidate-focused non-systematic search; not all original full texts reviewed.",
@@ -52,16 +64,16 @@
   "assignment_submitted": false,
   "regression_tests": {
     "command": "python -m unittest discover -s experiment/tests",
-    "tests_passed": 50,
+    "tests_passed": 68,
     "failures": 0,
-    "elapsed_seconds": 13.402,
+    "elapsed_seconds": 20.501,
     "scope": "Executed after selected-report promotion in the verified pinned Python environment."
   },
   "saved_manuscript_replay": {
     "pass": true,
     "path": "report/reproduction_validation.json",
-    "sha256": "03e15c64fb96da1f7d9c65d9413fe71eb2030734ab11f144330779cdae3d95f5",
-    "solar_source_sha256": "b6e6b5af92e649e816059547cd016d3891a6994c8d3549e2cb1fb36f83ac2157",
+    "sha256": "a6cab28d27ca0ae6e64949f59b0797cc9006f22249fb47a2f9978e5aeab904ff",
+    "solar_source_sha256": "ab79c610b9963febe0404ecd8e2759f7adcb231c5a57f967d179b52a70516b29",
     "analysis_csv_count": 23,
     "plot_artifact_count": 16,
     "docx_bytes_identical": true,
