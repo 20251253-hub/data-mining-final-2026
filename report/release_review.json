@@ -1,5 +1,5 @@
 {
-  "status": "reviewed_local_release_ready",
+  "status": "reviewed_private_github_release",
   "reviewed_date": "2026-12-03",
   "selected_run": "incb_fresh_solar_gl9tytoa",
   "replica_run": "incb_fresh_solar_smfvebf2",
@@ -60,7 +60,7 @@
     "Each operational run record retains its original generated_pending_scientific_review status; the later hash-bound scientific reviews and this aggregate record establish adoption.",
     "Mechanical checks and reproducible calculations do not establish scientific truth; independent source review remains required for future generated reports."
   ],
-  "github_uploaded": false,
+  "github_uploaded": true,
   "assignment_submitted": false,
   "regression_tests": {
     "command": "python -m unittest discover -s experiment/tests",
@@ -81,5 +81,16 @@
     "model_called": false,
     "public_files_copied": 215,
     "scope": "Same installed Windows/Python/Chromium environment; published source replay, distinct from fresh model generation."
+  },
+  "github_repository": {
+    "url": "https://github.com/20251253-hub/data-mining-final-2026",
+    "visibility": "private",
+    "branch": "main",
+    "tested_content_commit": "c3252f16b347585c27095dedc93eaf4674926f5c",
+    "evaluator_access_pending": true
+  },
+  "github_publication_evidence": {
+    "path": "report/github_publication_validation.json",
+    "sha256": "b09bd1b901caad3111fcbf6813489702b43a14a1eef126361513cc32c084a1b0"
   }
 }

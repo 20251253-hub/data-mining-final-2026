@@ -2,6 +2,8 @@
 
 이 경로는 `report/`의 기존 원고·수정 이력·대화 기록을 사용하지 않는다. 제출 파일 중 명시된 데이터와 코드, 작성 지침만 새 폴더에 복사하고, 빈 `report/`에서 분석·그림·실제 Solar Pro4 원고·DOCX·PDF를 차례로 만든다. GitHub ZIP을 풀어 실행해도 되며 `.git`은 필요 없다.
 
+현재 [제출 저장소](https://github.com/20251253-hub/data-mining-final-2026)는 비공개다. GitHub에서 파일을 내려받으려면 접근 권한이 있는 계정으로 로그인해야 한다. 교수님 열람 설정은 실제 제출 전에 완료한다. 다운로드한 제출 내용 커밋의 파일과 실행 입력을 대조한 결과는 [GitHub 다운로드 검증](report/github_publication_validation.json)에 있다.
+
 ## 준비
 
 실행 조건은 Windows, CPython 3.14.7, OpenCode CLI 2.1.0과 Chrome 또는 Edge다. 실제 시험은 Windows x64와 Chrome에서 수행했다. Edge 출력 경로는 코드에 포함되어 있지만 별도 실행 시험은 하지 않았다. Python은 [공식 배포본](https://www.python.org/downloads/release/python-3147/)을 사용할 수 있다. 다른 운영체제까지 검증했다고 주장하지 않는다.

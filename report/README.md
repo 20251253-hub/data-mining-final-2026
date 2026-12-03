@@ -1,6 +1,6 @@
 ﻿# 보고서 생성과 검수
 
-최종 로컬 채택본은 9쪽이며 참고문헌을 포함해 약 3,108단어다. 같은 공개 입력으로 독립 생성한 9쪽 보고서에서도 핵심 결론이 유지됐다. GitHub 업로드와 실제 과제 제출 여부는 별도로 기록한다. [영문 PDF](final_report.pdf) · [DOCX](final_report.docx) · [최종 검토](release_review.json) · [독립 생성](fresh_generation_review.md) · [과거 검토 이력](review_log.md)
+최종 로컬 채택본은 9쪽이며 참고문헌을 포함해 약 3,108단어다. 같은 공개 입력으로 독립 생성한 9쪽 보고서에서도 핵심 결론이 유지됐다. [GitHub 저장소](https://github.com/20251253-hub/data-mining-final-2026)에 비공개 업로드했고 [다운로드본 재현 검사](github_publication_validation.json)를 통과했다. 교수님 열람 설정과 실제 과제 제출은 남아 있다. [영문 PDF](final_report.pdf) · [DOCX](final_report.docx) · [최종 검토](release_review.json) · [독립 생성](fresh_generation_review.md) · [과거 검토 이력](review_log.md)
 
 ## 제출 파일에서 처음부터 생성
 

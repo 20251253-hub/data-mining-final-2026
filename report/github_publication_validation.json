@@ -1,0 +1,347 @@
+{
+  "pass": true,
+  "tested_at_local": "2026-12-03 16:52 KST",
+  "repository_url": "https://github.com/20251253-hub/data-mining-final-2026",
+  "visibility_at_test": "private",
+  "tested_content_commit": "c3252f16b347585c27095dedc93eaf4674926f5c",
+  "github_archive_sha256": "43cdf7bc735416297876517f66c732273e6c7ca4ade7d8d5c06173b25502f6a0",
+  "github_archive_files": 216,
+  "all_downloaded_files_match_audited_release": true,
+  "git_metadata_absent_in_download": true,
+  "execution": {
+    "status": "inputs_rebuilt_no_model_call",
+    "run_id": "incb_fresh_solar_fu2c6a5c",
+    "entry_point": "python experiment/regenerate_report.py --venv-from <previously verified environment>",
+    "new_project_and_empty_report": true,
+    "saved_prose_and_results_excluded": true,
+    "venv_reused": true,
+    "fresh_package_installation_in_this_run": false,
+    "model_calls": 0,
+    "analysis_checks_passed": 139,
+    "figure_checks_passed": 20,
+    "pdf_renderer_preflight": {
+      "pass": true,
+      "renderer": "chrome-headless-html",
+      "pages": 1,
+      "sha256": "4e6f9e207f40b494784f2a70bfd575ce47ce2ece72ad41c26fa5e4537593e8ee",
+      "path": "pdf_preflight/smoke.pdf",
+      "text_verified": true
+    },
+    "recorded_step_seconds": 56.4,
+    "steps": [
+      {
+        "name": "installed_versions",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 4.2,
+        "stdout": "logs/installed_versions.stdout.txt",
+        "stderr": "logs/installed_versions.stderr.txt"
+      },
+      {
+        "name": "python_network_guard",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "logs/python_network_guard.stdout.txt",
+        "stderr": "logs/python_network_guard.stderr.txt"
+      },
+      {
+        "name": "pdf_export_preflight",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 17.5,
+        "stdout": "logs/pdf_export_preflight.stdout.txt",
+        "stderr": "logs/pdf_export_preflight.stderr.txt"
+      },
+      {
+        "name": "pdf_text_preflight",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.4,
+        "stdout": "logs/pdf_text_preflight.stdout.txt",
+        "stderr": "logs/pdf_text_preflight.stderr.txt"
+      },
+      {
+        "name": "analysis",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 28.5,
+        "stdout": "logs/analysis.stdout.txt",
+        "stderr": "logs/analysis.stderr.txt"
+      },
+      {
+        "name": "figures",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 5.5,
+        "stdout": "logs/figures.stdout.txt",
+        "stderr": "logs/figures.stderr.txt"
+      },
+      {
+        "name": "build_digest",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.2,
+        "stdout": "logs/build_digest.stdout.txt",
+        "stderr": "logs/build_digest.stderr.txt"
+      }
+    ]
+  },
+  "execution_input_count": 79,
+  "copied_input_sha256": {
+    "data/curated/candidate_screen.csv": "4f93966730f59494347469c316f5b0bc97ff36312dcc2973c17adc375c3772eb",
+    "data/curated/clinical_evidence.csv": "c56f71d979e26f5b3633a67c80658c5e44298c9555e8c224107ceda450d0f941",
+    "data/curated/clinical_measurements.csv": "cb3dbf134575fe7feb8b651da627473342b329d80de950909005b1ca78e4db27",
+    "data/curated/mechanistic_edges.csv": "122cbe6cee26f46b6bc15dcc8832be6cef3fb790284a0e555485f346cd1fe9ad",
+    "data/processed/clinpgx_annotations.csv": "e6ca3d2f917d89fe572e7fb5ff40b9e900e227918465b7df2fbb5e6e6423d424",
+    "data/processed/cpic_pairs.csv": "ca31eddb74ea2c2de3184ac36d89924013d338b435e4feafe9a536dd34185b23",
+    "data/processed/incb_records.csv": "649be81a926403997821912b519d72fbfc7bca3adf757d480126544641e7af83",
+    "data/processed/literature_metadata.csv": "d80b58b51deb70ddf67265a984c7ad1a411e7a11a8075ef297d5690791de8656",
+    "data/processed/public_activities.csv": "58b47af736a2e2dbc696dadedc458ba3312aaaabf5fe1be358aa88201153c7c3",
+    "data/processed/public_assays.csv": "cdaf278ed659d00ac7607df29125b643bf3f5dd919d83c361965743d879bb7fd",
+    "data/processed/public_documents.csv": "ba9233049f53a6a1508ee997168d8e783a04c7c4d279132ed41b91ecbfc1d0a8",
+    "data/processed/public_mechanisms.csv": "fca6f1311d125dbce13aabe13fbe04905036af09c18fdac3f06eebf65bf6daf2",
+    "data/processed/public_molecules.csv": "bc61bc96572fbf16b195f8b1e5339ecc43824ab5472509feadd5833482aa21e9",
+    "data/processed/public_ot_associations.csv": "5ad5477181f5e5f94338e34df77e945534fcbbce66fe2d98e49b5e2687d57c81",
+    "data/processed/public_ot_disease.csv": "49ef65e45110a4775fe4c0e135534313901ab6b95303e0ccdcb019b9b8fe3e6d",
+    "data/processed/public_ot_evidence.csv": "da6701185768bfa1671ea0de81f8b4ff77111f681c002a1e015fbdd02c7f81bb",
+    "data/processed/public_pubchem.csv": "aa825d670e354aabce9822ea520d9977d5265c88b9c4379d021593d9b596c622",
+    "data/processed/public_reactome.csv": "e83065641ee21e79a58f01a913a0fc30b9def844a499400514854821434b92e2",
+    "data/processed/public_target_components.csv": "fe3313fedffde8a91e166412eae84656a440737e21d7c885b037e11ac4fb6fa1",
+    "data/processed/public_uniprot.csv": "3591bb2f3651c0e9ec513ca267d5aae1c7913085f23646349e57deefeb4627c2",
+    "data/processed/selected_compounds.csv": "67544369e7331a6c587263901d8b928b34b15a4fd9a58fcdc93401fec1b00658",
+    "data/provenance/input_manifest.csv": "e2f4ef2099387b52cd5507e46985d75440cc0090c4b166b06e681ab33fdbb781",
+    "data/provenance/public_requests.jsonl": "8129706366f03fba48ab3b7a4fc248cd938f589b3aee3f70fc79515d2d3db8a1",
+    "data/provenance/public_retrieval_summary.json": "0815fafd1c550ab8345b0d3ac987e7407095234e475c6a164e1a236bc6d113c4",
+    "data/provenance/support_requests.jsonl": "d38d7807fbc939aefcb2a46c4abe2d6050cdc459380141d89a54e2f33f980136",
+    "data/provenance/support_summary.json": "2fce2e68889b5d584abf1bc4c113d6b979fee3383b87b90cd9d3d9ac62088a57",
+    "data/provenance/workbook_audit.json": "fbb0dd9fa89180de75283307d0eb46aa08bc9acfa98d1000056ea77dce2a63c5",
+    "data/raw/public/chembl/activities-0-063feb51536392e8.json": "9960c0e6e8d44dd42c78490f260a3be9b0600d89a071830f3bb66442756b8221",
+    "data/raw/public/chembl/activities-500-1c317c152b1ac9db.json": "ccce93c9ef50c07fb6adb57b8ac9418569d0671ed1bf90ceae031d8f243746e6",
+    "data/raw/public/chembl/activity-count-4360b28b37afd9ed.json": "cc0b07baae11248b4b0c01a9003dfb49340a3feb5f2d19e2360fb6502476e76c",
+    "data/raw/public/chembl/assays-0-89a41e8e9c8762e4.json": "c9396be064f5ce0b6ac093d78bc0e30c453b3d9bca9e4b5834a5915be0df3fd4",
+    "data/raw/public/chembl/assays-160-3aba194dddd599cf.json": "a37e14921d3e87c223eb6b474bd2a83bd0dfdecfbc10f32dd351f516ee411542",
+    "data/raw/public/chembl/assays-240-cb8b871fdb78c54a.json": "95d0593ec081fb5c1c53226d110f5973b33c3299b4cca20e4a8bc477e42bbc86",
+    "data/raw/public/chembl/assays-320-c1ed55162c143ef3.json": "d4301c513948a6e9a927f25dc2c3e884a6efb099b2db9572fc6d8a129ba1d838",
+    "data/raw/public/chembl/assays-80-4a1ac02102982ccc.json": "aef4d420b751e79ceba4ba60612fc0499b80bdc9f48f5a6e2e45f64d69d6fed0",
+    "data/raw/public/chembl/documents-0-fcc4b465cbe5d90d.json": "de7f415e700e7e83e028931655b60d058d76432f079bf1d0cae66440b39e02ee",
+    "data/raw/public/chembl/mechanisms-ff5e39932d862b63.json": "929a6e515fe0145450d7b765b1d953efbd097b7b9c538e6fca6a9c4b57504505",
+    "data/raw/public/chembl/molecules-e8189e95fc743c79.json": "317a69d7b19fa93efcc3b59ea284c8ba49f90c99ac5edf2126802524ec475c3c",
+    "data/raw/public/chembl/status-12d9301594d18497.json": "400bf2da7ddc4f4bac6d13b9da8f865ac6526b02f70182f7882e991fb93ac741",
+    "data/raw/public/chembl/target_components-0-12787b7cc32dda9e.json": "8fdd86f0e941822ad049bca1c8dd6555882fb893d2466697cfc8382187878d1e",
+    "data/raw/public/chembl/target_components-160-3074f112245152da.json": "52962edc764267f3770eea147a41179b60afae41d7402dc3e4b9cc746427448a",
+    "data/raw/public/chembl/target_components-80-33eecfcc4e83d2cc.json": "2f54eafab274eeaf9fde638927ffb159ee7481bfbbd7f60a57339c41c24a97ae",
+    "data/raw/public/opentargets/direct-associations-6cc89390032ba992.json": "a7ff4ee92079aba8c2cae232b352012f31b9e20155eb5e96696432400296ace0",
+    "data/raw/public/opentargets/direct-evidence-1-e9e342a857f7be16.json": "6a8f8e09c125ad32e4d7742a706245e19c46964d66a245a4d49d8e54eb717569",
+    "data/raw/public/opentargets/direct-evidence-2-b29297d178522de9.json": "0df12420d8ea4bdc36c6e037379c150dfd7ee78bd573d3879feed997628da632",
+    "data/raw/public/opentargets/direct-evidence-3-6117de9526f9c189.json": "f350b40e3e44d0dc12384a28ce4a291857bfbb3d6b13ef2ad096a3e0ec45b05a",
+    "data/raw/public/opentargets/direct-evidence-b05e9ec6738686dd.json": "e4380545201aec70c1948983f1c65eca8a277bc2ba23fb04fe7c13f53c31dff4",
+    "data/raw/public/opentargets/disease-9dccfb712b20d358.json": "7c7fcfecaed7bfb844c79b995fa33ebdd6241c44586c626b3f0a943c22ace9b2",
+    "data/raw/public/opentargets/schema-dd131bb753f34088.json": "9952da98c7dde0e33a7311609d706948b3d817f60c82f49bbaa9e420bd781568",
+    "data/raw/public/pubchem/maleate-cid-0641c6c2bf55bf6a.json": "d2a7005524291ce9f4434cc6cb30e3407c737cdf5a0149c0e44a6e0f6d1787e2",
+    "data/raw/public/pubchem/properties-a674205ad1374c59.json": "302b8fa415fc78e669bbeee0812a20419a39b04e111fe3340b6a3496aa79f517",
+    "data/raw/public/pubchem/synonyms-1f00da0df8ca16a6.json": "b167a48978b4111224341ead727c3dd26821610ae900ffa2e201051c1ae7d903",
+    "data/raw/public/reactome/CYP2C19-P33261-9bd5c6b48f8ba059.json": "fbb785339d7a141ab06a77818aa28f1c2579aa546c8d2bd91a42816d17921b1f",
+    "data/raw/public/reactome/CYP3A4-P08684-5e32ebc7ebad0f6d.json": "099678c0007f0bcffdbd75391a43cd5c1a884f0b6b4b00d6ecefbb3a54c44f87",
+    "data/raw/public/reactome/GABRA1-P14867-eb1d59e184e8ff1a.json": "29c2e09ab6b65503379a47a02bae6f8c16492beae240807c808f63eba80cf199",
+    "data/raw/public/reactome/SLC6A4-P31645-84988f576ec93696.json": "5092468262bed4c3c1f6ebc1ae17ae6d28d3b860c73c448f27968ee11a84b588",
+    "data/raw/public/reactome/UGT2B15-P54855-a4d80414b7673275.json": "05bfc2415ea6afa61d431e7d6b65a711852e458f2f84f566b9d97f2c81ee0fdf",
+    "data/raw/public/uniprot/reviewed-human-genes-138079c778be1c51.json": "0dd7035362e106f795d1a908ae7e3c4215b45453cabcb6646bcf32c1b9b9a3f2",
+    "experiment/analyze.py": "1e8307ce43befe5cf71c4ba1008ca04d56c8902e1aaf92ab1fea53f2c1ff556c",
+    "experiment/export_report_pdf.ps1": "a87b0546b50d9b1da838fea38c3871159fe517cbd63dff84c872fda409b35088",
+    "experiment/regenerate_report.py": "01d515349d56e03d972e8d0a615c9036dfcd5c425cdecf3e4f1e3a05dea23012",
+    "experiment/render_report.py": "050e62a98e8cb80f46b836d32525154e2842fe29065abd63e71b8796c1d1c800",
+    "experiment/run.py": "4e3526aedf5204c48e6f8f99634fd2262f8725411e8789e62b121ae9f79ba94f",
+    "experiment/verify.py": "0b04b6b569c43ca73240f9c8b3e93b74f8f9499c1878a0109e194d73936a2b24",
+    "experiment/verify_report.py": "7a200688d2a4fab8888889618237bd1b1d992e2da9e8c32d80c1a15d26b23960",
+    "experiment/visualization_v2/build_lineage.py": "73ba6819491083b931cb2961331a77a263e9c0cef2fce825ca416eaff826de02",
+    "experiment/visualization_v2/build_sensitivity.py": "5809f76bff06309f2a9cf861cec790ac4e38e5681d923844d51ceeef4a01d1ff",
+    "experiment/visualization_v2/run.py": "9981d7b17bb5e1d8a9ce5656423ddba4f48beb48e2be082cc2564fc9f89e3984",
+    "opencode.json": "96ba7c05c7eec500762924552f266385a5fee0e795f097835bf908af81e26a3b",
+    "requirements.txt": "fcb52d0bffb5c76249aca606493cc3d04db9c5b97791d5c29a87f7f1c2dac944",
+    "skill/build_report_digest.py": "13c19796720168a592abb27179ddd90e0a4ac21b5cf2cae7e46884ab92cefa76",
+    "skill/compose_report.py": "8c3f3aa084a4f6f083f90c24b53f35ece22c13a2200105562f095a7764fb77c2",
+    "skill/fresh_review_contract.json": "f2714133e9f87aa913ed622299c0e16f42a719325965e5a53eb094456e99f802",
+    "skill/prepare_solar_input.py": "23cecc008a0b4e3df8ac66a4688062a34f3740bd00538bb676b28041a291aa5b",
+    "skill/report_brief.md": "a6ee3bd70a1ff59ea75a14f9bcaa7df20c3a7c7fc33acf864dee70fc25dce51a",
+    "skill/run_solar_report.py": "b4fadc38fe6bfbe314f5909bf5df8a71eb9a37eaf18e616a551472135a69fbe8",
+    "skill/SKILL.md": "4763197133ad7f4ae5a11b2c098bece594c2c437c84384e75247bebbe0b445db",
+    "skill/solar_request.md": "d47d49fa390c330883ff1527df877e28e2be36a0d4d6da8be6e522b04828358c",
+    "skill/visualization_revision_brief.md": "bbb4967ca8490b3d557547e70f87b0d5285f6cea3b01052a12105f9b62ec89b7"
+  },
+  "output_comparison_count": 41,
+  "output_comparison": {
+    "experiment/figures/01_assay_coverage.pdf": {
+      "submitted_sha256": "375fcd517ed941752591a6157765cea7c9105e5052eab02a980aa1ce7fde4507",
+      "regenerated_sha256": "375fcd517ed941752591a6157765cea7c9105e5052eab02a980aa1ce7fde4507"
+    },
+    "experiment/figures/01_assay_coverage.png": {
+      "submitted_sha256": "c0d2352c6af8dc1233c94bd74a40b9dd5bbe3a0a179a242b34683b5c81734b13",
+      "regenerated_sha256": "c0d2352c6af8dc1233c94bd74a40b9dd5bbe3a0a179a242b34683b5c81734b13"
+    },
+    "experiment/figures/02_clinical_context.pdf": {
+      "submitted_sha256": "474d4048b39836cfd80823080997ec81e2ce94b4f4bfa1ed9b15c83926c53e20",
+      "regenerated_sha256": "474d4048b39836cfd80823080997ec81e2ce94b4f4bfa1ed9b15c83926c53e20"
+    },
+    "experiment/figures/02_clinical_context.png": {
+      "submitted_sha256": "72bf9f157c3f120989c0656ee9f35ae9a5cc72dc15cd9d06376069633866f6f7",
+      "regenerated_sha256": "72bf9f157c3f120989c0656ee9f35ae9a5cc72dc15cd9d06376069633866f6f7"
+    },
+    "experiment/figures/03_metabolic_connections.pdf": {
+      "submitted_sha256": "a485c66d575f4e0dd7741c6e0ed582907cab53a55431442a83618949eb92668f",
+      "regenerated_sha256": "a485c66d575f4e0dd7741c6e0ed582907cab53a55431442a83618949eb92668f"
+    },
+    "experiment/figures/03_metabolic_connections.png": {
+      "submitted_sha256": "deacf6a842a827e7dcb035cd44d62cd531a694b91557ae1d0ff436c3176e2c14",
+      "regenerated_sha256": "deacf6a842a827e7dcb035cd44d62cd531a694b91557ae1d0ff436c3176e2c14"
+    },
+    "experiment/figures/04_psychiatric_evidence.pdf": {
+      "submitted_sha256": "ec19eaf94b69fc3a9ff7d98f1ab408f75f81fe28a066d564e83f6397d7f0a752",
+      "regenerated_sha256": "ec19eaf94b69fc3a9ff7d98f1ab408f75f81fe28a066d564e83f6397d7f0a752"
+    },
+    "experiment/figures/04_psychiatric_evidence.png": {
+      "submitted_sha256": "1bd9608d57d624acd08fba955502076a275a8bcd195e55910e2fb52ebaa786be",
+      "regenerated_sha256": "1bd9608d57d624acd08fba955502076a275a8bcd195e55910e2fb52ebaa786be"
+    },
+    "experiment/figures/05_source_sensitivity.pdf": {
+      "submitted_sha256": "34a6930e56595bc2a5d4bc4a0a71fdea78a7b4a189d734d9fd31bb79f6db0c4f",
+      "regenerated_sha256": "34a6930e56595bc2a5d4bc4a0a71fdea78a7b4a189d734d9fd31bb79f6db0c4f"
+    },
+    "experiment/figures/05_source_sensitivity.png": {
+      "submitted_sha256": "d53d3b993b647e8b76ef90d335caac3c01a8e4e09d6bd63888fd081ee6280bd5",
+      "regenerated_sha256": "d53d3b993b647e8b76ef90d335caac3c01a8e4e09d6bd63888fd081ee6280bd5"
+    },
+    "experiment/figures/06_pgx_gap.pdf": {
+      "submitted_sha256": "608a1320ec191863171bf04a15ced2671461aca276c0294c57939d4865e8758b",
+      "regenerated_sha256": "608a1320ec191863171bf04a15ced2671461aca276c0294c57939d4865e8758b"
+    },
+    "experiment/figures/06_pgx_gap.png": {
+      "submitted_sha256": "bbf15be8ccfaedba96e0a9c98d657e7bf136b62ca861561ef692d99b96965a0b",
+      "regenerated_sha256": "bbf15be8ccfaedba96e0a9c98d657e7bf136b62ca861561ef692d99b96965a0b"
+    },
+    "experiment/results/analysis_summary.json": {
+      "submitted_sha256": "105542a460e4e51d75b8ede58baa4ee78863f1e81a5f75d311d7c045a91916a2",
+      "regenerated_sha256": "105542a460e4e51d75b8ede58baa4ee78863f1e81a5f75d311d7c045a91916a2"
+    },
+    "experiment/results/tables/activities_with_context.csv": {
+      "submitted_sha256": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2",
+      "regenerated_sha256": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2"
+    },
+    "experiment/results/tables/activity_filter_audit.csv": {
+      "submitted_sha256": "f498f11862a9de7c0a8d6b52a2639d5ab8344ca27e366801749d5d9b59284502",
+      "regenerated_sha256": "f498f11862a9de7c0a8d6b52a2639d5ab8344ca27e366801749d5d9b59284502"
+    },
+    "experiment/results/tables/activity_status_counts.csv": {
+      "submitted_sha256": "2e1489c27777ddc97ae1b324c035a98e037ab490b508280badc7563da0f673e3",
+      "regenerated_sha256": "2e1489c27777ddc97ae1b324c035a98e037ab490b508280badc7563da0f673e3"
+    },
+    "experiment/results/tables/chemical_gene_pathway_links.csv": {
+      "submitted_sha256": "a64b6b83e4dbcf0e9affd1a9fca2765d4904eee18356666cc00f0a83cd820850",
+      "regenerated_sha256": "a64b6b83e4dbcf0e9affd1a9fca2765d4904eee18356666cc00f0a83cd820850"
+    },
+    "experiment/results/tables/clinical_claim_sensitivity.csv": {
+      "submitted_sha256": "4e2dd40432e71c26a0da09e82ef29f918c6c639479e6b004a2f5dd21eb29ed45",
+      "regenerated_sha256": "4e2dd40432e71c26a0da09e82ef29f918c6c639479e6b004a2f5dd21eb29ed45"
+    },
+    "experiment/results/tables/clinical_evidence_matrix.csv": {
+      "submitted_sha256": "4730252bd26e813e06713b51d9791e00afeafd969fede110a8ab8a431dda25cc",
+      "regenerated_sha256": "4730252bd26e813e06713b51d9791e00afeafd969fede110a8ab8a431dda25cc"
+    },
+    "experiment/results/tables/clinical_measurement_ratios.csv": {
+      "submitted_sha256": "c49919189da4dec180aa4ffc1bd8d7e6620aeb3342dad71eca759afa83e11b51",
+      "regenerated_sha256": "c49919189da4dec180aa4ffc1bd8d7e6620aeb3342dad71eca759afa83e11b51"
+    },
+    "experiment/results/tables/clinical_source_independence.csv": {
+      "submitted_sha256": "0d66381deafac3d4445595959c86fb158412683e75bff351436e3d401346fd8b",
+      "regenerated_sha256": "0d66381deafac3d4445595959c86fb158412683e75bff351436e3d401346fd8b"
+    },
+    "experiment/results/tables/drug_target_mechanisms.csv": {
+      "submitted_sha256": "71b9a0882f54abfc4ca19c80b17ba140b973618875baf5026fc82473cdb2694a",
+      "regenerated_sha256": "71b9a0882f54abfc4ca19c80b17ba140b973618875baf5026fc82473cdb2694a"
+    },
+    "experiment/results/tables/identity_audit.csv": {
+      "submitted_sha256": "e486be5eea8fbcc14d51a125b2011ab86024c122f2e4d6238937bc60563e70e3",
+      "regenerated_sha256": "e486be5eea8fbcc14d51a125b2011ab86024c122f2e4d6238937bc60563e70e3"
+    },
+    "experiment/results/tables/leave_one_source_group_out.csv": {
+      "submitted_sha256": "fdab342fb4928ba308de757260c48dbfe7c6d773556c88737b396ca2ba567096",
+      "regenerated_sha256": "fdab342fb4928ba308de757260c48dbfe7c6d773556c88737b396ca2ba567096"
+    },
+    "experiment/results/tables/matched_assay_contexts.csv": {
+      "submitted_sha256": "38016d907919a7b8de1dedbc0d23d398bd9098c9a28981bfbc01d86603bcd06f",
+      "regenerated_sha256": "38016d907919a7b8de1dedbc0d23d398bd9098c9a28981bfbc01d86603bcd06f"
+    },
+    "experiment/results/tables/matched_screening_contexts.csv": {
+      "submitted_sha256": "dd6e294f594b7d0160bd5aa1901653b8a0f468582bee2cb2b59076dfe2d3fed2",
+      "regenerated_sha256": "dd6e294f594b7d0160bd5aa1901653b8a0f468582bee2cb2b59076dfe2d3fed2"
+    },
+    "experiment/results/tables/metabolic_gene_edges.csv": {
+      "submitted_sha256": "6315a2421928ddf8665bc4380307e9f8425586a1388d0ccf9fd07e349dd83a64",
+      "regenerated_sha256": "6315a2421928ddf8665bc4380307e9f8425586a1388d0ccf9fd07e349dd83a64"
+    },
+    "experiment/results/tables/pgx_evidence_map.csv": {
+      "submitted_sha256": "c64acbeddb45cdcd88215d66c4705c90c8064ba2aae00ee68dedb279b5556a5d",
+      "regenerated_sha256": "c64acbeddb45cdcd88215d66c4705c90c8064ba2aae00ee68dedb279b5556a5d"
+    },
+    "experiment/results/tables/psychiatric_association_scores.csv": {
+      "submitted_sha256": "7240ff81cc6aca784ef10e047c882d40ef6d39343bcf77d163753a9c6d12e8e1",
+      "regenerated_sha256": "7240ff81cc6aca784ef10e047c882d40ef6d39343bcf77d163753a9c6d12e8e1"
+    },
+    "experiment/results/tables/psychiatric_evidence_sources.csv": {
+      "submitted_sha256": "0e18673225f9647e7b13c7513a6503d4abcef464dfc9abdeb8711f335328d96f",
+      "regenerated_sha256": "0e18673225f9647e7b13c7513a6503d4abcef464dfc9abdeb8711f335328d96f"
+    },
+    "experiment/results/tables/quantitative_filter_sensitivity.csv": {
+      "submitted_sha256": "da4bf66df15670b2fbb07b310b41948912040b88d199eab39d840ab73403dc8d",
+      "regenerated_sha256": "da4bf66df15670b2fbb07b310b41948912040b88d199eab39d840ab73403dc8d"
+    },
+    "experiment/results/tables/sensitivity_matched_contexts.csv": {
+      "submitted_sha256": "5b438f000f69cf6f729024cfd7e2283a948acb37411cea88f48108966fc2895d",
+      "regenerated_sha256": "5b438f000f69cf6f729024cfd7e2283a948acb37411cea88f48108966fc2895d"
+    },
+    "experiment/results/tables/source_coverage.csv": {
+      "submitted_sha256": "811f9ab74d649f58620782ce58d8ef4e276e1d2f2a7324607e89ef201838b06f",
+      "regenerated_sha256": "811f9ab74d649f58620782ce58d8ef4e276e1d2f2a7324607e89ef201838b06f"
+    },
+    "experiment/results/tables/source_form_coverage.csv": {
+      "submitted_sha256": "a814c2333878b9a1fdab273897856f60138779b09fdf02facb5898a4d0f99de1",
+      "regenerated_sha256": "a814c2333878b9a1fdab273897856f60138779b09fdf02facb5898a4d0f99de1"
+    },
+    "experiment/results/tables/target_gene_map.csv": {
+      "submitted_sha256": "5093077e5e12e68b0bb9170c065aebdfec6133a23f2791c7b48046803d16669e",
+      "regenerated_sha256": "5093077e5e12e68b0bb9170c065aebdfec6133a23f2791c7b48046803d16669e"
+    },
+    "experiment/results/tables/target_overlap.csv": {
+      "submitted_sha256": "87785429475eb64b538bae65d42670df84a36e1e622663ee976538b78e63f14c",
+      "regenerated_sha256": "87785429475eb64b538bae65d42670df84a36e1e622663ee976538b78e63f14c"
+    },
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.pdf": {
+      "submitted_sha256": "e33dc548f2efd4f9aa8d48c70e524dd0762fc273b4b7e57517e781c3d2fc6edd",
+      "regenerated_sha256": "e33dc548f2efd4f9aa8d48c70e524dd0762fc273b4b7e57517e781c3d2fc6edd"
+    },
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.png": {
+      "submitted_sha256": "3f92a2f90b4ab0e68d2d551ab08e2f5770c21ebb29819bffb74e0e50cf13be61",
+      "regenerated_sha256": "3f92a2f90b4ab0e68d2d551ab08e2f5770c21ebb29819bffb74e0e50cf13be61"
+    },
+    "experiment/visualization_v2/output/08_evidence_lineage.pdf": {
+      "submitted_sha256": "03cc41007b839b2fb3cba69e9733403d2a39580a0cbc0d1bba67889311128967",
+      "regenerated_sha256": "03cc41007b839b2fb3cba69e9733403d2a39580a0cbc0d1bba67889311128967"
+    },
+    "experiment/visualization_v2/output/08_evidence_lineage.png": {
+      "submitted_sha256": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97",
+      "regenerated_sha256": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97"
+    },
+    "report/solar_evidence_digest.json": {
+      "submitted_sha256": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab",
+      "regenerated_sha256": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab"
+    }
+  },
+  "separate_fresh_solar_evidence": "report/fresh_generation_validation.json",
+  "separate_environment_installation_evidence": "report/environment_reproduction_validation.json",
+  "limits": [
+    "The downloaded GitHub content commit was tested on the same Windows x64 computer with Chrome; a second physical computer was not tested.",
+    "This run reused a previously verified pinned Python environment and made no model call. Fresh package installation and two independent Solar-authored reports are separate recorded tests.",
+    "Later documentation/publication-record commits do not change the 79 execution inputs; the exact downloaded content commit is recorded above.",
+    "The repository is private at this checkpoint. Evaluator access must be arranged before assignment submission."
+  ]
+}
