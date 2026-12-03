@@ -1,0 +1,121 @@
+{
+  "pass": true,
+  "scope": "Twelve public API tables only; no curated literature or workbook extraction",
+  "copied_processed_tables": false,
+  "python_network_disabled": true,
+  "process_exit_code": 0,
+  "stdout": "1837 normalized rows; 0 network attempts this run; 31 total attempts; 31 cache hits; 0 recorded gaps\n",
+  "stderr": "",
+  "normalized_rows": 1837,
+  "gaps": [],
+  "input_sha256": {
+    "experiment/acquire_public.py": "4908129aa24f3d12d96260aa30403ed093bcfe04c483ea7d2190d474104539d1",
+    "experiment/http_cache.py": "6ea556030bb3afd8e8ba43051aefb9001d2eb7ae077a83c98e98b024e0a0f78f",
+    "data/provenance/public_requests.jsonl": "8129706366f03fba48ab3b7a4fc248cd938f589b3aee3f70fc79515d2d3db8a1",
+    "data/raw/public/chembl/activities-0-063feb51536392e8.json": "9960c0e6e8d44dd42c78490f260a3be9b0600d89a071830f3bb66442756b8221",
+    "data/raw/public/chembl/activities-500-1c317c152b1ac9db.json": "ccce93c9ef50c07fb6adb57b8ac9418569d0671ed1bf90ceae031d8f243746e6",
+    "data/raw/public/chembl/activity-count-4360b28b37afd9ed.json": "cc0b07baae11248b4b0c01a9003dfb49340a3feb5f2d19e2360fb6502476e76c",
+    "data/raw/public/chembl/assays-0-89a41e8e9c8762e4.json": "c9396be064f5ce0b6ac093d78bc0e30c453b3d9bca9e4b5834a5915be0df3fd4",
+    "data/raw/public/chembl/assays-160-3aba194dddd599cf.json": "a37e14921d3e87c223eb6b474bd2a83bd0dfdecfbc10f32dd351f516ee411542",
+    "data/raw/public/chembl/assays-240-cb8b871fdb78c54a.json": "95d0593ec081fb5c1c53226d110f5973b33c3299b4cca20e4a8bc477e42bbc86",
+    "data/raw/public/chembl/assays-320-c1ed55162c143ef3.json": "d4301c513948a6e9a927f25dc2c3e884a6efb099b2db9572fc6d8a129ba1d838",
+    "data/raw/public/chembl/assays-80-4a1ac02102982ccc.json": "aef4d420b751e79ceba4ba60612fc0499b80bdc9f48f5a6e2e45f64d69d6fed0",
+    "data/raw/public/chembl/documents-0-fcc4b465cbe5d90d.json": "de7f415e700e7e83e028931655b60d058d76432f079bf1d0cae66440b39e02ee",
+    "data/raw/public/chembl/mechanisms-ff5e39932d862b63.json": "929a6e515fe0145450d7b765b1d953efbd097b7b9c538e6fca6a9c4b57504505",
+    "data/raw/public/chembl/molecules-e8189e95fc743c79.json": "317a69d7b19fa93efcc3b59ea284c8ba49f90c99ac5edf2126802524ec475c3c",
+    "data/raw/public/chembl/status-12d9301594d18497.json": "400bf2da7ddc4f4bac6d13b9da8f865ac6526b02f70182f7882e991fb93ac741",
+    "data/raw/public/chembl/target_components-0-12787b7cc32dda9e.json": "8fdd86f0e941822ad049bca1c8dd6555882fb893d2466697cfc8382187878d1e",
+    "data/raw/public/chembl/target_components-160-3074f112245152da.json": "52962edc764267f3770eea147a41179b60afae41d7402dc3e4b9cc746427448a",
+    "data/raw/public/chembl/target_components-80-33eecfcc4e83d2cc.json": "2f54eafab274eeaf9fde638927ffb159ee7481bfbbd7f60a57339c41c24a97ae",
+    "data/raw/public/opentargets/direct-associations-6cc89390032ba992.json": "a7ff4ee92079aba8c2cae232b352012f31b9e20155eb5e96696432400296ace0",
+    "data/raw/public/opentargets/direct-evidence-1-e9e342a857f7be16.json": "6a8f8e09c125ad32e4d7742a706245e19c46964d66a245a4d49d8e54eb717569",
+    "data/raw/public/opentargets/direct-evidence-2-b29297d178522de9.json": "0df12420d8ea4bdc36c6e037379c150dfd7ee78bd573d3879feed997628da632",
+    "data/raw/public/opentargets/direct-evidence-3-6117de9526f9c189.json": "f350b40e3e44d0dc12384a28ce4a291857bfbb3d6b13ef2ad096a3e0ec45b05a",
+    "data/raw/public/opentargets/direct-evidence-b05e9ec6738686dd.json": "e4380545201aec70c1948983f1c65eca8a277bc2ba23fb04fe7c13f53c31dff4",
+    "data/raw/public/opentargets/disease-9dccfb712b20d358.json": "7c7fcfecaed7bfb844c79b995fa33ebdd6241c44586c626b3f0a943c22ace9b2",
+    "data/raw/public/opentargets/schema-dd131bb753f34088.json": "9952da98c7dde0e33a7311609d706948b3d817f60c82f49bbaa9e420bd781568",
+    "data/raw/public/pubchem/maleate-cid-0641c6c2bf55bf6a.json": "d2a7005524291ce9f4434cc6cb30e3407c737cdf5a0149c0e44a6e0f6d1787e2",
+    "data/raw/public/pubchem/properties-a674205ad1374c59.json": "302b8fa415fc78e669bbeee0812a20419a39b04e111fe3340b6a3496aa79f517",
+    "data/raw/public/pubchem/synonyms-1f00da0df8ca16a6.json": "b167a48978b4111224341ead727c3dd26821610ae900ffa2e201051c1ae7d903",
+    "data/raw/public/reactome/CYP2C19-P33261-9bd5c6b48f8ba059.json": "fbb785339d7a141ab06a77818aa28f1c2579aa546c8d2bd91a42816d17921b1f",
+    "data/raw/public/reactome/CYP3A4-P08684-5e32ebc7ebad0f6d.json": "099678c0007f0bcffdbd75391a43cd5c1a884f0b6b4b00d6ecefbb3a54c44f87",
+    "data/raw/public/reactome/GABRA1-P14867-eb1d59e184e8ff1a.json": "29c2e09ab6b65503379a47a02bae6f8c16492beae240807c808f63eba80cf199",
+    "data/raw/public/reactome/SLC6A4-P31645-84988f576ec93696.json": "5092468262bed4c3c1f6ebc1ae17ae6d28d3b860c73c448f27968ee11a84b588",
+    "data/raw/public/reactome/UGT2B15-P54855-a4d80414b7673275.json": "05bfc2415ea6afa61d431e7d6b65a711852e458f2f84f566b9d97f2c81ee0fdf",
+    "data/raw/public/uniprot/reviewed-human-genes-138079c778be1c51.json": "0dd7035362e106f795d1a908ae7e3c4215b45453cabcb6646bcf32c1b9b9a3f2"
+  },
+  "tables": [
+    {
+      "path": "data/processed/public_activities.csv",
+      "submitted_sha256": "58b47af736a2e2dbc696dadedc458ba3312aaaabf5fe1be358aa88201153c7c3",
+      "rebuilt_sha256": "58b47af736a2e2dbc696dadedc458ba3312aaaabf5fe1be358aa88201153c7c3",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_assays.csv",
+      "submitted_sha256": "cdaf278ed659d00ac7607df29125b643bf3f5dd919d83c361965743d879bb7fd",
+      "rebuilt_sha256": "cdaf278ed659d00ac7607df29125b643bf3f5dd919d83c361965743d879bb7fd",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_documents.csv",
+      "submitted_sha256": "ba9233049f53a6a1508ee997168d8e783a04c7c4d279132ed41b91ecbfc1d0a8",
+      "rebuilt_sha256": "ba9233049f53a6a1508ee997168d8e783a04c7c4d279132ed41b91ecbfc1d0a8",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_mechanisms.csv",
+      "submitted_sha256": "fca6f1311d125dbce13aabe13fbe04905036af09c18fdac3f06eebf65bf6daf2",
+      "rebuilt_sha256": "fca6f1311d125dbce13aabe13fbe04905036af09c18fdac3f06eebf65bf6daf2",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_molecules.csv",
+      "submitted_sha256": "bc61bc96572fbf16b195f8b1e5339ecc43824ab5472509feadd5833482aa21e9",
+      "rebuilt_sha256": "bc61bc96572fbf16b195f8b1e5339ecc43824ab5472509feadd5833482aa21e9",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_ot_associations.csv",
+      "submitted_sha256": "5ad5477181f5e5f94338e34df77e945534fcbbce66fe2d98e49b5e2687d57c81",
+      "rebuilt_sha256": "5ad5477181f5e5f94338e34df77e945534fcbbce66fe2d98e49b5e2687d57c81",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_ot_disease.csv",
+      "submitted_sha256": "49ef65e45110a4775fe4c0e135534313901ab6b95303e0ccdcb019b9b8fe3e6d",
+      "rebuilt_sha256": "49ef65e45110a4775fe4c0e135534313901ab6b95303e0ccdcb019b9b8fe3e6d",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_ot_evidence.csv",
+      "submitted_sha256": "da6701185768bfa1671ea0de81f8b4ff77111f681c002a1e015fbdd02c7f81bb",
+      "rebuilt_sha256": "da6701185768bfa1671ea0de81f8b4ff77111f681c002a1e015fbdd02c7f81bb",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_pubchem.csv",
+      "submitted_sha256": "aa825d670e354aabce9822ea520d9977d5265c88b9c4379d021593d9b596c622",
+      "rebuilt_sha256": "aa825d670e354aabce9822ea520d9977d5265c88b9c4379d021593d9b596c622",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_reactome.csv",
+      "submitted_sha256": "e83065641ee21e79a58f01a913a0fc30b9def844a499400514854821434b92e2",
+      "rebuilt_sha256": "e83065641ee21e79a58f01a913a0fc30b9def844a499400514854821434b92e2",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_target_components.csv",
+      "submitted_sha256": "fe3313fedffde8a91e166412eae84656a440737e21d7c885b037e11ac4fb6fa1",
+      "rebuilt_sha256": "fe3313fedffde8a91e166412eae84656a440737e21d7c885b037e11ac4fb6fa1",
+      "pass": true
+    },
+    {
+      "path": "data/processed/public_uniprot.csv",
+      "submitted_sha256": "3591bb2f3651c0e9ec513ca267d5aae1c7913085f23646349e57deefeb4627c2",
+      "rebuilt_sha256": "3591bb2f3651c0e9ec513ca267d5aae1c7913085f23646349e57deefeb4627c2",
+      "pass": true
+    }
+  ]
+}

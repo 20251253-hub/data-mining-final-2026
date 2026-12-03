@@ -29,6 +29,13 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def rebuild_digest():
+    local_env = {key: value for key, value in os.environ.items()
+                 if key.casefold() != 'upstage_api_key'}
+    subprocess.run([sys.executable, str(ROOT/'skill/build_report_digest.py')],
+                   cwd=ROOT, env=local_env, check=True)
+
+
 def cli_path():
     if os.name == 'nt':
         found = shutil.which('opencode.exe')
@@ -60,11 +67,112 @@ def verified_input():
     return path
 
 
+EDITORIAL_LEAK = re.compile(
+    r'\bif restated\b|\bonly if discussed\b|\brequire(?:s)? (?:their own |its own |a )?citation\b|'
+    r'\bfindings belong in\b|\bcitation_ids\b|'
+    r'\b(?:are|were) described in (?:two )?separate clauses\b|'
+    r'\b(?:can|may|could) be stated (?:only )?once\b|'
+    r'\bno additional columns (?:are|were) appended when describing\b|'
+    r'\bscores (?:are not|were not|aren[’\']t|weren[’\']t|have not been) repeated\b',
+    re.IGNORECASE,
+)
+COMBINATION_SEARCH_CLAIM = re.compile(
+    r'\b(?:zero|0) comparable (?:assay )?contexts (?:is|was|represents|constitutes) '
+    r'(?:an? |the )?search result (?:for|of) (?:the )?combination (?:trials?|tests?|experiments?)\b',
+    re.IGNORECASE,
+)
+SCORES_FROM_RECORD_COUNT = re.compile(
+    r'\bscores?\b(?P<predicate>[^.!?;\n]{0,120}?)\b(?:derived|calculated|computed) '
+    r'from (?:the )?302 (?:Open Targets )?evidence (?:records?|rows?)\b',
+    re.IGNORECASE,
+)
+NEGATED_PREDICATE = re.compile(
+    r'\b(?:not|never|cannot|\w+n[’\']t)\s+(?:be\s+)?'
+    r'(?:(?:directly|solely|locally|independently|simply)\s+)?$',
+    re.IGNORECASE,
+)
+OVERBROAD_COMPARISON_ABSENCE = re.compile(
+    r'\bno direct (?:head-to-head trial|comparative trial) effect estimate '
+    r'exists for any (?:of these )?pairs?\b', re.IGNORECASE,
+)
+EXTERNAL_MATCH_FAILURE = re.compile(
+    r'\bfluvoxamine\b[^.!?\n]{0,220}\b(?:did not pass|failed) '
+    r'(?:an? )?INCB/PubChem full-key match\b', re.IGNORECASE,
+)
+UNSUPPORTED_SMALL_PK = re.compile(
+    r'\b(?:small|minor|negligible)\s+(?:within[- ]subject\s+)?'
+    r'(?:diazepam\s+)?(?:PK|pharmacokinetic)\s+(?:change|effect)\b', re.IGNORECASE,
+)
+UNSUPPORTED_LOCUS_STATUS = re.compile(
+    r'\b(?:are|is)\s+not\s+(?:established|known|recognized)\s+'
+    r'(?:OCD|obsessive[- ]compulsive disorder)\s+susceptibility\s+(?:loci|locus)\b',
+    re.IGNORECASE,
+)
+POOLED_DIAZEPAM_PGX = re.compile(
+    r'\b(?:pharmacogenetic|PGx)\s+evidence\s+(?:exists\s+)?for\s+'
+    r'diazepam\s+CYP2C19\s*[/&]\s*CYP3A4\b', re.IGNORECASE,
+)
+MISPLACED_LABEL_RETELLING = re.compile(
+    r'\bPanel B (?:shows|displays) five typed chemical[-–]gene relations:'
+    r'[^.!?\n]{0,450}\band E02 retells E01\b', re.IGNORECASE,
+)
+
+
+def validate_claim_boundaries(text):
+    """Reject known generation regressions. Source-based review remains necessary."""
+    if EDITORIAL_LEAK.search(text):
+        raise ValueError('Writing instructions leaked into the report narrative.')
+    if COMBINATION_SEARCH_CLAIM.search(text):
+        raise ValueError('Comparable individually tested assay contexts are not a combination-trial search result.')
+    if OVERBROAD_COMPARISON_ABSENCE.search(text):
+        raise ValueError('The absent head-to-head estimate concerns the two regimens, not each pair itself.')
+    if EXTERNAL_MATCH_FAILURE.search(text):
+        raise ValueError('Fluvoxamine crosswalk matching is not applicable, not a failed identity match.')
+    if UNSUPPORTED_SMALL_PK.search(text):
+        raise ValueError('The diazepam study sample is small; the observed PK magnitude was not classified as small.')
+    if UNSUPPORTED_LOCUS_STATUS.search(text):
+        raise ValueError('Low or missing association scores do not establish susceptibility-locus status.')
+    if POOLED_DIAZEPAM_PGX.search(text):
+        raise ValueError('E05 genotyped CYP2C19; CYP3A4 was pharmacologically inhibited, not genotyped.')
+    if MISPLACED_LABEL_RETELLING.search(text):
+        raise ValueError('E02 retells E01 in Panel C; the five Panel B chemical-gene rows are C01 through C05.')
+    for match in SCORES_FROM_RECORD_COUNT.finditer(text):
+        if not NEGATED_PREDICATE.search(match['predicate']):
+            raise ValueError('Open Targets association scores were returned separately from the 302 evidence records.')
+
+
+def validate_directional_hypothesis(section):
+    """Check the stated direction of this project's prespecified hypothesis."""
+    endpoint = re.compile(r'\b(?:14|psychomotor|diazepam|lorazepam)\b', re.IGNORECASE)
+    greater_decline = re.compile(r'\bgreater\s+(?:first[-‐‑– ]14[-‐‑– ]day\s+)?deterioration\b', re.IGNORECASE)
+    comparator = re.compile(
+        r'\bdiazepam\b[^.!?;]*\b(?:vs\.?|versus|than|compared\s+(?:to|with))\s+[^.!?;]*\blorazepam\b',
+        re.IGNORECASE,
+    )
+    negated = re.compile(r'\b(?:no|not|never)\s+(?:(?:any|necessarily|predict|expect)\s+)?$', re.IGNORECASE)
+    for block in section['blocks']:
+        if block['type'] != 'paragraph':
+            continue
+        paragraph = block['text']
+        if len({term.lower() for term in endpoint.findall(paragraph)}) != 4:
+            continue
+        if not (re.search(r'\bpsychiatric\b', paragraph, re.IGNORECASE)
+                and re.search(r'\boutpatients?\b', paragraph, re.IGNORECASE)):
+            continue
+        for sentence in re.split(r'(?<!\bvs)[.!?;]', paragraph, flags=re.IGNORECASE):
+            if comparator.search(sentence) and any(not negated.search(sentence[:m.start()])
+                                                   for m in greater_decline.finditer(sentence)):
+                return
+    raise ValueError('Section 6 must predict greater deterioration in 14-day psychomotor performance '
+                     'for diazepam users compared with lorazepam users in psychiatric outpatients.')
+
+
 def validate_document(doc, expected_figures=None):
     # The default retains the historical four-figure composition contract.
     # New generation explicitly supplies the current five-figure contract.
     if expected_figures is None:
         expected_figures = ['experiment/figures/'+f for f in FIGURES]
+    current_contract = expected_figures == REPORT_FIGURES
     def string(x):
         if not isinstance(x, str) or not x.strip():
             raise ValueError('Expected a nonempty report text string.')
@@ -72,8 +180,13 @@ def validate_document(doc, expected_figures=None):
         string(doc.get(name))
     if not isinstance(doc.get('sections'), list) or not 5 <= len(doc['sections']) <= 7:
         raise ValueError('Expected 5–7 substantive sections.')
+    if current_contract and len(doc['sections']) != 6:
+        raise ValueError('New generation requires exactly six substantive sections.')
     figures=[]
-    for section in doc['sections']:
+    figure_sections=[]
+    captions=[]
+    table_captions=[]
+    for section_number, section in enumerate(doc['sections'], 1):
         string(section.get('heading'))
         if not isinstance(section.get('blocks'), list) or not section['blocks']:
             raise ValueError('Missing section blocks.')
@@ -83,6 +196,7 @@ def validate_document(doc, expected_figures=None):
                 string(block.get('text'))
             elif kind == 'table':
                 string(block.get('caption'))
+                table_captions.append(block['caption'])
                 columns=block.get('columns', [])
                 if not 1 <= len(columns) <= 6 or not block.get('rows'):
                     raise ValueError('Invalid table dimensions.')
@@ -94,10 +208,23 @@ def validate_document(doc, expected_figures=None):
             elif kind == 'figure':
                 string(block.get('caption'))
                 figures.append(block.get('path'))
+                figure_sections.append(section_number)
+                captions.append(block['caption'])
             else:
                 raise ValueError('Unknown report block type: '+str(kind))
     if figures != expected_figures:
         raise ValueError('Figure paths or order differ from the report contract.')
+    if current_contract:
+        if figure_sections != [2, 3, 4, 5, 5]:
+            raise ValueError('Figures must occur in sections 2, 3, 4, 5 and 5.')
+        if re.search(r'\bC03\b|\bex[ -]vivo\b.*\bprobe\b', captions[0], re.IGNORECASE):
+            caption_sources = {n for group in re.findall(r'\[([0-9,;\s]+)\]', captions[0])
+                               for n in re.findall(r'\d+', group)}
+            if '11' not in caption_sources:
+                raise ValueError('Figure 1 ex vivo probe relation requires its source citation [11].')
+        for name, values in [('Figure', captions), ('Table', table_captions)]:
+            if any(not value.startswith(f'{name} {i}.') for i, value in enumerate(values, 1)):
+                raise ValueError(f'{name} captions must be numbered sequentially.')
     refs=doc.get('references', [])
     if not refs or len({ref.get('id') for ref in refs}) != len(refs):
         raise ValueError('References missing or IDs duplicated.')
@@ -107,10 +234,19 @@ def validate_document(doc, expected_figures=None):
             raise ValueError('Reference URL must use HTTPS.')
     if sum(b['type']=='table' for s in doc['sections'] for b in s['blocks'])!=3:
         raise ValueError('Expected exactly three report tables; revise the generation instructions.')
-    text=' '.join(b.get('text','')+' '+b.get('note','')+' '+b.get('caption','') for s in doc['sections'] for b in s['blocks'])
+    fields = [doc['abstract']]
+    for section in doc['sections']:
+        for block in section['blocks']:
+            fields.extend(block[key] for key in ('text', 'note', 'caption') if key in block)
+            fields.extend(cell for row in block.get('rows', []) for cell in row)
+    for value in fields:
+        validate_claim_boundaries(value)
+    text = ' '.join(fields)
     cited={n for group in re.findall(r'\[([0-9,;\s]+)\]',text) for n in re.findall(r'\d+',group)}
     if cited!={ref['id'] for ref in refs} or len(cited)<8:
         raise ValueError('All reference IDs must appear in the text and resolve to the registry.')
+    if current_contract:
+        validate_directional_hypothesis(doc['sections'][5])
 
 
 def main():
@@ -118,31 +254,31 @@ def main():
     parser.add_argument('--timeout', type=int, default=900)
     args=parser.parse_args()
     bundle=verified_input()
-    subprocess.run([sys.executable,str(ROOT/'skill/build_report_digest.py')],cwd=ROOT,check=True)
+    rebuild_digest()
     digest=ROOT/'report/solar_evidence_digest.json'
     cli=cli_path()
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     run=ROOT/'report/private'/stamp
     run.mkdir(parents=True)
     prompt=ROOT/'skill/solar_request.md'
-    for source in [bundle,digest,prompt,ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json']:
+    for source in [bundle,digest,prompt,ROOT/'skill/compose_report.py',ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json']:
         target=run/'inputs'/source.relative_to(ROOT)
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(source,target)
     command=[cli,'run','--standalone','--model',MODEL,'--agent','solar-report',
              '--format','json','--title','INCB English report '+stamp,
              '--file',str(digest),'--file',str(prompt),
-             'Read both attached files completely. Follow the embedded skill and generation request. Return only the complete English report JSON. No tools except reading supplied local evidence; no planning response.']
+             'Read both attached files completely. Follow the final NEW CONTENT output contract in the generation request: six sections with paragraphs, table and figures captions, each with citation_ids. Do not return blocks, file paths or references. Return only the new English content JSON. No tools except reading supplied local evidence.']
     meta={'schema_version':1,'status':'started','started_at_utc':stamp,'requested_model':MODEL,
           'official_model_documentation':'https://console.upstage.ai/docs/models/solar-pro-4',
           'cli_documentation':'https://opencode.ai/docs/cli/commands/',
           'opencode_version':subprocess.check_output([cli,'--version'],text=True).strip(),
           'input_hashes':{str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in
-                          [bundle,digest,prompt,ROOT/'skill/build_report_digest.py',ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json',Path(__file__)]},
+                          [bundle,digest,prompt,ROOT/'skill/compose_report.py',ROOT/'skill/build_report_digest.py',ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json',Path(__file__)]},
           'report_figure_paths':REPORT_FIGURES,
           'private_run_directory':run.relative_to(ROOT).as_posix(),
           'model_version_pinned':False,
-          'authorship_scope':'Report narrative, headings, tables, captions and references are the unedited Solar output; document rendering is mechanical.'}
+          'authorship_scope':'Solar authors all new narrative, headings, table cells and captions. Code supplies layout, display numbering, citation brackets and unchanged registry metadata. No previous report is an input.'}
     print('Starting Solar Pro4 report generation; private log: '+run.relative_to(ROOT).as_posix(),flush=True)
     try:
         with (run/'events.jsonl').open('wb') as output, (run/'stderr.log').open('wb') as errors:
@@ -174,22 +310,28 @@ def main():
         if final.get('finish')!='stop':
             raise ValueError('Report generation did not complete with finish=stop.')
         raw=''.join(c.get('text','') for c in final.get('content',[]) if c.get('type')=='text')
-        (run/'solar_response.txt').write_text(raw,encoding='utf-8')
-        doc=json.loads(raw)
-        validate_document(doc, expected_figures=REPORT_FIGURES)
+        (run/'solar_response.txt').write_bytes(raw.encode('utf-8'))
+        content=json.loads(raw)
         registry={r['id']:r for r in json.loads(digest.read_text(encoding='utf-8'))['citation_registry']}
+        from compose_report import compose
+        doc=compose(content,registry)
+        validate_document(doc, expected_figures=REPORT_FIGURES)
         for ref in doc['references']:
             expected=registry.get(ref['id'],{})
             if any(ref.get(k)!=expected.get(k) for k in ['id','text','url']):
                 raise ValueError('Report reference does not exactly match the evidence registry: '+ref['id'])
-        (run/'solar_report.json').write_text(raw,encoding='utf-8')
+        content_path=ROOT/'report/solar_content.json'
+        content_path.write_bytes(raw.encode('utf-8'))
+        serialized=json.dumps(doc,ensure_ascii=False,indent=2)+'\n'
+        (run/'solar_report.json').write_text(serialized,encoding='utf-8')
         destination=ROOT/'report/solar_report.json'
-        destination.write_text(raw,encoding='utf-8')
+        destination.write_text(serialized,encoding='utf-8')
         meta.update(status='generated_pending_scientific_and_layout_review',
                     response_models=[m.get('model') for m in assistant],
                     finish=final.get('finish'),tokens=record.get('info',{}).get('tokens'),
                     reported_cost_usd=record.get('info',{}).get('cost'),
                     output_path=destination.relative_to(ROOT).as_posix(),output_sha256=sha(destination),
+                    fresh_content_sha256=sha(content_path),fresh_composition_script_sha256=sha(ROOT/'skill/compose_report.py'),
                     private_export_sha256=sha(run/'session_export.json'),
                     sections=len(doc['sections']),references=len(doc['references']))
         print(json.dumps({k:meta[k] for k in ['status','requested_model','session_id','output_sha256','sections','references','tokens','reported_cost_usd']},ensure_ascii=False),flush=True)

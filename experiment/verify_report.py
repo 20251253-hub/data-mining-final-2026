@@ -35,6 +35,15 @@ def main():
     check('unedited_Solar_source',sha(REPORT/'solar_report.json')==gen.get('output_sha256'))
     current_gen=gen
     provenance_doc=doc
+    if gen.get('fresh_content_sha256'):
+        sys.path.insert(0,str(ROOT/'skill'))
+        from compose_report import compose as compose_fresh
+        content=json.loads((REPORT/'solar_content.json').read_text(encoding='utf-8'))
+        fresh_registry={r['id']:r for r in json.loads((REPORT/'solar_evidence_digest.json').read_text(encoding='utf-8'))['citation_registry']}
+        check('fresh_Solar_content_hash',sha(REPORT/'solar_content.json')==gen['fresh_content_sha256'])
+        check('fresh_composition_code_hash',sha(ROOT/'skill/compose_report.py')==gen.get('fresh_composition_script_sha256'))
+        check('fresh_content_only_mechanical_composition',compose_fresh(content,fresh_registry)==doc)
+        check('fresh_generation_has_no_revision_chain',not any(gen.get(k) for k in ['revision_sha256','visualization_revision_sha256','correction_sha256']))
     if gen.get('visualization_revision_sha256'):
         sys.path.insert(0,str(ROOT/'skill'))
         from revise_visualizations import compose as compose_visualizations, merge_repairs

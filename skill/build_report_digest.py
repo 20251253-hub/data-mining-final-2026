@@ -63,6 +63,26 @@ def main():
     pairs=sorted({(r['drug_a'],r['drug_b']) for r in loo})
     tables['source_exclusion_examples']=[min([r for r in loo if (r['drug_a'],r['drug_b'])==pair],key=lambda r:int(r['remaining_shared_targets'])) for pair in pairs]
     tables['sensitivity_matched_contexts']=rows('experiment/results/tables/sensitivity_matched_contexts.csv')
+    # Context counts belong to a filter PROFILE, not to each listed drug.
+    # Project them into separate tables so a repeated profile count cannot be
+    # mistaken for per-drug membership. Preserve the original source values.
+    profiles=tables['quantitative_filter_sensitivity']
+    counts={}
+    for row in profiles:
+        previous=counts.setdefault(row['profile'],row['multi_drug_contexts_in_profile'])
+        if previous!=row['multi_drug_contexts_in_profile']:
+            raise ValueError('Inconsistent profile-level context counts.')
+    tables['profile_context_counts']=[{'profile':p,'matched_contexts':count} for p,count in counts.items()]
+    tables['quantitative_filter_sensitivity']=[{k:v for k,v in r.items() if k!='multi_drug_contexts_in_profile'} for r in profiles]
+    members={}
+    for row in tables['sensitivity_matched_contexts']:
+        key=tuple(row[k] for k in ['profile','assay_chembl_id','target_chembl_id','standard_type','standard_units','study_key'])
+        members.setdefault(key,set()).add(row['drug'])
+    tables['shared_context_members']=[dict(zip(['profile','assay_chembl_id','target_chembl_id','standard_type','standard_units','study_key'],key),
+                                          member_drugs=sorted(drugs)) for key,drugs in members.items()]
+    for profile,count in counts.items():
+        if sum(key[0]==profile for key in members)!=int(count):
+            raise ValueError('Shared context membership disagrees with the profile count.')
     tables['metabolic_gene_edges']=rows('experiment/results/tables/metabolic_gene_edges.csv')
     # Validate and retain the exact supplemental figure inputs/outputs. These
     # figures are built from already-verified tables, without new observations.
@@ -99,7 +119,7 @@ def main():
             tables[name]=list(csv.DictReader(source))
     manifest=json.loads((ROOT/'experiment/results/figure_manifest.json').read_text(encoding='utf-8'))
     summary=json.loads((ROOT/'experiment/results/analysis_summary.json').read_text(encoding='utf-8'))
-    out={'status':'REPORT_READY','selection_method':'Column selection and row selection only; no empirical estimates changed.',
+    out={'status':'REPORT_READY','selection_method':'Verified rows/columns selected; repeated profile counts deduplicated and matching context member names grouped. No empirical estimates changed.',
          'source_hashes':used,'instructions':[(ROOT/'skill/SKILL.md').read_text(encoding='utf-8'),(ROOT/'skill/report_brief.md').read_text(encoding='utf-8'),(ROOT/'skill/visualization_revision_brief.md').read_text(encoding='utf-8')],
          'report_figure_paths':REPORT_FIGURES,'additional_figures':extra_figures,
          'citation_registry':registry,'clinical_evidence':clinical,'tables':tables,'figures':manifest['figures'],

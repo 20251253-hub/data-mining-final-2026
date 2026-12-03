@@ -223,7 +223,7 @@ def integrate(out):
     for name,table,role in [('PubChem','public_pubchem.csv','chemical identity'),('ChEMBL','public_activities.csv','human-target assays'),
                             ('UniProt','public_uniprot.csv','reviewed human identifiers'),('Reactome','public_reactome.csv','pathway membership'),
                             ('Open Targets','public_ot_evidence.csv','OCD evidence classes'),('ClinPGx','clinpgx_annotations.csv','drug-gene PK annotations'),
-                            ('CPIC','cpic_pairs.csv','tracked pair / guideline context'),('PubMed','literature_metadata.csv','original-study metadata')]:
+                            ('CPIC','cpic_pairs.csv','tracked pair / guideline context'),('PubMed','literature_metadata.csv','selected publication metadata, including guidelines')]:
         sources.append(dict(source=name,table='data/processed/'+table,records=len(read(table)),role=role,
                             count_unit='source records; counts across sources are not comparable'))
     sources.append(dict(source='DailyMed',table='data/curated/clinical_evidence.csv',records=int(clinical.source_url.eq('https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35b377d9-5b7a-4d8e-b6c1-4291d02f5dae').sum()),role='regulatory label sections',count_unit='curated records from one label; not independent studies'))
@@ -236,7 +236,7 @@ def integrate(out):
                        'matched_multi_drug_assay_contexts':int(matched[groupcols].drop_duplicates().shape[0]),
                        'clinical_evidence_rows':len(clinical),'pgx_annotations':len(pgx),'ocd_evidence_rows':len(ot)},
              'claims':[
-                 {'id':'K01','claim':'Diazepam clearance decreased in a small within-subject fluvoxamine interaction study.','evidence_ids':['E01'],'boundary':'PK effect, not measured clinical harm incidence or synergy.'},
+                 {'id':'K01','claim':'Diazepam clearance decreased in a small within-subject fluvoxamine interaction study.','evidence_ids':['E01'],'boundary':'This PK estimate does not establish clinical harm incidence or synergy.'},
                  {'id':'K02','claim':'The lorazepam comparator label reports no significant PK interaction and descriptively no larger average cognitive decrement in a different small study.','evidence_ids':['E03'],'boundary':'Cognitive comparison is descriptive; not equivalence, universal safety or direct comparative efficacy.'},
                  {'id':'K03','claim':'Drug-specific pharmacogenetic evidence exists for the selected drugs.','evidence_ids':['E04','E05','E06'],'boundary':'Exact-pair genotype-stratified clinical adverse effects remain unestablished.'},
                  {'id':'K04','claim':'Mechanism and measured assay coverage differ across source forms and endpoint/quality filters.','tables':['source_form_coverage','activity_filter_audit','quantitative_filter_sensitivity','sensitivity_matched_contexts'],'boundary':'Strict-filter zero matches does not mean no comparable record under another scope or no biological effect.'},
@@ -349,7 +349,7 @@ def figures(out,tables):
         if r==0:cell.get_text().set_color('white')
     ax.set_title('Individual-difference evidence: what is actually established',pad=18)
     fig.text(.02,.01,'For the diazepam/lorazepam–fluvoxamine cases, drug-only PGx evidence is not a measured joint genotype–interaction outcome.',fontsize=8)
-    done(fig,'06_pgx_gap','Pharmacogenetic evidence and exact-pair gap','clinical_evidence_matrix','Core-pair PGx evidence comes from separate settings. Alprazolam extension measures pair PK and genotype, but not genotype-stratified clinical harm. No numerical individual risk is inferred.')
+    done(fig,'06_pgx_gap','Pharmacogenetic evidence and exact-pair gap','clinical_evidence_matrix','Core-pair PGx evidence comes from separate settings. The alprazolam study reports genotype-group variability in alprazolam concentration changes during coadministration. Its abstract does not report genotype-stratified clinical harm. No numerical individual risk is inferred.')
     (out/'figure_manifest.json').write_text(json.dumps({'figures':manifest},indent=2)+'\n',encoding='utf-8')
 
 

@@ -800,7 +800,7 @@
       },
       {
         "path": "experiment/results/tables/source_coverage.csv",
-        "sha256": "30f2d47fe8930eb595b0763337c88845fe7506ef38233e882e50425cf3f1b81e",
+        "sha256": "811f9ab74d649f58620782ce58d8ef4e276e1d2f2a7324607e89ef201838b06f",
         "equal": true
       },
       {
@@ -820,7 +820,7 @@
       },
       {
         "path": "experiment/results/analysis_summary.json",
-        "sha256": "2f7644730ba292e0f3c844da904ee3601e4201de4b8a3db49541aa93a09d535a",
+        "sha256": "105542a460e4e51d75b8ede58baa4ee78863f1e81a5f75d311d7c045a91916a2",
         "equal": true
       }
     ],
@@ -828,7 +828,7 @@
   },
   "verified_artifacts": {
     "data/curated/candidate_screen.csv": "4f93966730f59494347469c316f5b0bc97ff36312dcc2973c17adc375c3772eb",
-    "data/curated/clinical_evidence.csv": "04b761d10688a24e4d8c04997a668e6b33e6695526b7b72b1cb4707cb181dcad",
+    "data/curated/clinical_evidence.csv": "c56f71d979e26f5b3633a67c80658c5e44298c9555e8c224107ceda450d0f941",
     "data/curated/clinical_measurements.csv": "cb3dbf134575fe7feb8b651da627473342b329d80de950909005b1ca78e4db27",
     "data/curated/mechanistic_edges.csv": "122cbe6cee26f46b6bc15dcc8832be6cef3fb790284a0e555485f346cd1fe9ad",
     "data/processed/clinpgx_annotations.csv": "e6ca3d2f917d89fe572e7fb5ff40b9e900e227918465b7df2fbb5e6e6423d424",
@@ -850,8 +850,8 @@
     "data/processed/selected_compounds.csv": "67544369e7331a6c587263901d8b928b34b15a4fd9a58fcdc93401fec1b00658",
     "experiment/acquire_public.py": "4908129aa24f3d12d96260aa30403ed093bcfe04c483ea7d2190d474104539d1",
     "experiment/acquire_support.py": "50311928f282c07bb9485219c24c3f8994956c4c3566ef44e0dac4536a85371d",
-    "experiment/analyze.py": "164f91324b076870c6163153d4698b645257c16dd1f5da3fb742ec0fd0dfb0d0",
-    "experiment/curate_evidence.py": "8e38196cdea20d1d5c1795507c2cddabd3d7ff2edf57edd969b77c9392833e14",
+    "experiment/analyze.py": "1e8307ce43befe5cf71c4ba1008ca04d56c8902e1aaf92ab1fea53f2c1ff556c",
+    "experiment/curate_evidence.py": "82b11355723a3758162e0671ae6da7bfd709e5523dc485121a4d1b48a4a7e612",
     "experiment/figures/01_assay_coverage.png": "c0d2352c6af8dc1233c94bd74a40b9dd5bbe3a0a179a242b34683b5c81734b13",
     "experiment/figures/02_clinical_context.png": "72bf9f157c3f120989c0656ee9f35ae9a5cc72dc15cd9d06376069633866f6f7",
     "experiment/figures/03_metabolic_connections.png": "deacf6a842a827e7dcb035cd44d62cd531a694b91557ae1d0ff436c3176e2c14",
@@ -860,10 +860,11 @@
     "experiment/figures/06_pgx_gap.png": "bbf15be8ccfaedba96e0a9c98d657e7bf136b62ca861561ef692d99b96965a0b",
     "experiment/http_cache.py": "6ea556030bb3afd8e8ba43051aefb9001d2eb7ae077a83c98e98b024e0a0f78f",
     "experiment/prepare_inputs.py": "49b5e5bb7f9e79512ab1342ea6b9dfc8fa2c10be3f58a79dfb95c7bc6a886076",
-    "experiment/render_report.py": "444543c35b6598dfbe2fee7884a404158433f45cdb45a02c657a0ac464d81dbc",
-    "experiment/reproduce_report.py": "6821f9051c3973d8af44c3b74f547680388697bda2b472bc1c4568ae367d3c62",
-    "experiment/results/analysis_summary.json": "2f7644730ba292e0f3c844da904ee3601e4201de4b8a3db49541aa93a09d535a",
-    "experiment/results/figure_manifest.json": "2949c1ae4620931301f4e0e868cc0755ae4007890473e98205f623b19e3a4c29",
+    "experiment/regenerate_report.py": "01d515349d56e03d972e8d0a615c9036dfcd5c425cdecf3e4f1e3a05dea23012",
+    "experiment/render_report.py": "d5ba517b90638e7e5005a349c793a33b2662aad8a5a230ebbae175d1ee14fb89",
+    "experiment/reproduce_report.py": "3e1fda83c9961fcb701dd75fd2fc28c6cd729c58f68ffd5575da30dd913e8d74",
+    "experiment/results/analysis_summary.json": "105542a460e4e51d75b8ede58baa4ee78863f1e81a5f75d311d7c045a91916a2",
+    "experiment/results/figure_manifest.json": "81f74cbc29fc1e0d174747c04eab4a3b93a86b30901d73ef733d7f29a6872fae",
     "experiment/results/tables/activities_with_context.csv": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2",
     "experiment/results/tables/activity_filter_audit.csv": "f498f11862a9de7c0a8d6b52a2639d5ab8344ca27e366801749d5d9b59284502",
     "experiment/results/tables/activity_status_counts.csv": "2e1489c27777ddc97ae1b324c035a98e037ab490b508280badc7563da0f673e3",
@@ -883,13 +884,14 @@
     "experiment/results/tables/psychiatric_evidence_sources.csv": "0e18673225f9647e7b13c7513a6503d4abcef464dfc9abdeb8711f335328d96f",
     "experiment/results/tables/quantitative_filter_sensitivity.csv": "da4bf66df15670b2fbb07b310b41948912040b88d199eab39d840ab73403dc8d",
     "experiment/results/tables/sensitivity_matched_contexts.csv": "5b438f000f69cf6f729024cfd7e2283a948acb37411cea88f48108966fc2895d",
-    "experiment/results/tables/source_coverage.csv": "30f2d47fe8930eb595b0763337c88845fe7506ef38233e882e50425cf3f1b81e",
+    "experiment/results/tables/source_coverage.csv": "811f9ab74d649f58620782ce58d8ef4e276e1d2f2a7324607e89ef201838b06f",
     "experiment/results/tables/source_form_coverage.csv": "a814c2333878b9a1fdab273897856f60138779b09fdf02facb5898a4d0f99de1",
     "experiment/results/tables/target_gene_map.csv": "5093077e5e12e68b0bb9170c065aebdfec6133a23f2791c7b48046803d16669e",
     "experiment/results/tables/target_overlap.csv": "87785429475eb64b538bae65d42670df84a36e1e622663ee976538b78e63f14c",
     "experiment/run.py": "4e3526aedf5204c48e6f8f99634fd2262f8725411e8789e62b121ae9f79ba94f",
     "experiment/verify.py": "0b04b6b569c43ca73240f9c8b3e93b74f8f9499c1878a0109e194d73936a2b24",
-    "experiment/verify_report.py": "4c5e79e0ead445c57ae34d4d361b6a16ddc5d020db6323212bce55bf321dfdf3"
+    "experiment/verify_raw_normalization.py": "7fb9a238c41bae862c0eef877a1d16e706d890f35d298494b1b76ae73b44de6e",
+    "experiment/verify_report.py": "7a200688d2a4fab8888889618237bd1b1d992e2da9e8c32d80c1a15d26b23960"
   },
   "limits": [
     "Checks validate data contracts and replay, not biological truth or clinical utility.",

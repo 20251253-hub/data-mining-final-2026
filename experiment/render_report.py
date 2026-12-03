@@ -28,6 +28,7 @@ MUTED = RGBColor.from_string("455965")
 FULL_WIDTH_FIGURES = {
     "experiment/visualization_v2/output/08_evidence_lineage.png",
     "experiment/visualization_v2/output/07_data_selection_sensitivity.png",
+    "experiment/figures/04_psychiatric_evidence.png",
 }
 PRINT_CSS = """
 @page { size: A4; margin: 1.7cm; @bottom-right { content: counter(page); font-size: 9pt; } }

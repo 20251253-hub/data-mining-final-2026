@@ -26,12 +26,16 @@ $chromeProfile = $null
 try {
     $wordPages = $null
     if ($HtmlPath) {
-        $browser = @(
-            (Join-Path $env:ProgramFiles 'Google/Chrome/Application/chrome.exe'),
-            (Join-Path ${env:ProgramFiles(x86)} 'Microsoft/Edge/Application/msedge.exe')
-        ) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+        $locations = @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:ProgramW6432, $env:LOCALAPPDATA)
+        $locations = $locations | Where-Object { $_ } | Select-Object -Unique
+        $browserCandidates = foreach ($relativePath in @('Google/Chrome/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe')) {
+            foreach ($location in $locations) {
+                Join-Path $location $relativePath
+            }
+        }
+        $browser = $browserCandidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
         if (-not $browser) {
-            throw 'The HTML print path requires locally installed Chrome or Edge.'
+            throw 'Install Chrome or Edge in a standard Windows machine or per-user location to print the report PDF.'
         }
         $chromeProfile = [IO.Directory]::CreateDirectory((Join-Path $outputDirectory ('.report-browser-' + [guid]::NewGuid().ToString('N')))).FullName
         $inputUri = ([uri]$inputFile).AbsoluteUri

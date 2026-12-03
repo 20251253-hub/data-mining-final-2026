@@ -1,28 +1,73 @@
 {
-  "status": "local_submission_candidate_reviewed",
-  "reviewed_date": "2026-12-02",
-  "scientific_review": "APPROVE by independent critic; final three Solar corrections reviewed",
-  "layout_review": "All nine final PDF pages inspected; five captions stay with their figures; new figures printed at about 178 mm width",
-  "analysis_checks_passed": 139,
-  "report_checks_passed": 98,
-  "independent_public_file_reproduction": "PASS: 23 CSVs, summary, all 16 PNG/PDF plot artifacts and DOCX byte-identical; nine PDF pages have identical extracted text",
-  "github_uploaded": false,
-  "assignment_submitted": false,
-  "material_limitations": [
-    "Candidate-focused non-systematic search; not all original full texts reviewed",
-    "Separate small clinical studies are not a head-to-head comparison or evidence of synergy",
-    "Genotype-specific clinical harm remains unestablished in the included pair evidence",
-    "Solar Pro4 identity is based on OpenCode provider/model attribution, not independent server attestation",
-    "Same installed Windows/Python/Chrome environment tested; DOCX pagination can differ from PDF"
+  "status": "reviewed_fresh_report_ready_for_local_submission_package",
+  "reviewed_date": "2026-12-03",
+  "selected_run": "incb_fresh_solar_8gsue_u9",
+  "replica_run": "incb_fresh_solar_qqx6wswj",
+  "scientific_review": "Both independent fresh generations accepted with minor reservations; no material errors.",
+  "scientific_reviews": [
+    "report/regeneration/selected/scientific_review.json",
+    "report/regeneration/replica/scientific_review.json"
   ],
-  "artifact_sha256": {
-    "solar_report.json": "bc33fffc4298bc7d4f686b80013df1252cdabbb665fa2cc389dd4cd593afab5d",
-    "final_report.docx": "cc5258e8a4511fdf06196a82a5894e5e36438cf640faf2483b38cdac9061a7a7",
-    "final_report.pdf": "0b6488af8480ac08ddddba5ebcabebb29419d6b07fe1862645e837a4e0bf6511"
-  },
-  "pdf_pages": 9,
+  "fresh_generation_evidence": "report/fresh_generation_validation.json",
+  "layout_review": "All ten selected PDF pages visually inspected by root; five figures and their complete captions share pages; no clipping or overlap observed.",
+  "layout_evidence": "report/regeneration/selected/root_visual_review.json",
+  "analysis_checks_passed": 139,
+  "figure_checks_passed": 20,
+  "report_checks_passed": 78,
+  "pdf_pages": 10,
   "report_figures": 5,
   "report_tables": 3,
-  "approximate_words": 3217,
-  "public_files_in_independent_replay": 176
+  "approximate_words": 3242,
+  "artifact_sha256": {
+    "solar_content.json": "b7d9d28e299dc5f23eaa10e39b70a98aa88046a412fc567cd96c2acbd2f86150",
+    "solar_report.json": "b6e6b5af92e649e816059547cd016d3891a6994c8d3549e2cb1fb36f83ac2157",
+    "solar_evidence_digest.json": "44247bff9ddb5070aeb91609abc89b310c3f504c79fdd2bddd4b8047e6535546",
+    "final_report.docx": "67ff19e4a0ba4a60595fdfaf47711908658d4893327e85bcd3f74b4ec41eb916",
+    "final_report.pdf": "a5a2ea4ff087c5707fe1af17986d8d66619e1128f2b447bb84bec765170aa14e"
+  },
+  "selected_minor_reservations": [
+    "Some references are placed too broadly. In Section 2 [1] identifies one included PubMed article, not the project's 14-record corpus or its three guidelines. In the Section 6 closing paragraph [1,15] support historical scientific background, not Solar authorship or repository procedures; those are independently documented in the run and workflow. Section 1's first diazepam rationale cites [4,15] (related mechanism and label retelling) instead of directly pairing [1] with the explicit original study in that sentence. The abstract identifies PMID 7955810 and the study table and Section 4 use its correct citation. These are local attribution blemishes; all counts, methods, and historical outcomes are independently supported and no different study is claimed.",
+    "The abstract names the exact 14-day comparison but does not state which group is predicted to deteriorate more. Section 6 explicitly and unambiguously states the prespecified direction; the abstract introduces the question rather than reporting a conflicting result.",
+    "Figure 5 caption compresses external drug-specific PGx as coming from different partner settings. Section 5 identifies the fluvoxamine evidence separately as CPIC synthesis, and the figure itself shows evidence categories, not numeric levels. Repeated limitations in Sections 1/6 slightly reduce concision. There is no reader-facing conditional citation instruction or other unfilled placeholder."
+  ],
+  "layout_minor_reservations": [
+    "Table 1 and its note remain together on page 2.",
+    "Table 2 is complete on page 2; its note begins page 3.",
+    "The long clinical-results paragraph continues from page 4 to page 5 without clipping.",
+    "Page 10 contains the final reference and substantial whitespace."
+  ],
+  "material_limitations": [
+    "Candidate-focused non-systematic search; not all original full texts reviewed.",
+    "Separate small clinical studies do not estimate a head-to-head regimen difference or demonstrate synergy.",
+    "Genotype-stratified clinical harm remains unestablished in the included exact-pair evidence.",
+    "Two independent fresh generations under the final frozen inputs were scientifically reviewed; this is observed reproducibility, not a guarantee for every future model response.",
+    "New prose differs between runs. Exact wording, pagination and binary PDF identity are not guaranteed for new generation.",
+    "Tests ran on the same physical Windows machine. A separate fresh virtual-environment installation and actual ZIP extraction were tested; another physical computer was not tested.",
+    "Both final model runs reused an isolated pinned virtual environment. Fresh installation and offline ZIP tests are separately documented in report/environment_reproduction_validation.json.",
+    "Solar Pro4 attribution uses OpenCode provider/model records and local export-byte checks, not independent server attestation. Private session exports, credentials and state databases are excluded from publication.",
+    "Each operational run record retains its original generated_pending_scientific_review status; the later hash-bound scientific reviews and this aggregate record establish adoption.",
+    "Mechanical checks and reproducible calculations do not establish scientific truth; independent source review remains required for future generated reports."
+  ],
+  "github_uploaded": false,
+  "assignment_submitted": false,
+  "regression_tests": {
+    "command": "python -m unittest discover -s experiment/tests",
+    "tests_passed": 50,
+    "failures": 0,
+    "elapsed_seconds": 13.402,
+    "scope": "Executed after selected-report promotion in the verified pinned Python environment."
+  },
+  "saved_manuscript_replay": {
+    "pass": true,
+    "path": "report/reproduction_validation.json",
+    "sha256": "03e15c64fb96da1f7d9c65d9413fe71eb2030734ab11f144330779cdae3d95f5",
+    "solar_source_sha256": "b6e6b5af92e649e816059547cd016d3891a6994c8d3549e2cb1fb36f83ac2157",
+    "analysis_csv_count": 23,
+    "plot_artifact_count": 16,
+    "docx_bytes_identical": true,
+    "pdf_page_count_and_extracted_text_identical": true,
+    "model_called": false,
+    "public_files_copied": 215,
+    "scope": "Same installed Windows/Python/Chromium environment; published source replay, distinct from fresh model generation."
+  }
 }

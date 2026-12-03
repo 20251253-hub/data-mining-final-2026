@@ -17,6 +17,8 @@
 
 ## 출처와 추출 범위
 
+373개 목록 행에서 질문에 맞는 여섯 INCB 물질을 의도적으로 좁히고 외부 fluvoxamine을 추가했다. 전체 목록의 위험도 순위를 계산한 분석은 아니다. [데이터 선정 방법과 검색 범위](SELECTION_METHOD.md)에 후보 선정 이유, 제한한 유전자·질환·문헌 범위 및 원자료 재정규화 검사를 정리했다.
+
 | 출처 | 이 분석에서 사용한 정보 |
 | --- | --- |
 | [INCB Yellow List](https://www.incb.org/incb/en/narcotic-drugs/Yellowlist/yellow-list.html), [Green List](https://www.incb.org/incb/en/psychotropics/green-list.html) | 과제 배포본 Yellow 65판과 Green 36판. 대조표의 엑셀 시트·행과 원문 PDF 페이지로 물질을 확인했다. |

@@ -16,7 +16,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_PATHS = (
-    ".gitattributes", ".gitignore", "README.md", "PROJECT_SCHEDULE.md", "requirements.txt",
+    ".gitattributes", ".gitignore", "README.md", "REPRODUCING.md", "PROJECT_SCHEDULE.md", "requirements.txt",
     "opencode.json", "data", "experiment", "skill", "report",
 )
 EXCLUDED_FOLDERS = ("data/source/", "data/raw/support/", "report/private/", "report/review_pages/")

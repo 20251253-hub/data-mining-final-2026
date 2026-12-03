@@ -11,7 +11,11 @@ python experiment/run.py
 python experiment/visualization_v2/run.py
 ```
 
-검증 환경은 Windows와 Python 3.14.7이다. 실행에 사용한 pandas, NumPy, matplotlib 버전은 [requirements.txt](../requirements.txt)와 [환경 기록](environment.json)에 있다. 같은 환경에서 별도 폴더로 옮긴 발췌본과 코드로 네트워크를 차단한 재실행을 통과했다. 재실행은 결과 CSV와 분석 요약의 SHA-256을 비교한다. 그림은 본 실행에서 만들고 경로, PNG 형식, 원천 표를 확인한다. 다른 운영체제 또는 새 Python 환경에서의 의존성 설치는 이 검증에 포함되지 않았다.
+검증 환경은 Windows와 Python 3.14.7이다. 직접·간접 의존성 23개의 버전을 [requirements.txt](../requirements.txt)에 고정했다. 시스템 패키지를 공유하지 않는 새 가상환경에서 PyPI 설치와 분석을 시험했다. 모델 반복 생성에는 그 설치가 검증된 가상환경을 명시적으로 재사용하며, 각 실행의 프로젝트와 OpenCode 설정·데이터·캐시·상태는 별도로 만든다. [환경 기록](environment.json), [처음부터 실행하는 방법](../REPRODUCING.md).
+
+`python experiment/verify_raw_normalization.py`는 공개 API 응답 31개에서 정규화 CSV 12개(1,837행)를 빈 작업 폴더에 다시 만들고 제출 파일과 해시를 비교한다. 인터넷과 기존 CSV 복사를 사용하지 않는다. 원자료의 해시가 바뀌거나 정규화된 값이 변조되면 실패하는 검사도 포함했다. 이 범위는 문헌의 수동 근거 정리와 수업 원본 추출을 자동 검증한 것은 아니다. [검사 결과](results/raw_normalization_validation.json), [선정 범위](../data/SELECTION_METHOD.md).
+
+로컬 Python 처리의 외부 연결을 차단한 재실행은 CSV 23개, 분석 요약 및 그림 8종의 PNG/PDF 16개를 SHA-256으로 비교한다. 실제 Solar 호출은 별도 네트워크 단계다. 저장된 보고서를 다시 조판하는 검사와 이전 보고서 없이 새 원고를 생성하는 검사는 [검토 기록](../report/fresh_generation_review.md)에 구분한다. 다른 운영체제나 별도 물리적 컴퓨터까지 검증한 것은 아니다.
 
 | 단계 | 코드·결과 |
 | --- | --- |
@@ -33,7 +37,7 @@ python experiment/visualization_v2/run.py
 
 `visualization_v2/run.py`는 저장된 분석 표에서 출처 추적과 필터·출처 민감도 그림을 재생성한다. 모든 점과 연결의 출처 CSV, 입력·출력 해시, 물리적 그림 크기를 함께 남긴다. 선정 이유와 보류한 그림은 [시각화 검토](visualization_review.md)에 기록했다.
 
-시각화 설계·검수에 Scientific Agent Skills의 `scientific-visualization`과 `matplotlib` 절차를 참고했다. 사용한 문헌은 Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026), *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*, [arXiv:2609.00065](https://doi.org/10.48550/arXiv.2609.00065)이다. 2026-12-02에 arXiv의 2026-09-02 개정 기록을 확인했다. 이 출처는 작성 보조 절차의 출처이며 약물 효과의 과학적 근거가 아니다. 최종 보고서의 영문 서술은 실제 Solar Pro4가 작성한다.
+시각화 설계·검수에 Scientific Agent Skills의 `scientific-visualization`과 `matplotlib`, 주장과 근거 범위의 검토에 `scientific-critical-thinking` 절차를 참고했다. 사용한 문헌은 Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026), *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*, [arXiv:2609.00065](https://doi.org/10.48550/arXiv.2609.00065)이다. 2026-12-02에 arXiv의 2026-09-02 개정 기록을 확인했다. 이 출처는 작성 보조 절차의 출처이며 약물 효과의 과학적 근거가 아니다. 최종 보고서의 영문 서술은 실제 Solar Pro4가 작성한다.
 
 ## 로컬 Git 상태
 

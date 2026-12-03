@@ -1,6 +1,6 @@
 {
   "pass": true,
-  "replay_directory": ".omx/tmp/report_reproduction_0zaj00wf",
+  "replay_directory": ".omx/tmp/report_reproduction_4g29v1c2",
   "steps": [
     {
       "name": "network_guard",
@@ -12,42 +12,42 @@
     {
       "name": "verify_saved_without_bundle",
       "exit_code": 0,
-      "seconds": 1.5,
+      "seconds": 2.5,
       "stdout": ".replay_logs/verify_saved_without_bundle.stdout.txt",
       "stderr": ".replay_logs/verify_saved_without_bundle.stderr.txt"
     },
     {
       "name": "analysis",
       "exit_code": 0,
-      "seconds": 13.6,
+      "seconds": 20.4,
       "stdout": ".replay_logs/analysis.stdout.txt",
       "stderr": ".replay_logs/analysis.stderr.txt"
     },
     {
       "name": "figures_v2",
       "exit_code": 0,
-      "seconds": 7.5,
+      "seconds": 10.0,
       "stdout": ".replay_logs/figures_v2.stdout.txt",
       "stderr": ".replay_logs/figures_v2.stderr.txt"
     },
     {
       "name": "render",
       "exit_code": 0,
-      "seconds": 0.8,
+      "seconds": 1.2,
       "stdout": ".replay_logs/render.stdout.txt",
       "stderr": ".replay_logs/render.stderr.txt"
     },
     {
       "name": "export_pdf",
       "exit_code": 0,
-      "seconds": 11.6,
+      "seconds": 11.9,
       "stdout": ".replay_logs/export_pdf.stdout.txt",
       "stderr": ".replay_logs/export_pdf.stderr.txt"
     },
     {
       "name": "verify_rebuilt_without_bundle",
       "exit_code": 0,
-      "seconds": 1.4,
+      "seconds": 1.7,
       "stdout": ".replay_logs/verify_rebuilt_without_bundle.stdout.txt",
       "stderr": ".replay_logs/verify_rebuilt_without_bundle.stderr.txt"
     }
@@ -57,7 +57,7 @@
     "Generated PDF page text and count are compared. Browser PDF bytes may differ.",
     "The replay does not call a report model. Python INET connections are blocked."
   ],
-  "public_files_copied": 176,
+  "public_files_copied": 215,
   "analysis_checks_passed": 139,
   "analysis_csv_sha256_matches": {
     "experiment/results/tables/activities_with_context.csv": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2",
@@ -79,12 +79,12 @@
     "experiment/results/tables/psychiatric_evidence_sources.csv": "0e18673225f9647e7b13c7513a6503d4abcef464dfc9abdeb8711f335328d96f",
     "experiment/results/tables/quantitative_filter_sensitivity.csv": "da4bf66df15670b2fbb07b310b41948912040b88d199eab39d840ab73403dc8d",
     "experiment/results/tables/sensitivity_matched_contexts.csv": "5b438f000f69cf6f729024cfd7e2283a948acb37411cea88f48108966fc2895d",
-    "experiment/results/tables/source_coverage.csv": "30f2d47fe8930eb595b0763337c88845fe7506ef38233e882e50425cf3f1b81e",
+    "experiment/results/tables/source_coverage.csv": "811f9ab74d649f58620782ce58d8ef4e276e1d2f2a7324607e89ef201838b06f",
     "experiment/results/tables/source_form_coverage.csv": "a814c2333878b9a1fdab273897856f60138779b09fdf02facb5898a4d0f99de1",
     "experiment/results/tables/target_gene_map.csv": "5093077e5e12e68b0bb9170c065aebdfec6133a23f2791c7b48046803d16669e",
     "experiment/results/tables/target_overlap.csv": "87785429475eb64b538bae65d42670df84a36e1e622663ee976538b78e63f14c"
   },
-  "analysis_summary_sha256_match": "2f7644730ba292e0f3c844da904ee3601e4201de4b8a3db49541aa93a09d535a",
+  "analysis_summary_sha256_match": "105542a460e4e51d75b8ede58baa4ee78863f1e81a5f75d311d7c045a91916a2",
   "plot_sha256_matches": {
     "experiment/figures/01_assay_coverage.pdf": "375fcd517ed941752591a6157765cea7c9105e5052eab02a980aa1ce7fde4507",
     "experiment/figures/01_assay_coverage.png": "c0d2352c6af8dc1233c94bd74a40b9dd5bbe3a0a179a242b34683b5c81734b13",
@@ -98,15 +98,15 @@
     "experiment/figures/05_source_sensitivity.png": "d53d3b993b647e8b76ef90d335caac3c01a8e4e09d6bd63888fd081ee6280bd5",
     "experiment/figures/06_pgx_gap.pdf": "608a1320ec191863171bf04a15ced2671461aca276c0294c57939d4865e8758b",
     "experiment/figures/06_pgx_gap.png": "bbf15be8ccfaedba96e0a9c98d657e7bf136b62ca861561ef692d99b96965a0b",
-    "experiment/visualization_v2/output/07_data_selection_sensitivity.pdf": "9665c576898e234709836c3774ee9ea193f1f3d3004db84249a58c70c7d610f1",
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.pdf": "e33dc548f2efd4f9aa8d48c70e524dd0762fc273b4b7e57517e781c3d2fc6edd",
     "experiment/visualization_v2/output/07_data_selection_sensitivity.png": "3f92a2f90b4ab0e68d2d551ab08e2f5770c21ebb29819bffb74e0e50cf13be61",
-    "experiment/visualization_v2/output/08_evidence_lineage.pdf": "5b1b10ce30694659d7c0a700046cea2db2e0bf6e79266308a4f5e3ca3fba2f59",
+    "experiment/visualization_v2/output/08_evidence_lineage.pdf": "03cc41007b839b2fb3cba69e9733403d2a39580a0cbc0d1bba67889311128967",
     "experiment/visualization_v2/output/08_evidence_lineage.png": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97"
   },
-  "report_checks_passed": 98,
-  "solar_source_sha256": "bc33fffc4298bc7d4f686b80013df1252cdabbb665fa2cc389dd4cd593afab5d",
-  "docx_sha256_match": "cc5258e8a4511fdf06196a82a5894e5e36438cf640faf2483b38cdac9061a7a7",
-  "pdf_pages_match": 9,
-  "pdf_page_text_sha256_match": "2051bfc482ca9fbaad8a014a03b47e2f584d0deaf9641345711bda317cf6266d",
+  "report_checks_passed": 78,
+  "solar_source_sha256": "b6e6b5af92e649e816059547cd016d3891a6994c8d3549e2cb1fb36f83ac2157",
+  "docx_sha256_match": "67ff19e4a0ba4a60595fdfaf47711908658d4893327e85bcd3f74b4ec41eb916",
+  "pdf_pages_match": 10,
+  "pdf_page_text_sha256_match": "ed9f75056a7c7f49ec00e977bfc9e06b391b47b4fbdbbb42f317b0cb9b10ec71",
   "bundle_absent_for_both_report_verifications": true
 }

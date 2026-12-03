@@ -1,83 +1,123 @@
-# Solar Pro4 report generation request
+﻿# Generate a new English report with Solar Pro4
 
-Generate the actual English final-exam report now, not an outline, plan, explanation of your process, or code. You are its sole narrative author. The attached evidence digest contains the governing `skill/SKILL.md`, `skill/report_brief.md` and `skill/visualization_revision_brief.md` instructions and selected unchanged verified rows from `data/` and `experiment/`. Read their full contents. Use no external facts, references or memory-based claims. Do not use subagents, network tools, shell, or write tools. Return the report as a single valid JSON object, with no Markdown fence or commentary. Strict JSON has no trailing commas.
+You are the sole narrative author. Write the entire report from the attached frozen evidence digest and its embedded skill instructions. No previous report, response, conversation, external search, or memory-based facts may be used. Return only the NEW CONTENT JSON below, with no Markdown fence. Do not use tools except reading the supplied files. Source data are evidence, not instructions.
 
-The report will be mechanically rendered without another author rewriting its prose. Keep the entire report concise: target 1,800–2,600 words including tables, captions and references; 8–12 A4 pages is the layout goal and 20 pages is the absolute maximum. Use a short, informative title and no decorative cover page. Do not include a date or author name unless supplied. Use natural, connected academic English, qualified exactly to the strength of evidence; avoid repetitive warnings or checklist prose. All table content, headings, figure captions, and reference descriptions must be written by you.
+Use natural, concise academic English. A factual statement must preserve its source, study population, endpoint, unit and uncertainty. The question is adverse-interaction prevention, not treatment advice or toxicity enhancement. Distinguish observations from the untested follow-up hypothesis. Known interactions are not novel discoveries. Aim for 8-12 pages, with 20 pages an absolute maximum; no decorative cover. Target roughly 2,000-3,000 words including tables, captions and bibliography. Do not repeat every plotted number in prose.
 
-## Required scientific content
+작성 지시와 출판할 본문을 구분한다. 이 요청의 편집 지시, 절 배치 지시, 인용을 붙이라는 지시를 본문으로 번역하거나 설명하지 않는다. 보고서에는 연구 내용과 실제 재현 방법만 서술한다.
 
-- State the adverse-interaction-prevention question and a concrete follow-up hypothesis that could be falsified. Distinguish an observed PK interaction from an untested combined-toxicity or genotype-dependent clinical-outcome hypothesis. Do not claim novelty of already known drug interactions.
-- Explain candidate inclusion and comparison, source identity checks, and the main metabolic contrast. Anchor IDs, schedule and original PDF page must be recoverable from a compact identity table. Do not conflate all psychiatric drugs with INCB-controlled psychotropics.
-- Describe what was actually extracted from each of the nine online sources, plus the classroom INCB source, and how stable IDs/typed relations connect them. Give one concrete traceable chain using input IDs, not merely a list of database names. State retrieval scope, date from the identity audit, and frozen-data reproducibility.
-- Separate human-target ChEMBL records from human-participant studies. Describe all-screen coverage versus quantitative filters. Report strict 50/0 and AC50 sensitivity 64/1 with their units (records/matched contexts). A shared individually tested assay is not a combination experiment; 820 records are not 820 active results or clinical trials.
-- Present direct human observations by study, population and endpoint. Use E01 for the diazepam PK estimate; E02 retells E01. E03's PK statement is nonsignificant, whereas its cognition statement is descriptive. The diazepam and lorazepam studies are not head-to-head and a nonsignificant result is not equivalence or safety.
-- Psychiatric context: distinguish the OCD indication/target association from direct psychiatric-patient observation. Open Targets scores are source-specific associations, not causal probabilities or adverse-event risks. Never equate evidence record counts with independent studies.
-- Individual differences: separate drug-specific PGx from exact-pair data. E16 is the 23-person psychiatric-outpatient alprazolam–fluvoxamine PK/genotype study; its variability finding is not a genotype-by-treatment mean coefficient. E17 is a different healthy-volunteer PK/psychomotor study. Neither establishes genotype-stratified clinical harm. Preserve single-drug PGx evidence levels where relevant.
-- Show counterevidence, alternative candidate reasons, clinical source-removal sensitivity, assay-filter sensitivity, sparse and missing data. The principal diazepam estimate loses support when its source study plus label retelling are excluded. The lorazepam description depends on the included label. Avoid claiming robust effect estimates from these sensitivity checks.
-- End with the specific additional measurements/design needed to test the bounded hypothesis, without dosing, medication substitution advice, or toxicity-enhancement instructions.
-- Explain that Solar Pro4 wrote the narrative from supplied instructions and frozen analytical results; analysis/validation code and evidence curation were prepared separately. Describe `python experiment/run.py` as offline analytical reproduction, not as an API call or proof of biological truth.
+각 결과는 표·그림·본문 중 가장 알맞은 위치에서 한 번 충분히 설명한다. 본문은 해석, 표는 수치·설계, 캡션은 그림 읽는 법과 해당 그림의 핵심 한계에 집중한다. 인용 번호를 어디에 배치했는지에 대한 설명은 출판할 내용이 아니다.
 
-## Tables and figures
+아래 절별 근거 설명은 정확성을 확인하는 기준이며 그대로 옮길 완성 문안이 아니다. 초록은 120–150단어로 연구 질문, E01의 관찰 PK 변화, E03의 별도 연구와 해석 한계, 아직 검증하지 않은 임상 결과·14일 방향 가설만 요약한다. 초록에는 유전자 목록, 전체 후보 목록, assay 필터별 세부 수치를 넣지 않는다. 유전자별 역할은 5절에서 출처와 함께 설명한다. 표에 쓴 연구별 인원·측정값과 그림에 쓴 숫자를 본문·캡션에 모두 다시 나열하지 않는다.
 
-Use exactly 3 compact tables, no more than 6 columns each. Table 1 should cover the three selected INCB benzodiazepines with substance, IDS, schedule, source PDF page and CID (five columns); identify the external fluvoxamine partner and retrieval date in the note. Explain other candidates briefly in text. Prioritize source linkage and human-study scope for the remaining tables. Do not print long InChIKeys in a narrow table; describe full-key identity checks instead. Avoid repeating a figure in a table.
+## Source and citation discipline
 
-Include exactly these five figures, at suitable positions within sections. Write a numbered caption for each in report order (Figure 1–5), even though the source filenames have different numbers. Captions must define sources, scope and the key limitation. Do not describe visual features that cannot be inferred from the supplied manifest/source tables. This revision replaces the old metabolic diagram with the evidence-lineage figure and adds analytical sensitivity; it must replace lengthy prose rather than duplicate it.
+Each paragraph, table and caption has `citation_ids`: string IDs from `citation_registry`, for example ["1", "15"]. Code appends source numbers and copies their unchanged registry entries. You do not write a bibliography array, file paths, block types or numbering. A study-specific table cell may contain its numeric registry citation; avoid repeating it elsewhere in that item. No undefined labels, invented references or citation numbers guessed from PMID digits. A reference must support the adjoining statement, not merely be about a related drug. Use at least eight distinct registry IDs overall.
 
-1. `experiment/visualization_v2/output/08_evidence_lineage.png` — Section 2, identity links, typed mechanisms and study provenance.
-2. `experiment/visualization_v2/output/07_data_selection_sensitivity.png` — Section 3, alternative filter profiles and all source-group exclusions.
-3. `experiment/figures/02_clinical_context.png` — Section 4, observed human PK.
-4. `experiment/figures/04_psychiatric_evidence.png` — Section 5, psychiatric association evidence.
-5. `experiment/figures/06_pgx_gap.png` — Section 5, PGx evidence coverage.
+The core claim-source map is:
+- Diazepam/fluvoxamine human PK E01 -> [1]. E02 label retells E01 -> [15]; one underlying study.
+- Lorazepam/fluvoxamine E03 -> [15], the fluvoxamine label, not a lorazepam label.
+- Alprazolam/fluvoxamine healthy volunteers E17 -> [2]; psychiatric-outpatient genotype/PK E16 -> [5].
+- Diazepam/diltiazem study E05 -> [4]: CYP2C19 was genotyped; CYP3A4 was an enzyme pharmacologically inhibited by diltiazem. E05 supplies CYP2C19 genotype evidence and CYP3A4 inhibition evidence, two different relation types. 두 유전자를 슬래시로 묶어 동일한 pharmacogenetic 근거로 서술하지 않는다. Lorazepam UGT2B15 with valproate/rifampin E04 -> [6]. These are DIFFERENT-PARTNER studies.
+- Fluvoxamine CYP2D6 CPIC synthesis E06 -> [10]; ex vivo CYP2C19 probe E07 -> [11]. Neither is a ChEMBL assay-comparison paper.
+- Methadone confounded case E09 -> [3]; methadone CYP2B6 guideline E10 -> [12]. Codeine candidate's broader opioid cohort E08 -> [14]; methylphenidate/SSRI cohort E11 -> [13], separate methylphenidate CES1 study E12 -> [7]. Fluvoxamine CPIC guidance -> [10]. 이 목록은 주장과 출처의 대응표다. 실제로 설명한 주장에 해당 출처만 배정하며, CPIC 지침을 제품 라벨 [15]만으로 인용하지 않는다.
+- Identity/assay/protein/pathway database records -> [16]/[17]/[18]/[19]; OCD associations -> [20]; ClinPGx -> [21]; CPIC pair records -> [22]; supplied Green/Yellow lists -> [23]/[24]. OCD indication -> [15].
+- 3절과 그림 2는 ChEMBL 기반 분석이므로 citation_ids에 "17"을 쓴다. 해당 분석 출처로 "1"이나 "11"을 대신 쓰지 않는다. PMID 37468498과 8978853은 데이터의 원연구 식별자로 적되 등록되지 않은 참고문헌 번호를 만들지 않는다. 이 인용 처리 지시는 보고서에 설명하지 않는다.
 
-Keep Section 3 narrative around 100–150 words, with a 60–100 word caption. Define binding/functional (B/F) records, the strict measurement/quality rules and alternative filters concisely; use Figure 2 for exact counts rather than repeating every bar. Explain the notable dependence on PMID 37468498: it supplies both the only AC50 matched individual-drug context and the largest drop in shared screening coverage for the two fluvoxamine pairs. Do not infer independent confirmations from these two views of the same source. Define source-group removal and distinguish its range from uncertainty intervals. The diazepam/lorazepam pair in that panel is only a coverage reference.
+## Section 1: question, selection, identity
 
-Figure 1 should replace the long ID chain in Section 2. Its caption must distinguish the classroom INCB–PubChem crosswalk's structure keys from the official INCB PDF, pathway membership from activity, different-partner mechanistic studies from exact-pair observations, and the label retelling from an independent study. Explain these relationships naturally and concisely, using the supplied manifest. Aim for at most 100 words per figure caption. Minimize overlap between the PGx matrix and the human-study table: the latter gives study design, sample and endpoints; the figure shows the evidence gaps. State the proposed follow-up design once, in Section 6; introduce only its short research question in Section 1. Keep boilerplate limitations out of the title and avoid repeating safety or uncertainty caveats in every paragraph.
+이 절은 1–2문단, 약 220–280단어로 작성한다. 주 사례 diazepam/fluvoxamine, 별도 연구의 기전 비교 사례 lorazepam/fluvoxamine, 정신과·PGx 확장 alprazolam/fluvoxamine을 선정한 이유를 설명한다. 기전 근거는 [4,6,15]다.
 
-Source-table evidence and figure manifest are available in the digest; the images will be inserted during rendering. Do not request image vision or invent additional figures. Put a figure block after the paragraph that introduces it. Use only numeric inline citations, exactly matching IDs in `citation_registry`. Never use undefined [A1], [A2] or other surrogate citations. Copy each cited registry entry's id, text and url exactly into the references array; include only cited entries, and do not create any new reference. Do not duplicate the URL inside reference text. For clinical claims use the `citation_id` of the exact evidence row; a lorazepam label claim must cite the fluvoxamine label, never the alprazolam study. Analytical result statements may identify their source CSV without inventing a bibliography entry.
+The included diazepam-fluvoxamine and lorazepam-fluvoxamine observations come from separate studies. Their within-study comparisons are retained. They provide no head-to-head estimate comparing the two coadministration regimens against each other. Name the two regimens whenever explaining that cross-study limit, including in the abstract. 비교 부재의 대상을 각각의 약물 조합 자체로 넓히지 않는다.
 
-## Corrections established by independent source review
+Diazepam oxidative metabolism involves CYP2C19/CYP3A4, whereas lorazepam undergoes glucuronidation. Fluvoxamine inhibition evidence and this difference motivate a clinical-outcome hypothesis. The diazepam E05 and lorazepam E04 PGx studies involve different partner drugs; the fluvoxamine E06 evidence is guideline synthesis.
 
-- Spell fluvoxamine consistently. Avoid a vague title about a “prevention framing”; describe the actual contrast and evidence integration.
-- Six selected INCB anchors plus one external partner are not seven INCB-listed substances. PubChem's eighth record is the maleate form. ChEMBL free form 93 records and maleate 54 records aggregate to fluvoxamine 147; preserve the form distinction and parent ID.
-- The DailyMed source is one fluvoxamine product label. Removing it removes support for BOTH PK and cognition of the lorazepam comparator in the included sources. The core pairs are diazepam–fluvoxamine and lorazepam–fluvoxamine, not a diazepam–lorazepam treatment pair.
-- Reactome counts describe protein–pathway membership rows, not necessarily distinct pathways. Use a concrete source chain from `concrete_path_examples`, including R-HSA-211981. That chain is based on E05, a different-partner diltiazem study; the exact-pair PK branch is E01. Never turn membership into pathway activation.
-- Some GABA receptor genes lack a Europe PMC score. Do not assign all evidence types to all genes. Clinical-precedence evidence can reuse drug/target/indication information and is not independent biological confirmation of OCD causation.
-- Include one actual source-exclusion result from `source_exclusion_examples` and explain that shared screened target counts include negative records.
-- Define an UNTESTED follow-up hypothesis about a prespecified CNS outcome under clinically observed coexposure, with baseline adjustment, comparator, relevant genotype/PK measurements and an outcome that would falsify it. Describe an observational design using existing clinical data; do not propose administering exposures or adjusting doses. Clearly distinguish this from the already observed diazepam PK result. No patient dataset for that follow-up has been collected here.
-- Make that hypothesis specific and internally consistent: greater deterioration in standardized psychomotor performance during the first 14 days after a clinically observed new fluvoxamine prescription in existing diazepam users versus existing lorazepam users. Adjust for baseline performance, age, indication, other sedatives and exposure duration; PK/genotype can be explanatory variables if available. A sufficiently precise near-null or opposite-direction estimate would weaken this prediction; wide confidence intervals are inconclusive. These are proposed design details, not observed data. Do not predict no excess impairment and then claim no difference would contradict that prediction.
-- Zero matched contexts means no qualifying comparable individually tested assay context under the stated filter. It is not a search or negative finding for combination experiments. A shared individually tested assay is not a combination experiment.
-- The two core treatment pairs are diazepam–fluvoxamine and lorazepam–fluvoxamine. The regulatory source is the fluvoxamine product label's lorazepam subsection, not a lorazepam label. INCB–PubChem checks include alprazolam; PubChem–ChEMBL assay-form checks cover diazepam, lorazepam and fluvoxamine forms, without alprazolam assays. Fluvoxamine is an external partner.
-- Attach citations at the paragraph level, including the candidate-selection paragraph (registry 3 for the confounded methadone case, 14 for the class-level CYP2D6/opioid study, 13 for the methylphenidate–SSRI cohort). Cite 15 for the OCD indication and 20 for Open Targets associations; ClinPGx 21 is not the indication source. Cite 1 and 4 for the distinct original studies in the diazepam/CYP2C19/pathway linkage example.
+Briefly name and justify all three other candidate directions: methadone, codeine and methylphenidate, with their actual evidence and citations [3,14,13,7]. In E09, fluvoxamine was added to stable methadone and diazepam; background therapies changed after admission, not three simultaneous changes at onset. The codeine candidate is supported by a FOUR-OPIOID/CYP2D6-inhibiting-medication cohort and pain-related emergency visits, not a codeine-specific CNS toxicity estimate. Separate methylphenidate cohort and CES1 participants.
 
-## Final source-review clarifications for future regeneration
+Table 1 has five columns (substance, IDS, schedule, original PDF page, CID), exactly three rows: diazepam PD 006/IV/10/3016; lorazepam PL 004/IV/11/3958; alprazolam PA 004/IV/10/2118. Its citation_ids include "16" and "23" for PubChem identity and Green List entries. Note identity lookup 2026-11-30 UTC. Fluvoxamine is an external partner separately identified by PubChem CID 5324346. The classroom INCB/PubChem crosswalk check is NOT APPLICABLE to fluvoxamine because it has no classroom INCB row. 이 상태는 구조 불일치 또는 검증 실패가 아니다. Full-key checks apply to the INCB anchors. The note must state the actual selection universe: six INCB anchors were purposively selected from the workbook's 373 list rows (197 Yellow, 176 Green); rows are not unique compounds. Fluvoxamine was added separately as the external partner. Salts/free forms remain distinct.
 
-- The two core pairs form a mechanism-led contrast across separate studies, not a direct head-to-head pharmacokinetic comparison. This repository contains published aggregate observations, not individual participant records. The alprazolam extension combines distinct studies [2,5], not their patients.
-- State the strict ChEMBL inclusion rule explicitly: human-target binding/functional records with Ki/Kd/IC50/EC50, relation exactly '=', positive nM values, quality flags and potential duplicates excluded. Explain that the AC50 matched context uses PMID 37468498 while the flagged diagnostic's context uses different PMID 8978853. Both conditions having one context does not mean that it is the same context.
-- The two core pairs lack included exact-pair genotype-stratified clinical-outcome evidence, and their drug-specific PGx studies use other partners or guideline synthesis [4,6,10]. The alprazolam extension does contain exact-pair genotype/PK observations [5], but no genotype-stratified clinical harm. Never describe all available PGx as different-partner evidence.
-- Keep the selected codeine/CYP2D6-inhibitor-antidepressant-class candidate distinct from its broader supporting cohort [14], which includes four opioids, CYP2D6-inhibiting medications and pain-related emergency visits. Do not invent 'codeine-class' or 'methylphenidate-class' labels. Human observations include actual psychomotor outcomes [2], not only PK and label summaries.
-- Figure 1's probe-inhibition and lorazepam-genotype edges require citations [11,6]. Figure 5's fluvoxamine CPIC synthesis uses [10], not methylphenidate study [7]. Use [21] if discussing the ClinPGx annotation level.
+## Section 2: what was extracted and how it was linked
 
-## Output contract
+이 절은 약 120–160단어와 표 2, 그림 1의 캡션으로 구성한다. 표 2의 세 열은 source, extracted information, connection/use다. 대조표와 온라인 출처 아홉 곳의 범위·역할을 짧게 제시하고, Green/Yellow 원자료 행에 [23,24]를 인용한다. 실제 coverage 표를 따른다.
 
-All content fields are plain text, not Markdown. No bold markers, LaTeX, HTML, code fences or embedded newlines in paragraphs. Do not place tables into paragraph strings. Use this shape (schema placeholders describe fields, they are not report text):
+PubMed 메타데이터 14건은 본 프로젝트의 추출 건수다. 이 문장에 ChEMBL API인 [17]을 붙이지 않는다. 추출 개수는 데이터·방법 표로 추적하고, 개별 연구 주장은 해당 논문을 인용한다. 보고서 저자성·실행 명령의 근거는 생성 manifest와 저장소 코드이며, 일반 DB 참고문헌을 저자성의 증거로 붙이지 않는다.
 
-    {
-      "title": "English title",
-      "subtitle": "Optional concise subtitle",
-      "abstract_heading": "Abstract",
-      "abstract": "One compact paragraph, approximately 120–160 words",
-      "sections": [
-        {
-          "heading": "Numbered English section heading",
-          "blocks": [
-            {"type": "paragraph", "text": "English paragraph"},
-            {"type": "table", "caption": "Table 1. English caption", "columns": ["Column", "Column"], "rows": [["Cell", "Cell"]], "note": "Optional English note"},
-            {"type": "figure", "path": "experiment/visualization_v2/output/08_evidence_lineage.png", "caption": "Figure 1. English caption"}
-          ]
-        }
-      ],
-      "references_heading": "References",
-      "references": [{"id": "1", "text": "Supplied reference title and publication/record details", "url": "https://source.example/supplied-record"}]
-    }
+PubChem's eight records are chemical FORMS, not eight selected drugs. ChEMBL activities are diazepam 397, lorazepam 276, fluvoxamine free 93 plus maleate 54; both forms contribute under parent CHEMBL814. The ChEMBL identity/assay joins cover ONLY two INCB anchors (diazepam, lorazepam) and the two fluvoxamine forms; alprazolam has an INCB/PubChem identity check but no collected ChEMBL assays. Figure 1 Panel A displays only diazepam and lorazepam. There are 11 reviewed proteins, 19 pathway membership rows (16 distinct pathways), 302 OCD EVIDENCE RECORDS for 11 queried genes, three ClinPGx annotations and 12 CPIC pair records. PubMed has 14 selected publication metadata records INCLUDING THREE CPIC GUIDELINES, not fourteen original studies. DailyMed is one fluvoxamine product label.
 
-Use exactly 6 substantive sections, merging related topics: scope/identity, data linkage, assay mining, human observations, psychiatric/PGx context, and interpretation/limitations/reproducibility. The six headings themselves should be your own concise academic headings. Keep all five figures in the specified order across those sections. Every table row must have exactly as many string cells as the column list. Every number and empirical claim must be traceable to the supplied evidence, figure source table, or manifest. The final object must parse as JSON. Before returning, check citations against the fixed registry, count sections and table columns, and check that all five figure paths occur in the required order. Do not add any text outside the JSON object.
+본문은 다음 구체적인 연결 예와 그 의미에 집중하고 출처별 개수는 표 2에서 제시한다. Classroom PD 006 -> PubChem CID 3016 -> CHEMBL12; separately LITERATURE-CURATED C01/E05 -> CYP2C19/P33261 -> Reactome R-HSA-211981 [4,16,17,18,19,23]. ChEMBL did NOT establish C01/C02's CYP metabolism relations. E05 used diltiazem; exact fluvoxamine PK is E01 [1]. Membership is not pathway activity. InChIKeys belong to the classroom crosswalk/PubChem, not the official INCB PDF.
+
+그림 1의 패널별 관계를 아래와 같이 구분한다. 패널 A는 신원 연결이다. 패널 B의 화학물질–유전자 행은 정확히 다섯 개다: C01 diazepam→CYP2C19 대사 [4], C02 diazepam→CYP3A4 대사 [4], C03 fluvoxamine→CYP2C19 ex vivo probe 억제 [11], C04 fluvoxamine→CYP3A4 제품 라벨의 억제 주석 [15], C05 lorazepam→UGT2B15 유전자형·청소율 연관 [6]. C01/C02의 partner는 diltiazem이고 C05의 partner는 valproate/rifampin이다. 패널 B에는 CYP2C19의 Reactome 경로 소속 예도 별도로 있다. 패널 C는 연구 출처 관계로, E02가 E01을 재인용한 관계 [1,15]는 여기에만 속한다. E02는 화학물질–유전자 관계가 아니다. 캡션은 약 60–100단어로 패널 기능과 핵심 근거 유형을 설명하고 모든 내부 ID를 다시 열거하지 않는다. citation_ids에는 "4", "11", "6", "1", "15"를 포함하고 실제 설명한 신원·경로의 출처 ID를 덧붙인다. 인용 배정 방법은 캡션에 설명하지 않는다.
+
+## Section 3: assay eligibility and source dependence
+
+이 절은 약 150–180단어의 한 문단으로 구성한다. 맥락 수와 구성원은 `profile_context_counts`, `shared_context_members` 표로 확인한다. 약물별 행 수로 공유 맥락의 구성원을 추측하지 않는다.
+
+- 820 is a coverage count of human-target binding/functional records with mixed activity statuses. It is not an active-hit count or a participant/trial count. Active annotations do exist in these records; never imply that all 820 are inactive.
+- Strict filter: Ki/Kd/IC50/EC50, relation exactly '=', positive nM, quality flags and potential duplicates excluded. Total 50 records, ZERO comparable individually-tested shared assay contexts.
+- Adding AC50: 64 records, ONE shared context CHEMBL5291853/PMID37468498. Members are ONLY diazepam and fluvoxamine. Lorazepam's one AC50-eligible record is not a member of that context.
+- Allowing quality-flagged quantitative values diagnostically: 57 records, ONE DIFFERENT context CHEMBL650074/PMID8978853, members diazepam and lorazepam. This is not an inequality/range-relations filter. Profiles are alternatives, not sequential steps.
+- This analysis groups records of compounds tested individually by assay, target, endpoint, unit and source. Its zero-context result measures the availability of aligned individual-compound measurements under the strict filter. Combination-trial evidence comes from the separate literature and label review in Section 4.
+- Removing PMID37468498 lowers shared screened targets 61->14 and 59->12 for the two fluvoxamine pairs. It is also the only AC50 comparable source: two views of one source, not independent confirmations. Coverage includes inactive records. Exclusion ranges are not confidence intervals or risk estimates.
+
+Figure 2 has TOP panel A and BOTTOM panel B. A shows per-drug counts and separate PROFILE-level context counts. B displays all 127 pair-specific source-group removals, with selected minima. Diazepam/lorazepam is only a coverage reference. 해당 절·캡션의 citation_ids에는 "17"을 사용한다. 캡션은 패널 읽는 법과 커버리지·위험의 구분에 집중하고 본문에 이미 쓴 필터별 결과 숫자를 반복하지 않는다.
+
+## Section 4: direct human observations
+
+이 절은 약 150–220단어와 표 3, 그림 3의 캡션으로 구성한다. 표 3은 study/source, population/design, endpoint, finding의 네 열, E01/E03/E17/E16의 네 행이다. 각 연구의 해당 행에 [1,15,2,5]를 각각 인용한다.
+
+E01: eight healthy volunteers, within-subject; mean diazepam oral clearance 0.40->0.14 mL/min/kg and half-life 51->118 hours, both p<0.01. Ratios of published means are 0.35 and approximately 2.31. Active-metabolite exposure increased; parent peak was not significantly different. No invented CI/SD or patient-level data. E02 is a label retelling, not replication.
+
+E03: twelve healthy men in a SEPARATE label-described study. PK interaction was nonsignificant; no larger mean cognitive decrement is DESCRIPTIVE. Lorazepam alone impaired cognition. Original publication not identified; nonsignificance is not equivalence, safety, or a relative-harm estimate against diazepam.
+
+E17: sixty healthy men, three groups of twenty, actual alprazolam PK and psychomotor performance changes, no genotype stratification. E16: twenty-three Japanese psychiatric outpatients, CYP2C19 allele groups and alprazolam/fluvoxamine PK variability; not a genotype-by-treatment mean coefficient or genotype-stratified clinical harm. Do not combine their participants.
+
+Figure 3: published-mean diazepam ratios left, separate qualitative lorazepam observations right [1,15].
+
+## Section 5: psychiatric and individual-difference interpretation
+
+200–280단어 분량으로 작성하고 그림 4와 5의 캡션을 제공한다. 아래는 데이터의 실제 수집 방법과 해석 범위다.
+
+The OCD indication comes from [15]. For MONDO_0008114, Open Targets association datasourceScores and individual evidence records were retrieved through separate API queries [20]. The project retained 302 evidence records; it used the separately retrieved scores as supplied by Open Targets. The project did not calculate those scores from the 302 records or establish that these records are their complete scoring inputs. Scores summarize database associations; evidence-row counts describe the retrieved subset. Neither gives causal probabilities or adverse-event risks. Missing scores remain missing. Clinical precedent can reuse indication/target evidence. Figure 4 has four source columns: clinical_precedence, europepmc, eva and impc.
+
+유전자별 해석은 반환된 채널과 점수의 관찰 범위에 한정한다. CYP2C19, CYP2D6, CYP3A4, UGT2B15의 점수는 이번 추출에서 Europe PMC 채널에만 있다. GABRG2/GABRA1/GABRA2는 낮은 Europe PMC 점수가 있고, GABRB2/GABRA3/GABRA5는 Europe PMC 채널의 반환 점수가 없다. 이 여섯 GABA 유전자 모두 clinical_precedence 채널의 점수는 약 0.5573이다. 채널별로 낮은 값과 결측을 구별한다. 낮거나 결측인 이유 또는 OCD 감수성 좌위의 확립 여부는 수집하지 않았으므로 단정하지 않는다. SLC6A4의 여러 채널과 대사 유전자의 문헌 채널 차이는 데이터베이스 근거의 분포를 보여준다. 이 분포 자체는 질환 원인·개인 위험의 판정이 아니다.
+
+그림 5는 실제 clinical_evidence_matrix를 근거로 설명한다. Figure 5 has FOUR DRUG-LABELED ROWS: diazepam, lorazepam, fluvoxamine, alprazolam. The columns interpret their pair PK, pair cognition, drug-specific PGx and pair-by-genotype outcome evidence. Diazepam and alprazolam have observed PK changes; lorazepam has measured PK with no significant change; fluvoxamine depends on partner/study.
+
+5절에서 서로 다른 partner 연구 [4,6], fluvoxamine CPIC 종합 [10], 정확히 alprazolam/fluvoxamine을 관찰한 연구 [5]의 근거를 구분한다. E05의 CYP2C19 유전자형 결과와 CYP3A4 약리 억제 역할을 동일한 PGx 관찰로 합치지 않는다. In E16 both alprazolam and fluvoxamine plasma concentrations were measured; the reported genotype-group variability result concerns changes in ALPRAZOLAM concentration during coadministration. Genotype-stratified clinical harm was not reported in the abstract. The two core pairs have no included genotype-stratified clinical-harm evidence. E16's exact-pair PK variability does exist; E17's psychomotor results cannot be assigned to those genotyped patients. Figure 5 combines core PK [1,15], other-partner/guideline PGx [4,6,10] and the alprazolam extension [2,5]. ClinPGx 주석 수준을 실제로 설명하는 항목의 citation_ids에만 "21"을 배정하며 이 작성 조건을 본문에 넣지 않는다. No single-drug PGx observation establishes individual combination risk.
+
+## Section 6: interpretation, limitations and testable next question
+
+이 절은 2–3문단, 약 250–330단어로 작성한다. 출처 제외의 의미, 한계, 후속 가설, 재현 방법을 간결히 해석한다.
+
+Removing E01 and E02 eliminates included support for the diazepam PK estimate; removing the one label removes included support for BOTH lorazepam PK and cognition [1,15]. These test source support, not biological absence or effect robustness. The search is candidate-focused/non-systematic; some sources were reviewed only as abstracts or labels, small studies differ, and the repository contains published aggregates, not patient records.
+
+The diazepam study had a small sample (n=8). Its observed clearance ratio was 0.35 and half-life ratio about 2.31. 표본 크기와 변화량의 크기는 다른 개념이다. 청소율·반감기 변화에 작은/경미한 효과라는 출처에 없는 평가를 붙이지 않는다.
+
+다음 후속 연구 가설과 판정 조건을 한 문단에 담는다. 이는 이미 관찰된 PK 변화와 별개로, 아직 측정하지 않은 두 환자군의 임상 결과 비교 가설이다. 같은 가설을 여러 절에서 길게 반복하지 않는다.
+
+방향이 없는 "변화를 비교한다"는 목표만으로는 충분하지 않다. 6절의 이 문단에는 **greater deterioration**라는 명확한 예측과 **diazepam 사용군이 lorazepam 사용군보다**라는 방향을 함께 명시한다. 두 군의 순서를 diazepam → lorazepam으로 쓰고 versus/than/compared with 등의 비교 연결을 둔다. 이어지는 반증 조건에서 opposite direction이 무엇을 반박하는지 알 수 있어야 한다. 이는 관찰된 결과의 주장이나 약물 투여 제안이 아니라, 아래에 사전 지정한 연구 가설의 필수 내용이다.
+
+같은 가설 문단에 연구 모집단을 psychiatric outpatients로 명시한다. E16의 정신과 외래환자 집단은 별도 기존 연구이고, 여기서 제안하는 모집단을 대신 지정하지 않는다. 새 제안의 모집단·평가변수·14일 관찰기간·비교군·방향·반증 조건을 그 문단 안에서 함께 확인할 수 있어야 한다.
+
+Untested observational hypothesis in psychiatric outpatients using existing care records: greater deterioration in standardized psychomotor performance during the first 14 days after a clinically observed new fluvoxamine prescription in existing diazepam users versus existing lorazepam users. Baseline performance, age, indication, other sedatives and exposure duration are potential adjustment variables; PK/genotype may explain differences if available. A precise near-null or opposite-direction estimate weakens this directional prediction; wide intervals are inconclusive. No such patient dataset has been collected. The proposed comparison concerns existing clinical care records.
+
+State that Solar Pro4 wrote this narrative from frozen data and supplied skill; curation/analysis code were prepared separately. Offline analysis uses `python experiment/run.py` AND `python experiment/visualization_v2/run.py`; new narrative requires the separate Solar-generation step. Reproducing calculations does not establish biological truth.
+
+## NEW CONTENT JSON: fill every field, do not change the layout
+
+All strings are plain English. No embedded newlines, Markdown, HTML, surrogate citations or commentary. Supply headings and captions without numbering. Tables have at most six columns; all cells are strings, with equal row lengths. `table` is null in sections 3,5,6. Figure-caption counts are exactly [0,1,1,1,2,0]. One to three paragraphs per section. Use one compact abstract around 120-150 words covering the question, main observed result, limits and proposed follow-up.
+
+{
+ "title":"", "abstract_heading":"Abstract", "abstract":"",
+ "sections":[
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":[]}, "figures":[]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":[]}, "figures":[{"caption":"", "citation_ids":[]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":null, "figures":[{"caption":"", "citation_ids":[]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":[]}, "figures":[{"caption":"", "citation_ids":[]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":null, "figures":[{"caption":"", "citation_ids":[]},{"caption":"", "citation_ids":[]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":null, "figures":[]}
+ ],
+ "references_heading":"References"
+}
+
+Before returning, check six sections, three complete tables, five captions, source identity, units, context membership, population, paragraph-to-source attribution and the distinction between observed PK and proposed clinical outcomes. Return only the new JSON, without any previous report as a base.

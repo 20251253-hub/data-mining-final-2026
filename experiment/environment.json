@@ -10,7 +10,23 @@
     "pypdf": "6.19.0",
     "python-docx": "1.2.0"
   },
-  "fresh_environment_install_tested": false,
-  "validation": "See experiment/results/verification.json for isolated offline replay.",
-  "report_pdf_renderer": "Installed headless Chrome; Windows.Data.Pdf used for visual review; Word COM export stalled in this session."
+  "fresh_environment_install_tested": true,
+  "validation": "See report/fresh_generation_validation.json for fresh generation and experiment/results/verification.json for frozen-data analysis. Same Windows machine; not a separate OS or physical computer.",
+  "report_pdf_renderer": "Installed headless Chrome; Windows.Data.Pdf used for visual review; Word COM export stalled in this session.",
+  "isolated_environment": {
+    "python": "3.14.7",
+    "system_site_packages": false,
+    "runtime_and_transitive_pins": 23,
+    "requirements": "requirements.txt",
+    "source": "public PyPI wheels",
+    "installation_date": "2026-12-02"
+  },
+  "fresh_report_cli": {
+    "version": "opencode v2.1.0",
+    "provider": "upstage",
+    "model": "solar-pro4",
+    "model_snapshot_pinned": false,
+    "configuration": "opencode.json",
+    "authentication": "UPSTAGE_API_KEY passed only to model child; fresh config/data/cache/state"
+  }
 }
