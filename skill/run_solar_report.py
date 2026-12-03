@@ -119,7 +119,7 @@ POOLED_DIAZEPAM_PGX = re.compile(
 )
 PGX_GENE_LIST_WITH_CYP3A4 = re.compile(
     r'(?:^|[.!?;]\s+)\s*(?:drug[- ]specific\s+)?(?:pharmacogenetic|PGx)\s+evidence\s+'
-    r'(?:exists\s+)?for\s+'
+    r'exists\s+for\s+'
     r'(?:(?:CYP2C19|CYP2D6|UGT2B15)\s*(?:,\s*(?:and\s+)?|[/&]\s*|and\s+))*'
     r'CYP3A4\b(?=\s*(?:[,.;!?\[]|$))',
     re.IGNORECASE,

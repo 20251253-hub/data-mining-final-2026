@@ -193,6 +193,7 @@ class ScientificScopeRegressionTests(unittest.TestCase):
             'Pharmacogenetic evidence exists for CYP2C19, but not CYP3A4.',
             'No included pharmacogenetic evidence exists for CYP3A4.',
             'We did not find pharmacogenetic evidence for CYP3A4.',
+            'Pharmacogenetic evidence for CYP3A4, unlike CYP2C19, was not reported in E05.',
         ]:
             with self.subTest(text=text):
                 run_solar_report.validate_claim_boundaries(text)
