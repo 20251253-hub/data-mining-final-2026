@@ -141,7 +141,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 세 문단, 총 약 220–280단어로 작성한다. 아래 항목을 자연스러운 연결된 문장으로 구성한다.
 
 1. 출처·일반화 한계 [1,15]: E01+E02 제외 시 포함된 diazepam PK 수치의 근거 소실; DailyMed 라벨 제외 시 lorazepam PK와 cognition 양쪽의 포함 근거 소실. 이는 source support 분석이다. 검색은 후보 중심·비체계적, 일부 초록·라벨만 검토, 작은 별도 연구 집단, 저장 자료는 공개 집계값이다. E01 건강인 8명의 관찰을 정신과 환자의 임상 결과로 일반화하는 데 한계가 있다.
-2. 미검증 관찰 가설 (citation_ids=[]): 모집단 psychiatric outpatients; 자료 existing care records, 아직 수집하지 않음; 노출 clinically observed new fluvoxamine prescription; 비교 existing diazepam users versus existing lorazepam users; 결과 standardized psychomotor performance; 기간 first 14 days; 방향 greater deterioration in diazepam users than lorazepam users. 조정 후보 baseline performance, age, indication, other sedatives, exposure duration; PK/genotype은 있으면 활용. 정밀한 near-null 또는 반대 방향 추정은 이 가설을 약화하고, 넓은 구간은 불확실한 결과다. 이 요소들을 하나의 가설 문단에 통합한다.
+2. 미검증 관찰 가설 (citation_ids=[]): 이 문단의 첫 문장에서 예상 방향까지 명시한다. 필수 정보는 모집단 psychiatric outpatients; 노출 clinically observed new fluvoxamine prescription; 비교 existing diazepam users versus existing lorazepam users; 결과 standardized psychomotor performance; 기간 first 14 days; 예상 방향 greater deterioration in diazepam users than lorazepam users다. 비교 대상을 나열하거나 연구를 제안하는 것만으로는 방향 가설이 되지 않는다. 이 방향은 이번 프로젝트에서 검증하지 않은 예측이며 관찰된 임상 결과가 아니다. 이어서 아직 수집하지 않은 existing care records를 이용한다는 점과 조정 후보 baseline performance, age, indication, other sedatives, exposure duration을 설명한다. PK/genotype은 있으면 활용한다. 명시한 예측에 대한 정밀한 near-null 또는 반대 방향 추정은 가설을 약화하고, 넓은 구간은 불확실한 결과다.
 3. 재현 사실 (citation_ids=[]): 영문 원고 저자 모델 Solar Pro4; 입력 frozen data and supplied skill; 데이터 정리·분석 코드 별도 준비, 수치 분석·그림은 Python 코드로 계산; offline commands `python experiment/run.py` 및 `python experiment/visualization_v2/run.py`; 새 원고는 별도 Solar-generation step. 계산 재현과 생물학적 타당성은 별개다.
 
 ## NEW CONTENT JSON: fill every field, do not change the layout
@@ -161,4 +161,4 @@ All strings are plain English. No embedded newlines, Markdown, HTML, surrogate c
  "references_heading":"References"
 }
 
-Before returning, check six sections, three complete tables, five captions, source identity, units, context membership, population, paragraph-to-source attribution and the distinction between observed PK and proposed clinical outcomes. Return only the new JSON, without any previous report as a base.
+Before returning, check six sections, three complete tables, five captions, source identity, units, context membership, population, paragraph-to-source attribution and the distinction between observed PK and proposed clinical outcomes. In Section 6, verify that the hypothesis paragraph explicitly predicts greater deterioration for diazepam users than lorazepam users, identifies psychiatric outpatients and the first 14 days of standardized psychomotor performance, and labels this prediction as untested. A comparison without a predicted direction is incomplete. Return only the new JSON, without any previous report as a base.
