@@ -54,7 +54,7 @@ try {
 
 `--generate`를 생략하면 설치·Windows PDF 출력·분석·그림·입력까지 시험하며 모델 사용량은 발생하지 않는다. 기본 명령은 새 환경을 설치한다. 여러 번 모델의 독립 생성을 시험할 때만 `--venv-from <앞선 실행 폴더>`로 이미 설치 검사를 통과한 Python 환경을 재사용할 수 있다. 이 경우에도 보고서 입력 폴더와 모델 세션은 매번 새로 만들며, 환경 재사용 사실을 결과에 기록한다.
 
-비공개 GitHub의 [검증한 커밋 `70ad652`](https://github.com/20251253-hub/data-mining-final-2026/tree/70ad6523e149fc73d0ac605e6c1fe3a804859589)에서 ZIP을 직접 내려받았다. `verify/github-fresh-generation` 브랜치에서 내려받은 217개 파일을 확인했다. 새 Python 가상환경에 고정 패키지 23개를 설치하고, OpenCode 2.1.0의 새 세션에서 Solar Pro4로 영문 원고를 작성했다. 같은 실행에서 9쪽 PDF와 DOCX를 생성하고 원천 대조와 PDF 전 페이지 검수를 마쳤다. 기록 단계의 합은 809.3초였다. [전체 실행 기록](report/github_full_generation_validation.json)
+비공개 GitHub의 [검증한 커밋 `70ad652`](https://github.com/20251253-hub/data-mining-final-2026/tree/70ad6523e149fc73d0ac605e6c1fe3a804859589)에서 ZIP을 직접 내려받았다. `verify/github-fresh-generation` 브랜치에서 내려받은 217개 파일을 확인했다. 새 Python 가상환경에 고정 패키지 23개를 설치하고, OpenCode 2.1.0의 새 세션에서 Solar Pro4로 영문 원고를 작성했다. 같은 실행에서 9쪽 PDF와 DOCX를 생성했다. 생성 후 원천과 대조하고 PDF 전 페이지를 검수했다. 기록 단계의 합은 809.3초였다. [전체 실행 기록](report/github_full_generation_validation.json)
 
 다른 검증 실행은 설치가 끝난 가상환경을 재사용했다. 같은 입력 79개로 새 프로젝트와 새 Solar Pro4 세션을 시작했으며 두 원고의 핵심 결론을 원천과 대조했다. 검증은 같은 Windows x64 컴퓨터에서 진행했다. 새 원고 생성에는 실행자의 Upstage API 접근이 필요하며 실행할 때마다 문장과 페이지 배치가 달라질 수 있다. [독립 생성 검토](report/fresh_generation_review.md)
 

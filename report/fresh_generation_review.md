@@ -46,7 +46,7 @@
 
 ## 최종 지침에서 새로 생성한 두 보고서
 
-비공개 GitHub의 [검증한 커밋 `70ad652`](https://github.com/20251253-hub/data-mining-final-2026/tree/70ad6523e149fc73d0ac605e6c1fe3a804859589)에서 ZIP을 직접 내려받았다. `verify/github-fresh-generation` 브랜치에서 내려받은 217개 파일을 확인했다. 새 Python 가상환경에 고정 패키지 23개를 설치하고, OpenCode 2.1.0의 새 세션에서 Solar Pro4로 영문 원고를 작성했다. 같은 실행에서 9쪽 PDF와 DOCX를 생성하고 원천 대조와 PDF 전 페이지 검수를 마쳤다. [전체 실행 기록](github_full_generation_validation.json)
+비공개 GitHub의 [검증한 커밋 `70ad652`](https://github.com/20251253-hub/data-mining-final-2026/tree/70ad6523e149fc73d0ac605e6c1fe3a804859589)에서 ZIP을 직접 내려받았다. `verify/github-fresh-generation` 브랜치에서 내려받은 217개 파일을 확인했다. 새 Python 가상환경에 고정 패키지 23개를 설치하고, OpenCode 2.1.0의 새 세션에서 Solar Pro4로 영문 원고를 작성했다. 같은 실행에서 9쪽 PDF와 DOCX를 생성했다. 생성 후 원천과 대조하고 PDF 전 페이지를 검수했다. [전체 실행 기록](github_full_generation_validation.json)
 
 다른 검증 실행은 설치가 끝난 가상환경을 재사용했다. 같은 입력 79개로 새 프로젝트와 새 Solar Pro4 세션을 시작했으며 두 원고의 핵심 결론을 원천과 대조했다. 두 실행에서 분석 CSV 23개와 그림 파일 16개, 검증 기록·모델 입력 파일 6개의 해시가 일치했다. [독립 생성 집계](fresh_generation_validation.json)
 
