@@ -77,6 +77,7 @@ EDITORIAL_LEAK = re.compile(
     r'\bscores (?:are not|were not|aren[’\']t|weren[’\']t|have not been) repeated\b|'
     r'\bcitation policy and (?:these )?writing instructions are not explained\b|'
     r'\bannotation levels,? if used,? (?:have|use) (?:source|citation)\b|'
+    r'\ba comparison without a predicted direction (?:is|would be) incomplete\b|'
     r'\b(?:clinical papers|database APIs) are cited[^.!?\n]{0,120}not in this coverage table\b',
     re.IGNORECASE,
 )
@@ -121,7 +122,7 @@ PGX_GENE_LIST_WITH_CYP3A4 = re.compile(
     r'(?:^|[.!?;]\s+)\s*(?:drug[- ]specific\s+)?(?:pharmacogenetic|PGx)\s+evidence\s+'
     r'exists\s+for\s+'
     r'(?:(?:CYP2C19|CYP2D6|UGT2B15)\s*(?:,\s*(?:and\s+)?|[/&]\s*|and\s+))*'
-    r'CYP3A4\b(?=\s*(?:[,.;!?\[]|$))',
+    r'CYP3A4\b(?:\s+inhibition)?(?=\s*(?:[,.;!?\[]|$))',
     re.IGNORECASE,
 )
 FLUVOXAMINE_TWO_SALTS = re.compile(
@@ -146,6 +147,7 @@ UNREPORTED_ORDER_AS_NONRANDOMIZED = re.compile(r'\border not randomized\b', re.I
 WRONG_DIAZEPAM_COMPARATOR = re.compile(
     r'\bsingle diazepam (?:vs\.?|versus) repeated fluvoxamine(?=$|[.;\n])', re.IGNORECASE,
 )
+CANDIDATE_SOURCE_IDS = {'3', '7', '12', '13', '14'}
 
 
 def validate_claim_boundaries(text):
@@ -242,6 +244,30 @@ def validate_primary_measurement_coverage(section):
             raise ValueError('E01 reported p-value must appear with the primary results.')
 
 
+def citation_ids(text):
+    groups = re.findall(r'\[(\d+(?:\s*[,;]\s*\d+)*)\]', text)
+    return {source_id for group in groups for source_id in re.findall(r'\d+', group)}
+
+
+def validate_body_citations(sections):
+    """Check required citation placement and coverage, leaving source fit for review."""
+    for section_number, section in enumerate(sections[:5], 1):
+        paragraphs = [block for block in section['blocks'] if block['type'] == 'paragraph']
+        if not paragraphs:
+            raise ValueError(f'Section {section_number} requires a body paragraph with a source citation.')
+        section_ids = set()
+        for paragraph_number, block in enumerate(paragraphs, 1):
+            ids = citation_ids(block['text'])
+            if not ids:
+                raise ValueError(f'Section {section_number} paragraph {paragraph_number} requires a source citation.')
+            section_ids.update(ids)
+        if section_number == 1:
+            missing = CANDIDATE_SOURCE_IDS - section_ids
+            if missing:
+                raise ValueError('Section 1 body is missing candidate source citations: '
+                                 + ', '.join(sorted(missing, key=int)) + '.')
+
+
 def validate_document(doc, expected_figures=None):
     # The default retains the historical four-figure composition contract.
     # New generation explicitly supplies the current five-figure contract.
@@ -321,6 +347,7 @@ def validate_document(doc, expected_figures=None):
     if cited!={ref['id'] for ref in refs} or len(cited)<8:
         raise ValueError('All reference IDs must appear in the text and resolve to the registry.')
     if current_contract:
+        validate_body_citations(doc['sections'])
         validate_directional_hypothesis(doc['sections'][5])
         validate_primary_measurement_coverage(doc['sections'][3])
 

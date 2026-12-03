@@ -165,7 +165,7 @@ class ReportStructureTests(unittest.TestCase):
 
 class FreshCompositionTests(unittest.TestCase):
     def setUp(self):
-        self.source_ids = ["1", "2", "3", "4", "5", "6", "7", "10"]
+        self.source_ids = ["1", "2", "3", "4", "5", "6", "7", "10", "12", "13", "14"]
         self.registry = {
             source_id: {"id": source_id, "text": f"Fixture reference {source_id}",
                         "url": f"https://example.org/fixture/{source_id}"}
@@ -196,6 +196,7 @@ class FreshCompositionTests(unittest.TestCase):
                                     "columns": ["Label", "Value"], "rows": [[f"Fixture row {i}", "0.40"]],
                                     "note": "Fixture table note."}
             self.content["sections"].append(section)
+        self.content["sections"][0]["paragraphs"][0]["citation_ids"].extend(["3", "7", "12", "13", "14"])
         self.content["sections"][3]["table"]["rows"][0][1] = (
             "Mean clearance 0.40 to 0.14 mL/min/kg; half-life 51 to 118 hours; both p<0.01.")
         self.content["sections"][5]["paragraphs"].append({
@@ -222,7 +223,7 @@ class FreshCompositionTests(unittest.TestCase):
                 self.assertEqual(composed["heading"], f'{i}. {source["heading"]}')
                 paragraphs = [b for b in composed["blocks"] if b["type"] == "paragraph"]
                 self.assertEqual([b["text"] for b in paragraphs],
-                                 [f'{p["text"]} [{i}]' for p in source["paragraphs"]])
+                                 [f'{p["text"]} [{", ".join(p["citation_ids"])}]' for p in source["paragraphs"]])
                 figures = [b for b in composed["blocks"] if b["type"] == "figure"]
                 self.assertEqual(len(figures), len(source["figures"]))
                 for written, placed in zip(source["figures"], figures):
@@ -271,15 +272,15 @@ class FreshCompositionTests(unittest.TestCase):
     def test_preserves_inline_citations_and_only_appends_new_metadata_ids(self):
         section = self.content["sections"][0]
         paragraph = section["paragraphs"][0]
-        paragraph.update(text="Fixture statement [1, 2] with the citation in place.",
-                         citation_ids=["1", "3"])
+        paragraph.update(text="Fixture statement [1, 2, 3] with the citation in place.",
+                         citation_ids=["1", "3", "7", "12", "13", "14"])
         table = section["table"]
         table["rows"][0][0] = "Fixture cell cited here [20]"
         table["citation_ids"] = ["7", "20"]
         doc = self.compose()
         run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
         composed_paragraph, composed_table = doc["sections"][0]["blocks"]
-        self.assertEqual(composed_paragraph["text"], f'{paragraph["text"]} [3]')
+        self.assertEqual(composed_paragraph["text"], f'{paragraph["text"]} [7, 12, 13, 14]')
         self.assertEqual(composed_table["rows"], table["rows"])
         self.assertEqual(composed_table["caption"], f'Table 1. {table["caption"]} [7]')
         self.assertEqual(doc["references"][-1], self.registry["20"])

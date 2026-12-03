@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 import unittest
 
 from skill import run_solar_report
@@ -194,9 +195,63 @@ class ScientificScopeRegressionTests(unittest.TestCase):
             'No included pharmacogenetic evidence exists for CYP3A4.',
             'We did not find pharmacogenetic evidence for CYP3A4.',
             'Pharmacogenetic evidence for CYP3A4, unlike CYP2C19, was not reported in E05.',
+            'Pharmacogenetic evidence exists for CYP2C19, CYP2D6, and UGT2B15; '
+            'CYP3A4 inhibition was studied separately.',
         ]:
             with self.subTest(text=text):
                 run_solar_report.validate_claim_boundaries(text)
+
+    def test_abstract_cannot_list_cyp3a4_inhibition_as_pgx_evidence(self):
+        root = Path(__file__).resolve().parents[2]
+        doc = json.loads((root/'report/solar_report.json').read_bytes())
+        doc['abstract'] += (
+            ' Drug-specific pharmacogenetic evidence exists for CYP2C19, CYP2D6, UGT2B15 '
+            'and CYP3A4 inhibition, but exact-pair genotype-stratified clinical harm remains unestablished.')
+        with self.assertRaisesRegex(ValueError, 'CYP3A4 was pharmacologically inhibited'):
+            run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_directional_completeness_instruction_does_not_belong_in_prose(self):
+        root = Path(__file__).resolve().parents[2]
+        doc = json.loads((root/'report/solar_report.json').read_bytes())
+        hypothesis = doc['sections'][5]['blocks'][1]
+        hypothesis['text'] += ' A comparison without a predicted direction would be incomplete.'
+        with self.assertRaisesRegex(ValueError, 'Writing instructions'):
+            run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_first_five_sections_cannot_move_all_body_citations_to_captions(self):
+        root = Path(__file__).resolve().parents[2]
+        saved_report = (root/'report/solar_report.json').read_bytes()
+        for section_number in range(1, 6):
+            with self.subTest(section=section_number):
+                doc = json.loads(saved_report)
+                blocks = doc['sections'][section_number - 1]['blocks']
+                caption = next(block for block in blocks if 'caption' in block)
+                for block in blocks:
+                    if block['type'] == 'paragraph':
+                        citations = re.findall(r'\[[0-9,;\s]+\]', block['text'])
+                        caption['caption'] += ' ' + ' '.join(citations)
+                        block['text'] = re.sub(r'\s*\[[0-9,;\s]+\]', '', block['text'])
+                with self.assertRaisesRegex(ValueError, rf'Section {section_number} paragraph 1.*source citation'):
+                    run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_section_one_cannot_move_candidate_sources_out_of_its_body(self):
+        root = Path(__file__).resolve().parents[2]
+        doc = json.loads((root/'report/solar_report.json').read_bytes())
+        blocks = doc['sections'][0]['blocks']
+        table = next(block for block in blocks if block['type'] == 'table')
+        candidate_ids = {'3', '7', '12', '13', '14'}
+
+        def remove_candidate_ids(match):
+            kept = [source_id for source_id in re.findall(r'\d+', match[0])
+                    if source_id not in candidate_ids]
+            return f" [{', '.join(kept)}]" if kept else ''
+
+        for block in blocks:
+            if block['type'] == 'paragraph':
+                block['text'] = re.sub(r'\s*\[[0-9,;\s]+\]', remove_candidate_ids, block['text']) + ' [1]'
+        table['note'] = table.get('note', '') + ' [3, 7, 12, 13, 14]'
+        with self.assertRaisesRegex(ValueError, 'Section 1.*candidate source citations.*3, 7, 12, 13, 14'):
+            run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
 
     def test_coverage_note_cannot_call_both_fluvoxamine_forms_salts(self):
         root = Path(__file__).resolve().parents[2]

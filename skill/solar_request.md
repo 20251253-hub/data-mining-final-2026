@@ -18,6 +18,8 @@ Each paragraph, table and caption has `citation_ids`: string IDs from `citation_
 
 `citation_ids: []` is valid for the project's own selection decisions, calculations, proposed follow-up design and execution/authorship facts. Explain the local source or method where needed; do not attach a clinical paper to a project corpus count or a command. Keep such claims separate from paragraphs making biological claims. Official database documentation supports retrieval and interpretation of that source, not the number of rows retained by this project.
 
+아래 JSON은 절별 문단 수와 주장에 맞는 출처 ID를 미리 표시한 작성 틀이다. 모든 text, 표의 셀, 캡션은 새로 작성한다. 1–5절의 각 본문 문단은 외부 근거를 해석하므로 해당 출처 인용을 유지한다. 그림·표의 인용은 본문 인용을 대신하지 않는다. 특히 1절 둘째 문단은 세 추가 후보를 비교하는 다섯 출처 [3,12,14,13,7]을 모두 연결한다. 6절의 미검증 가설과 저자성·실행 방법 두 문단에는 외부 임상 논문 인용을 붙이지 않는다. 문장별로 더 정확한 위치가 필요하면 text 안에 유효한 번호 인용을 넣을 수 있으며 코드는 같은 번호를 다시 덧붙이지 않는다. 실제 주장과 관련 없는 인용을 늘리지는 않는다.
+
 The core claim-source map is:
 - Diazepam/fluvoxamine human PK E01 -> [1]. E02 label retells E01 -> [15]; one underlying study.
 - Lorazepam/fluvoxamine E03 -> [15], the fluvoxamine label, not a lorazepam label.
@@ -146,19 +148,19 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 
 ## NEW CONTENT JSON: fill every field, do not change the layout
 
-All strings are plain English. No embedded newlines, Markdown, HTML, surrogate citations or commentary. Supply headings and captions without numbering. Tables have at most six columns; all cells are strings, with equal row lengths. `table` is null in sections 3,5,6. Figure-caption counts are exactly [0,1,1,1,2,0]. One to three paragraphs per section. Use one compact abstract around 120-150 words covering the question, main observed result, limits and proposed follow-up.
+All strings are plain English. No embedded newlines, Markdown, HTML, surrogate citations or commentary. Supply headings and captions without numbering. Tables have at most six columns; all cells are strings, with equal row lengths. `table` is null in sections 3,5,6. Figure-caption counts are exactly [0,1,1,1,2,0]. Paragraph counts are [2,1,1,1,2,3], matching the section instructions. Use one compact abstract around 120-150 words covering the question, main observed result, limits and proposed follow-up.
 
 {
  "title":"", "abstract_heading":"Abstract", "abstract":"",
  "sections":[
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":[]}, "figures":[]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":[]}, "figures":[{"caption":"", "citation_ids":[]}]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":null, "figures":[{"caption":"", "citation_ids":[]}]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":[]}, "figures":[{"caption":"", "citation_ids":[]}]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":null, "figures":[{"caption":"", "citation_ids":[]},{"caption":"", "citation_ids":[]}]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":[]}], "table":null, "figures":[]}
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5","4","6"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["16","23"]}, "figures":[]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","23","1"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["23","24","16","17","18","19","20","21","22","25","15"]}, "figures":[{"caption":"", "citation_ids":["4","11","6","1","15","16","17","18","19","23"]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17"]}], "table":null, "figures":[{"caption":"", "citation_ids":["17"]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["1","15","2","5"]}, "figures":[{"caption":"", "citation_ids":["1","15"]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["15","20"]},{"text":"", "citation_ids":["4","6","10","5","2"]}], "table":null, "figures":[{"caption":"", "citation_ids":["20"]},{"caption":"", "citation_ids":["1","15","4","6","10","5","2"]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15"]},{"text":"", "citation_ids":[]},{"text":"", "citation_ids":[]}], "table":null, "figures":[]}
  ],
  "references_heading":"References"
 }
 
-Before returning, check six sections, three complete tables, five captions, source identity, units, context membership, population, paragraph-to-source attribution and the distinction between observed PK and proposed clinical outcomes. In Section 6, verify that the hypothesis paragraph explicitly predicts greater deterioration for diazepam users than lorazepam users, identifies psychiatric outpatients and the first 14 days of standardized psychomotor performance, and labels this prediction as untested. A comparison without a predicted direction is incomplete. Return only the new JSON, without any previous report as a base.
+반환 전 내부 점검: 여섯 절·표 세 개·그림 캡션 다섯 개, 원출처 신원·단위·맥락 구성원·모집단, 각 본문 문단의 주장과 인용 대응, 관찰 PK와 미검증 임상 가설의 구별을 확인한다. 6절 가설 문단은 정신과 외래환자에서 새 fluvoxamine 처방 후 첫 14일의 표준화된 정신운동 수행 악화가 기존 diazepam 사용자에서 기존 lorazepam 사용자보다 크다는 방향을 명시해야 한다. 이 점검 문구를 보고서에 넣지 않는다. 이전 보고서 없이 새로 작성한 JSON만 반환한다.
