@@ -11,6 +11,6 @@
 | 12/8–20 | 여유 기간 | 교수님 추가 공지, 사용자의 검토 의견 반영 및 제출 전 확인 |
 | 12/21 | 최종 제출 기한 | LMS/GitHub 제출 방식과 마감 시각은 별도 확인 |
 
-**재현 및 원천 검수 완료**. 비공개 GitHub의 검증 커밋 `70ad652`에서 내려받은 파일로 새 가상환경 설치, Solar Pro4 원고 생성, 조판까지 실행했다. 별도 새 세션에서 같은 입력으로 핵심 결론이 유지되는지 확인했다. 두 PDF의 전 페이지를 검토하고 9쪽 보고서를 채택했다. [최종 제출본](report/final_report.pdf) · [전체 실행 기록](report/github_full_generation_validation.json) · [최종 검수](report/release_review.json)
+**재현 및 원천 검수 완료**. 비공개 GitHub의 검증 커밋 `d504c37`에서 내려받은 파일로 새 가상환경 설치와 Solar Pro4 원고 생성을 진행했다. 독립 세션에서 생성한 두 원고의 핵심 결론과 PDF 전 페이지를 확인하고 11쪽 보고서를 채택했다. [최종 제출본](report/final_report.pdf) · [전체 실행 기록](report/github_full_generation_validation.json) · [최종 검수](report/release_review.json)
 
 **남은 실제 제출 작업**. 교수님이 비공개 저장소를 열람할 수 있도록 접근 방법을 정하고 과제를 제출한다. 12월 7일 내부 목표와 12월 21일 제출 기한을 유지한다. [GitHub 저장소](https://github.com/20251253-hub/data-mining-final-2026) · [재현 안내](REPRODUCING.md)

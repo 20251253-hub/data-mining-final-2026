@@ -1,15 +1,15 @@
 {
   "pass": true,
   "status": "github_download_new_environment_new_solar_report_scientifically_reviewed",
-  "reviewed_at_local": "2026-12-03 19:03 KST",
+  "reviewed_at_local": "2026-12-05 01:10 KST",
   "repository_url": "https://github.com/20251253-hub/data-mining-final-2026",
   "visibility_at_test": "private",
-  "tested_content_commit": "70ad6523e149fc73d0ac605e6c1fe3a804859589",
-  "tested_branch": "verify/github-fresh-generation",
-  "github_archive_sha256": "9e0cbd931c4d79edfaac12538ae5a625a100d7884361a117da572dd5c255b57b",
-  "github_archive_files": 217,
+  "tested_content_commit": "d504c372e5977f486ddfe22ae2669d5d5d92a690",
+  "tested_branch": "improve/editorial-synthesis-20261204",
+  "github_archive_sha256": "085f7d0b5513679c66e114ab98e1c13d20f1dad7e08657fdc4047db27b9dc1be",
+  "github_archive_files": 237,
   "git_metadata_absent_in_download": true,
-  "run_id": "incb_fresh_solar_5jj9ump4",
+  "run_id": "incb_fresh_solar_jfl0cqp4",
   "role": "Complete GitHub-to-report generation, also one of the two reviewed final-input runs.",
   "public_entry_point": "python experiment/regenerate_report.py --generate",
   "same_invocation_includes_new_venv_installation_and_fresh_solar_generation": true,
@@ -19,7 +19,7 @@
   "empty_report_before_processing": true,
   "saved_reports_results_and_chat_history_excluded": true,
   "model": "upstage/solar-pro4",
-  "provider_session_id": "ses_dc4bcc204ffeApaCnrFgil2p7T",
+  "provider_session_id": "ses_dbe36566fffeiv3iu6WyoVjUyn",
   "finish": "stop",
   "logical_standalone_invocations": 1,
   "exact_inline_attachment_paths": [
@@ -36,28 +36,24 @@
     "pass": true
   },
   "hashes": {
-    "raw": "7540ce705c0de462350d72dad88e2ad239b821664688022ba6f4924fbb721eba",
-    "composed": "557820d728375049976f5bb52abe7bc6db62221051e05b92c9d43d08b2b13697",
-    "digest": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab"
+    "raw": "86059e31b8c2e4b00b6001e2f78f669aed59c4dcd318e96a70cec734c3c3dc8e",
+    "composed": "ccd71f638f98d967b5a6a5004cd778c5213447a66721634e043caf593ea2fa4c",
+    "digest": "b39a15a93f683d99262162cc3f2c006d771b821364dc3b9634dc2cd6dd85be37"
   },
-  "pdf_pages": 9,
-  "approximate_words": 3305,
-  "analysis_checks_passed": 139,
+  "pdf_pages": 11,
+  "approximate_words": 3406,
+  "analysis_checks_passed": 147,
   "figure_checks_passed": 20,
-  "report_checks_passed": 78,
-  "recorded_step_seconds": 809.3,
+  "report_checks_passed": 84,
+  "recorded_step_seconds": 559.5,
   "science_verdict": "accept_with_minor_reservations",
   "core_conclusions_reproduced": true,
   "material_errors": [],
   "minor_reservations": [
-    {
-      "location": "5.2",
-      "finding": "The Open Targets contrast and GABA score of 0.5573 are correct, but ?5.2 ends with PGx-study citations alone. [20] for that additional claim appears in ?5.1, Figure 4 and Table 2 instead of locally."
-    },
-    {
-      "location": "Table 2 and length",
-      "finding": "The free-form/maleate scope is correctly stated twice in the table note. Overall 3305 words is modestly above the soft target; 9 pages comfortably meets course limit."
-    }
+    "The final alternative-selection sentence is too categorical. Specific partner, attribution and outcome limitations justify prioritization; alternative anchors also have traceable identities and human observations. The preceding source-specific explanations remain accurate.",
+    "Section 4 repeats the full diazepam means, sample descriptions and p-value from Table 3. Section 3 is one long paragraph and repeats many Figure 2 counts. The report exceeds soft length targets, while remaining 11 pages and within the assignment ceiling.",
+    "Conclusion synthesis names assay comparability and source dependence but communicates their exact inferential role less directly than the abstract and Section 3. The phrase aggregation of groups describes evidence synthesis; no pooled clinical estimate was computed.",
+    "Fixed registry identifiers leave unused bibliography numbers 8 and 9; source correspondence remains intact."
   ],
   "execution_input_count": 79,
   "copied_input_sha256": {
@@ -119,29 +115,29 @@
     "data/raw/public/reactome/SLC6A4-P31645-84988f576ec93696.json": "5092468262bed4c3c1f6ebc1ae17ae6d28d3b860c73c448f27968ee11a84b588",
     "data/raw/public/reactome/UGT2B15-P54855-a4d80414b7673275.json": "05bfc2415ea6afa61d431e7d6b65a711852e458f2f84f566b9d97f2c81ee0fdf",
     "data/raw/public/uniprot/reviewed-human-genes-138079c778be1c51.json": "0dd7035362e106f795d1a908ae7e3c4215b45453cabcb6646bcf32c1b9b9a3f2",
-    "experiment/analyze.py": "1e8307ce43befe5cf71c4ba1008ca04d56c8902e1aaf92ab1fea53f2c1ff556c",
-    "experiment/export_report_pdf.ps1": "a87b0546b50d9b1da838fea38c3871159fe517cbd63dff84c872fda409b35088",
+    "experiment/analyze.py": "aadf3299f98e0b39b4914d2a7a8a3a1ee55df6566b2a7870ff421b1c37c84089",
+    "experiment/export_report_pdf.ps1": "03c3452eb899c3380cd44d2c5585c7bef62d1b6f383898f41e1e2ea9efbb5ee1",
     "experiment/regenerate_report.py": "01d515349d56e03d972e8d0a615c9036dfcd5c425cdecf3e4f1e3a05dea23012",
     "experiment/render_report.py": "050e62a98e8cb80f46b836d32525154e2842fe29065abd63e71b8796c1d1c800",
     "experiment/run.py": "4e3526aedf5204c48e6f8f99634fd2262f8725411e8789e62b121ae9f79ba94f",
-    "experiment/verify.py": "0b04b6b569c43ca73240f9c8b3e93b74f8f9499c1878a0109e194d73936a2b24",
+    "experiment/verify.py": "772c69116a95091089bb4c92ed26f0753b0ad3b6b679f0aab21d68db501248f7",
     "experiment/verify_report.py": "7a200688d2a4fab8888889618237bd1b1d992e2da9e8c32d80c1a15d26b23960",
     "experiment/visualization_v2/build_lineage.py": "73ba6819491083b931cb2961331a77a263e9c0cef2fce825ca416eaff826de02",
     "experiment/visualization_v2/build_sensitivity.py": "5809f76bff06309f2a9cf861cec790ac4e38e5681d923844d51ceeef4a01d1ff",
     "experiment/visualization_v2/run.py": "9981d7b17bb5e1d8a9ce5656423ddba4f48beb48e2be082cc2564fc9f89e3984",
     "opencode.json": "96ba7c05c7eec500762924552f266385a5fee0e795f097835bf908af81e26a3b",
     "requirements.txt": "fcb52d0bffb5c76249aca606493cc3d04db9c5b97791d5c29a87f7f1c2dac944",
-    "skill/build_report_digest.py": "13c19796720168a592abb27179ddd90e0a4ac21b5cf2cae7e46884ab92cefa76",
-    "skill/compose_report.py": "8c3f3aa084a4f6f083f90c24b53f35ece22c13a2200105562f095a7764fb77c2",
-    "skill/fresh_review_contract.json": "f2714133e9f87aa913ed622299c0e16f42a719325965e5a53eb094456e99f802",
-    "skill/prepare_solar_input.py": "23cecc008a0b4e3df8ac66a4688062a34f3740bd00538bb676b28041a291aa5b",
-    "skill/report_brief.md": "a6ee3bd70a1ff59ea75a14f9bcaa7df20c3a7c7fc33acf864dee70fc25dce51a",
-    "skill/run_solar_report.py": "ff4549422cb24f7ac4bc1181d8926a98dbdb8e60f08485cb0c107f7eac4fb719",
-    "skill/SKILL.md": "4763197133ad7f4ae5a11b2c098bece594c2c437c84384e75247bebbe0b445db",
-    "skill/solar_request.md": "45bc5a75dce479c4f5bff77c2c7e90cd6dfdffd677d9267143f40f9f5df1b6f9",
-    "skill/visualization_revision_brief.md": "bbb4967ca8490b3d557547e70f87b0d5285f6cea3b01052a12105f9b62ec89b7"
+    "skill/build_report_digest.py": "bf3aaea41ca509fb234c270252c7547e27be92cdf0b3b22577fe7b0d22a76045",
+    "skill/compose_report.py": "0f290762c8f389960ea4ebaef95e6170996526db087155567a34eb3b930f81a5",
+    "skill/fresh_review_contract.json": "c40a6d1418740b27f703583ab7ff937778dfe220186558333ac3c25cef9b14b5",
+    "skill/prepare_solar_input.py": "58f3a19a02855c7f0f4100af66682c1005e965749ef38b7a1583f426a200dbb7",
+    "skill/report_brief.md": "b3697abb1e7da4a8ec0eb59c5d420988744837a6b9e3d8cb4a0ff1217f533f57",
+    "skill/run_solar_report.py": "42a734f86a9637b3f7f3f65cb42080e1c47820320246bf7537f336457719ddbf",
+    "skill/SKILL.md": "b689c0d77afa2a94b5be34c07ec702f44cb873644c7abcf4f946abac93044295",
+    "skill/solar_request.md": "705cb4900fe78baa5d9938962157b60857eeb71630e05eee2be782f5f45a9d2b",
+    "skill/visualization_revision_brief.md": "507ef510b9e5cbd73d438e41c0da921c635905f68d68aee5a4e504000a27c525"
   },
-  "output_comparison_count": 41,
+  "output_comparison_count": 42,
   "output_comparison": {
     "experiment/figures/01_assay_coverage.pdf": {
       "submitted_sha256": "375fcd517ed941752591a6157765cea7c9105e5052eab02a980aa1ce7fde4507",
@@ -192,8 +188,8 @@
       "regenerated_sha256": "bbf15be8ccfaedba96e0a9c98d657e7bf136b62ca861561ef692d99b96965a0b"
     },
     "experiment/results/analysis_summary.json": {
-      "submitted_sha256": "105542a460e4e51d75b8ede58baa4ee78863f1e81a5f75d311d7c045a91916a2",
-      "regenerated_sha256": "105542a460e4e51d75b8ede58baa4ee78863f1e81a5f75d311d7c045a91916a2"
+      "submitted_sha256": "6c78c91948be50509c1e124d442684c760a97fbad7c2ebdcf1355a3613b281cb",
+      "regenerated_sha256": "6c78c91948be50509c1e124d442684c760a97fbad7c2ebdcf1355a3613b281cb"
     },
     "experiment/results/tables/activities_with_context.csv": {
       "submitted_sha256": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2",
@@ -255,6 +251,10 @@
       "submitted_sha256": "c64acbeddb45cdcd88215d66c4705c90c8064ba2aae00ee68dedb279b5556a5d",
       "regenerated_sha256": "c64acbeddb45cdcd88215d66c4705c90c8064ba2aae00ee68dedb279b5556a5d"
     },
+    "experiment/results/tables/protein_disease_identifier_links.csv": {
+      "submitted_sha256": "f991affa4b90e5e532c51ec6eccb020355ab44d3ec662eda223aeebd530cceab",
+      "regenerated_sha256": "f991affa4b90e5e532c51ec6eccb020355ab44d3ec662eda223aeebd530cceab"
+    },
     "experiment/results/tables/psychiatric_association_scores.csv": {
       "submitted_sha256": "7240ff81cc6aca784ef10e047c882d40ef6d39343bcf77d163753a9c6d12e8e1",
       "regenerated_sha256": "7240ff81cc6aca784ef10e047c882d40ef6d39343bcf77d163753a9c6d12e8e1"
@@ -272,8 +272,8 @@
       "regenerated_sha256": "5b438f000f69cf6f729024cfd7e2283a948acb37411cea88f48108966fc2895d"
     },
     "experiment/results/tables/source_coverage.csv": {
-      "submitted_sha256": "811f9ab74d649f58620782ce58d8ef4e276e1d2f2a7324607e89ef201838b06f",
-      "regenerated_sha256": "811f9ab74d649f58620782ce58d8ef4e276e1d2f2a7324607e89ef201838b06f"
+      "submitted_sha256": "c82142ba1a2d8be7e9394da442c825981bf243c7477a7850cc43178d22c6a2c3",
+      "regenerated_sha256": "c82142ba1a2d8be7e9394da442c825981bf243c7477a7850cc43178d22c6a2c3"
     },
     "experiment/results/tables/source_form_coverage.csv": {
       "submitted_sha256": "a814c2333878b9a1fdab273897856f60138779b09fdf02facb5898a4d0f99de1",
@@ -304,70 +304,11 @@
       "regenerated_sha256": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97"
     },
     "report/solar_evidence_digest.json": {
-      "submitted_sha256": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab",
-      "regenerated_sha256": "26b6be72df872d8b22f1bb4f3704ba827e26f1fe0d79f7d897dcd90540fe77ab"
+      "submitted_sha256": "b39a15a93f683d99262162cc3f2c006d771b821364dc3b9634dc2cd6dd85be37",
+      "regenerated_sha256": "b39a15a93f683d99262162cc3f2c006d771b821364dc3b9634dc2cd6dd85be37"
     }
   },
-  "limits": [
-    "This complete run used a new Python virtual environment and fresh OpenCode configuration, data, cache and state on the same physical Windows x64 computer. Existing system Python, OpenCode 2.1.0 and Chrome were used; a second computer was not tested.",
-    "The caller supplied its authorized Upstage API key in memory. Evaluators must supply their own API access; no credentials or prior chats are included in the repository.",
-    "Scientific interpretation was independently reviewed after mechanical checks. New wording and pagination can differ; correctness of every future model response is not guaranteed.",
-    "The original operational status remains generated_pending_scientific_review. This later hash-bound review records the completed assessment.",
-    "The exact tested GitHub commit is recorded above. Subsequent evidence/documentation additions do not change the 79 model-generation inputs."
-  ],
   "evidence": {
-    "export_manifest.json": {
-      "path": "report/github_fresh_generation/export_manifest.json",
-      "sha256": "33c9716b15276de7aebc781cdccc02899b4af645f47e1b949efe438fc012b26c"
-    },
-    "final_report.docx": {
-      "path": "report/github_fresh_generation/final_report.docx",
-      "sha256": "acd1553c1938fba1f7c9f30a3ffc1a6e48af1eb7f169aa6507920e05df6bcf78"
-    },
-    "final_report.pdf": {
-      "path": "report/github_fresh_generation/final_report.pdf",
-      "sha256": "ba2a224b10240d8f8fcbac59a12543e5e5bfe9643d3960f315be0a0c6c9e7511"
-    },
-    "fresh_generation_validation.json": {
-      "path": "report/github_fresh_generation/fresh_generation_validation.json",
-      "sha256": "d19a7ebea32a5561bcde058551b3cfdd435269578cf209d6b32742deab9bd2ac"
-    },
-    "fresh_layout_check.json": {
-      "path": "report/github_fresh_generation/fresh_layout_check.json",
-      "sha256": "f9bce6d34e02c0bce8bcc8a594078851cc2d6a1dbe8de2c06f71ada4ae385ddf"
-    },
-    "generation_manifest.json": {
-      "path": "report/github_fresh_generation/generation_manifest.json",
-      "sha256": "8bd489c622de06a5afb8d09c52ad10b91f70b5928498aa5b53672729e2940e12"
-    },
-    "installed_packages.json": {
-      "path": "report/github_fresh_generation/installed_packages.json",
-      "sha256": "0b03c7ae504ff933d3b5e72af75d511c0a5d9cdfd2f3babef1afa323e186c7b6"
-    },
-    "render_manifest.json": {
-      "path": "report/github_fresh_generation/render_manifest.json",
-      "sha256": "66c3b9909187cbcf710ce70b4a133597ad205fc6cb2467a99a8c0b05545bcb5a"
-    },
-    "report_validation.json": {
-      "path": "report/github_fresh_generation/report_validation.json",
-      "sha256": "915bab6090cedf8aa41ed20d19575ee5bb7423656be71743453f06cdb057e949"
-    },
-    "root_visual_review.json": {
-      "path": "report/github_fresh_generation/root_visual_review.json",
-      "sha256": "006d606b6d01931f8845616f97ad131175fbaed4f87e3e64d1a6550bb27dcbf0"
-    },
-    "scientific_review.json": {
-      "path": "report/github_fresh_generation/scientific_review.json",
-      "sha256": "8f735be782ab12fb1e50cb03f6a92a32981a22bbcfb96b8ad5a9d92e7eb24d6d"
-    },
-    "solar_content.json": {
-      "path": "report/github_fresh_generation/solar_content.json",
-      "sha256": "7540ce705c0de462350d72dad88e2ad239b821664688022ba6f4924fbb721eba"
-    },
-    "solar_report.json": {
-      "path": "report/github_fresh_generation/solar_report.json",
-      "sha256": "557820d728375049976f5bb52abe7bc6db62221051e05b92c9d43d08b2b13697"
-    },
     "preceding_failed_integration": {
       "path": "report/github_generation_failure.json",
       "sha256": "63c46781430e8bdb4dbb5b48c7fb80871b2086bf06fbfb7943a1693315278242"
@@ -379,8 +320,75 @@
     "replica_scientific_failure": {
       "path": "report/github_replica_scientific_failure.json",
       "sha256": "8ff82b56866bb35580a7cd235600ccca12060325128e8f0cd1b00a23b9b04ea8"
+    },
+    "export_manifest.json": {
+      "path": "report/github_fresh_generation/export_manifest.json",
+      "sha256": "242b28589d8cee78af7a43f3e276e633c4542fb9fdc562fc7efc28310e33bf10"
+    },
+    "final_report.docx": {
+      "path": "report/github_fresh_generation/final_report.docx",
+      "sha256": "a0c08fdd12dfe08f043ace7a8f4e3d700ce15974e1298182072f3e99608c1d28"
+    },
+    "final_report.pdf": {
+      "path": "report/github_fresh_generation/final_report.pdf",
+      "sha256": "45a9de9a1ed1bde4d46cce30f5d57f5870f80d47b31ca5936f043cfb0c6f43ea"
+    },
+    "fresh_generation_validation.json": {
+      "path": "report/github_fresh_generation/fresh_generation_validation.json",
+      "sha256": "6c9a4e42bc73227a1cadcf1519da2fb55a1baa87081a60d9afcdab4c20916039"
+    },
+    "fresh_layout_check.json": {
+      "path": "report/github_fresh_generation/fresh_layout_check.json",
+      "sha256": "e2072446d5340f23cdc044ec940c0ea3260a842c74fc910f1a57bf84e1412df8"
+    },
+    "generation_manifest.json": {
+      "path": "report/github_fresh_generation/generation_manifest.json",
+      "sha256": "1ca008bc3d68cb1434a87c7103714361e0fba4aef1df8426f435f43ccd9478af"
+    },
+    "installed_packages.json": {
+      "path": "report/github_fresh_generation/installed_packages.json",
+      "sha256": "eddac3e6a1a0447342c719411a6a2bebacf4732e8992c96b08c67c76cae84f87"
+    },
+    "render_manifest.json": {
+      "path": "report/github_fresh_generation/render_manifest.json",
+      "sha256": "80051bfcaf3f1711c78b083ce28b90c333aac9f687fb409379f84f7f025729a0"
+    },
+    "report_validation.json": {
+      "path": "report/github_fresh_generation/report_validation.json",
+      "sha256": "34e2535ce477d2280e3dbe1360937f4204fa0b5f452c9bf8e411c0a6e3e572ad"
+    },
+    "root_visual_review.json": {
+      "path": "report/github_fresh_generation/root_visual_review.json",
+      "sha256": "19c87340aa0af492a749d9caa53c1c5b76f7bdd821674d06272f8346a90011b5"
+    },
+    "scientific_review.json": {
+      "path": "report/github_fresh_generation/scientific_review.json",
+      "sha256": "9350f235b6f24238dabb4e75f39cbe2e4054f014a60b54117b3324ad7fbb5215"
+    },
+    "solar_content.json": {
+      "path": "report/github_fresh_generation/solar_content.json",
+      "sha256": "86059e31b8c2e4b00b6001e2f78f669aed59c4dcd318e96a70cec734c3c3dc8e"
+    },
+    "solar_report.json": {
+      "path": "report/github_fresh_generation/solar_report.json",
+      "sha256": "ccd71f638f98d967b5a6a5004cd778c5213447a66721634e043caf593ea2fa4c"
+    },
+    "editorial_revision_attempts": {
+      "path": "report/editorial_revision_attempts.json",
+      "sha256": "ade3ef1d695f1a4cb639478fa1c67da59002895ab937961a5fb55b75d1b8bff9"
+    },
+    "environment_interruption": {
+      "path": "report/environment_interruption.json",
+      "sha256": "80dd3cea59ceeff9013417f9e04a9ae89c9eb83ea54a98b122b17f8744f21477"
     }
   },
+  "limits": [
+    "This complete run used a new Python virtual environment and fresh OpenCode configuration, data, cache and state on the same physical Windows x64 computer. Existing system Python, OpenCode 2.1.0 and Chrome were used; a second computer was not tested.",
+    "The caller supplied its authorized Upstage API key in memory. Evaluators must supply their own API access; no credentials or prior chats are included in the repository.",
+    "Scientific interpretation was independently reviewed after mechanical checks. New wording and pagination can differ; correctness of every future model response is not guaranteed.",
+    "The original operational status remains generated_pending_scientific_review. This later hash-bound review records the completed assessment.",
+    "The exact tested GitHub commit is recorded above. Subsequent evidence/documentation additions preserve the 79 model-generation inputs."
+  ],
   "preceding_failed_integration": {
     "path": "report/github_generation_failure.json",
     "sha256": "63c46781430e8bdb4dbb5b48c7fb80871b2086bf06fbfb7943a1693315278242"

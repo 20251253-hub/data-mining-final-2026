@@ -48,15 +48,15 @@ try {
 2. 시스템 패키지를 공유하지 않는 Python 가상환경을 만들고 `requirements.txt`의 직접·간접 의존 버전을 PyPI에서 설치한다.
 3. Windows PDF 출력 사전 검사를 수행하고, 새 원고 생성 모드에서는 OpenCode가 정확히 2.1.0인지 확인한다. 이어서 Python의 외부 네트워크 연결을 차단한 상태로 고정 데이터에서 분석과 두 그림 폴더를 다시 생성·검사한다. 사전 검사 실패 시 모델을 호출하지 않는다.
 4. 별도 OpenCode 설정·데이터·캐시·상태 폴더에서 새 Solar 작성 세션을 실행한다. 키만 환경변수로 전달하며 기존 인증 저장소나 세션 데이터베이스는 열지 않는다. 토큰 한도 등으로 OpenCode가 같은 새 세션에서 자동으로 이어 쓸 수 있으며, 실제 제공자 응답 단계와 완료 상태를 기록한다.
-5. 새 원응답의 본문·표 셀·캡션을 보존하면서 코드가 그림 경로·번호·인용 괄호·원래 서지정보만 배치한다. DOCX/PDF를 조판하고 입력 해시·모델 기록·문장 보존·출처 ID·분량을 검사한다.
+5. 새 원응답의 서술을 보존하고 항목별 값과 출처를 검증한 뒤 DOCX/PDF에 배치한다. 입력 해시, 모델 기록, 문장 보존, 출처 ID와 분량도 확인한다. [응답 형식과 저자성](report/README.md#입력과-저자성)
 
 새 작업 폴더 경로가 화면에 출력된다. 결과는 그 아래 `project/report/final_report.pdf`, `project/report/final_report.docx`, `fresh_generation_validation.json`, `logs/`에 남는다. 원래 제출 보고서는 덮어쓰지 않는다. 필수 지침·표·그림·인용·저자성 검사에 실패한 실행은 오류로 종료하며 원응답과 로그를 보존한다. 다른 모델로 바꾸거나 이전 원고를 가져오는 대체 경로는 없다.
 
 `--generate`를 생략하면 설치·Windows PDF 출력·분석·그림·입력까지 시험하며 모델 사용량은 발생하지 않는다. 기본 명령은 새 환경을 설치한다. 여러 번 모델의 독립 생성을 시험할 때만 `--venv-from <앞선 실행 폴더>`로 이미 설치 검사를 통과한 Python 환경을 재사용할 수 있다. 이 경우에도 보고서 입력 폴더와 모델 세션은 매번 새로 만들며, 환경 재사용 사실을 결과에 기록한다.
 
-비공개 GitHub의 [검증한 커밋 `70ad652`](https://github.com/20251253-hub/data-mining-final-2026/tree/70ad6523e149fc73d0ac605e6c1fe3a804859589)에서 ZIP을 직접 내려받았다. `verify/github-fresh-generation` 브랜치에서 내려받은 217개 파일을 확인했다. 새 Python 가상환경에 고정 패키지 23개를 설치하고, OpenCode 2.1.0의 새 세션에서 Solar Pro4로 영문 원고를 작성했다. 같은 실행에서 9쪽 PDF와 DOCX를 생성했다. 생성 후 원천과 대조하고 PDF 전 페이지를 검수했다. 기록 단계의 합은 809.3초였다. [전체 실행 기록](report/github_full_generation_validation.json)
+비공개 GitHub에서 검증 커밋 `d504c37`의 ZIP을 내려받아 파일 237개를 대조했다. 새 가상환경에 고정 패키지 23개를 설치하고 OpenCode 2.1.0의 새 Solar Pro4 세션에서 11쪽 PDF와 DOCX를 만들었다. 원천과 대조하고 PDF 전 페이지를 검수했다. [검증한 커밋](https://github.com/20251253-hub/data-mining-final-2026/tree/d504c372e5977f486ddfe22ae2669d5d5d92a690) · [전체 실행 기록](report/github_full_generation_validation.json)
 
-다른 검증 실행은 설치가 끝난 가상환경을 재사용했다. 같은 입력 79개로 새 프로젝트와 새 Solar Pro4 세션을 시작했으며 두 원고의 핵심 결론을 원천과 대조했다. 검증은 같은 Windows x64 컴퓨터에서 진행했다. 새 원고 생성에는 실행자의 Upstage API 접근이 필요하며 실행할 때마다 문장과 페이지 배치가 달라질 수 있다. [독립 생성 검토](report/fresh_generation_review.md)
+다른 검증 실행은 고정 패키지 23개를 설치해 검증했던 가상환경을 재사용하고 빈 프로젝트와 새 Solar Pro4 세션을 만들었다. 입력 79개와 분석 CSV 24개, 그림 파일 16개, 검증 기록과 모델 입력 파일 6개의 해시가 일치했다. 두 원고의 핵심 결론을 각각 원천과 대조했다. 검증은 같은 Windows x64 컴퓨터에서 진행했다. 새 원고 생성에는 실행자의 Upstage API 접근이 필요하다. 두 원고의 문장은 다르게 생성됐으며 이후 실행에서 문장과 페이지 배치가 달라질 수 있다. [독립 생성 검토](report/fresh_generation_review.md)
 
 이전 `c3252f1` 검증은 실제 GitHub ZIP에서 모델 호출 없이 분석·그림·입력을 재생성한 기록이다. [이전 다운로드 검증](report/github_publication_validation.json) · [별도 설치·ZIP 시험](report/environment_reproduction_validation.json)
 

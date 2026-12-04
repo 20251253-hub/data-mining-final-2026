@@ -1,0 +1,216 @@
+{
+  "status": "preceding_quality_attempts_preserved",
+  "tested_content_commit": "8df869b1af8697d6349897f285ea03eeb269bc51",
+  "github_archive_sha256": "6c6dea1b31a01d17f449244c5ab748698fec77e359aa04708f8b796ea447f3c9",
+  "attempts": [
+    {
+      "label": "Q1",
+      "run_id": "incb_fresh_solar_oa1d0f64",
+      "tested_content_commit": "8df869b1af8697d6349897f285ea03eeb269bc51",
+      "github_archive_sha256": "6c6dea1b31a01d17f449244c5ab748698fec77e359aa04708f8b796ea447f3c9",
+      "mechanical_checks_passed": true,
+      "core_conclusions_reproduced": true,
+      "suitable_for_submission": false,
+      "model_attempts_started": 1,
+      "fresh_venv_installed_this_run": true,
+      "hashes": {
+        "raw": "17f0b23362ec7b0318e36d59b437d2cd053c639fa80f654e638d7383ea2dc9d2",
+        "composed": "df3567eef1a133f959693808774270e29dc80f17262c5acffa570d85232923c2",
+        "digest": "0ad33204d691097447f4ebcb1c72c970e5704635e33033f71b96d29e44831ede"
+      },
+      "pdf_sha256": "5baa43ca31c836e2b0223ce513fe690e79e43e4a775323f03adbdeae424b2b41",
+      "pdf_pages": 10,
+      "approximate_words": 3527,
+      "reasons_for_non_adoption": [
+        "All ten source-connection cells contained citation numbers instead of analytical roles.",
+        "The abstract omitted the same-source connection between the sole AC50 comparison and the two fluvoxamine target-overlap drops."
+      ],
+      "private_scientific_review_sha256": "2e1750e087e67826b4d77785b03a7e47b4a4661744520a7e117a38621c8c1baa",
+      "private_execution_record_sha256": "4713629f66ba47909e17a8c38eedd203727c491937fc6e060dce70cf3954d3bb"
+    },
+    {
+      "label": "Q2",
+      "run_id": "incb_fresh_solar_lzo_sq4x",
+      "tested_content_commit": "8df869b1af8697d6349897f285ea03eeb269bc51",
+      "github_archive_sha256": "6c6dea1b31a01d17f449244c5ab748698fec77e359aa04708f8b796ea447f3c9",
+      "mechanical_checks_passed": false,
+      "model_attempts_started": 0,
+      "generated_manuscript": false,
+      "failure_class": "orchestration_precondition_not_ready",
+      "reason": "The repeat was launched before its reference run finished. Environment reuse required the completed reference-run validation, which did not yet exist.",
+      "disposition": "The gate was preserved; Q3 started after Q1 completed. No model response was generated or classified.",
+      "private_execution_record_sha256": "9c9a241b5f664509fd85e67a3e1917786b2cf59e0343d12aa9405e574de524f6"
+    },
+    {
+      "label": "Q3",
+      "run_id": "incb_fresh_solar_fyko4gca",
+      "tested_content_commit": "8df869b1af8697d6349897f285ea03eeb269bc51",
+      "github_archive_sha256": "6c6dea1b31a01d17f449244c5ab748698fec77e359aa04708f8b796ea447f3c9",
+      "mechanical_checks_passed": true,
+      "core_conclusions_reproduced": true,
+      "suitable_for_submission": false,
+      "model_attempts_started": 1,
+      "fresh_venv_installed_this_run": false,
+      "hashes": {
+        "raw": "633b27c023c124be2a7e6c3033533e0b76da7a5b2f0869f1bd4352aa45f43738",
+        "composed": "03d27b57942f5aa5dcc35a04abd48505346f4035630da183445e00cd5beac2f1",
+        "digest": "0ad33204d691097447f4ebcb1c72c970e5704635e33033f71b96d29e44831ede"
+      },
+      "pdf_sha256": "d376f10cd1f9eff6737e09899ce65ac280b1cf287d24a8543616e3faf8774823",
+      "pdf_pages": 10,
+      "approximate_words": 3745,
+      "reasons_for_non_adoption": [
+        "The abstract again omitted that same-source synthesis.",
+        "The clinical-results prose repeated the detailed study table, and all five captions repeated their figure numbers.",
+        "A sentence about unassessed OCD locus status ambiguously presupposed absence."
+      ],
+      "private_scientific_review_sha256": "d4cb62ce43ac0b5269cb720eceaff42853ca49549cf59e7278513c5c6ce526d0",
+      "private_execution_record_sha256": "e16b8eb8a446ff62847bbfc94dfae012dce4c7faf936492f5660cf64080a61a8"
+    },
+    {
+      "label": "Q4",
+      "run_id": "incb_fresh_solar_mcy8zn4m",
+      "tested_content_commit": "ff2f0e56df9d80e0a3b88d82fad3f6af8b1945a8",
+      "github_archive_sha256": "eb7265021d632d8288a9171ebdd21c1c66954638863c3e9416d12660d99caf00",
+      "failure_class": "raw_generation_rejected_before_artifacts",
+      "mechanical_checks_passed": false,
+      "full_run_passed": false,
+      "suitable_for_submission": false,
+      "core_conclusions_reproduced": true,
+      "model_attempts_started": 1,
+      "fresh_venv_installed_this_run": true,
+      "model": "upstage/solar-pro4",
+      "finish": "stop",
+      "exact_raw_export_bytes": true,
+      "hashes": {
+        "raw": "ec7d4716715a3adaa8b46fadb1038aa8168b8871829819f536abed90f0f593d2",
+        "digest": "ed9809f027fb6383b3d298dc406ad69e127da264dcd6b967f55f8080b3a29460",
+        "request": "7352eae4df21c8674f56214469693b19f53aff1970129efb0181e2b92239ae28"
+      },
+      "validator_error": "ValueError: Section 6 must predict greater deterioration in 14-day psychomotor performance for diazepam users compared with lorazepam users in psychiatric outpatients.",
+      "validator_false_positive": true,
+      "approved_pdf_count": 0,
+      "approved_docx_count": 0,
+      "reasons_for_non_adoption": [
+        "The directional hypothesis was present, but the check rejected the placement of the endpoint wording.",
+        "Independent raw review found a lorazepam citation incorrectly attached as support for the main diazepam pair.",
+        "The results and conclusion repeated details already presented in the figures and tables."
+      ],
+      "private_scientific_review_sha256": "ea01525570e6ca04fbca46c2e5e54c0b28fbfd73d31fcaaed426d4f84e1c4f09",
+      "private_execution_record_sha256": "dd54bc0540fc03dcd7f3bc6f2a5e6729ff6cc0c9bb24fc62e75d84016b792e54",
+      "private_invocation_record_sha256": "a815552dabfe9ea7e11e925212aea295b4d4fe5be3c220367b020b2c7a3a2304",
+      "private_session_export_sha256": "d6bac4c4ffed55756b8159aed30230accc07e58c8a714d56d64453cdf7279c25"
+    },
+    {
+      "label": "Q5",
+      "run_id": "incb_fresh_solar_yh48n63_",
+      "tested_content_commit": "95fe18e1a70e4af8286c96bfc177b843cfb90495",
+      "github_archive_sha256": "f012d2bcfd780ee065c35d7069d0a5c76b10bf300c87eb762e23a3681abce425",
+      "failure_class": "raw_generation_rejected_before_artifacts",
+      "mechanical_checks_passed": false,
+      "full_run_passed": false,
+      "suitable_for_submission": false,
+      "core_conclusions_reproduced": true,
+      "model_attempts_started": 1,
+      "fresh_venv_installed_this_run": false,
+      "model": "upstage/solar-pro4",
+      "finish": "stop",
+      "exact_raw_export_bytes": true,
+      "hashes": {
+        "raw": "e22423af586ed8008ddbd5cb91622bd10434fe338cee1b447ae179c263371724",
+        "digest": "ed9809f027fb6383b3d298dc406ad69e127da264dcd6b967f55f8080b3a29460",
+        "request": "0cf1109515cc36d890aa5ebd5f03f2535bb43343bec4b5678cb135aa79ac8c3d"
+      },
+      "validator_error": "ValueError: Section 6 must predict greater deterioration in 14-day psychomotor performance for diazepam users compared with lorazepam users in psychiatric outpatients.",
+      "validator_false_positive": true,
+      "approved_pdf_count": 0,
+      "approved_docx_count": 0,
+      "reasons_for_non_adoption": [
+        "The directional hypothesis was present, but the check rejected the comparative verb phrasing.",
+        "Independent raw review identified drafting instructions in the assay results prose.",
+        "Sections 3 and 5 repeated counts and figure details already presented in the displays."
+      ],
+      "empirical_material_error_count": 0,
+      "editorial_defect_count": 2,
+      "private_scientific_review_sha256": "10d9ddcd917b173ac498f66c3a95913b8723e0a727cc21f6189a2b8774cdafed",
+      "private_execution_record_sha256": "71c144cc7137f41adf63fa12e965858ad584c954e5b9c67906e167146d49c638",
+      "private_invocation_record_sha256": "528d7fa5f355471d2b5814343fa5da1989578ae3738623107c2b5ca0eacc8061",
+      "private_session_export_sha256": "9f2be02a3214bd0a42abf63f626494e1850fac62f82e9535e6e37474f82080cd"
+    },
+    {
+      "label": "Q6",
+      "run_id": "incb_fresh_solar_eyxrt5wl",
+      "tested_content_commit": "27868475ffa58531348ee2f6055b0a7a1faf7984",
+      "github_archive_sha256": "55b393687c547c04591e3d31b8b231dfb7c4257b40e0309d77f878b4b617e99d",
+      "failure_class": "rendered_generation_rejected_after_source_review",
+      "mechanical_checks_passed": true,
+      "suitable_for_submission": false,
+      "core_observed_results_reproduced": true,
+      "core_conclusions_reproduced": false,
+      "model_attempts_started": 1,
+      "fresh_venv_installed_this_run": false,
+      "model": "upstage/solar-pro4",
+      "finish": "stop",
+      "exact_raw_export_bytes": true,
+      "hashes": {
+        "raw": "b680245de4ed7432d989f0e26319cbdc75f3ca27d6d5474d95a276562df69387",
+        "composed": "1362d74026347206bd0d281ecdf53e03f87e77663d93e5ff98a644fe08cf2390",
+        "digest": "ed9809f027fb6383b3d298dc406ad69e127da264dcd6b967f55f8080b3a29460"
+      },
+      "pdf_sha256": "a72d6a3c4d9830674e3fa43a9471e2fcaa2b638add9e4610875161340bbb64d6",
+      "pdf_pages": 10,
+      "approximate_words": 3288,
+      "report_checks_passed": 84,
+      "approved_pdf_count": 0,
+      "reasons_for_non_adoption": [
+        "Table 2 reverses the Yellow and Green source-row counts, printing Yellow 176 + Green 197 instead of Yellow 197 + Green 176. Table 1 and Section 2 give the correct numbers. The error is present in the printed PDF.",
+        "Section 6.2 produces a malformed direction: greater deterioration in those newly prescribed fluvoxamine than existing diazepam users compared with existing lorazepam users. The subject must identify the existing diazepam group in contrast with existing lorazepam users under the same new-fluvoxamine index event."
+      ],
+      "private_scientific_review_sha256": "d427de77130308bae2877dcb1e1be96369073b81b00c3c5fa2b3303c0ffedb35",
+      "private_execution_record_sha256": "55f0fbc12f3d543683850bbd45de554f0943d3b3f7d9e01f18d9bf52284772e3",
+      "private_invocation_record_sha256": "b4360f7982843ed892fca8efaed2c6a6dce2b70863e960f00384a186f413cedf",
+      "private_session_export_sha256": "54ae782954b853bf3d6d196fc02b769c736caf0c7c87ce2215f0f358155c7510"
+    },
+    {
+      "label": "Q7",
+      "run_id": "incb_fresh_solar_7yyyq1gy",
+      "tested_content_commit": "dfe8a8d61ffd6717fd4e1043c06c4bb387833d1b",
+      "github_archive_sha256": "9e47671481000fd9a2ef2a8c72ff84db5034a0c4357e0039f4f07f302621804b",
+      "schema_version": 2,
+      "failure_class": "pdf_export_timeout_after_successful_generation_and_docx_render",
+      "mechanical_checks_passed": false,
+      "full_run_passed": false,
+      "suitable_for_submission": false,
+      "core_conclusions_reproduced": true,
+      "model_attempts_started": 1,
+      "fresh_venv_installed_this_run": false,
+      "model": "upstage/solar-pro4",
+      "finish": "stop",
+      "exact_raw_export_bytes": true,
+      "hashes": {
+        "raw": "aec3cfe1a827b451db76fd180f72ec5448868dbb2257fdbba0236a3c3715ab0d",
+        "composed": "cd9e381059931db5516ea155ab42ef9c33eb0efd5c3502795c323eb8c0784fd8",
+        "digest": "c76d3c19f3321178ae61a2f35c5cf0090e60d862a6059ba0902b5ac6332d8dde"
+      },
+      "docx_sha256": "3a14def0d3b8d2b19f60695398f5c8c59fbd088eed44584ebe5df27bd0db78f6",
+      "docx_rendered": true,
+      "pdf_rendered": false,
+      "report_validation_ran": false,
+      "browser_pdf_timeout_seconds": 40,
+      "approved_pdf_count": 0,
+      "approved_docx_count": 0,
+      "export_error": "Isolated Chrome PDF print exceeded its 40-second timeout. Report validation did not run.",
+      "reasons_for_non_adoption": [
+        "The manuscript says the included studies do not measure clinical harm incidence. Available selected reports describe PK and cognition, with clinical harm incidence not reported. They cannot establish every measurement performed in those studies. Table 3 correctly uses the narrower reporting scope.",
+        "The interpretation repeats untested status, population, index event, both groups, outcome, timing and direction already visible in the preceding design paragraph. It also explicitly comments that the design is not an instructor requirement, which concerns the writing instructions rather than the scientific project. Keep the observed-data plan and falsification interpretation only."
+      ],
+      "private_scientific_review_sha256": "f3e2e5a019a6795d34bf30d7835326a2b6da7ae32b67b4d7e30b972fb5f2fa77",
+      "private_execution_record_sha256": "0d969878968f5985dcffe1d5de8a4bcf61551768acec71721c90015df87a27e1",
+      "private_invocation_record_sha256": "e6565fb3438cecc3e03ccb729b21c2178b5d1e8d942a4f57cc1dc55c0cf32cb4",
+      "private_export_stderr_sha256": "90cfe698b798d7cb5b7ac39e9b807e9437e5b8b3853107ce2d0b577994cdd284",
+      "private_session_export_sha256": "669e5e36dcfea9e4909583824d92a09f83524255efb774d0ece6aa0d326a9548"
+    }
+  ],
+  "repair": "Writing instructions separate table roles from citation metadata, attach citations to their claims, allocate prose by section, remove drafting warnings, and require same-source abstract synthesis. Validated fields bind the cohort comparison and list counts to their inputs. Updated follow-up notes separate data availability, adjustment and interpretation from the displayed design. Updated PDF export uses a longer bounded browser timeout. Later manuscripts use new model sessions.",
+  "limits": "Private model sessions and rejected manuscripts remain local. Hashes bind retained records. Mechanical success did not establish editorial or scientific acceptance."
+}
