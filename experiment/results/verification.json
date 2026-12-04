@@ -437,6 +437,41 @@
       "detail": ""
     },
     {
+      "name": "identifier_link_query_scope",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "identifier_link_uniprot_cross_references",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "identifier_link_normalized_association_sources",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "identifier_link_exact_source_rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "identifier_link_statuses_and_channels",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "identifier_link_complete_id_coverage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "identifier_link_summary_counts",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "PGx_drug_gene_filter",
       "pass": true,
       "detail": ""
@@ -652,6 +687,11 @@
       "detail": ""
     },
     {
+      "name": "offline_replay:protein_disease_identifier_links.csv",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "offline_replay:psychiatric_association_scores.csv",
       "pass": true,
       "detail": ""
@@ -779,6 +819,11 @@
         "equal": true
       },
       {
+        "path": "experiment/results/tables/protein_disease_identifier_links.csv",
+        "sha256": "f991affa4b90e5e532c51ec6eccb020355ab44d3ec662eda223aeebd530cceab",
+        "equal": true
+      },
+      {
         "path": "experiment/results/tables/psychiatric_association_scores.csv",
         "sha256": "7240ff81cc6aca784ef10e047c882d40ef6d39343bcf77d163753a9c6d12e8e1",
         "equal": true
@@ -820,7 +865,7 @@
       },
       {
         "path": "experiment/results/analysis_summary.json",
-        "sha256": "105542a460e4e51d75b8ede58baa4ee78863f1e81a5f75d311d7c045a91916a2",
+        "sha256": "6c78c91948be50509c1e124d442684c760a97fbad7c2ebdcf1355a3613b281cb",
         "equal": true
       }
     ],
@@ -848,9 +893,13 @@
     "data/processed/public_target_components.csv": "fe3313fedffde8a91e166412eae84656a440737e21d7c885b037e11ac4fb6fa1",
     "data/processed/public_uniprot.csv": "3591bb2f3651c0e9ec513ca267d5aae1c7913085f23646349e57deefeb4627c2",
     "data/processed/selected_compounds.csv": "67544369e7331a6c587263901d8b928b34b15a4fd9a58fcdc93401fec1b00658",
+    "data/provenance/public_requests.jsonl": "8129706366f03fba48ab3b7a4fc248cd938f589b3aee3f70fc79515d2d3db8a1",
+    "data/provenance/public_retrieval_summary.json": "0815fafd1c550ab8345b0d3ac987e7407095234e475c6a164e1a236bc6d113c4",
+    "data/raw/public/opentargets/direct-associations-6cc89390032ba992.json": "a7ff4ee92079aba8c2cae232b352012f31b9e20155eb5e96696432400296ace0",
+    "data/raw/public/uniprot/reviewed-human-genes-138079c778be1c51.json": "0dd7035362e106f795d1a908ae7e3c4215b45453cabcb6646bcf32c1b9b9a3f2",
     "experiment/acquire_public.py": "4908129aa24f3d12d96260aa30403ed093bcfe04c483ea7d2190d474104539d1",
     "experiment/acquire_support.py": "50311928f282c07bb9485219c24c3f8994956c4c3566ef44e0dac4536a85371d",
-    "experiment/analyze.py": "1e8307ce43befe5cf71c4ba1008ca04d56c8902e1aaf92ab1fea53f2c1ff556c",
+    "experiment/analyze.py": "546b9f072211a485177e31f1eebf8aab933d4e9189139cf7d97b0f76d05a134f",
     "experiment/curate_evidence.py": "82b11355723a3758162e0671ae6da7bfd709e5523dc485121a4d1b48a4a7e612",
     "experiment/figures/01_assay_coverage.png": "c0d2352c6af8dc1233c94bd74a40b9dd5bbe3a0a179a242b34683b5c81734b13",
     "experiment/figures/02_clinical_context.png": "72bf9f157c3f120989c0656ee9f35ae9a5cc72dc15cd9d06376069633866f6f7",
@@ -863,7 +912,7 @@
     "experiment/regenerate_report.py": "01d515349d56e03d972e8d0a615c9036dfcd5c425cdecf3e4f1e3a05dea23012",
     "experiment/render_report.py": "050e62a98e8cb80f46b836d32525154e2842fe29065abd63e71b8796c1d1c800",
     "experiment/reproduce_report.py": "3e1fda83c9961fcb701dd75fd2fc28c6cd729c58f68ffd5575da30dd913e8d74",
-    "experiment/results/analysis_summary.json": "105542a460e4e51d75b8ede58baa4ee78863f1e81a5f75d311d7c045a91916a2",
+    "experiment/results/analysis_summary.json": "6c78c91948be50509c1e124d442684c760a97fbad7c2ebdcf1355a3613b281cb",
     "experiment/results/figure_manifest.json": "81f74cbc29fc1e0d174747c04eab4a3b93a86b30901d73ef733d7f29a6872fae",
     "experiment/results/tables/activities_with_context.csv": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2",
     "experiment/results/tables/activity_filter_audit.csv": "f498f11862a9de7c0a8d6b52a2639d5ab8344ca27e366801749d5d9b59284502",
@@ -880,6 +929,7 @@
     "experiment/results/tables/matched_screening_contexts.csv": "dd6e294f594b7d0160bd5aa1901653b8a0f468582bee2cb2b59076dfe2d3fed2",
     "experiment/results/tables/metabolic_gene_edges.csv": "6315a2421928ddf8665bc4380307e9f8425586a1388d0ccf9fd07e349dd83a64",
     "experiment/results/tables/pgx_evidence_map.csv": "c64acbeddb45cdcd88215d66c4705c90c8064ba2aae00ee68dedb279b5556a5d",
+    "experiment/results/tables/protein_disease_identifier_links.csv": "f991affa4b90e5e532c51ec6eccb020355ab44d3ec662eda223aeebd530cceab",
     "experiment/results/tables/psychiatric_association_scores.csv": "7240ff81cc6aca784ef10e047c882d40ef6d39343bcf77d163753a9c6d12e8e1",
     "experiment/results/tables/psychiatric_evidence_sources.csv": "0e18673225f9647e7b13c7513a6503d4abcef464dfc9abdeb8711f335328d96f",
     "experiment/results/tables/quantitative_filter_sensitivity.csv": "da4bf66df15670b2fbb07b310b41948912040b88d199eab39d840ab73403dc8d",
@@ -889,7 +939,7 @@
     "experiment/results/tables/target_gene_map.csv": "5093077e5e12e68b0bb9170c065aebdfec6133a23f2791c7b48046803d16669e",
     "experiment/results/tables/target_overlap.csv": "87785429475eb64b538bae65d42670df84a36e1e622663ee976538b78e63f14c",
     "experiment/run.py": "4e3526aedf5204c48e6f8f99634fd2262f8725411e8789e62b121ae9f79ba94f",
-    "experiment/verify.py": "0b04b6b569c43ca73240f9c8b3e93b74f8f9499c1878a0109e194d73936a2b24",
+    "experiment/verify.py": "772c69116a95091089bb4c92ed26f0753b0ad3b6b679f0aab21d68db501248f7",
     "experiment/verify_raw_normalization.py": "7fb9a238c41bae862c0eef877a1d16e706d890f35d298494b1b76ae73b44de6e",
     "experiment/verify_report.py": "7a200688d2a4fab8888889618237bd1b1d992e2da9e8c32d80c1a15d26b23960"
   },

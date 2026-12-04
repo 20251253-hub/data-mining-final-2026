@@ -24,10 +24,17 @@ FIGURE_MANIFEST = "experiment/results/figure_manifest.json"
 INSTRUCTIONS = ("skill/SKILL.md", "skill/report_brief.md")
 OUTPUT = "report/solar_input_bundle.json"
 
-# Only derived scientific artifacts and analysis code may be read from the verifier map.
+# Only scientific artifacts and analysis code may be read from the verifier map.
+# Identifier links also bind the source responses and the two public query records.
+VERIFIED_PROVENANCE_PATHS = {
+    "data/provenance/public_requests.jsonl",
+    "data/provenance/public_retrieval_summary.json",
+}
 VERIFIED_PATH_TYPES = {
     "data/curated": ".csv",
     "data/processed": ".csv",
+    "data/raw/public/uniprot": ".json",
+    "data/raw/public/opentargets": ".json",
     "experiment/results/tables": ".csv",
     "experiment/figures": ".png",
     "experiment": ".py",
@@ -176,6 +183,7 @@ def is_verifiable_path(relative_path):
         and not any(char in relative_path for char in "\\:")
         and (
             relative_path in (ANALYSIS_SUMMARY, FIGURE_MANIFEST)
+            or relative_path in VERIFIED_PROVENANCE_PATHS
             or VERIFIED_PATH_TYPES.get(parts.parent.as_posix()) == parts.suffix
         )
     )

@@ -331,7 +331,7 @@ class FreshDigestTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             for directory in ("skill", "experiment/results", "experiment/visualization_v2",
-                              "data/curated", "data/processed"):
+                              "data/curated", "data/processed", "data/provenance", "data/raw/public"):
                 shutil.copytree(ROOT / directory, root / directory, ignore=shutil.ignore_patterns("__pycache__"))
             (root / "report").mkdir()
             run = subprocess.run([sys.executable, "-X", "utf8", "skill/build_report_digest.py"],

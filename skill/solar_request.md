@@ -10,7 +10,9 @@ Use natural, concise academic English. A factual statement must preserve its sou
 
 각 결과는 표·그림·본문 중 가장 알맞은 위치에서 한 번 충분히 설명한다. 본문은 해석, 표는 수치·설계, 캡션은 그림 읽는 법과 해당 그림의 핵심 한계에 집중한다. 인용 번호를 어디에 배치했는지에 대한 설명은 출판할 내용이 아니다. 검토해야 할 사실 목록을 모두 문장으로 나열할 필요는 없다. 아래에서 표에 배정한 사실은 표에만 쓰고 본문은 연결·해석을 담당한다.
 
-아래 절별 근거 설명은 정확성을 확인하는 기준이며 그대로 옮길 완성 문안이 아니다. 초록은 120–150단어로 연구 질문, E01의 관찰 PK 변화, E03의 별도 연구와 해석 한계, 아직 검증하지 않은 임상 결과·14일 방향 가설만 요약한다. 초록에는 유전자 목록, 전체 후보 목록, assay 필터별 세부 수치를 넣지 않는다. 유전자별 역할은 5절에서 출처와 함께 설명한다. CYP3A4의 수집 근거는 약리학적 억제이며 CYP3A4를 유전형 분석·PGx 근거가 있는 유전자로 나열하지 않는다. 표에 쓴 연구별 인원·측정값과 그림에 쓴 숫자를 본문·캡션에 모두 다시 나열하지 않는다.
+아래 절별 근거 설명은 정확성을 확인하는 기준이며 그대로 옮길 완성 문안이 아니다. 초록은 약 150–180단어로 연구 질문 → 실제 자료 연결·필터·출처 제외 방법 → 이 프로젝트가 계산한 핵심 결과 → 근거가 허용하는 결론 순서로 구성한다. 핵심 결과는 820개 ChEMBL 기록에서 엄격한 기준의 50개가 남았으나 조건이 맞는 개별 약물의 공유 assay 맥락은 0개이고, 완화 조건의 유일한 비교 맥락과 표적 겹침이 같은 출처에 의존한다는 발견이다. 0개를 병용시험 부재나 생물학적 상호작용 부재로 바꾸지 않는다. 이어서 직접 사람 PK 관찰과 별도 비교 연구가 대사 경로에 따른 후속 검증을 뒷받침하지만, 두 조합의 임상 위해 차이나 상승독성은 입증하지 못했다는 결론을 간결하게 제시한다. 기존 논문에서 이미 알려진 PK 결과를 새로 발견한 것처럼 쓰지 않는다. 초록의 계산 결과는 이 프로젝트의 분석으로, 기존 임상 결과는 해당 연구 [1,15]로 구별한다. ChEMBL 수집 출처는 [17]이다. 미검증 임상 가설은 한 구절로 요약하고 자세한 14일 설계는 6절에 둔다. 전체 후보·유전자 목록, 모든 대안 필터 수치와 임상 연구별 인원·측정값은 초록에서 나열하지 않는다.
+
+초록과 결론은 본문 수치의 복사본이 아니라 연구 전체의 요약과 판단이다. 초록은 질문·방법·주요 결과·결론을 독립적으로 이해할 수 있어야 하고, 결론은 무엇을 확인했으며 그 결과가 후보 선정·후속 검증에 어떤 의미인지 답해야 한다. 새 결과를 결론에서 처음 도입하지 않는다. 숫자의 정확성을 유지하면서 표·그림에서 이미 설명한 상세값과 한계를 문단마다 반복하지 않는다. CYP3A4의 수집 근거는 약리학적 억제이며 CYP3A4를 유전형 분석·PGx 근거가 있는 유전자로 나열하지 않는다.
 
 ## Source and citation discipline
 
@@ -44,14 +46,14 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 | 후보 | 실제 근거와 출처 | 선정 판단의 이유 |
 | --- | --- | --- |
 | methadone | E09 case [3]: fluvoxamine added to stable methadone and diazepam; background therapies changed after admission. E10 CYP2B6 guideline [12]. | Deferred: confounded two-drug attribution and limited PGx actionability. |
-| codeine | E08 four-opioid cohort with CYP2D6-inhibiting medication, pain-related emergency visits [14]. | Directional counterexample; not a codeine-specific CNS toxicity estimate or direct measurement of activation. |
+| codeine | E08 four-opioid cohort, reduced-metabolism phenotype integrating CYP2D6 genotype and inhibitor information, pain-related emergency visits [14]. | Directional counterexample; not a codeine-specific CNS toxicity estimate or direct measurement of activation; do not recast the joint phenotype as medication exposure alone. |
 | methylphenidate | E11 psychiatric claims cohort with SSRI coadministration [13], no significant overall adverse-event increase; E12 CES1 study [7], separate healthy participants. | Scope comparison; class-level cohort and disjoint genotype sample. |
 
 표 1 출력 필드: 5열 (substance, IDS, schedule, original PDF page, CID), 3행 (diazepam PD 006/IV/10/3016; lorazepam PL 004/IV/11/3958; alprazolam PA 004/IV/10/2118), citation_ids=["16","23"]. 주석 필드의 사실: identity lookup 2026-11-30 UTC; six purposively selected INCB anchors from 373 list rows (197 Yellow, 176 Green), rows not unique compounds; external fluvoxamine CID 5324346, no classroom INCB row, crosswalk matching not applicable; full-key checks apply to INCB anchors; salts/free forms distinct.
 
 ## Section 2: what was extracted and how it was linked
 
-이 절은 약 110–150단어의 본문과 표 2, 그림 1의 캡션으로 구성한다. 본문의 첫 문장부터 PD 006 → CID 3016 → CHEMBL12의 실제 연결을 설명한다. 이어서 별도의 문헌 대사 관계와 경로 연결, 연결 유형의 차이를 설명한다. 출처별 건수·범위·역할은 표 2에만 모은다. 표의 세 열은 source, extracted information, connection/use다. 표는 대조표 1행과 온라인 출처 아홉 곳의 9행을 합쳐 10행으로 작성하고, Green/Yellow 대조표 행에 [23,24]를 인용한다. 실제 coverage 표를 따른다.
+이 절은 약 160–200단어의 본문과 표 2, 그림 1의 캡션으로 구성한다. 본문의 첫 문장부터 PD 006 → CID 3016 → CHEMBL12의 실제 연결을 설명한다. 이어서 별도의 문헌 대사 관계와 경로 연결, 단백질–질환 자료의 안정적 식별자 연결을 설명한다. 출처별 건수·범위·역할은 표 2에만 모은다. 표의 세 열은 source, extracted information, connection/use다. 표는 대조표 1행과 온라인 출처 아홉 곳의 9행을 합쳐 10행으로 작성하고, Green/Yellow 대조표 행에 [23,24]를 인용한다. 실제 coverage 표를 따른다.
 
 표 2의 PubMed 행은 EFetch 방법 [25]과 로컬 metadata CSV의 14건(지침 3건 포함)을 구별한다. 보고서 저자성·실행 명령은 6절의 별도 무인용 문단에 둔다.
 
@@ -74,11 +76,13 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 
 본문은 다음 구체적인 연결 예와 그 의미에 집중하고 출처별 개수는 표 2에서 제시한다. Classroom PD 006 -> PubChem CID 3016 -> CHEMBL12; separately LITERATURE-CURATED C01/E05 -> CYP2C19/P33261 -> Reactome R-HSA-211981 [4,16,17,18,19,23]. ChEMBL did NOT establish C01/C02's CYP metabolism relations. E05 used diltiazem; exact fluvoxamine PK is E01 [1]. Reactome supplied documented pathway membership; this project did not measure pathway activity. InChIKeys belong to the classroom crosswalk/PubChem, not the official INCB PDF.
 
+단백질–질환 연결은 새 결과표 `protein_disease_identifier_links`의 행과 상태를 근거로 설명한다 [18,20]. 실제 예는 CYP2C19 / UniProt P33261 → Ensembl ENSG00000165841 → Open Targets MONDO_0008114다. 유전자명 유사성으로 붙인 것이 아니라, 원래 UniProt 교차참조를 보존하고 ENSG 식별자의 끝 버전 접미사만 제거해 안정 ID를 대조했다. 단백질 수, 교차참조 ID 수, 반환된 연관 ID 수를 구분하고 일치·미반환·모호한 대응을 표의 실제 상태대로 보고한다. 특히 CYP2D6의 복수 Ensembl 교차참조 때문에 단백질 11개의 연결 여부와 ID 12개의 반환 여부는 같은 분모가 아니다. 미반환 추가 ID를 숨기거나 전체 ID가 모두 일치했다고 쓰지 않는다. ID 일치는 기록의 신원 연결이며 질환 인과관계나 부작용 위험의 확인이 아니다. 정확한 연결 예와 일치 범위는 이 절에서 설명하고 5절은 점수의 해석에 집중한다.
+
 그림 1의 패널별 사실: A는 신원 연결. B는 정확히 다섯 화학물질–유전자 행: C01 diazepam→CYP2C19 대사 [4], C02 diazepam→CYP3A4 대사 [4], C03 fluvoxamine→CYP2C19 ex vivo probe 억제 [11], C04 fluvoxamine→CYP3A4 라벨 억제 주석 [15], C05 lorazepam→UGT2B15 유전자형·청소율 연관 [6]. C01/C02 partner=diltiazem, C05 partner=valproate/rifampin. B에는 별도의 CYP2C19 Reactome 소속 관계가 있다. C는 연구 출처 관계: E02가 E01 재인용 [1,15], E03은 별도 연구. 캡션 필드: 60–100단어, 패널 기능·핵심 근거 유형; citation_ids=["4","11","6","1","15"] 및 설명한 신원·경로의 출처.
 
 ## Section 3: assay eligibility and source dependence
 
-이 절은 약 180–230단어의 한 문단으로 구성한다. 맥락 수와 구성원은 `profile_context_counts`, `shared_context_members` 표로 확인한다. 약물별 행 수로 공유 맥락의 구성원을 추측하지 않는다. 본문은 단순히 필터별 숫자를 읽어주는 대신, 엄격 조건에서 비교 맥락이 사라지는 이유와 조건·출처 의존성을 해석한다.
+이 절은 약 200–260단어의 한 문단으로 구성한다. 맥락 수와 구성원은 `profile_context_counts`, `shared_context_members` 표로 확인한다. 약물별 행 수로 공유 맥락의 구성원을 추측하지 않는다. 본문은 엄격 조건에서 비교 맥락이 사라지는 서로 다른 이유와 조건·출처 의존성을 해석하고, 이 발견이 최종 해석 기준을 어떻게 바꾸는지 연결한다. 그림 2에 보이는 모든 수치를 문장으로 다시 쓰지 않는다. 아래 사실 목록은 검수용이며 모두 본문에 나열할 의무가 없다. 대안 기준의 실제 차이, 공유 맥락이 개별 약물 시험이라는 점, 하나의 출처가 두 결과를 동시에 좌우한다는 연결은 보존한다.
 
 - 820 is a coverage count of human-target binding/functional records with mixed activity statuses. It is not an active-hit count or a participant/trial count. Active annotations do exist in these records; never imply that all 820 are inactive.
 - Strict filter: Ki/Kd/IC50/EC50, relation exactly '=', positive nM, quality flags and potential duplicates excluded. Total 50 records, ZERO comparable individually-tested shared assay contexts.
@@ -88,11 +92,13 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 - This analysis groups records of compounds tested individually by assay, target, endpoint, unit and source. Its zero-context result measures the availability of aligned individual-compound measurements under the strict filter. Combination-trial evidence comes from the separate literature and label review in Section 4.
 - Removing PMID37468498 lowers shared screened targets 61->14 and 59->12 for the two fluvoxamine pairs. It is also the only AC50 comparable source: two views of one source, not independent confirmations. Coverage includes inactive records. Exclusion ranges are not confidence intervals or risk estimates.
 
+문단의 마지막은 데이터 분석과 후보 판단 사이의 연결을 설명한다. 공유 스크리닝 표적이 많은 사실만으로 병용 위해를 순위화할 수 없고, 정량 비교 조건·출처 의존성을 확인한 뒤 역할이 구분된 대사 기전과 직접 사람 병용 관찰을 중심으로 후보의 후속 검증 가능성을 해석했다는 점이다. 이것은 현재 근거를 평가한 논리이며, 실제 기록에 없는 시간 순서의 발견·사전등록·후보 변경 과정을 만들지 않는다. 이 절에서 임상 수치나 14일 후속 설계는 반복하지 않는다.
+
 Figure 2 has TOP panel A and BOTTOM panel B. A shows per-drug counts and separate PROFILE-level context counts. B displays all 127 pair-specific source-group removals, with selected minima. Diazepam/lorazepam is only a coverage reference. 해당 절·캡션의 citation_ids에는 "17"을 사용한다. 캡션은 패널 읽는 법과 커버리지·위험의 구분에 집중하고 본문에 이미 쓴 필터별 결과 숫자를 반복하지 않는다.
 
 ## Section 4: direct human observations
 
-이 절은 약 100–160단어와 표 3, 그림 3의 캡션으로 구성한다. 표 3은 study/source, population and observed comparison, observed finding, interpretation limit의 네 열, E01/E03/E17/E16의 네 행이다. 각 연구의 해당 행에 [1,15,2,5]를 각각 인용한다. 관찰 결과 열은 수치·단위·보고된 결과, 마지막 열은 해당 연구에서 추론할 수 없는 범위를 담는다. 같은 결과를 두 열에서 반복 요약하지 않는다. 본문은 PK 변화가 임상 위해나 상승작용의 크기를 정하지 못하는 이유, E03의 반대 근거가 허용하는 범위, 서로 다른 E16/E17을 합칠 수 없는 이유를 해석한다.
+이 절은 약 90–130단어와 표 3, 그림 3의 캡션으로 구성한다. 표 3은 study/source, population and observed comparison, observed finding, interpretation limit의 네 열, E01/E03/E17/E16의 네 행이다. 각 연구의 해당 행에 [1,15,2,5]를 각각 인용한다. 관찰 결과 열은 수치·단위·보고된 결과, 마지막 열은 해당 연구에서 추론할 수 없는 범위를 담는다. 같은 결과를 두 열에서 반복 요약하지 않는다. 본문은 네 연구를 차례대로 다시 소개하지 않는다. PK 변화가 임상 위해나 상승작용의 크기를 정하지 못하는 이유, 별도 연구 E03의 비유의 결과가 허용하는 비교 범위, 서로 다른 E16/E17을 합쳐 유전형별 임상 결과를 만들 수 없는 이유를 해석한다. 연구별 인원, 절대 측정값과 p값, 설계 상세는 표 3에 두고 이 본문에 재기재하지 않는다.
 
 표 3 비교 조건의 사실 필드:
 
@@ -138,27 +144,27 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 - E16 [5]: both plasma concentrations measured; genotype-group variability finding concerns ALPRAZOLAM concentration change. Genotype-stratified clinical harm not reported in the abstract.
 - Core pairs: no included genotype-stratified clinical-harm evidence. E16 PK variability and E17 psychomotor outcomes concern different participants. Single-drug PGx does not establish individual combination risk.
 
-## Section 6: interpretation, limitations and testable next question
+## Section 6: conclusions and testable next question
 
-세 문단, 총 약 220–280단어로 작성한다. 아래 항목을 자연스러운 연결된 문장으로 구성한다.
+세 문단, 총 약 240–300단어로 작성한다. 절 제목에 결론이라는 기능이 드러나게 한다. 첫 문장은 한계 목록이 아니라 이번 분석이 연구 질문에 주는 답으로 시작한다. 아래 항목은 필요한 의미이며 완성된 문장이 아니다.
 
-1. 출처·일반화 한계 [1,15]: E01+E02 제외 시 포함된 diazepam PK 수치의 근거 소실; DailyMed 라벨 제외 시 lorazepam PK와 cognition 양쪽의 포함 근거 소실. 이는 source support 분석이다. 검색은 후보 중심·비체계적, 일부 초록·라벨만 검토, 작은 별도 연구 집단, 저장 자료는 공개 집계값이다. E01 건강인 8명의 관찰을 정신과 환자의 임상 결과로 일반화하는 데 한계가 있다.
+1. 종합 결론과 한계 [17,1,15]: 안정적 ID로 자료를 연결했지만 비교 가능한 assay 근거와 독립 출처의 범위는 제한적이었다는 분석 결과를, 직접 사람 PK 관찰과 대사 경로가 다른 비교 사례의 의미에 연결한다. 이 프로젝트의 기여는 새 독성 효과의 발견이 아니라 비교 가능성·출처 의존성·근거 유형을 검증하여 이상반응 예방을 위한 후속 질문을 좁힌 점이다. 표적 겹침을 근거로 한 위해 순위나 임상 상승독성 증명은 결론으로 삼지 않는다. 필터별 수치, 전체 ID, 표 3의 관측값을 이곳에 다시 나열하지 않는다. 이어서 실제 출처 제외의 한계(E01+E02 제외 시 포함된 diazepam PK 수치의 지지 소실; 라벨 제외 시 lorazepam PK와 인지 결과 양쪽의 포함 근거 소실)를 간결하게 설명한다. 이는 효과 재추정이 아닌 source support 분석이다. 후보 중심·비체계적 검색, 일부 초록·라벨만 검토, 별도의 작은 연구와 공개 집계값이라는 일반화 한계를 묶어 짧게 제시한다. E01 건강인 자료를 정신과 환자의 임상 결과로 바로 옮길 수 없다.
 2. 미검증 관찰 가설 (citation_ids=[]): 이 문단의 첫 문장에서 예상 방향까지 명시한다. 필수 정보는 모집단 psychiatric outpatients; 노출 clinically observed new fluvoxamine prescription; 비교 existing diazepam users versus existing lorazepam users; 결과 standardized psychomotor performance; 기간 first 14 days; 예상 방향 greater deterioration in diazepam users than lorazepam users다. 비교 대상을 나열하거나 연구를 제안하는 것만으로는 방향 가설이 되지 않는다. 이 방향은 이번 프로젝트에서 검증하지 않은 예측이며 관찰된 임상 결과가 아니다. 이어서 아직 수집하지 않은 existing care records를 이용한다는 점과 조정 후보 baseline performance, age, indication, other sedatives, exposure duration을 설명한다. PK/genotype은 있으면 활용한다. 명시한 예측에 대한 정밀한 near-null 또는 반대 방향 추정은 가설을 약화하고, 넓은 구간은 불확실한 결과다.
 3. 재현 사실 (citation_ids=[]): 영문 원고 저자 모델 Solar Pro4; 입력 frozen data and supplied skill; 데이터 정리·분석 코드 별도 준비, 수치 분석·그림은 Python 코드로 계산; offline commands `python experiment/run.py` 및 `python experiment/visualization_v2/run.py`; 새 원고는 별도 Solar-generation step. 계산 재현과 생물학적 타당성은 별개다.
 
 ## NEW CONTENT JSON: fill every field, do not change the layout
 
-All strings are plain English. No embedded newlines, Markdown, HTML, surrogate citations or commentary. Supply headings and captions without numbering. Tables have at most six columns; all cells are strings, with equal row lengths. `table` is null in sections 3,5,6. Figure-caption counts are exactly [0,1,1,1,2,0]. Paragraph counts are [2,1,1,1,2,3], matching the section instructions. Use one compact abstract around 120-150 words covering the question, main observed result, limits and proposed follow-up.
+All strings are plain English. No embedded newlines, Markdown, HTML, surrogate citations or commentary. Supply headings and captions without numbering. Tables have at most six columns; all cells are strings, with equal row lengths. `table` is null in sections 3,5,6. Figure-caption counts are exactly [0,1,1,1,2,0]. Paragraph counts are [2,1,1,1,2,3], matching the section instructions. Use one compact abstract around 150-180 words covering the question, cross-source analysis, key comparability/source-dependence finding and bounded conclusion. Write each prose field anew; the scaffold supplies citations and layout, not report wording.
 
 {
  "title":"", "abstract_heading":"Abstract", "abstract":"",
  "sections":[
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5","4","6"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["16","23"]}, "figures":[]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","23","1"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["23","24","16","17","18","19","20","21","22","25","15"]}, "figures":[{"caption":"", "citation_ids":["4","11","6","1","15","16","17","18","19","23"]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","20","23","1"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["23","24","16","17","18","19","20","21","22","25","15"]}, "figures":[{"caption":"", "citation_ids":["4","11","6","1","15","16","17","18","19","23"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17"]}], "table":null, "figures":[{"caption":"", "citation_ids":["17"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["1","15","2","5"]}, "figures":[{"caption":"", "citation_ids":["1","15"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["15","20"]},{"text":"", "citation_ids":["4","6","10","5","2"]}], "table":null, "figures":[{"caption":"", "citation_ids":["20"]},{"caption":"", "citation_ids":["1","15","4","6","10","5","2"]}]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15"]},{"text":"", "citation_ids":[]},{"text":"", "citation_ids":[]}], "table":null, "figures":[]}
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17","1","15"]},{"text":"", "citation_ids":[]},{"text":"", "citation_ids":[]}], "table":null, "figures":[]}
  ],
  "references_heading":"References"
 }

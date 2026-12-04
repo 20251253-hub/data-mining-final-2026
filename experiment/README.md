@@ -15,7 +15,9 @@ python experiment/visualization_v2/run.py
 
 `python experiment/verify_raw_normalization.py`는 공개 API 응답 31개에서 정규화 CSV 12개(1,837행)를 빈 작업 폴더에 다시 만들고 제출 파일과 해시를 비교한다. 인터넷과 기존 CSV 복사를 사용하지 않는다. 원자료의 해시가 바뀌거나 정규화된 값이 변조되면 실패하는 검사도 포함했다. 이 범위는 문헌의 수동 근거 정리와 수업 원본 추출을 자동 검증한 것은 아니다. [검사 결과](results/raw_normalization_validation.json), [선정 범위](../data/SELECTION_METHOD.md).
 
-로컬 Python 처리의 외부 연결을 차단한 재실행은 CSV 23개, 분석 요약 및 그림 8종의 PNG/PDF 16개를 SHA-256으로 비교한다. 실제 Solar 호출은 별도 네트워크 단계다. 저장된 보고서를 다시 조판하는 검사와 이전 보고서 없이 새 원고를 생성하는 검사는 [검토 기록](../report/fresh_generation_review.md)에 구분한다. 다른 운영체제나 별도 물리적 컴퓨터까지 검증한 것은 아니다.
+로컬 Python 처리의 외부 연결을 차단한 재실행은 CSV 24개, 분석 요약 및 그림 8종의 PNG/PDF 16개를 SHA-256으로 비교한다. 실제 Solar 호출은 별도 네트워크 단계다. 저장된 보고서를 다시 조판하는 검사와 이전 보고서 없이 새 원고를 생성하는 검사는 [검토 기록](../report/fresh_generation_review.md)에 구분한다. 다른 운영체제나 별도 물리적 컴퓨터까지 검증한 것은 아니다.
+
+[단백질–질환 식별자 감사표](results/tables/protein_disease_identifier_links.csv)는 원래 UniProt 교차참조와 정규화한 Ensembl ID, Open Targets 질환 ID, 원시 응답·조회 기록·CSV 행 번호를 함께 보존한다. 버전 접미사를 제거한 안정 ID로 연결하고 유전자명은 일치 여부 확인에만 쓴다. 11개 단백질의 12개 조회 ID 중 11개가 반환된 연관 자료와 일치했다. CYP2D6의 추가 ID는 미반환으로 남겼으며 0점이나 무위험으로 대체하지 않았다. 식별자 대응은 질환 인과관계의 증명이 아니다.
 
 | 단계 | 코드·결과 |
 | --- | --- |

@@ -5,7 +5,7 @@
 ## 사용할 그림과 역할
 
 1. Figure 1은 `experiment/visualization_v2/output/08_evidence_lineage.png`의 검증된 ID·근거 추적 도식이다. 신원 대조, 관계 유형, 직접 사람 연구와 라벨 재인용을 분리한다. 2절에서 그림/표와 중복되는 긴 식별자 나열을 피하고 의미를 짧게 해석한다.
-2. Figure 2는 `experiment/visualization_v2/output/07_data_selection_sensitivity.png`이다. 원천 표와 두 manifest를 읽어 단위·대안 필터·source-group 개수를 확인한다. 3절에는 약 100–150단어의 방법/해석과 간결한 캡션을 작성한다.
+2. Figure 2는 `experiment/visualization_v2/output/07_data_selection_sensitivity.png`이다. 원천 표와 두 manifest를 읽어 단위·대안 필터·source-group 개수를 확인한다. 3절의 약 200–260단어는 엄격한 조건의 비교 불가와 출처 집중이 후보 해석에 주는 의미에 배정하고, 그림의 모든 값을 다시 나열하지 않는다. 캡션은 패널을 읽는 법과 그 한계를 간결하게 설명한다.
 3. Figure 3–5는 실제 PK 결과(`02_clinical_context.png`), OCD 근거(`04_psychiatric_evidence.png`), PGx 범위(`06_pgx_gap.png`)이며 `experiment/figures/`에 있다. 전체 그림은 `report_figure_paths`의 5개만 사용한다. digest의 `figures`는 사용하지 않는 대안 그림도 포함한 목록이다. 각 그림의 번호·본문 참조를 일관되게 작성하고 모든 숫자를 본문에 반복하지 않는다.
 
 ## 반드시 구분할 내용

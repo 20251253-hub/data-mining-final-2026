@@ -13,12 +13,15 @@ def main():
     if verification.get('pass') is not True:
         raise ValueError('Run the analysis verification first.')
     used={}
-    def rows(rel,fields=None):
+    def bind_verified_source(rel):
         path=ROOT/rel
         digest=hashlib.sha256(path.read_bytes()).hexdigest()
         if verification['verified_artifacts'].get(rel)!=digest:
             raise ValueError('Source differs from verification: '+rel)
         used[rel]=digest
+        return path
+    def rows(rel,fields=None):
+        path=bind_verified_source(rel)
         with path.open(encoding='utf-8-sig',newline='') as f:
             content=list(csv.DictReader(f))
         return [{k:row[k] for k in fields} for row in content] if fields else content
@@ -57,6 +60,15 @@ def main():
                  'quantitative_filter_sensitivity','clinical_claim_sensitivity','clinical_evidence_matrix',
                  'clinical_measurement_ratios','pgx_evidence_map','psychiatric_association_scores','psychiatric_evidence_sources']:
         tables[name]=rows('experiment/results/tables/'+name+'.csv')
+    linkage=rows('experiment/results/tables/protein_disease_identifier_links.csv')
+    tables['protein_disease_identifier_links']=linkage
+    linkage_sources={
+        'data/processed/public_uniprot.csv', 'data/processed/public_ot_associations.csv',
+        'data/provenance/public_retrieval_summary.json', 'data/provenance/public_requests.jsonl',
+    }
+    linkage_sources.update(row[key] for row in linkage for key in ('uniprot_raw_path','ot_query_raw_path'))
+    for rel in sorted(linkage_sources):
+        bind_verified_source(rel)
     paths=rows('experiment/results/tables/chemical_gene_pathway_links.csv')
     tables['concrete_path_examples']=[r for r in paths if r['pathway_id']=='R-HSA-211981']
     loo=rows('experiment/results/tables/leave_one_source_group_out.csv')

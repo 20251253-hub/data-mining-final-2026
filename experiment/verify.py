@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,116 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_identifier_links(csv, check, manifest, by_request):
+    """Compare the compact audit with the independently saved query and source rows."""
+    disease_id = 'MONDO_0008114'
+    query = manifest['open_targets_associations']
+    request_id = query['source_request']
+    request = by_request[request_id]
+    query_path = request['raw_path']
+    variables = request['body']['variables']
+    queried = set(variables['genes'])
+    raw_ot = json.loads((ROOT/query_path).read_bytes())['data']['disease']
+    returned = raw_ot['associatedTargets']
+    raw_rows = returned['rows']
+    raw_ids = {row['target']['id'] for row in raw_rows}
+    missing_ids = queried - raw_ids
+    check('identifier_link_query_scope',
+          raw_ot['id'] == variables['id'] == disease_id and query_path == query['raw_path']
+          and request['source'] == 'opentargets' and request['label'] == 'direct-associations'
+          and bool(re.search(r'associatedTargets\s*\([^)]*\benableIndirect\s*:\s*false\b', request['body']['query']))
+          and bool(re.search(r'associatedTargets\s*\([^)]*\bBs\s*:\s*\$genes\b', request['body']['query']))
+          and set(manifest['open_targets_candidate_gene_links']) == queried
+          and len(variables['genes']) == len(queried) and raw_ids <= queried
+          and len(raw_rows) == len(raw_ids) == returned['count']
+          and missing_ids == set(query['candidate_ids_without_returned_association']))
+
+    proteins = csv('data/processed/public_uniprot.csv').to_dict('records')
+    associations = csv('data/processed/public_ot_associations.csv').to_dict('records')
+    links = csv('experiment/results/tables/protein_disease_identifier_links.csv').to_dict('records')
+    raw_paths = {p['raw_path'] for p in proteins} | {query_path}
+    uniprot_raw = {
+        path: {row['primaryAccession']: row for row in json.loads((ROOT/path).read_bytes())['results']}
+        for path in sorted(raw_paths - {query_path})
+    }
+    expected_xrefs = []
+    protein_sources_ok = True
+    for csv_row, protein in enumerate(proteins, start=2):
+        raw_protein = uniprot_raw[protein['raw_path']][protein['accession']]
+        protein_request = by_request[protein['source_request']]
+        ids = json.loads(protein['ensembl_gene_ids'])
+        raw_ids_for_protein = {
+            prop['value'] for xref in raw_protein.get('uniProtKBCrossReferences', [])
+            if xref['database'] == 'Ensembl' for prop in xref['properties'] if prop['key'] == 'GeneId'
+        }
+        protein_sources_ok &= (
+            set(ids) == raw_ids_for_protein and len(ids) == len(raw_ids_for_protein)
+            and any(gene.get('geneName', {}).get('value') == protein['gene_symbol'] for gene in raw_protein['genes'])
+            and protein_request['raw_path'] == protein['raw_path'] and protein_request['source'] == 'uniprot'
+        )
+        # Independently compare the full, unmodified reference to the query's stable keys.
+        for raw_id in ids or ['']:
+            stable_id = raw_id.partition('.')[0]
+            expected_xrefs.append((csv_row, protein, raw_id, stable_id))
+    check('identifier_link_uniprot_cross_references', protein_sources_ok)
+    check('identifier_link_normalized_association_sources',
+          len(associations) == len(raw_rows) and all(
+              (row['disease_id'], row['association_scope'], row['ensembl_gene_id'], row['gene_symbol'],
+               row['source_request'], row['raw_path'], json.loads(row['datasource_scores']))
+              == (disease_id, 'direct_only', raw['target']['id'], raw['target']['approvedSymbol'],
+                  request_id, query_path, raw['datasourceScores'])
+              for row, raw in zip(associations, raw_rows)))
+
+    by_stable_id = {row['target']['id']: (csv_row, row) for csv_row, row in enumerate(raw_rows, start=2)}
+    traceability_ok = len(links) == len(expected_xrefs)
+    statuses_ok = traceability_ok
+    for link, (csv_row, protein, raw_id, stable_id) in zip(links, expected_xrefs):
+        expected = by_stable_id.get(stable_id)
+        suffix_ok = raw_id == stable_id or re.fullmatch(r'\.[0-9]+', raw_id[len(stable_id):])
+        ids = json.loads(protein['ensembl_gene_ids'])
+        traceability_ok &= bool(
+            suffix_ok and re.fullmatch(r'ENSG[0-9]{11}', stable_id)
+            and manifest['open_targets_candidate_gene_links'].get(stable_id) == protein['gene_symbol']
+            and (link['uniprot_csv_row'], link['gene_symbol'], link['uniprot_accession'],
+                 link['uniprot_raw_path'], link['uniprot_source_request'], link['uniprot_ensembl_gene_id_raw'],
+                 link['ensembl_gene_id_stable'], link['uniprot_accession_stable_id_count'])
+            == (csv_row, protein['gene_symbol'], protein['accession'], protein['raw_path'], protein['source_request'],
+                raw_id, stable_id, len({item.partition('.')[0] for item in ids}))
+            and (link['disease_id'], link['association_scope'], link['ot_query_request'], link['ot_query_raw_path'])
+            == (disease_id, 'direct_only', request_id, query_path))
+        if expected:
+            association_csv_row, raw = expected
+            channel_count = link['association_channel_count']
+            statuses_ok &= (
+                link['link_status'] == 'matched_stable_id'
+                and json.loads(link['ot_association_csv_rows']) == [association_csv_row]
+                and link['ot_association_row_count'] == 1
+                and link['ot_ensembl_gene_id_raw'] == raw['target']['id']
+                and link['ot_gene_symbol'] == raw['target']['approvedSymbol'] == protein['gene_symbol']
+                and channel_count != '' and int(channel_count) == len({s['id'] for s in raw['datasourceScores']}))
+        else:
+            statuses_ok &= (
+                stable_id in missing_ids and link['link_status'] == 'no_returned_association'
+                and json.loads(link['ot_association_csv_rows']) == [] and link['ot_association_row_count'] == 0
+                and link['ot_gene_symbol'] == link['ot_ensembl_gene_id_raw'] == link['association_channel_count'] == '')
+    check('identifier_link_exact_source_rows', traceability_ok)
+    check('identifier_link_statuses_and_channels', statuses_ok)
+    matched = [row for row in links if row['link_status'] == 'matched_stable_id']
+    check('identifier_link_complete_id_coverage',
+          {row['ensembl_gene_id_stable'] for row in matched} == raw_ids and
+          {row['ensembl_gene_id_stable'] for row in links if row['link_status'] == 'no_returned_association'} == missing_ids)
+    counts = json.loads((ROOT/'experiment/results/analysis_summary.json').read_bytes())['counts']
+    expected_counts = {
+        'ocd_identifier_audit_rows': len(expected_xrefs),
+        'ocd_queried_ensembl_ids': len(queried),
+        'ocd_matched_ensembl_ids': len(raw_ids),
+        'ocd_ensembl_ids_without_returned_association': len(missing_ids),
+        'ocd_matched_uniprot_accessions': len({row['uniprot_accession'] for row in matched}),
+    }
+    check('identifier_link_summary_counts', all(counts.get(key) == val for key, val in expected_counts.items()))
+    return raw_paths
 
 
 def main():
@@ -67,6 +178,7 @@ def main():
     check('OT_evidence_unique',ot.evidence_id.is_unique)
     check('OT_exact_disease',ot.source_disease_id.eq('MONDO_0008114').all())
     check('OT_direct_scope',ot.evidence_scope.eq('direct_only').all())
+    identifier_source_paths=verify_identifier_links(csv, check, manifest, by_request)
     pgx=csv('data/processed/clinpgx_annotations.csv')
     expected={('diazepam','CYP2C19'),('lorazepam','UGT2B15'),('fluvoxamine','CYP2D6')}
     check('PGx_drug_gene_filter',set(zip(pgx.drug,pgx.gene))==expected)
@@ -127,6 +239,9 @@ def main():
                               ('experiment','*.py')]:
         artifacts.extend((ROOT/directory).glob(pattern))
     artifacts.extend([ROOT/'experiment/results/analysis_summary.json',ROOT/'experiment/results/figure_manifest.json'])
+    artifacts.extend(ROOT/path for path in identifier_source_paths | {
+        'data/provenance/public_retrieval_summary.json', 'data/provenance/public_requests.jsonl',
+    })
     verified_artifacts={p.relative_to(ROOT).as_posix():digest(p) for p in sorted(artifacts)}
     payload={'pass':all(c['pass'] for c in checks),'checks':checks,'offline_replay':replay,
              'verified_artifacts':verified_artifacts,

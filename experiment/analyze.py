@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import textwrap
 import numpy as np
 import pandas as pd
@@ -17,6 +18,8 @@ DATA = ROOT/'data'
 NAMES = {'CHEMBL12':'diazepam','CHEMBL580':'lorazepam','CHEMBL814':'fluvoxamine'}
 ORDER = ['diazepam','lorazepam','fluvoxamine']
 COLORS = {'diazepam':'#31688e','lorazepam':'#35a184','fluvoxamine':'#9363aa'}
+OCD_DISEASE_ID = 'MONDO_0008114'
+ENSEMBL_GENE_ID = re.compile(r'(ENSG[0-9]{11})(?:\.[0-9]+)?')
 
 
 def read(name, curated=False):
@@ -25,6 +28,77 @@ def read(name, curated=False):
 
 def jlist(value):
     return json.loads(value) if isinstance(value,str) and value else []
+
+
+def stable_ensembl_gene_id(raw_id):
+    match = ENSEMBL_GENE_ID.fullmatch(raw_id)
+    return match[1] if match else ''
+
+
+def protein_disease_identifier_links(proteins, associations, queried_ids, query):
+    """Audit each cross-reference separately, joining only on the stable gene ID."""
+    crossrefs = []
+    owners = {}
+    for csv_row, protein in enumerate(proteins.itertuples(index=False), start=2):
+        ids = [(raw_id, stable_ensembl_gene_id(raw_id))
+               for raw_id in (jlist(protein.ensembl_gene_ids) or [''])]
+        stable_ids = {stable_id for _, stable_id in ids if stable_id}
+        for stable_id in stable_ids:
+            owners.setdefault(stable_id, set()).add(csv_row)
+        crossrefs.extend((csv_row, protein, raw_id, stable_id, len(stable_ids))
+                         for raw_id, stable_id in ids)
+
+    by_gene_id = {}
+    for csv_row, association in enumerate(associations.itertuples(index=False), start=2):
+        stable_id = stable_ensembl_gene_id(association.ensembl_gene_id)
+        if stable_id and association.disease_id == OCD_DISEASE_ID and association.association_scope == 'direct_only':
+            by_gene_id.setdefault(stable_id, []).append((csv_row, association))
+
+    links = []
+    for csv_row, protein, raw_id, stable_id, id_count in crossrefs:
+        candidates = by_gene_id.get(stable_id, [])
+        association = candidates[0][1] if len(candidates) == 1 else None
+        if not raw_id:
+            status = 'missing_uniprot_ensembl_id'
+        elif not stable_id:
+            status = 'invalid_uniprot_ensembl_id'
+        elif len(owners[stable_id]) != 1:
+            status = 'ambiguous_uniprot_stable_id'
+        elif stable_id not in queried_ids:
+            status = 'not_in_ot_query'
+        elif not candidates:
+            status = 'no_returned_association'
+        elif association is None:
+            status = 'ambiguous_ot_association'
+        elif protein.gene_symbol != association.gene_symbol:
+            status = 'gene_symbol_mismatch'
+        else:
+            status = 'matched_stable_id'
+        channels = ''
+        if status == 'matched_stable_id' and association.datasource_scores:
+            channels = len({score['id'] for score in jlist(association.datasource_scores)})
+        links.append({
+            'gene_symbol': protein.gene_symbol,
+            'uniprot_accession': protein.accession,
+            'uniprot_csv_row': csv_row,
+            'uniprot_source_request': protein.source_request,
+            'uniprot_raw_path': protein.raw_path,
+            'uniprot_ensembl_gene_id_raw': raw_id,
+            'ensembl_gene_id_stable': stable_id,
+            'uniprot_accession_stable_id_count': id_count,
+            'disease_id': OCD_DISEASE_ID,
+            'association_scope': 'direct_only',
+            'ot_query_request': query['source_request'],
+            'ot_query_raw_path': query['raw_path'],
+            'ot_association_csv_rows': json.dumps([row_number for row_number, _ in candidates]),
+            'ot_association_row_count': len(candidates),
+            'ot_ensembl_gene_id_raw': association.ensembl_gene_id if association else '',
+            'ot_gene_symbol': association.gene_symbol if association else '',
+            'association_channel_count': channels,
+            'link_status': status,
+            'interpretation': 'Identifier cross-reference to returned disease association data; not a causal or risk estimate.',
+        })
+    return pd.DataFrame(links)
 
 
 def integrate(out):
@@ -173,8 +247,18 @@ def integrate(out):
     disease_counts=ot.groupby(['gene_symbol','datasource_id','datatype_id']).size().rename('records').reset_index()
     disease_counts['interpretation']='direct disease term annotation; evidence class retained; not drug-induced OCD'
     save('psychiatric_evidence_sources',disease_counts)
+    associations=read('public_ot_associations.csv')
+    ledger=[json.loads(line) for line in (DATA/'provenance/public_requests.jsonl').read_text(encoding='utf-8').splitlines()]
+    retrieval=json.loads((DATA/'provenance/public_retrieval_summary.json').read_text(encoding='utf-8'))
+    query=retrieval['open_targets_associations']
+    request=next(row for row in ledger if row['request_id']==query['source_request'] and row['outcome']=='json')
+    queried_ids=set(request['body']['variables']['genes'])
+    identifier_links=save('protein_disease_identifier_links',
+                          protein_disease_identifier_links(proteins, associations, queried_ids, query))
+    matched_links=identifier_links[identifier_links.link_status.eq('matched_stable_id')]
+    missing_links=identifier_links[identifier_links.link_status.eq('no_returned_association')]
     score_rows=[]
-    for row in read('public_ot_associations.csv').itertuples():
+    for row in associations.itertuples():
         for score in jlist(row.datasource_scores):
             score_rows.append(dict(gene=row.gene_symbol,disease_id=row.disease_id,source=score['id'],score=score['score'],
                                    meaning='Open Targets source-specific association score; not causal probability'))
@@ -211,7 +295,6 @@ def integrate(out):
     measurements['is_individual_patient_data']=False
     save('clinical_measurement_ratios',measurements)
     identity=read('selected_compounds.csv').merge(read('public_pubchem.csv')[['cid','inchikey','cas_synonyms','source_request','raw_path']],on='cid',how='left')
-    ledger=[json.loads(line) for line in (DATA/'provenance/public_requests.jsonl').read_text(encoding='utf-8').splitlines()]
     lookup_dates={r['request_id']:r.get('started_at_utc','') for r in ledger}
     identity['lookup_date_utc']=identity.source_request.map(lookup_dates)
     identity['source_key_matches_live']=identity.apply(lambda r: 'not_applicable_external_partner' if r.entity_key=='fluvoxamine' else
@@ -234,7 +317,12 @@ def integrate(out):
              'counts':{'incb_rows':len(read('incb_records.csv')),'candidate_directions':len(read('candidate_screen.csv',True)),
                        'human_target_BF_activities':len(a),'quantitative_eligible_records':len(eligible),
                        'matched_multi_drug_assay_contexts':int(matched[groupcols].drop_duplicates().shape[0]),
-                       'clinical_evidence_rows':len(clinical),'pgx_annotations':len(pgx),'ocd_evidence_rows':len(ot)},
+                       'clinical_evidence_rows':len(clinical),'pgx_annotations':len(pgx),'ocd_evidence_rows':len(ot),
+                       'ocd_identifier_audit_rows':len(identifier_links),
+                       'ocd_queried_ensembl_ids':len(queried_ids),
+                       'ocd_matched_ensembl_ids':int(matched_links.ensembl_gene_id_stable.nunique()),
+                       'ocd_ensembl_ids_without_returned_association':int(missing_links.ensembl_gene_id_stable.nunique()),
+                       'ocd_matched_uniprot_accessions':int(matched_links.uniprot_accession.nunique())},
              'claims':[
                  {'id':'K01','claim':'Diazepam clearance decreased in a small within-subject fluvoxamine interaction study.','evidence_ids':['E01'],'boundary':'This PK estimate does not establish clinical harm incidence or synergy.'},
                  {'id':'K02','claim':'The lorazepam comparator label reports no significant PK interaction and descriptively no larger average cognitive decrement in a different small study.','evidence_ids':['E03'],'boundary':'Cognitive comparison is descriptive; not equivalence, universal safety or direct comparative efficacy.'},

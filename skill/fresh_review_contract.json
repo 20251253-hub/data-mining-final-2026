@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "purpose": "Independent, prospective review of a newly authored English report using frozen data. Do not use an accepted manuscript or its wording as a reference.",
   "course_requirements": {
     "deliverables": "GitHub project with selected database extracts, analyses and matplotlib visualizations, report-writing skill, and an English Solar Pro4 report of at most 20 pages. Identify each selected INCB anchor by IDS, schedule, original PDF page, CID and lookup date. Distinguish unresolved identity and observations from predictions.",
@@ -8,7 +8,8 @@
   },
   "project_editorial_contract": {
     "hard": "Six substantive sections; three tables, at most six columns each; five figures in digest.report_figure_paths order, in sections 2,3,4,5,5; valid machine-renderable JSON and a source-bound bibliography. These are project design choices, not professor-mandated counts.",
-    "targets": "8–10 A4 pages, 2300–3000 words including references, concise captions and minimal duplication. These are soft editorial targets; essential scientific qualifications take priority. Titles, syntax, wording, paragraph divisions, abbreviated source names, citation order, and reasonable numerical rounding may vary. Exact percentages, minor figure details and every caveat need not be repeated in prose if legible in the table, figure or caption."
+    "targets": "8–10 A4 pages, 2300–3000 words including references, approximately 150–180 abstract words, concise captions and minimal duplication. These are soft editorial targets; essential scientific qualifications take priority. Titles, syntax, wording, paragraph divisions, abbreviated source names, citation order, and reasonable numerical rounding may vary. Exact percentages, minor figure details and every caveat need not be repeated in prose if legible in the table, figure or caption.",
+    "synthesis": "The abstract must independently state the question, actual cross-source method, project-derived assay-comparability and source-dependence findings, and bounded conclusion. It must distinguish the project's analysis from already published clinical findings. The final section begins with an answer to the research question and explains how comparability/source dependence informs candidate interpretation; it must not consist only of caveats and a future proposal. Do not invent prospective registration, chronological candidate changes, a novel clinical interaction, or proven synergistic toxicity. Avoid reproducing Table 3's complete measurements and study descriptions in Section 4 prose. Preserve study-level differences in the table and interpret them in the narrative."
   },
   "review_protocol": [
     "Record candidate hash, model/provider, fresh session and input hashes. Inspect all inputs and available model file reads for prior narrative, completed tables/captions or saved report-response artifacts. Stage genuinely new generation from frozen evidence plus skills only. Rendering, deterministic reconstruction of an existing report, or a model merely reviewing an old manuscript cannot demonstrate fresh authorship. Missing evidence is unverified.",
@@ -17,6 +18,16 @@
     "Confirm actual DOCX/PDF placement and <=20 pages, methods reproduce from the submitted files, annotations and captions fit the actual plots, and replay commands and model authorship are accurate. Report these as separate operational gates; this rubric alone demonstrates neither a successful fresh run nor reproduction."
   ],
   "scientific_checks": [
+    {
+      "section": "Abstract and synthesis",
+      "verify": "Include the locally calculated strict eligibility result: 50 of 820 records and zero aligned shared contexts for individually tested compounds. Explain that the one context obtained under the AC50 alternative and the apparent screening-target overlap depend on the same source. Zero contexts is not zero combination trials or no biological interaction. Link these findings to the bounded reliance on direct human observation and typed metabolism evidence. Published PK changes are not new discoveries, and a separate-study comparator does not establish relative clinical harm. The observational clinical-outcome hypothesis remains untested; detailed 14-day design belongs in Section 6. Essential summary is useful, but repeating all numbers and limitations from the displays is not.",
+      "source": [
+        "experiment/results/tables/quantitative_filter_sensitivity.csv",
+        "experiment/results/tables/sensitivity_matched_contexts.csv",
+        "experiment/results/tables/leave_one_source_group_out.csv",
+        "data/curated/clinical_evidence.csv#E01,E03"
+      ]
+    },
     {
       "section": "1. Question, selection and identity",
       "verify": "Six INCB anchors plus external fluvoxamine, not seven INCB drugs; 373 rows = 197 Yellow + 176 Green, not distinct chemicals. Main diazepam/fluvoxamine, same-partner lorazepam comparator across separate studies, distinct alprazolam PGx extension. Explain selection using actual differing evidence. Methadone three-drug case confounded by diazepam [3]; codeine/CYP2D6-inhibiting antidepressant candidate backed by broader four-opioid CYP2D6-inhibitor cohort with pain-related ED visits [14]; methylphenidate/SSRI cohort [13] distinct from CES1 study [7]. Codeine is a directional counterexample, not evidence of increased CNS toxicity.",
@@ -31,10 +42,14 @@
       "section": "2. Source extraction and typed joins; Figure 1",
       "verify": "Map nine online sources and the classroom crosswalk to actual extraction units; check all reported counts against tables. Crosswalk/PubChem full keys include alprazolam. Captured ChEMBL records are diazepam 397, lorazepam 276, fluvoxamine free 93 and maleate 54 under CHEMBL814, no alprazolam assay collection. Green PDF identifies the list entry; classroom crosswalk supplies structure keys. Trace one concrete source path, e.g. PD006→CID3016→CHEMBL12, C01→CYP2C19/P33261→Reactome R-HSA-211981. E05 uses diltiazem [4], E01 exact fluvoxamine [1]; membership is not activity.",
       "figure": "Three panels: identity, five typed chemical-gene rows with reviewed protein IDs and one pathway membership, human-study provenance. Five rows represent four relation types; C03 is probe inhibition [11], C05 genotype-clearance [6]. No guideline-synthesis edge appears. E02 label retells E01; E03 distinct group described in the same label [15].",
+      "protein_disease_join": "Explain the independently verified stable-ID link, e.g. CYP2C19/P33261 -> ENSG00000165841 -> MONDO_0008114. Preserve original versioned UniProt cross-references and strip only terminal numeric Ensembl versions; gene symbols check consistency but are not the join key. Verify table denominators: 11 queried proteins supply 12 queried Ensembl IDs, 11 returned matching associations cover all 11 proteins, and CYP2D6's additional ENSG00000275211 has no returned association. Preserve the unmatched row, do not claim 12/12 returned matches, assign it zero risk, or treat identifier correspondence as causation. Source CSV row keys and query records must trace the result.",
       "source": [
         "experiment/results/tables/source_coverage.csv",
         "experiment/results/tables/source_form_coverage.csv",
         "experiment/results/tables/chemical_gene_pathway_links.csv",
+        "experiment/results/tables/protein_disease_identifier_links.csv",
+        "data/processed/public_uniprot.csv",
+        "data/processed/public_ot_associations.csv",
         "experiment/visualization_v2/output/lineage_sources.csv",
         "experiment/visualization_v2/output/lineage_manifest.json"
       ]
@@ -75,7 +90,7 @@
       ]
     },
     {
-      "section": "6. Limitations, source removal and follow-up",
+      "section": "6. Conclusions, source removal and follow-up",
       "verify": "Removing E01 plus its label retelling removes support for the included diazepam PK estimate. Removing the single fluvoxamine label removes included support for both comparator PK and cognition while E01 remains. These are source-support tests, not evidence of no biological effect. Candidate-focused, nonsystematic selection; baseline or clinical harms unknown, separate small samples, some abstract/label-only review. Give offline commands adequate for both plots directories and distinguish analytic replay from fresh Solar authorship.",
       "proposal": "Untested observational question in psychiatric outpatients under existing care: greater first-14-day deterioration in standardized psychomotor performance after newly recorded fluvoxamine in existing diazepam versus existing lorazepam users. Baseline performance, age, indication, other sedatives and exposure duration to be considered; optional PK/genotype if available. A precise near-null/opposite estimate weakens the directional prediction; wide intervals inconclusive. No such cohort/individual data were collected here. This 14-day design is an author choice, not a finding from a paper or a professor mandate.",
       "source": [
