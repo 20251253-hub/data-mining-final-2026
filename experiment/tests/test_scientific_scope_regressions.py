@@ -120,6 +120,24 @@ class ScientificScopeRegressionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'source citation'):
             run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
 
+    def test_figure_caption_rejects_a_repeated_opening_label_only(self):
+        root = Path(__file__).resolve().parents[2]
+        doc = json.loads((root/'report/solar_report.json').read_bytes())
+        figure = next(block for block in doc['sections'][1]['blocks'] if block['type'] == 'figure')
+        original = figure['caption'].removeprefix('Figure 1. ')
+        for opening, rejected in (
+            ('Figure 1 traces chemical identity and interaction evidence across three layers. ', True),
+            ('Figure 2 gives the corresponding sensitivity analysis. ', False),
+            ('The lineage in Figure 1 provides context for Figure 2. ', False),
+        ):
+            with self.subTest(opening=opening):
+                figure['caption'] = 'Figure 1. ' + opening + original
+                if rejected:
+                    with self.assertRaisesRegex(ValueError, 'Figure 1 caption repeats its leading label'):
+                        run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+                else:
+                    run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
     def test_low_scores_do_not_establish_locus_status(self):
         with self.assertRaisesRegex(ValueError, 'susceptibility-locus status'):
             run_solar_report.validate_claim_boundaries(
@@ -262,6 +280,30 @@ class ScientificScopeRegressionTests(unittest.TestCase):
             'in two salt forms; alprazolam received INCB-PubChem identity confirmation and literature extension only.')
         with self.assertRaisesRegex(ValueError, 'fluvoxamine free form and maleate salt'):
             run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
+    def test_coverage_table_requires_role_text_in_every_row(self):
+        root = Path(__file__).resolve().parents[2]
+        doc = json.loads((root/'report/solar_report.json').read_bytes())
+        table = next(block for block in doc['sections'][1]['blocks'] if block['type'] == 'table')
+        # The first fresh editorial candidate inserted bare citation IDs in every role cell.
+        citation_only = ('23, 24', '16', '17', '18', '19', '20', '21', '22', '25', '15')
+        for index, row in enumerate(table['rows']):
+            original_role = row[2]
+            for replacement in (citation_only[index], '[' + citation_only[index] + ']', ' — '):
+                with self.subTest(source=row[0], replacement=replacement):
+                    row[2] = replacement
+                    with self.assertRaisesRegex(ValueError, r'Table 2.*connection/use.*role text'):
+                        run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+                row[2] = original_role
+
+    def test_coverage_table_accepts_roles_with_citations_and_identifiers(self):
+        root = Path(__file__).resolve().parents[2]
+        doc = json.loads((root/'report/solar_report.json').read_bytes())
+        table = next(block for block in doc['sections'][1]['blocks'] if block['type'] == 'table')
+        table['rows'][0][2] = '[23, 24] Teaching dataset for identity matching'
+        table['rows'][1][2] = 'CID 3016 → CHEMBL12 identity bridge [16, 17]'
+        table['rows'][3][2] = 'P33261 → ENSG00000165841 for the gene cross-reference [18]'
+        run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
 
     def test_fluvoxamine_free_form_and_maleate_salt_are_allowed(self):
         for text in [

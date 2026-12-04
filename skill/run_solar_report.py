@@ -306,6 +306,11 @@ def validate_document(doc, expected_figures=None):
                 for row in block['rows']:
                     if len(row) != len(columns) or not all(isinstance(cell,str) for cell in row):
                         raise ValueError('Invalid table row.')
+                if current_contract and section_number == 2 and len(columns) >= 3:
+                    for row_number, row in enumerate(block['rows'], 1):
+                        # This catches missing prose, including bare citation IDs. Review still checks role accuracy.
+                        if not re.search(r'\b[A-Za-z]+\b', row[2]):
+                            raise ValueError(f'Table 2 row {row_number} connection/use must include descriptive role text.')
             elif kind == 'figure':
                 string(block.get('caption'))
                 figures.append(block.get('path'))
@@ -326,6 +331,9 @@ def validate_document(doc, expected_figures=None):
         for name, values in [('Figure', captions), ('Table', table_captions)]:
             if any(not value.startswith(f'{name} {i}.') for i, value in enumerate(values, 1)):
                 raise ValueError(f'{name} captions must be numbered sequentially.')
+        for number, caption in enumerate(captions, 1):
+            if re.match(rf'Figure {number}\.\s*Figure\s+{number}(?=[\s.:]|$)', caption, re.IGNORECASE):
+                raise ValueError(f'Figure {number} caption repeats its leading label.')
     refs=doc.get('references', [])
     if not refs or len({ref.get('id') for ref in refs}) != len(refs):
         raise ValueError('References missing or IDs duplicated.')
