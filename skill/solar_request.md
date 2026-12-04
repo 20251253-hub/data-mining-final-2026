@@ -98,7 +98,7 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 - This analysis groups records of compounds tested individually by assay, target, endpoint, unit and source. Its zero-context result measures the availability of aligned individual-compound measurements under the strict filter. Combination-trial evidence comes from the separate literature and label review in Section 4.
 - Removing PMID37468498 lowers shared screened targets 61->14 and 59->12 for the two fluvoxamine pairs. It is also the only AC50 comparable source: two views of one source, not independent confirmations. Coverage includes inactive records. Exclusion ranges are not confidence intervals or risk estimates.
 
-문단의 마지막은 데이터 분석과 후보 판단 사이의 연결을 설명한다. 공유 스크리닝 표적이 많은 사실만으로 병용 위해를 순위화할 수 없고, 정량 비교 조건·출처 의존성을 확인한 뒤 역할이 구분된 대사 기전과 직접 사람 병용 관찰을 중심으로 후보의 후속 검증 가능성을 해석했다는 점이다. 이것은 현재 근거를 평가한 논리이며, 실제 기록에 없는 시간 순서의 발견·사전등록·후보 변경 과정을 만들지 않는다. 이 절에서 임상 수치나 14일 후속 설계는 반복하지 않는다.
+문단의 마지막은 데이터 분석과 후보 판단 사이의 연결을 설명한다. 공유 스크리닝 표적의 개수보다는 정량 비교 가능성, 출처 의존성, 역할이 구분된 대사 기전과 직접 사람 병용 관찰을 근거로 후속 검증 가능성을 평가한다. 임상 수치와 후속 설계는 각각 4절과 6절에 둔다.
 
 Figure 2 has TOP panel A and BOTTOM panel B. A shows per-drug counts and separate PROFILE-level context counts. B displays all 127 pair-specific source-group removals, with selected minima. Diazepam/lorazepam is only a coverage reference. 해당 절·캡션의 citation_ids에는 "17"을 사용한다. 캡션은 패널 읽는 법과 커버리지·위험의 구분에 집중하고 본문에 이미 쓴 필터별 결과 숫자를 반복하지 않는다.
 

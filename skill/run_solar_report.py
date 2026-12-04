@@ -187,16 +187,24 @@ def validate_claim_boundaries(text):
 def validate_directional_hypothesis(section):
     """Check the stated direction of this project's prespecified hypothesis."""
     endpoint = re.compile(r'\b(?:14|fourteen|psychomotor|diazepam|lorazepam)\b', re.IGNORECASE)
-    greater_decline = re.compile(
-        r'\bgreater\s+(?:first[-‐‑– ]14[-‐‑– ]day\s+)?'
-        r'(?:(?:standardized\s+)?psychomotor(?:\s+performance)?\s+)?deterioration\b',
+    decline_direction = re.compile(
+        r'\b(?:greater|larger|more[-\s]+pronounced)\s+(?:first[-‐‑– ]14[-‐‑– ]day\s+)?'
+        r'(?:(?:standardized\s+)?psychomotor(?:\s+performance)?\s+)?'
+        r'(?:deterioration|decline|worsening|impairment)\b|'
+        r'\b(?:deteriorates?|declines?|worsens?)\s+(?:'
+        r'more\b(?!\s+(?:slowly|gradually|slightly|rarely|infrequently|or\s+less)\b)|to\s+a\s+greater\s+extent\b)',
         re.IGNORECASE,
     )
     comparator = re.compile(
         r'\bdiazepam\b[^.!?;]*\b(?:vs\.?|versus|than|compared\s+(?:to|with))\s+[^.!?;]*\blorazepam\b',
         re.IGNORECASE,
     )
-    negated = re.compile(r'\b(?:no|not|never)\s+(?:(?:any|necessarily|predict|expect)\s+)?$', re.IGNORECASE)
+    # Limit negation to the predicate's local prefix, not a later qualification about the evidence.
+    negated = re.compile(
+        r'\b(?:no|not|never)\s+(?:(?:any|necessarily|predict(?:ed)?|expect(?:ed)?|anticipate(?:d)?|'
+        r'to|show|have|be|associated|with|evidence|of|for|an?)\s+){0,6}$',
+        re.IGNORECASE,
+    )
     for block in section['blocks']:
         if block['type'] != 'paragraph':
             continue
@@ -209,7 +217,7 @@ def validate_directional_hypothesis(section):
             continue
         for sentence in re.split(r'(?<!\bvs)[.!?;]', paragraph, flags=re.IGNORECASE):
             if comparator.search(sentence) and any(not negated.search(sentence[:m.start()])
-                                                   for m in greater_decline.finditer(sentence)):
+                                                   for m in decline_direction.finditer(sentence)):
                 return
     raise ValueError('Section 6 must predict greater deterioration in 14-day psychomotor performance '
                      'for diazepam users compared with lorazepam users in psychiatric outpatients.')

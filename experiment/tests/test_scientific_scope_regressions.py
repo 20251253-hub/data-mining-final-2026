@@ -423,6 +423,51 @@ class ScientificScopeRegressionTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, 'Section 6 must predict greater deterioration'):
                         run_solar_report.validate_directional_hypothesis(section)
 
+    def test_direction_allows_equivalent_noun_and_verb_phrasing(self):
+        paragraph = (
+            'In psychiatric outpatients, after a clinically observed new fluvoxamine prescription, '
+            'standardized psychomotor performance over the first 14 days is expected to deteriorate more '
+            'in existing diazepam users than in existing lorazepam users. This comparison would use '
+            'existing care records not yet collected, with adjustment candidates including baseline '
+            'performance, age, indication, other sedatives, and exposure duration; pharmacokinetic '
+            'and genotype data, if available, would be used. A precise near-null or opposite-direction '
+            'estimate for the stated prediction would weaken the hypothesis, and a wide interval would '
+            'be an uncertain result. This direction is an untested prediction from this project, not '
+            'an observed clinical outcome.'
+        )
+        phrase = 'is expected to deteriorate more'
+        variants = {
+            'is expected to deteriorate more': True,
+            'is expected to worsen to a greater extent': True,
+            'is expected to decline more': True,
+            'is expected to show a larger decline': True,
+            'is expected to show more pronounced worsening': True,
+            'is expected to show greater impairment': True,
+            'is not expected to deteriorate more': False,
+            'is never predicted to decline more': False,
+            'is expected to show no larger decline': False,
+            'is expected to show no evidence of greater impairment': False,
+            'is expected to deteriorate no more': False,
+            'is expected to deteriorate more slowly': False,
+            'is expected to deteriorate': False,
+            'is expected to improve more': False,
+        }
+        cases = [(wording, paragraph.replace(phrase, wording), allowed) for wording, allowed in variants.items()]
+        cases.extend([
+            ('reversed comparator', paragraph.replace('diazepam users than in existing lorazepam users',
+                                                      'lorazepam users than in existing diazepam users'), False),
+            ('missing time window', paragraph.replace('over the first 14 days ', ''), False),
+            ('missing target population', paragraph.replace('In psychiatric outpatients, ', ''), False),
+        ])
+        for label, text, allowed in cases:
+            with self.subTest(label=label):
+                section = {'blocks': [{'type': 'paragraph', 'text': text}]}
+                if allowed:
+                    run_solar_report.validate_directional_hypothesis(section)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'Section 6 must predict greater deterioration'):
+                        run_solar_report.validate_directional_hypothesis(section)
+
 
 if __name__ == '__main__':
     unittest.main()
