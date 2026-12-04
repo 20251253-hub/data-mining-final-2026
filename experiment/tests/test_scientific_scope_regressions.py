@@ -394,6 +394,35 @@ class ScientificScopeRegressionTests(unittest.TestCase):
                 run_solar_report.validate_directional_hypothesis(
                     {'blocks': [{'type': 'paragraph', 'text': sentence}]})
 
+    def test_endpoint_before_deterioration_preserves_direction_and_comparator(self):
+        paragraph = (
+            'An untested observation hypothesis would ask whether, among psychiatric outpatients, '
+            'the first 14 days after a newly observed fluvoxamine prescription are associated with '
+            'greater standardized psychomotor performance deterioration in existing diazepam users '
+            'than in existing lorazepam users. This direction is a prediction not verified in this '
+            'project and not an observed clinical result; it would use existing care records not yet '
+            'collected, with adjustment candidates including baseline performance, age, indication, '
+            'other sedatives, and exposure duration, and pharmacokinetic or genotype data if available. '
+            'A precise near-null or opposite-direction estimate for this predicted contrast would weaken '
+            'the hypothesis, and a wide interval would indicate uncertainty; this hypothesis does not '
+            'imply that existing studies already show this effect or that any individual patient\'s '
+            'outcome is predictable.'
+        )
+        cases = [
+            ('qualified endpoint', paragraph, True),
+            ('negated contrast', paragraph.replace('with greater', 'with no greater'), False),
+            ('reversed comparator', paragraph.replace('diazepam users than in existing lorazepam users',
+                                                      'lorazepam users than in existing diazepam users'), False),
+        ]
+        for label, text, valid in cases:
+            with self.subTest(label=label):
+                section = {'blocks': [{'type': 'paragraph', 'text': text}]}
+                if valid:
+                    run_solar_report.validate_directional_hypothesis(section)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'Section 6 must predict greater deterioration'):
+                        run_solar_report.validate_directional_hypothesis(section)
+
 
 if __name__ == '__main__':
     unittest.main()

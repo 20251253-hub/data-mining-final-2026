@@ -12,7 +12,7 @@ Use natural, concise academic English. A factual statement must preserve its sou
 
 각 결과는 표·그림·본문 중 가장 알맞은 위치에서 한 번 충분히 설명한다. 본문은 해석, 표는 수치·설계, 캡션은 그림 읽는 법과 해당 그림의 핵심 한계에 집중한다. 인용 번호를 어디에 배치했는지에 대한 설명은 출판할 내용이 아니다. 검토해야 할 사실 목록을 모두 문장으로 나열할 필요는 없다. 아래에서 표에 배정한 사실은 표에만 쓰고 본문은 연결·해석을 담당한다.
 
-분량을 먼저 배정하고 그 안에서 새 문장을 작성한다. 본문 여섯 절의 text 합계 목표는 1,200–1,350단어다: 1절 두 문단 합계 240, 2절 180, 3절 210, 4절 100, 5절 두 문단 합계 220, 6절 세 문단 합계 260단어를 기준으로 삼는다. 아래 사실 목록은 문장마다 번역할 원고가 아니라 선택·대조용 자료다. 같은 주장을 다시 풀어쓰는 문장, 문단 첫머리와 끝에서 같은 결론을 반복하는 문장, 그림에 이미 보이는 유전자·숫자 전체의 나열을 먼저 덜어낸다. 각 사실의 필수 한계는 그 사실을 제시하는 위치에 남긴다. JSON 반환 전에 실제 초안의 절별 분량을 확인하고 초과한 문단을 다시 요약한다. 분량 점검 과정은 출력하지 않는다.
+분량을 먼저 배정하고 그 안에서 새 문장을 작성한다. 본문 여섯 절의 text 합계 목표는 1,200–1,350단어다: 1절 두 문단 합계 240, 2절 180, 3절 210, 4절 70, 5절 두 문단 합계 220, 6절 세 문단 합계 260단어를 기준으로 삼는다. 아래 사실 목록은 문장마다 번역할 원고가 아니라 선택·대조용 자료다. 같은 주장을 다시 풀어쓰는 문장, 문단 첫머리와 끝에서 같은 결론을 반복하는 문장, 그림에 이미 보이는 유전자·숫자 전체의 나열을 먼저 덜어낸다. 각 사실의 필수 한계는 그 사실을 제시하는 위치에 남긴다. JSON 반환 전에 실제 초안의 절별 분량을 확인하고 초과한 문단을 다시 요약한다. 분량 점검 과정은 출력하지 않는다.
 
 초록에서 반드시 연결할 두 분석 결과는 AC50 대안의 유일한 개별 약물 공유 assay 맥락과 두 fluvoxamine 조합의 스크리닝 표적 겹침 감소가 **같은 원출처**에 의존한다는 점이다. '비교 맥락이 한 출처에 있다'만으로 이 관계를 대신하지 않는다. 이 관계는 서로 다른 분석 그림이 독립 확인 근거가 되지 않는 이유다. 초록에서는 보조 alprazolam 연구 둘을 차례대로 소개하지 않고, 그 자리를 이 핵심 분석 연결과 제한된 결론에 사용한다.
 
@@ -41,7 +41,7 @@ The core claim-source map is:
 
 ## Section 1: question, selection, identity
 
-이 절은 두 문단, 약 220–280단어로 작성한다. 첫 문단은 선정 기준과 채택한 세 사례의 역할, 둘째 문단은 아래 세 추가 후보의 서로 다른 근거와 선정 판단이다. 공통 선정 기준: INCB/PubChem의 명확한 목록·구조 신원, 사람 병용 관찰, 비교·반대 근거, 정신과·개인차 관련성, 출처 간 연결과 작은 추출본의 재현 가능성. ChEMBL 연결은 두 핵심 목록 물질과 외부 fluvoxamine에만 수집했고 alprazolam 선정의 공통 조건이 아니다. 전체 목록 위험 순위나 점수화 결과는 아니다. 주 사례 diazepam/fluvoxamine, 별도 연구의 기전 비교 사례 lorazepam/fluvoxamine, 정신과·PGx 확장 alprazolam/fluvoxamine. 기전 근거는 [4,6,15]. 전체 목록 범위·ID·조회일의 배치 위치는 표 1과 주석이다.
+이 절은 두 문단, 약 220–280단어로 작성한다. 첫 문단은 선정 기준과 채택한 세 사례의 역할, 둘째 문단은 아래 세 추가 후보의 서로 다른 근거와 선정 판단이다. 공통 선정 기준: INCB/PubChem의 명확한 목록·구조 신원, 사람 병용 관찰, 비교·반대 근거, 정신과·개인차 관련성, 출처 간 연결과 작은 추출본의 재현 가능성. ChEMBL 연결은 두 핵심 목록 물질과 외부 fluvoxamine에만 수집했고 alprazolam 선정의 공통 조건이 아니다. 전체 목록 위험 순위나 점수화 결과는 아니다. 선정 이유의 출처를 사례별로 구분한다: diazepam/fluvoxamine은 직접 사람 PK [1], lorazepam/fluvoxamine은 별도 연구의 대사 경로 비교 [15], alprazolam/fluvoxamine은 정신과·PGx 확장 [5] 및 별도 건강인 관찰 [2]. 첫 문단에서 핵심 두 조합의 병용 유전형 근거를 주장하지 않는다. 다른 상대 약물을 사용한 diazepam [4]과 lorazepam [6]의 PGx 범위는 5절에서 설명한다. [6]은 diazepam의 근거가 아니다. 전체 목록 범위·ID·조회일의 배치 위치는 표 1과 주석이다.
 
 The included diazepam-fluvoxamine and lorazepam-fluvoxamine observations come from separate studies. Their within-study comparisons are retained. They provide no head-to-head estimate comparing the diazepam-fluvoxamine regimen against the lorazepam-fluvoxamine regimen.
 
@@ -59,7 +59,7 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 
 ## Section 2: what was extracted and how it was linked
 
-이 절은 약 160–200단어의 본문과 표 2, 그림 1의 캡션으로 구성한다. 본문의 첫 문장부터 PD 006 → CID 3016 → CHEMBL12의 실제 연결을 설명한다. 이어서 별도의 문헌 대사 관계와 경로 연결, 단백질–질환 자료의 안정적 식별자 연결을 설명한다. 출처별 건수·범위·역할은 표 2에만 모은다. 표의 세 열은 source, extracted information, connection/use다. 표는 대조표 1행과 온라인 출처 아홉 곳의 9행을 합쳐 10행으로 작성하고, Green/Yellow 대조표 행에 [23,24]를 인용한다. 실제 coverage 표를 따른다.
+이 절은 약 160–200단어의 본문과 표 2, 그림 1의 캡션으로 구성한다. 본문은 두 구체적 연결 예와 식별자 대조 결과에 집중한다. 첫 예는 PD 006 → CID 3016 → CHEMBL12 및 별도의 C01/E05 → CYP2C19/P33261 → Reactome 연결이다. 둘째 예는 아래 UniProt → Ensembl → 질환 ID다. C02–C05의 관계를 본문에서 다시 열거하지 않고 그림 1의 해당 패널과 캡션에 둔다. 다른 출처의 관계를 설명하면 그 관계의 실제 출처가 필요하다. 출처별 건수·범위·역할은 표 2에만 모은다. 표의 세 열은 source, extracted information, connection/use다. 표는 대조표 1행과 온라인 출처 아홉 곳의 9행을 합쳐 10행으로 작성하고, Green/Yellow 대조표 행에 [23,24]를 인용한다. 실제 coverage 표를 따른다.
 
 표 2의 PubMed 행은 EFetch 방법 [25]과 로컬 metadata CSV의 14건(지침 3건 포함)을 구별한다. 보고서 저자성·실행 명령은 6절의 별도 무인용 문단에 둔다.
 
@@ -104,7 +104,7 @@ Figure 2 has TOP panel A and BOTTOM panel B. A shows per-drug counts and separat
 
 ## Section 4: direct human observations
 
-이 절은 약 90–130단어와 표 3, 그림 3의 캡션으로 구성한다. 표 3은 study/source, population and observed comparison, observed finding, interpretation limit의 네 열, E01/E03/E17/E16의 네 행이다. 각 연구의 해당 행에 [1,15,2,5]를 각각 인용한다. 관찰 결과 열은 수치·단위·보고된 결과, 마지막 열은 해당 연구에서 추론할 수 없는 범위를 담는다. 같은 결과를 두 열에서 반복 요약하지 않는다. 본문은 네 연구를 차례대로 다시 소개하지 않는다. PK 변화가 임상 위해나 상승작용의 크기를 정하지 못하는 이유, 별도 연구 E03의 비유의 결과가 허용하는 비교 범위, 서로 다른 E16/E17을 합쳐 유전형별 임상 결과를 만들 수 없는 이유를 해석한다. 연구별 인원, 절대 측정값과 p값, 설계 상세는 표 3에 두고 이 본문에 재기재하지 않는다.
+이 절의 결과 제시는 표 3과 그림 3이 담당한다. 본문 한 문단은 두 문장, 약 60–80단어의 해석만 제공한다. 첫 문장은 서로 다른 연구의 PK 변화·비유의 비교 결과로 두 요법의 임상 위해 차이나 상승작용을 추정할 수 없는 이유를 설명한다. 둘째 문장은 PGx 관찰과 정신운동 결과의 참여자가 달라 유전자형별 위해를 결합 추정할 수 없음을 설명한다. 연구 네 편의 소개, 표본 수, 측정값, 결과 방향을 본문에서 다시 나열하지 않는다. 표 3은 study/source, population and observed comparison, observed finding, interpretation limit의 네 열, E01/E03/E17/E16의 네 행이다. 각 연구의 해당 행에 [1,15,2,5]를 각각 인용한다. 관찰 결과 열은 수치·단위·보고된 결과, 마지막 열은 해당 연구에서 추론할 수 없는 범위를 담는다. 같은 결과를 두 열에서 반복 요약하지 않는다. 필수 수치와 설계 상세는 아래 사실을 모두 보존하여 표 3에 넣는다.
 
 표 3 비교 조건의 사실 필드:
 
@@ -154,7 +154,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 
 세 문단, 합계 약 260단어로 작성한다. 첫 문단 약 110단어, 가설 문단 약 100단어, 재현 문단 약 50단어로 배정한다. 절 제목에 결론이라는 기능이 드러나게 한다. 첫 문장은 이번 분석이 연구 질문에 주는 답으로 시작한다. 첫 문단은 최대 다섯 문장으로 종합 판단, 두 출처 제거의 의미, 일반화 한계를 결합한다. 문단 마지막에 첫 결론을 다시 쓰지 않는다. 아래 항목은 필요한 의미이며 완성된 문장이 아니다.
 
-1. 종합 결론과 한계 [17,1,15]: 안정적 ID로 자료를 연결했지만 비교 가능한 assay 근거와 독립 출처의 범위는 제한적이었다는 분석 결과를, 직접 사람 PK 관찰과 대사 경로가 다른 비교 사례의 의미에 연결한다. 이 프로젝트의 기여는 새 독성 효과의 발견이 아니라 비교 가능성·출처 의존성·근거 유형을 검증하여 이상반응 예방을 위한 후속 질문을 좁힌 점이다. 표적 겹침을 근거로 한 위해 순위나 임상 상승독성 증명은 결론으로 삼지 않는다. 필터별 수치, 전체 ID, 표 3의 관측값을 이곳에 다시 나열하지 않는다. 이어서 실제 출처 제외의 한계(E01+E02 제외 시 포함된 diazepam PK 수치의 지지 소실; 라벨 제외 시 lorazepam PK와 인지 결과 양쪽의 포함 근거 소실)를 간결하게 설명한다. 이는 효과 재추정이 아닌 source support 분석이다. 후보 중심·비체계적 검색, 일부 초록·라벨만 검토, 별도의 작은 연구와 공개 집계값이라는 일반화 한계를 묶어 짧게 제시한다. E01 건강인 자료를 정신과 환자의 임상 결과로 바로 옮길 수 없다.
+1. 종합 결론과 한계 [17,1,15]: 세 가지 기능을 약 110단어에 결합한다. (a) ID 연결·assay 비교 가능성·출처 의존성 분석이 직접 사람 PK와 대사 경로의 차이를 중심으로 후속 질문을 좁히는 근거가 되었다는 종합 판단. 이 첫 판단에 기여를 포함하고 별도의 기여 선언이나 위해 순위·시너지 부정 문장으로 되풀이하지 않는다. (b) 출처 지지의 민감도: E01+E02 제외 시 diazepam PK 추정의 포함 근거가 없어지고, 라벨 제외 시 lorazepam PK·인지 결과의 포함 근거가 없어진다. 효과 재추정이 아닌 근거 지지의 범위다. (c) 후보 중심·비체계적 검색, 일부 초록·라벨, 서로 다른 작은 집단의 집계값 때문에 환자 임상 결과로 일반화가 제한된다. 상세 수치·ID·연구 소개를 반복하지 않는다.
 2. 미검증 관찰 가설 (citation_ids=[]): 이 문단의 첫 문장에서 예상 방향까지 명시한다. 필수 정보는 모집단 psychiatric outpatients; 노출 clinically observed new fluvoxamine prescription; 비교 existing diazepam users versus existing lorazepam users; 결과 standardized psychomotor performance; 기간 first 14 days; 예상 방향 greater deterioration in diazepam users than lorazepam users다. 비교 대상을 나열하거나 연구를 제안하는 것만으로는 방향 가설이 되지 않는다. 이 방향은 이번 프로젝트에서 검증하지 않은 예측이며 관찰된 임상 결과가 아니다. 이어서 아직 수집하지 않은 existing care records를 이용한다는 점과 조정 후보 baseline performance, age, indication, other sedatives, exposure duration을 설명한다. PK/genotype은 있으면 활용한다. 명시한 예측에 대한 정밀한 near-null 또는 반대 방향 추정은 가설을 약화하고, 넓은 구간은 불확실한 결과다.
 3. 재현 사실 (citation_ids=[]): 영문 원고 저자 모델 Solar Pro4; 입력 frozen data and supplied skill; 데이터 정리·분석 코드 별도 준비, 수치 분석·그림은 Python 코드로 계산; offline commands `python experiment/run.py` 및 `python experiment/visualization_v2/run.py`; 새 원고는 별도 Solar-generation step. 계산 재현과 생물학적 타당성은 별개다.
 
@@ -165,7 +165,7 @@ All strings are plain English. No embedded newlines, Markdown, HTML, surrogate c
 {
  "title":"", "abstract_heading":"Abstract", "abstract":"",
  "sections":[
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5","4","6"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["16","23"]}, "figures":[]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["16","23"]}, "figures":[]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","20","23","1"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["23","24","16","17","18","19","20","21","22","25","15"]}, "figures":[{"caption":"", "citation_ids":["4","11","6","1","15","16","17","18","19","23"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17"]}], "table":null, "figures":[{"caption":"", "citation_ids":["17"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["1","15","2","5"]}, "figures":[{"caption":"", "citation_ids":["1","15"]}]},

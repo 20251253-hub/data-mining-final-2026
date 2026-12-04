@@ -187,7 +187,11 @@ def validate_claim_boundaries(text):
 def validate_directional_hypothesis(section):
     """Check the stated direction of this project's prespecified hypothesis."""
     endpoint = re.compile(r'\b(?:14|fourteen|psychomotor|diazepam|lorazepam)\b', re.IGNORECASE)
-    greater_decline = re.compile(r'\bgreater\s+(?:first[-‐‑– ]14[-‐‑– ]day\s+)?deterioration\b', re.IGNORECASE)
+    greater_decline = re.compile(
+        r'\bgreater\s+(?:first[-‐‑– ]14[-‐‑– ]day\s+)?'
+        r'(?:(?:standardized\s+)?psychomotor(?:\s+performance)?\s+)?deterioration\b',
+        re.IGNORECASE,
+    )
     comparator = re.compile(
         r'\bdiazepam\b[^.!?;]*\b(?:vs\.?|versus|than|compared\s+(?:to|with))\s+[^.!?;]*\blorazepam\b',
         re.IGNORECASE,
