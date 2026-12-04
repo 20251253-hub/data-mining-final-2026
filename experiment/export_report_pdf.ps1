@@ -47,9 +47,13 @@ try {
         )
         $browserProcess = Start-Process -FilePath $browser -ArgumentList $arguments -WindowStyle Hidden -PassThru
         try {
-            if (-not $browserProcess.WaitForExit(40000)) {
-                $browserProcess.Kill()
-                throw 'The isolated browser exceeded its 40-second PDF print timeout.'
+            # Chromium can take additional time to shut down after writing the PDF.
+            if (-not $browserProcess.WaitForExit(75000)) {
+                if (-not $browserProcess.HasExited) {
+                    $browserProcess.Kill()
+                    [void]$browserProcess.WaitForExit(5000)
+                }
+                throw 'The isolated browser exceeded its 75-second PDF print and exit timeout.'
             }
             if ($browserProcess.ExitCode -ne 0) {
                 throw "The isolated browser exited with code $($browserProcess.ExitCode)."

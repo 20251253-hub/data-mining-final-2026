@@ -43,6 +43,7 @@ class StructuredGenerationTests(unittest.TestCase):
             )
         ]
         self.conclusion = self.content['sections'][5]
+        self.conclusion.pop('design_notes', None)
         self.conclusion['paragraphs'] = [
             {'text': 'Fixture synthesis.', 'citation_ids': []},
             {'text': 'Fixture interpretation.', 'citation_ids': []},
@@ -90,7 +91,7 @@ class StructuredGenerationTests(unittest.TestCase):
         self.assertEqual(daily_med[2], 'Fixture description of the connection. [15]')
 
     def test_unknown_or_noninteger_schema_is_rejected(self):
-        for value in (3, '2', 2.0, True, None):
+        for value in (4, '3', 3.0, True, None):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'schema_version'):
                 self.content['schema_version'] = value
                 self.compose()
@@ -136,3 +137,58 @@ class StructuredGenerationTests(unittest.TestCase):
         design['comparison_group_c'] = design.pop('group_b')
         with self.assertRaisesRegex(ValueError, 'structured follow-up design fields'):
             self.compose()
+
+    def use_design_notes(self):
+        self.content['schema_version'] = 3
+        del self.conclusion['paragraphs'][1]
+        self.conclusion['design_notes'] = {
+            'interpretation': 'Fixture interpretation.',
+            'adjustment': 'Fixture adjustment.',
+            'data_status': 'Fixture source status.',
+        }
+
+    def test_version_three_notes_are_visible_in_order_and_unchanged(self):
+        self.use_design_notes()
+        original = copy.deepcopy(self.content)
+        doc = self.compose()
+        self.assertEqual(self.content, original)
+        self.assertEqual(doc['schema_version'], 3)
+        run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+        paragraphs = [block['text'] for block in doc['sections'][5]['blocks']]
+        self.assertEqual(len(paragraphs), 4)
+        self.assertEqual(paragraphs[0], 'Fixture synthesis.')
+        self.assertIn('Predicted greater deterioration: existing diazepam users.', paragraphs[1])
+        self.assertEqual(paragraphs[2], 'Fixture source status. Fixture adjustment. Fixture interpretation.')
+        self.assertEqual(paragraphs[3], 'Fixture reproducibility.')
+
+    def test_version_three_rejects_the_former_free_text_design_paragraph(self):
+        self.use_design_notes()
+        self.conclusion['paragraphs'].insert(1, {'text': 'Duplicate design.', 'citation_ids': []})
+        with self.assertRaisesRegex(ValueError, 'exactly two paragraphs'):
+            self.compose()
+
+    def test_version_three_rejects_missing_and_extra_design_notes(self):
+        self.use_design_notes()
+        notes = self.conclusion['design_notes']
+        for unaccepted in (None, {'adjustment': notes['adjustment']}, {**notes, 'reference': 'Fixture extra.'}):
+            with self.subTest(unaccepted=unaccepted), self.assertRaisesRegex(ValueError, 'design_notes requires'):
+                self.conclusion['design_notes'] = unaccepted
+                self.compose()
+
+    def test_version_three_rejects_overlong_design_notes(self):
+        self.use_design_notes()
+        self.conclusion['design_notes']['adjustment'] = ' '.join(['Fixture'] * 81) + '.'
+        with self.assertRaisesRegex(ValueError, 'at most 85 words'):
+            self.compose()
+
+    def test_reported_scope_cannot_be_changed_to_nonmeasurement(self):
+        for phrase in ('This motivates follow-up, but the included studies do not measure clinical harm incidence.',
+                       'Clinical harm incidence was not measured.'):
+            with self.subTest(phrase=phrase), self.assertRaisesRegex(ValueError, 'whether it was measured'):
+                run_solar_report.validate_claim_boundaries(phrase)
+        run_solar_report.validate_claim_boundaries('Clinical harm incidence was not reported.')
+        run_solar_report.validate_claim_boundaries('It is unclear whether clinical harm incidence was not measured.')
+
+    def test_design_instruction_about_instructor_does_not_belong_in_report(self):
+        with self.assertRaisesRegex(ValueError, 'Writing instructions leaked'):
+            run_solar_report.validate_claim_boundaries('The design is not an instructor requirement.')

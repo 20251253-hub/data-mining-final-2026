@@ -78,6 +78,7 @@ EDITORIAL_LEAK = re.compile(
     r'\bcitation policy and (?:these )?writing instructions are not explained\b|'
     r'\bannotation levels,? if used,? (?:have|use) (?:source|citation)\b|'
     r'\ba comparison without a predicted direction (?:is|would be) incomplete\b|'
+    r'\binstructor requirement\b|'
     r'\b(?:clinical papers|database APIs) are cited[^.!?\n]{0,120}not in this coverage table\b',
     re.IGNORECASE,
 )
@@ -147,6 +148,11 @@ UNREPORTED_ORDER_AS_NONRANDOMIZED = re.compile(r'\border not randomized\b', re.I
 WRONG_DIAZEPAM_COMPARATOR = re.compile(
     r'\bsingle diazepam (?:vs\.?|versus) repeated fluvoxamine(?=$|[.;\n])', re.IGNORECASE,
 )
+UNREPORTED_HARM_AS_UNMEASURED = re.compile(
+    r'(?:^|[.;!?]|\bbut\b)\s*(?:'
+    r'(?:the )?(?:included|reviewed) (?:clinical )?studies (?:do|did) not measure clinical harm incidence|'
+    r'clinical harm incidence (?:was|were) not measured)\b', re.IGNORECASE,
+)
 CANDIDATE_SOURCE_IDS = {'3', '7', '12', '13', '14'}
 
 
@@ -179,6 +185,8 @@ def validate_claim_boundaries(text):
         raise ValueError('E16 randomization was not reported; its order cannot be classified as nonrandomized.')
     if WRONG_DIAZEPAM_COMPARATOR.search(text):
         raise ValueError('E01 compared diazepam under control and coadministration conditions, not two separate drugs.')
+    if UNREPORTED_HARM_AS_UNMEASURED.search(text):
+        raise ValueError('The source extracts do not report clinical harm incidence or establish whether it was measured.')
     for match in SCORES_FROM_RECORD_COUNT.finditer(text):
         if not NEGATED_PREDICATE.search(match['predicate']):
             raise ValueError('Open Targets association scores were returned separately from the 302 evidence records.')
@@ -376,6 +384,8 @@ def validate_document(doc, expected_figures=None):
 
 
 def main():
+    from compose_report import FRESH_SCHEMA_VERSION, compose, content_schema_version
+
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--timeout', type=int, default=900)
     args=parser.parse_args()
@@ -394,7 +404,7 @@ def main():
     command=[cli,'run','--standalone','--model',MODEL,'--agent','solar-report',
              '--format','json','--title','INCB English report '+stamp,
              '--file',str(digest),'--file',str(prompt),
-             'Read both attached files completely. Use schema_version 2 and follow the final NEW CONTENT output contract, including the structured source rows in section 2 and the structured follow-up design in section 6. Do not return blocks, file paths or references. Return only the new English content JSON. No tools except reading supplied local evidence.']
+             f'Read both attached files completely. Use schema_version {FRESH_SCHEMA_VERSION} and follow the final NEW CONTENT output contract, including the structured source rows in section 2 and the structured design and design_notes in section 6. Do not return blocks, file paths or references. Return only the new English content JSON. No tools except reading supplied local evidence.']
     meta={'schema_version':1,'status':'started','started_at_utc':stamp,'requested_model':MODEL,
           'official_model_documentation':'https://console.upstage.ai/docs/models/solar-pro-4',
           'cli_documentation':'https://opencode.ai/docs/cli/commands/',
@@ -438,7 +448,6 @@ def main():
         raw=''.join(c.get('text','') for c in final.get('content',[]) if c.get('type')=='text')
         (run/'solar_response.txt').write_bytes(raw.encode('utf-8'))
         content=json.loads(raw)
-        from compose_report import FRESH_SCHEMA_VERSION, compose, content_schema_version
         if content_schema_version(content) != FRESH_SCHEMA_VERSION:
             raise ValueError(f'New Solar content must specify schema_version {FRESH_SCHEMA_VERSION}.')
         registry={r['id']:r for r in json.loads(digest.read_text(encoding='utf-8'))['citation_registry']}

@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-FRESH_SCHEMA_VERSION = 2
+FRESH_SCHEMA_VERSION = 3
 
 FIGURES_BY_SECTION = {
     2: ['experiment/visualization_v2/output/08_evidence_lineage.png'],
@@ -28,13 +28,15 @@ DESIGN_FIELDS = {
     'window_days': 14,
     'greater_deterioration_in': 'group_a',
 }
+DESIGN_NOTE_FIELDS = ('data_status', 'adjustment', 'interpretation')
+DESIGN_NOTES_MAX_WORDS = 85
 
 
 def content_schema_version(content):
     if not isinstance(content, dict):
         raise ValueError('Solar content must be a JSON object.')
     version = content.get('schema_version', 1)
-    if type(version) is not int or version not in (1, FRESH_SCHEMA_VERSION):
+    if type(version) is not int or not 1 <= version <= FRESH_SCHEMA_VERSION:
         raise ValueError('Unsupported Solar content schema_version.')
     return version
 
@@ -102,7 +104,8 @@ def compose_design(design):
 
 def compose(content, registry):
     version = content_schema_version(content)
-    list_counts = classroom_list_counts() if version == FRESH_SCHEMA_VERSION else None
+    structured = version >= 2
+    list_counts = classroom_list_counts() if structured else None
     used = set()
 
     def inline_ids(value):
@@ -180,6 +183,17 @@ def compose(content, registry):
             result.append([source, counts_cell, connection + citations({**row, 'text': connection})])
         return result
 
+    def design_notes_text(notes):
+        if not isinstance(notes, dict) or notes.keys() != set(DESIGN_NOTE_FIELDS):
+            raise ValueError('Section 6 design_notes requires data_status, adjustment and interpretation.')
+        values = [text(notes[field]) for field in DESIGN_NOTE_FIELDS]
+        if any('\r' in value or value[-1] not in '.?!' for value in values):
+            raise ValueError('Section 6 design_notes entries must be single-line sentences.')
+        combined = ' '.join(values)
+        if len(combined.split()) > DESIGN_NOTES_MAX_WORDS:
+            raise ValueError(f'Section 6 design_notes must use at most {DESIGN_NOTES_MAX_WORDS} words.')
+        return combined
+
     sections = content.get('sections')
     if not isinstance(sections, list) or len(sections) != 6:
         raise ValueError('Solar content requires exactly six sections.')
@@ -190,7 +204,7 @@ def compose(content, registry):
         'sections': [],
         'references_heading': text(content.get('references_heading')),
     }
-    if version == FRESH_SCHEMA_VERSION:
+    if structured:
         doc['schema_version'] = version
     table_number = figure_number = 0
     for number, section in enumerate(sections, 1):
@@ -205,16 +219,25 @@ def compose(content, registry):
         if not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= 3:
             raise ValueError('Each section requires one to three paragraphs.')
         design = None
-        if version == FRESH_SCHEMA_VERSION:
+        notes = None
+        if structured:
             if number == 6:
-                if len(paragraphs) != 3:
+                if version >= 3:
+                    if len(paragraphs) != 2:
+                        raise ValueError('Section 6 requires exactly two paragraphs: synthesis and reproducibility.')
+                    notes = design_notes_text(section.get('design_notes'))
+                elif len(paragraphs) != 3:
                     raise ValueError('Section 6 requires synthesis, interpretation and reproducibility paragraphs.')
                 design = compose_design(section.get('design'))
             elif 'design' in section:
                 raise ValueError('The structured follow-up design belongs in section 6.')
+            elif version >= 3 and 'design_notes' in section:
+                raise ValueError('Structured design_notes belong in section 6.')
         for paragraph_index, paragraph in enumerate(paragraphs):
             if design is not None and paragraph_index == 1:
                 blocks.append({'type': 'paragraph', 'text': design})
+                if notes is not None:
+                    blocks.append({'type': 'paragraph', 'text': notes})
             blocks.append({'type': 'paragraph', 'text': text(paragraph.get('text'))+citations(paragraph)})
         table = section.get('table')
         if number in TABLE_SECTIONS:
@@ -224,7 +247,7 @@ def compose(content, registry):
             if not isinstance(columns, list) or not 1 <= len(columns) <= 6 or not isinstance(rows, list) or not rows:
                 raise ValueError('Invalid new table dimensions.')
             columns = [text(cell) for cell in columns]
-            if version == FRESH_SCHEMA_VERSION and number == 2:
+            if structured and number == 2:
                 if len(columns) != 3:
                     raise ValueError('Table 2 requires source, extracted information and connection/use columns.')
                 rows = source_rows(rows)
@@ -240,7 +263,7 @@ def compose(content, registry):
                      'columns': columns, 'rows': rows}
             if table.get('note'):
                 block['note'] = text(table['note'])
-            if version == FRESH_SCHEMA_VERSION and number == 1:
+            if structured and number == 1:
                 validate_list_note(block.get('note', ''), list_counts)
             blocks.append(block)
         elif table is not None:
