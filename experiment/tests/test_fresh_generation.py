@@ -125,15 +125,14 @@ class ReportStructureTests(unittest.TestCase):
                 run_solar_report.validate_claim_boundaries(phrase)
         run_solar_report.validate_claim_boundaries('The scores cannot be computed from the 302 evidence rows.')
 
-    def test_rejects_a_comparison_without_a_prediction_direction(self):
-        section = self.doc['sections'][5]
-        hypothesis = next(b for b in section['blocks'] if 'psychomotor' in b.get('text', ''))
-        hypothesis['text'] = (
+    def test_legacy_prose_gate_rejects_comparison_without_prediction_direction(self):
+        hypothesis = (
             'We would compare deterioration in standardized psychomotor performance over 14 days '
             'in psychiatric outpatients using diazepam versus lorazepam.'
         )
         with self.assertRaisesRegex(ValueError, 'Section 6 must predict greater deterioration'):
-            self.validate()
+            run_solar_report.validate_directional_hypothesis(
+                {'blocks': [{'type': 'paragraph', 'text': hypothesis}]})
 
     def test_prespecified_hypothesis_requires_the_correct_comparison_direction(self):
         for bridge in ('vs.', 'versus', 'than', 'compared to', 'compared with'):

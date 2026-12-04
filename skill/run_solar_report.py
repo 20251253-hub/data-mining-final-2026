@@ -368,7 +368,10 @@ def validate_document(doc, expected_figures=None):
         raise ValueError('All reference IDs must appear in the text and resolve to the registry.')
     if current_contract:
         validate_body_citations(doc['sections'])
-        validate_directional_hypothesis(doc['sections'][5])
+        # New reports validate the author-supplied design before composition.
+        # Older saved reports preserve their existing prose-based check.
+        if doc.get('schema_version', 1) == 1:
+            validate_directional_hypothesis(doc['sections'][5])
         validate_primary_measurement_coverage(doc['sections'][3])
 
 
@@ -391,7 +394,7 @@ def main():
     command=[cli,'run','--standalone','--model',MODEL,'--agent','solar-report',
              '--format','json','--title','INCB English report '+stamp,
              '--file',str(digest),'--file',str(prompt),
-             'Read both attached files completely. Follow the final NEW CONTENT output contract in the generation request: six sections with paragraphs, table and figures captions, each with citation_ids. Do not return blocks, file paths or references. Return only the new English content JSON. No tools except reading supplied local evidence.']
+             'Read both attached files completely. Use schema_version 2 and follow the final NEW CONTENT output contract, including the structured source rows in section 2 and the structured follow-up design in section 6. Do not return blocks, file paths or references. Return only the new English content JSON. No tools except reading supplied local evidence.']
     meta={'schema_version':1,'status':'started','started_at_utc':stamp,'requested_model':MODEL,
           'official_model_documentation':'https://console.upstage.ai/docs/models/solar-pro-4',
           'cli_documentation':'https://opencode.ai/docs/cli/commands/',
@@ -401,7 +404,7 @@ def main():
           'report_figure_paths':REPORT_FIGURES,
           'private_run_directory':run.relative_to(ROOT).as_posix(),
           'model_version_pinned':False,
-          'authorship_scope':'Solar authors all new narrative, headings, table cells and captions. Code supplies layout, display numbering, citation brackets and unchanged registry metadata. No previous report is an input.'}
+          'authorship_scope':'Solar supplies all narrative, headings, captions, table values and follow-up design values. Code validates and formats structured values and supplies layout, labels, numbering, citation brackets and registry metadata. No previous report is an input.'}
     print('Starting Solar Pro4 report generation; private log: '+run.relative_to(ROOT).as_posix(),flush=True)
     try:
         with (run/'events.jsonl').open('wb') as output, (run/'stderr.log').open('wb') as errors:
@@ -435,8 +438,10 @@ def main():
         raw=''.join(c.get('text','') for c in final.get('content',[]) if c.get('type')=='text')
         (run/'solar_response.txt').write_bytes(raw.encode('utf-8'))
         content=json.loads(raw)
+        from compose_report import FRESH_SCHEMA_VERSION, compose, content_schema_version
+        if content_schema_version(content) != FRESH_SCHEMA_VERSION:
+            raise ValueError(f'New Solar content must specify schema_version {FRESH_SCHEMA_VERSION}.')
         registry={r['id']:r for r in json.loads(digest.read_text(encoding='utf-8'))['citation_registry']}
-        from compose_report import compose
         doc=compose(content,registry)
         validate_document(doc, expected_figures=REPORT_FIGURES)
         for ref in doc['references']:

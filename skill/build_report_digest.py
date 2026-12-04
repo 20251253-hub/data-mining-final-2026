@@ -141,7 +141,7 @@ def main():
             'PubChem':'Eight identity records include the additional fluvoxamine maleate form (CID 9560989).',
             'ChEMBL':'Fluvoxamine free form CHEMBL814 (93 activities) and maleate CHEMBL1409 (54) remain distinguishable; maleate maps to parent CHEMBL814.',
             'Reactome':'19 protein-pathway membership rows are not necessarily 19 distinct pathways; membership is not activation.',
-            'DailyMed':'One fluvoxamine product label, containing descriptions of interactions with other drugs. E02 retells E01.',
+            'DailyMed':'Four curated evidence records (E02/E03/E14/E15) from one fluvoxamine product label. These are not four labels or exactly four unique sections. E02 retells E01.',
             'OCD':'Clinical-precedence evidence can reuse drug-target/indication information and is not independent disease-causal evidence. Missing sources remain missing.'}}
     path=ROOT/'report/solar_evidence_digest.json'
     path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

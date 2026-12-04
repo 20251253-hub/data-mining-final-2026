@@ -309,7 +309,7 @@ def integrate(out):
                             ('CPIC','cpic_pairs.csv','tracked pair / guideline context'),('PubMed','literature_metadata.csv','selected publication metadata, including guidelines')]:
         sources.append(dict(source=name,table='data/processed/'+table,records=len(read(table)),role=role,
                             count_unit='source records; counts across sources are not comparable'))
-    sources.append(dict(source='DailyMed',table='data/curated/clinical_evidence.csv',records=int(clinical.source_url.eq('https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35b377d9-5b7a-4d8e-b6c1-4291d02f5dae').sum()),role='regulatory label sections',count_unit='curated records from one label; not independent studies'))
+    sources.append(dict(source='DailyMed',table='data/curated/clinical_evidence.csv',records=int(clinical.source_url.eq('https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35b377d9-5b7a-4d8e-b6c1-4291d02f5dae').sum()),role='regulatory label evidence',count_unit='curated evidence records from one label; not unique sections or independent studies'))
     save('source_coverage',sources)
     summary={'status':'analysis_complete','verification_file':'experiment/results/verification.json','primary_case':'diazepam + fluvoxamine',
              'comparator':'lorazepam + fluvoxamine (different study; not a head-to-head trial)',

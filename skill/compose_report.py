@@ -3,7 +3,12 @@
 No narrative or empirical table cells are supplied by this module. The input is
 one new model response, never a previous report or a patch to one.
 """
+import csv
+from pathlib import Path
 import re
+
+ROOT = Path(__file__).resolve().parents[1]
+FRESH_SCHEMA_VERSION = 2
 
 FIGURES_BY_SECTION = {
     2: ['experiment/visualization_v2/output/08_evidence_lineage.png'],
@@ -13,9 +18,91 @@ FIGURES_BY_SECTION = {
         'experiment/figures/06_pgx_gap.png'],
 }
 TABLE_SECTIONS = (1, 2, 4)
+DESIGN_FIELDS = {
+    'status': 'untested observational design',
+    'population': 'psychiatric outpatients',
+    'index_event': 'new clinically recorded fluvoxamine prescription',
+    'group_a': 'existing diazepam users',
+    'group_b': 'existing lorazepam users',
+    'outcome': 'standardized psychomotor performance',
+    'window_days': 14,
+    'greater_deterioration_in': 'group_a',
+}
+
+
+def content_schema_version(content):
+    if not isinstance(content, dict):
+        raise ValueError('Solar content must be a JSON object.')
+    version = content.get('schema_version', 1)
+    if type(version) is not int or version not in (1, FRESH_SCHEMA_VERSION):
+        raise ValueError('Unsupported Solar content schema_version.')
+    return version
+
+
+def read_rows(relative_path):
+    with (ROOT / relative_path).open(encoding='utf-8-sig', newline='') as source:
+        return list(csv.DictReader(source))
+
+
+def classroom_list_counts():
+    records = read_rows('data/processed/incb_records.csv')
+    counts = {name: sum(row['source_sheet'].startswith(name + ' List') for row in records)
+              for name in ('Yellow', 'Green')}
+    if sum(counts.values()) != len(records) or not all(counts.values()):
+        raise ValueError('Unexpected classroom crosswalk sheet scope.')
+    return counts
+
+
+def validate_list_note(note, counts):
+    pairs = re.findall(r'\b(Yellow|Green)\s+List\s*:\s*(\d+)\s+rows\b', note, re.IGNORECASE)
+    actual = sorted((name.title(), int(count)) for name, count in pairs)
+    if actual != sorted(counts.items()):
+        raise ValueError('Table 1 note must give the verified Yellow List and Green List row counts once each.')
+
+
+def source_measures(counts):
+    coverage = {row['source']: int(row['records'])
+                for row in read_rows('experiment/results/tables/source_coverage.csv')}
+    pathways = {row['pathway_id'] for row in read_rows('data/processed/public_reactome.csv')}
+    guidelines = sum(bool({'Guideline', 'Practice Guideline'}.intersection(row['publication_types'].split(';')))
+                     for row in read_rows('data/processed/literature_metadata.csv'))
+    labels = {row['source_url'] for row in read_rows('data/curated/clinical_evidence.csv')
+              if row['source_url'].startswith('https://dailymed.nlm.nih.gov/')}
+    return {
+        'Classroom crosswalk': [(sum(counts.values()), 'list rows')],
+        'PubChem': [(coverage['PubChem'], 'chemical forms')],
+        'ChEMBL': [(coverage['ChEMBL'], 'human-target binding and functional records')],
+        'UniProt': [(coverage['UniProt'], 'reviewed human proteins')],
+        'Reactome': [(coverage['Reactome'], 'membership rows'), (len(pathways), 'distinct pathways')],
+        'Open Targets': [(coverage['Open Targets'], 'OCD evidence records')],
+        'ClinPGx': [(coverage['ClinPGx'], 'drug-gene annotations')],
+        'CPIC': [(coverage['CPIC'], 'drug-gene pair records')],
+        'PubMed': [(coverage['PubMed'], 'publication metadata records'), (guidelines, 'guidelines')],
+        'DailyMed': [(coverage['DailyMed'], 'curated evidence records'), (len(labels), 'product label')],
+    }
+
+
+def compose_design(design):
+    if not isinstance(design, dict) or design.keys() != DESIGN_FIELDS.keys():
+        raise ValueError('Section 6 requires exactly the structured follow-up design fields.')
+    for key, expected in DESIGN_FIELDS.items():
+        value = design[key]
+        if type(value) is not type(expected) or value != expected:
+            raise ValueError(f'Section 6 design field {key} differs from the planned hypothesis.')
+    # The values are from the validated Solar response. The labels keep the
+    # shared index and the direction attached to the right groups on the page.
+    return (
+        f"Follow-up: {design['status']}. Population: {design['population']}. "
+        f"Groups: A, {design['group_a']}; B, {design['group_b']}. "
+        f"Index event in both groups: {design['index_event']}. "
+        f"Outcome: {design['outcome']}. Follow-up window: first {design['window_days']} days after the index event. "
+        f"Predicted greater deterioration: {design[design['greater_deterioration_in']]}."
+    )
 
 
 def compose(content, registry):
+    version = content_schema_version(content)
+    list_counts = classroom_list_counts() if version == FRESH_SCHEMA_VERSION else None
     used = set()
 
     def inline_ids(value):
@@ -67,6 +154,32 @@ def compose(content, registry):
             value = text(value[match.end():])
         return f'{label} {number}. '+value
 
+    def source_rows(rows):
+        expected = source_measures(list_counts)
+        if len(rows) != len(expected):
+            raise ValueError('Table 2 requires one structured row for each source.')
+        seen = set()
+        result = []
+        for row in rows:
+            if not isinstance(row, dict) or row.keys() != {'source', 'measures', 'connection', 'citation_ids'}:
+                raise ValueError('Table 2 requires source, measures, connection and citation_ids in every row.')
+            source = text(row['source'])
+            if source not in expected or source in seen:
+                raise ValueError('Table 2 source is unknown or duplicated: ' + source)
+            seen.add(source)
+            measures = row['measures']
+            if not isinstance(measures, list) or any(
+                    not isinstance(m, dict) or m.keys() != {'count', 'unit'}
+                    or type(m['count']) is not int or not isinstance(m['unit'], str) for m in measures):
+                raise ValueError(f'Table 2 {source} measures require integer counts and exact units.')
+            values = [(m['count'], m['unit']) for m in measures]
+            if values != expected[source]:
+                raise ValueError(f'Table 2 {source} counts or units differ from the frozen extract.')
+            connection = text(row['connection'])
+            counts_cell = '; '.join(f'{count} {unit}' for count, unit in values)
+            result.append([source, counts_cell, connection + citations({**row, 'text': connection})])
+        return result
+
     sections = content.get('sections')
     if not isinstance(sections, list) or len(sections) != 6:
         raise ValueError('Solar content requires exactly six sections.')
@@ -77,6 +190,8 @@ def compose(content, registry):
         'sections': [],
         'references_heading': text(content.get('references_heading')),
     }
+    if version == FRESH_SCHEMA_VERSION:
+        doc['schema_version'] = version
     table_number = figure_number = 0
     for number, section in enumerate(sections, 1):
         heading = text(section.get('heading'))
@@ -89,7 +204,17 @@ def compose(content, registry):
         paragraphs = section.get('paragraphs')
         if not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= 3:
             raise ValueError('Each section requires one to three paragraphs.')
-        for paragraph in paragraphs:
+        design = None
+        if version == FRESH_SCHEMA_VERSION:
+            if number == 6:
+                if len(paragraphs) != 3:
+                    raise ValueError('Section 6 requires synthesis, interpretation and reproducibility paragraphs.')
+                design = compose_design(section.get('design'))
+            elif 'design' in section:
+                raise ValueError('The structured follow-up design belongs in section 6.')
+        for paragraph_index, paragraph in enumerate(paragraphs):
+            if design is not None and paragraph_index == 1:
+                blocks.append({'type': 'paragraph', 'text': design})
             blocks.append({'type': 'paragraph', 'text': text(paragraph.get('text'))+citations(paragraph)})
         table = section.get('table')
         if number in TABLE_SECTIONS:
@@ -99,6 +224,11 @@ def compose(content, registry):
             if not isinstance(columns, list) or not 1 <= len(columns) <= 6 or not isinstance(rows, list) or not rows:
                 raise ValueError('Invalid new table dimensions.')
             columns = [text(cell) for cell in columns]
+            if version == FRESH_SCHEMA_VERSION and number == 2:
+                if len(columns) != 3:
+                    raise ValueError('Table 2 requires source, extracted information and connection/use columns.')
+                rows = source_rows(rows)
+                table = {**table, 'rows': rows}
             for row in rows:
                 if not isinstance(row, list) or len(row) != len(columns):
                     raise ValueError('Table cell counts do not match columns.')
@@ -110,6 +240,8 @@ def compose(content, registry):
                      'columns': columns, 'rows': rows}
             if table.get('note'):
                 block['note'] = text(table['note'])
+            if version == FRESH_SCHEMA_VERSION and number == 1:
+                validate_list_note(block.get('note', ''), list_counts)
             blocks.append(block)
         elif table is not None:
             raise ValueError(f'Unexpected table in section {number}.')

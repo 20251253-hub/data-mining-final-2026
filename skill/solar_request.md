@@ -67,16 +67,18 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 
 | 표 2 행 | 추출 단위·범위 | 실제 연결·사용 역할 | 인용 메타데이터 |
 | --- | --- | --- | --- |
-| Classroom crosswalk | 373 list rows: Yellow 197 + Green 176 | IDS·schedule·PDF 페이지로 출발 목록 행 추적 | 23,24 |
+| Classroom crosswalk | 373 list rows; Yellow/Green 세부 건수는 표 1 주석에서만 제시 | IDS·schedule·PDF 페이지로 출발 목록 행 추적 | 23,24 |
 | PubChem | 8 chemical forms, including additional fluvoxamine maleate CID 9560989 | CID·InChIKey로 물질 신원과 화학적 형태 대조 | 16 |
-| ChEMBL | 820 human-target B/F records: diazepam 397; lorazepam 276; fluvoxamine free 93 + maleate 54, both under parent CHEMBL814 | 분자·모체 ID에서 assay·표적·문헌으로 연결하여 비교 적격성과 출처 의존성 분석 | 17 |
+| ChEMBL | 820 human-target B/F records | 분자·모체 ID에서 assay·표적·문헌으로 연결하여 비교 적격성과 출처 의존성 분석 | 17 |
 | UniProt | 11 reviewed human proteins | accession과 Ensembl 안정 ID로 단백질·유전자 기록 연결 | 18 |
 | Reactome | 19 membership rows, 16 distinct pathways | UniProt accession에서 문서화된 경로 소속으로 연결 | 19 |
 | Open Targets | 302 OCD evidence records; separate association scores | Ensembl 안정 ID와 MONDO 질환 ID로 근거·점수 연결, 두 조회 결과 구분 | 20 |
 | ClinPGx | 3 drug-gene annotations | 약물–유전자 주석과 근거 수준으로 개인차 자료 범위 확인 | 21 |
 | CPIC | 12 pair records | 약물–유전자 쌍에서 가이드라인 범위·활용 가능성 확인 | 22 |
 | PubMed | 14 publication metadata records including 3 guidelines; EFetch by PMID | PMID로 원저·가이드라인 신원과 중복 출처 추적 | 25 |
-| DailyMed | 1 fluvoxamine product label | 상호작용 절에서 별도 비교 관찰과 기존 연구 재인용 구별 | 15 |
+| DailyMed | 4 curated evidence records from 1 fluvoxamine product label | 상호작용 절에서 별도 비교 관찰과 기존 연구 재인용 구별 | 15 |
+
+표 2는 schema_version=2에서 아래 JSON의 객체 행을 사용한다. source와 measures의 수치·단위는 추출 자료를 옮기는 필드이며 그대로 표시되고 원천 집계와 검증된다. connection에는 Solar가 실제 연결·사용 역할을 간결한 영문으로 작성한다. 참조 번호만 쓰지 않는다. Open Targets connection은 evidence 기록과 별도로 조회한 association scores를 구분한다. 두 개의 measures는 다른 집계 단위이며 합산하지 않는다. PubMed의 3 guidelines는 14건에 포함되고, DailyMed의 4 curated evidence records는 product label 1개에서 정리되었다. 이 네 기록은 정확히 네 개의 라벨 절을 뜻하지 않는다.
 
 표 2 주석은 다음 두 사실을 담은 두 문장으로 한정한다: (1) 건수는 전체 데이터베이스가 아닌 이 프로젝트에 저장된 추출본이며 출처마다 집계 단위가 다르다. (2) ChEMBL 신원·assay 연결은 diazepam, lorazepam, fluvoxamine의 free form과 maleate salt까지이고, alprazolam은 INCB/PubChem 신원 확인과 문헌 확장만 수집했다. Fluvoxamine은 유리 형태 하나와 염 형태 하나로, 두 염 형태가 아니다. 그림 1A의 두 약물은 diazepam과 lorazepam이다.
 
@@ -152,27 +154,38 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 
 ## Section 6: conclusions and testable next question
 
-세 문단, 합계 약 260단어로 작성한다. 첫 문단 약 110단어, 가설 문단 약 100단어, 재현 문단 약 50단어로 배정한다. 절 제목에 결론이라는 기능이 드러나게 한다. 첫 문장은 이번 분석이 연구 질문에 주는 답으로 시작한다. 첫 문단은 최대 다섯 문장으로 종합 판단, 두 출처 제거의 의미, 일반화 한계를 결합한다. 문단 마지막에 첫 결론을 다시 쓰지 않는다. 아래 항목은 필요한 의미이며 완성된 문장이 아니다.
+세 서술 문단과 하나의 design 객체를 작성한다. 코드가 첫 문단 뒤에 design의 모든 값을 간결한 항목형 문단으로 표시한다. 첫 문단 약 100단어, design 해석 문단 약 60단어, 재현 문단 약 45단어로 배정한다. 절 제목에 결론이라는 기능이 드러나게 한다. 첫 문장은 이번 분석이 연구 질문에 주는 답으로 시작한다. 첫 문단은 최대 다섯 문장으로 종합 판단, 두 출처 제거의 의미, 일반화 한계를 결합한다. 문단 마지막에 첫 결론을 다시 쓰지 않는다. 아래 항목은 필요한 의미이며 완성된 문장이 아니다.
 
 1. 종합 결론과 한계 [17,1,15]: 세 가지 기능을 약 110단어에 결합한다. (a) ID 연결·assay 비교 가능성·출처 의존성 분석이 직접 사람 PK와 대사 경로의 차이를 중심으로 후속 질문을 좁히는 근거가 되었다는 종합 판단. 이 첫 판단에 기여를 포함하고 별도의 기여 선언이나 위해 순위·시너지 부정 문장으로 되풀이하지 않는다. (b) 출처 지지의 민감도: E01+E02 제외 시 diazepam PK 추정의 포함 근거가 없어지고, 라벨 제외 시 lorazepam PK·인지 결과의 포함 근거가 없어진다. 효과 재추정이 아닌 근거 지지의 범위다. (c) 후보 중심·비체계적 검색, 일부 초록·라벨, 서로 다른 작은 집단의 집계값 때문에 환자 임상 결과로 일반화가 제한된다. 상세 수치·ID·연구 소개를 반복하지 않는다.
-2. 미검증 관찰 가설 (citation_ids=[]): 이 문단의 첫 문장에서 예상 방향까지 명시한다. 필수 정보는 모집단 psychiatric outpatients; 노출 clinically observed new fluvoxamine prescription; 비교 existing diazepam users versus existing lorazepam users; 결과 standardized psychomotor performance; 기간 first 14 days; 예상 방향 greater deterioration in diazepam users than lorazepam users다. 비교 대상을 나열하거나 연구를 제안하는 것만으로는 방향 가설이 되지 않는다. 이 방향은 이번 프로젝트에서 검증하지 않은 예측이며 관찰된 임상 결과가 아니다. 이어서 아직 수집하지 않은 existing care records를 이용한다는 점과 조정 후보 baseline performance, age, indication, other sedatives, exposure duration을 설명한다. PK/genotype은 있으면 활용한다. 명시한 예측에 대한 정밀한 near-null 또는 반대 방향 추정은 가설을 약화하고, 넓은 구간은 불확실한 결과다.
+2. 미검증 관찰 가설: 아래 design 객체의 짧은 사실 필드를 채운다. status="untested observational design", population="psychiatric outpatients", index_event="new clinically recorded fluvoxamine prescription", group_a="existing diazepam users", group_b="existing lorazepam users", outcome="standardized psychomotor performance", window_days=14, greater_deterioration_in="group_a". index_event는 두 군 모두에 적용되는 공통 시작 시점이다. 예측은 A군의 악화가 B군보다 크다는 방향이며 아직 검증하지 않았다. 이 프로젝트가 선택한 설계이지 교수님의 요구나 원논문 결과가 아니다. 별도 두 번째 서술 문단(citation_ids=[])에서는 이 비교 문장을 되풀이하지 않는다. 아직 수집하지 않은 existing care records, 조정 후보 baseline performance, age, indication, other sedatives, exposure duration과 선택적인 PK/genotype을 간결하게 설명한다. 정밀한 near-null 또는 반대 방향 추정은 가설을 약화하고, 넓은 구간은 불확실한 결과임을 명시한다. 코드가 design 값을 실제 원고에 표시하므로 비교군을 다른 문장으로 바꿔 다시 설명하지 않는다.
 3. 재현 사실 (citation_ids=[]): 영문 원고 저자 모델 Solar Pro4; 입력 frozen data and supplied skill; 데이터 정리·분석 코드 별도 준비, 수치 분석·그림은 Python 코드로 계산; offline commands `python experiment/run.py` 및 `python experiment/visualization_v2/run.py`; 새 원고는 별도 Solar-generation step. 계산 재현과 생물학적 타당성은 별개다.
 
 ## NEW CONTENT JSON: fill every field, do not change the layout
 
-All strings are plain English. No embedded newlines, Markdown, HTML, surrogate citations or commentary. Supply headings and captions without numbering. Tables have at most six columns; all cells are strings, with equal row lengths. `table` is null in sections 3,5,6. Figure-caption counts are exactly [0,1,1,1,2,0]. Paragraph counts are [2,1,1,1,2,3], matching the section instructions. Use one compact abstract around 150-180 words covering the question, cross-source analysis, key comparability/source-dependence finding and bounded conclusion. Write each prose field anew; the scaffold supplies citations and layout, not report wording.
+All strings are plain English. No embedded newlines, Markdown, HTML, surrogate citations or commentary. Supply headings and captions without numbering. Tables 1 and 3 have string-array rows with equal row lengths; Table 2 has the structured object rows below, rendered as three columns. `table` is null in sections 3,5,6. Figure-caption counts are exactly [0,1,1,1,2,0]. Paragraph counts are [2,1,1,1,2,3], matching the section instructions; section 6 additionally requires `design`. Use one compact abstract around 150-180 words covering the question, cross-source analysis, key comparability/source-dependence finding and bounded conclusion. Write each prose field anew; the scaffold supplies citations, frozen factual categories and layout, not report prose.
 
 {
- "title":"", "abstract_heading":"Abstract", "abstract":"",
+ "schema_version":2, "title":"", "abstract_heading":"Abstract", "abstract":"",
  "sections":[
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["16","23"]}, "figures":[]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","20","23","1"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["23","24","16","17","18","19","20","21","22","25","15"]}, "figures":[{"caption":"", "citation_ids":["4","11","6","1","15","16","17","18","19","23"]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["16","23","24"]}, "figures":[]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","20","23","1"]}], "table":{"caption":"", "columns":["Source","Extracted information","Connection/use"], "rows":[
+   {"source":"Classroom crosswalk","measures":[{"count":373,"unit":"list rows"}],"connection":"","citation_ids":["23","24"]},
+   {"source":"PubChem","measures":[{"count":8,"unit":"chemical forms"}],"connection":"","citation_ids":["16"]},
+   {"source":"ChEMBL","measures":[{"count":820,"unit":"human-target binding and functional records"}],"connection":"","citation_ids":["17"]},
+   {"source":"UniProt","measures":[{"count":11,"unit":"reviewed human proteins"}],"connection":"","citation_ids":["18"]},
+   {"source":"Reactome","measures":[{"count":19,"unit":"membership rows"},{"count":16,"unit":"distinct pathways"}],"connection":"","citation_ids":["19"]},
+   {"source":"Open Targets","measures":[{"count":302,"unit":"OCD evidence records"}],"connection":"","citation_ids":["20"]},
+   {"source":"ClinPGx","measures":[{"count":3,"unit":"drug-gene annotations"}],"connection":"","citation_ids":["21"]},
+   {"source":"CPIC","measures":[{"count":12,"unit":"drug-gene pair records"}],"connection":"","citation_ids":["22"]},
+   {"source":"PubMed","measures":[{"count":14,"unit":"publication metadata records"},{"count":3,"unit":"guidelines"}],"connection":"","citation_ids":["25"]},
+   {"source":"DailyMed","measures":[{"count":4,"unit":"curated evidence records"},{"count":1,"unit":"product label"}],"connection":"","citation_ids":["15"]}
+  ], "note":"", "citation_ids":["23","24","16","17","18","19","20","21","22","25","15"]}, "figures":[{"caption":"", "citation_ids":["4","11","6","1","15","16","17","18","19","23"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17"]}], "table":null, "figures":[{"caption":"", "citation_ids":["17"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["1","15","2","5"]}, "figures":[{"caption":"", "citation_ids":["1","15"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["15","20"]},{"text":"", "citation_ids":["4","6","10","5","2"]}], "table":null, "figures":[{"caption":"", "citation_ids":["20"]},{"caption":"", "citation_ids":["1","15","4","6","10","5","2"]}]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17","1","15"]},{"text":"", "citation_ids":[]},{"text":"", "citation_ids":[]}], "table":null, "figures":[]}
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17","1","15"]},{"text":"", "citation_ids":[]},{"text":"", "citation_ids":[]}], "design":{"status":"untested observational design","population":"psychiatric outpatients","index_event":"new clinically recorded fluvoxamine prescription","group_a":"existing diazepam users","group_b":"existing lorazepam users","outcome":"standardized psychomotor performance","window_days":14,"greater_deterioration_in":"group_a"}, "table":null, "figures":[]}
  ],
  "references_heading":"References"
 }
 
-반환 전 내부 점검: 여섯 절·표 세 개·그림 캡션 다섯 개, 원출처 신원·단위·맥락 구성원·모집단, 각 본문 문단의 주장과 인용 대응, 관찰 PK와 미검증 임상 가설의 구별을 확인한다. 6절 가설 문단은 정신과 외래환자에서 새 fluvoxamine 처방 후 첫 14일의 표준화된 정신운동 수행 악화가 기존 diazepam 사용자에서 기존 lorazepam 사용자보다 크다는 방향을 명시해야 한다. 이 점검 문구를 보고서에 넣지 않는다. 이전 보고서 없이 새로 작성한 JSON만 반환한다.
+반환 전 내부 점검: schema_version=2, 여섯 절·표 세 개·그림 캡션 다섯 개, 원출처 신원·단위·맥락 구성원·모집단, 각 본문 문단의 주장과 인용 대응, 관찰 PK와 미검증 임상 가설의 구별을 확인한다. 표 2는 객체 행, 6절은 design 객체와 세 서술 문단이다. 표 1 주석은 목록 행 수를 `Yellow List: 197 rows; Green List: 176 rows`처럼 이름과 직접 연결해서 표시한다. 두 수치를 다른 곳에 반복하지 않는다. 이 점검 문구를 보고서에 넣지 않는다. 이전 보고서 없이 새로 작성한 JSON만 반환한다.
