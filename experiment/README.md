@@ -41,10 +41,10 @@ python experiment/visualization_v2/run.py
 
 ## 로컬 Git 상태
 
-저장소는 로컬 `main` 브랜치로 준비했다. 원격 연결과 GitHub 업로드는 하지 않았다. 외장 드라이브가 파일 소유권을 기록하지 않아 Git의 `dubious ownership` 오류가 발생했으며, 생성한 이 저장소를 명시하는 명령별 설정으로 해결했다. 전역 Git 보안 설정은 변경하지 않았다.
+저장소의 `main` 브랜치를 [비공개 GitHub 저장소](https://github.com/20251253-hub/data-mining-final-2026)에 업로드했다. 실제 GitHub 다운로드본으로 새 환경 설치와 Solar Pro4 원고 생성을 검증했으며, 실행 범위와 한계는 [전체 실행 기록](../report/github_full_generation_validation.json)에 남겼다. 교수님 열람 설정과 실제 과제 제출은 남아 있다. 외장 드라이브가 파일 소유권을 기록하지 않아 발생한 Git의 `dubious ownership` 오류는 이 저장소를 명시하는 명령별 설정으로 해결했다. 전역 Git 보안 설정은 변경하지 않았다.
 
 ```powershell
 git -c safe.directory=D:/notebook/2-2_epdlxjakdlsld status
 ```
 
-`.gitattributes`는 검증에 사용한 원시 응답·CSV·코드의 바이트를 보존한다. 공개 전에 출처별 재배포·인용 조건과 제출 저장소의 공개 범위를 확인한다.
+`.gitattributes`는 검증에 사용한 원시 응답·CSV·코드의 바이트를 보존한다. 출처별 재사용 범위는 [재사용 기록](../data/SOURCES_AND_REUSE.md)에 정리했다. 저장소의 공개 전환이나 교수님 접근 권한 설정은 실제 제출 전에 확정한다.
