@@ -364,6 +364,55 @@ class ScientificScopeRegressionTests(unittest.TestCase):
         run_solar_report.validate_claim_boundaries(
             'The available abstract did not establish whether the order was randomized.')
 
+    def test_abstract_and_label_cannot_establish_unmeasured_harm(self):
+        for text in [
+            'These observations lack a head-to-head comparison; neither study estimated '
+            'clinical harm incidence or synergistic toxicity.',
+            'Neither of the two studies measured clinical harm incidence.',
+        ]:
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'source extracts'):
+                run_solar_report.validate_claim_boundaries(text)
+        for text in [
+            'Neither the included abstract nor the label reported clinical harm incidence.',
+            'The source extracts cannot establish that neither study estimated clinical harm incidence.',
+            'The available observations do not support a comparative harm estimate.',
+        ]:
+            with self.subTest(text=text):
+                run_solar_report.validate_claim_boundaries(text)
+
+    def test_ac50_context_uniqueness_must_be_scoped_to_its_profile(self):
+        text = ('Across three filter profiles, strict retained 50 records and zero shared contexts; '
+                'the only comparable context appeared under an AC50-inclusive alternative.')
+        with self.assertRaisesRegex(ValueError, 'AC50-inclusive profile'):
+            run_solar_report.validate_claim_boundaries(text)
+        for text in [
+            'The AC50-inclusive profile yielded one shared context, and the quality-flagged '
+            'profile yielded a different diagnostic context.',
+            'The only comparable context within the AC50-inclusive profile came from PMID 37468498.',
+            'It would be misleading to say that the only comparable context appeared under '
+            'an AC50-inclusive alternative.',
+        ]:
+            with self.subTest(text=text):
+                run_solar_report.validate_claim_boundaries(text)
+
+    def test_separate_study_summaries_do_not_pool_reported_means(self):
+        for text in [
+            'Generalization is limited by aggregation of reported means from different small groups '
+            'without patient-level data or genotype-stratified clinical harm.',
+            'The figure pools reported means across the two studies.',
+        ]:
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Across-study pooling'):
+                run_solar_report.validate_claim_boundaries(text)
+        for text in [
+            'Small samples and separately reported study summaries limit generalization.',
+            'The ratios use reported means from E01 alone. E03 is summarized qualitatively.',
+            'The figure does not pool reported means across studies.',
+            'The comparison uses separate summaries without aggregation of reported means '
+            'from different small groups.',
+        ]:
+            with self.subTest(text=text):
+                run_solar_report.validate_claim_boundaries(text)
+
     def test_diazepam_conditions_do_not_become_two_different_drugs(self):
         with self.assertRaisesRegex(ValueError, 'control and coadministration'):
             run_solar_report.validate_claim_boundaries(

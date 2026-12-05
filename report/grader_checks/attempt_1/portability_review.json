@@ -1,0 +1,114 @@
+﻿{
+    "verdict":  "PASS",
+    "claim":  "Regenerate an English report from the submitted GitHub archive in an initially empty report directory, a fresh Python environment and a fresh OpenCode Solar Pro4 session.",
+    "summary":  "Operational regeneration passed from the current GitHub archive and an empty report directory on the same physical Windows laptop. A fresh Python venv and freshly installed OpenCode 2.1.0 generated and verified an 11-page PDF and its DOCX from a new Solar Pro4 session. The original classroom and supporting-source extraction cannot be reproduced from GitHub alone. Scientific equivalence and layout assessment were outside this portability audit.",
+    "audited_at_utc":  "2026-12-05T20:35:33Z",
+    "github_commit":  "0de7428edfc19ae202c7d85f2628bb0c63cb6bdf",
+    "scope":  "Read-only audit of the downloaded submission and current trial evidence. Historical report prose, prior accepted-report reviews, prior local projects and credential stores were excluded.",
+    "criteria":  [
+                     {
+                         "criterion":  "GitHub inputs and blank report",
+                         "status":  "PASS",
+                         "evidence":  "Independently invoked copy_inputs in trial scratch. All 79 byte hashes matched the download manifest, comprising 21 code/configuration/instruction files, 4 curated CSVs, 17 processed CSVs, 6 provenance files and 31 raw public JSON files. The new report directory was empty. No Git metadata, OMX state, results, figures, course source or supporting cache was copied. The downloaded ZIP SHA-256 matched the recorded archive hash.",
+                         "references":  [
+                                            "download_validation.json",
+                                            "experiment/regenerate_report.py:19-38",
+                                            "experiment/regenerate_report.py:61-81",
+                                            "experiment/regenerate_report.py:314-321"
+                                        ]
+                     },
+                     {
+                         "criterion":  "Frozen input coverage and raw supporting sources",
+                         "status":  "PASS for frozen-input regeneration",
+                         "evidence":  "All 31 raw public request paths and hashes matched the archive. The four classroom input-manifest snapshots and all 11 supporting request-ledger response bodies are absent. The 12 normalized public API tables and the processed supporting and curated evidence are submitted. The report route invokes offline analysis from that input set. The separate public normalization audit only covers the 12 public API CSVs.",
+                         "references":  [
+                                            "data/README.md:9-16",
+                                            "data/README.md:29-32",
+                                            "data/SOURCES_AND_REUSE.md:14-15",
+                                            "data/provenance/input_manifest.csv:1-5",
+                                            "data/provenance/support_requests.jsonl:1-11",
+                                            "experiment/run.py:1-13",
+                                            "experiment/README.md:14-16",
+                                            "experiment/README.md:24-27",
+                                            "experiment/verify_raw_normalization.py:1-5"
+                                        ]
+                     },
+                     {
+                         "criterion":  "Fresh Python environment and Windows preflight",
+                         "status":  "PASS",
+                         "evidence":  "The fresh CPython 3.14.7 venv config excludes system site packages and all 23 exact pins matched the pip freeze output. A one-page Chrome PDF matched its manifest SHA-256 and the harness proceeded after text verification. The selected OpenCode version was v2.1.0 from the recorded fresh npm installation. Current outputs show 147 passing analysis checks with offline replay, 20 passing figure checks and a newly built evidence digest with SHA-256 13ad131d478d1c2854d59d6d2629c636ad8c8c813d7954429101c26f0234bfb1.",
+                         "references":  [
+                                            "invocation.json",
+                                            "requirements.txt:1-27",
+                                            "REPRODUCING.md:9-24",
+                                            "experiment/regenerate_report.py:322-377",
+                                            "experiment/regenerate_report.py:378-431",
+                                            "experiment/export_report_pdf.ps1:26-65",
+                                            "runs/incb_fresh_solar_wzzu696a/venv/pyvenv.cfg",
+                                            "runs/incb_fresh_solar_wzzu696a/logs/installed_versions.stdout.txt",
+                                            "runs/incb_fresh_solar_wzzu696a/logs/opencode_version_preflight.stdout.txt",
+                                            "runs/incb_fresh_solar_wzzu696a/pdf_preflight/export_manifest.json",
+                                            "runs/incb_fresh_solar_wzzu696a/project/experiment/results/verification.json",
+                                            "runs/incb_fresh_solar_wzzu696a/project/experiment/visualization_v2/output/validation.json",
+                                            "runs/incb_fresh_solar_wzzu696a/project/report/solar_evidence_digest.json"
+                                        ]
+                     },
+                     {
+                         "criterion":  "Fresh OpenCode session and Solar provenance",
+                         "status":  "PASS",
+                         "evidence":  "The standalone run completed. Independently verified the exported-session SHA-256 (ef0273e04ec4a46655ebd6d068621e01903d79f9fab3eff993a6d2e5ce55adf5), one user message and one assistant message with upstage/solar-pro4 and finish=stop, and one new SQLite session with zero credential rows. The project output gate independently passed exact inline evidence/request matching and no tool reads. The saved Solar content and raw response exactly match the exported assistant bytes. OpenCode JSONL emitted step_start and text, so no separate provider step_finish event was captured.",
+                         "references":  [
+                                            "opencode.json:3-17",
+                                            "opencode.json:23-32",
+                                            "experiment/regenerate_report.py:145-158",
+                                            "experiment/regenerate_report.py:161-257",
+                                            "experiment/regenerate_report.py:409-449",
+                                            "skill/run_solar_report.py:404-453",
+                                            "REPRODUCING.md:26-28",
+                                            "runs/incb_fresh_solar_wzzu696a/fresh_generation_validation.json",
+                                            "runs/incb_fresh_solar_wzzu696a/project/report/generation_manifest.json",
+                                            "runs/incb_fresh_solar_wzzu696a/opencode_data/opencode/opencode.db"
+                                        ]
+                     },
+                     {
+                         "criterion":  "Isolation regression checks",
+                         "status":  "PASS for three targeted checks",
+                         "evidence":  "Ran C:/Python314/python.exe -B -m unittest -v experiment.tests.test_fresh_generation.FreshInputTests experiment.tests.test_model_environment. Three tests passed. The submitted directory-redirection test skipped because the scratch drive rejected symlink creation with WinError 1. The actual archive input copy and hashes were verified separately. The targeted tests do not call the provider.",
+                         "references":  [
+                                            "experiment/tests/test_fresh_generation.py:356-450",
+                                            "experiment/tests/test_model_environment.py:1-21"
+                                        ]
+                     },
+                     {
+                         "criterion":  "Fresh DOCX and PDF export",
+                         "status":  "PASS",
+                         "evidence":  "All 14 recorded workflow steps exited 0. The current verification evidence records 147 analysis checks, 20 figure checks, 84 automated report checks and 11 PDF pages. The recomputed PDF, DOCX and composed JSON hashes matched the generated report verification and the PDF also matched its export manifest.",
+                         "references":  [
+                                            "runs/incb_fresh_solar_wzzu696a/fresh_generation_validation.json",
+                                            "runs/incb_fresh_solar_wzzu696a/project/report/report_validation.json",
+                                            "runs/incb_fresh_solar_wzzu696a/project/report/export_manifest.json"
+                                        ]
+                     }
+                 ],
+    "material_blockers":  [
+                              "GitHub-only re-extraction or independent primary-source adjudication is blocked for missing classroom originals and supporting response bodies. The submitted extracts and locators suffice for the documented frozen-input generation workflow.",
+                              "The repository is private. The archive download demonstrates access in the current trial. Grader-account access is still unverified, and the submitted instructions say it must be arranged."
+                          ],
+    "documented_prerequisites":  [
+                                     "Repository read access. Windows, CPython 3.14.7, OpenCode CLI 2.1.0, Windows PowerShell with permission to run the scripts, and Chrome or Edge in a standard install location. Node/npm is required if using the documented npm installation route.",
+                                     "Network and authorization for the required binary PyPI wheels, npm when installing OpenCode, and the Upstage provider with the runner\u0027s valid API key and account. The new work root needs sufficient free space and write access and cannot inherit repository or project instructions."
+                                 ],
+    "limitations":  [
+                        "Same physical Windows x64 laptop. Fresh venv, fresh OpenCode and isolated work folders do not establish reproducibility on another physical computer or OS. The documented Chrome test does not establish Edge parity.",
+                        "The Python network guard patches Python TCP connection entry points for local processing. It is not an OS network sandbox, and the designated model child needs network access.",
+                        "OpenCode\u0027s exact version and local session metadata corroborate the requested provider/model. The submission does not include provider-signed backend attestation, an immutable Solar snapshot, or a portable authentication credential.",
+                        "The submitted documentation cites prior results on older commits. This audit used the current GitHub archive and current trial evidence. Scientific and visual review of generated report prose is outside this slice."
+                    ],
+    "stop_condition":  "Current operational criteria verified. Independent scientific and layout review determine report acceptance separately. No missing dependency specific to the documented frozen-input route was found.",
+    "deterministic_output_comparison":  {
+                                            "artifact":  "review/deterministic_artifact_diagnosis.json",
+                                            "plot_content":  "PASS",
+                                            "pdf_and_digest_byte_identity":  "FAIL",
+                                            "evidence":  "All eight PNGs match their submitted bytes and pixels. The eight standalone plot PDFs and merged preview differ in Flate compression while all 497 decoded streams and all non-length PDF objects match. Six PDF/manifest hashes account for every evidence-digest byte difference. Analysis table values and the digest evidence fields matched the submitted equivalents."
+                                        }
+}

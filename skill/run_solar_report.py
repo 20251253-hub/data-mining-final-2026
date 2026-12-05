@@ -153,6 +153,27 @@ UNREPORTED_HARM_AS_UNMEASURED = re.compile(
     r'(?:the )?(?:included|reviewed) (?:clinical )?studies (?:do|did) not measure clinical harm incidence|'
     r'clinical harm incidence (?:was|were) not measured)\b', re.IGNORECASE,
 )
+NEITHER_STUDY_ESTIMATED_HARM = re.compile(
+    r'\bneither (?:study|of the (?:two )?studies) '
+    r'(?:measured|estimated|assessed|evaluated) clinical harm incidence\b', re.IGNORECASE,
+)
+OVERBROAD_AC50_CONTEXT_UNIQUENESS = re.compile(
+    r'\b(?:the )?(?:only|sole) comparable (?:shared )?(?:assay )?context '
+    r'(?:appeared|arose|occurred|was found|emerged) (?:under|in|with) '
+    r'(?:an? |the )?AC50[- ]inclusive\b', re.IGNORECASE,
+)
+CROSS_STUDY_MEAN_POOLING = re.compile(
+    r'\b(?:aggregation of|pooling of|pool(?:s|ed|ing)?|aggregat(?:es|ed|ing)) '
+    r'(?:the )?reported means (?:from|across) '
+    r'(?:the (?:two |different )?studies|(?:different )?studies|different (?:small )?groups)\b',
+    re.IGNORECASE,
+)
+CLAIM_DENIAL_PREFIX = re.compile(
+    r'\b(?:no|not|never|without)\s+(?:(?:directly|numerically)\s+)?$|'
+    r'\b(?:(?:cannot|could not|does not|did not) (?:establish|show|conclude|say)|'
+    r'(?:would be|is) (?:incorrect|misleading) to (?:say|conclude))\s+(?:that\s+)?$',
+    re.IGNORECASE,
+)
 CANDIDATE_SOURCE_IDS = {'3', '7', '12', '13', '14'}
 
 
@@ -187,6 +208,17 @@ def validate_claim_boundaries(text):
         raise ValueError('E01 compared diazepam under control and coadministration conditions, not two separate drugs.')
     if UNREPORTED_HARM_AS_UNMEASURED.search(text):
         raise ValueError('The source extracts do not report clinical harm incidence or establish whether it was measured.')
+    for pattern, message in (
+        (NEITHER_STUDY_ESTIMATED_HARM,
+         'The source extracts do not establish what either study measured or estimated in full.'),
+        (OVERBROAD_AC50_CONTEXT_UNIQUENESS,
+         'Scope the single shared context to the AC50-inclusive profile. The flagged profile has a different context.'),
+        (CROSS_STUDY_MEAN_POOLING,
+         'Across-study pooling was not performed. E01 supplies the ratios and E03 is summarized separately.'),
+    ):
+        for match in pattern.finditer(text):
+            if not CLAIM_DENIAL_PREFIX.search(text[:match.start()]):
+                raise ValueError(message)
     for match in SCORES_FROM_RECORD_COUNT.finditer(text):
         if not NEGATED_PREDICATE.search(match['predicate']):
             raise ValueError('Open Targets association scores were returned separately from the 302 evidence records.')

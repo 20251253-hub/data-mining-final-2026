@@ -1,0 +1,419 @@
+{
+  "verdict": "PASS for reproduced plot content, FAIL for exact PDF and downstream digest byte identity",
+  "reviewed_at_utc": "2026-12-05T20:37:59.157656+00:00",
+  "commit": "0de7428edfc19ae202c7d85f2628bb0c63cb6bdf",
+  "fresh_run": "runs/incb_fresh_solar_wzzu696a",
+  "summary": "All eight plot PNGs match file and pixel bytes. All eight individual plot PDFs and the merged preview retain matching metadata, geometry, extracted text, decoded drawing/resource streams and font program bytes. PDF differences are confined to Flate recompression, encoded-stream lengths and consequent PDF offsets. The model evidence digest differs in six PDF/manifest hash values only.",
+  "pypdf_version": "6.19.0",
+  "python_zlib_runtime": "1.3.1.zlib-ng",
+  "pngs": [
+    {
+      "path": "experiment/figures/01_assay_coverage.png",
+      "sha256_equal": true,
+      "decoded_pixels_equal": true,
+      "pixels": [
+        1416,
+        815
+      ]
+    },
+    {
+      "path": "experiment/figures/02_clinical_context.png",
+      "sha256_equal": true,
+      "decoded_pixels_equal": true,
+      "pixels": [
+        1774,
+        726
+      ]
+    },
+    {
+      "path": "experiment/figures/03_metabolic_connections.png",
+      "sha256_equal": true,
+      "decoded_pixels_equal": true,
+      "pixels": [
+        1584,
+        855
+      ]
+    },
+    {
+      "path": "experiment/figures/04_psychiatric_evidence.png",
+      "sha256_equal": true,
+      "decoded_pixels_equal": true,
+      "pixels": [
+        1363,
+        1048
+      ]
+    },
+    {
+      "path": "experiment/figures/05_source_sensitivity.png",
+      "sha256_equal": true,
+      "decoded_pixels_equal": true,
+      "pixels": [
+        1508,
+        815
+      ]
+    },
+    {
+      "path": "experiment/figures/06_pgx_gap.png",
+      "sha256_equal": true,
+      "decoded_pixels_equal": true,
+      "pixels": [
+        1778,
+        829
+      ]
+    },
+    {
+      "path": "experiment/visualization_v2/output/07_data_selection_sensitivity.png",
+      "sha256_equal": true,
+      "decoded_pixels_equal": true,
+      "pixels": [
+        1680,
+        1464
+      ]
+    },
+    {
+      "path": "experiment/visualization_v2/output/08_evidence_lineage.png",
+      "sha256_equal": true,
+      "decoded_pixels_equal": true,
+      "pixels": [
+        1541,
+        1229
+      ]
+    }
+  ],
+  "pdfs": [
+    {
+      "path": "experiment/figures/01_assay_coverage.pdf",
+      "submitted_sha256": "375fcd517ed941752591a6157765cea7c9105e5052eab02a980aa1ce7fde4507",
+      "fresh_sha256": "a3910c02e6e259b206cad1279416ce37ec4e622cf2f285ba2e5ee5b06cfef93b",
+      "same_object_numbers": true,
+      "same_header": true,
+      "same_trailer_references_and_values": true,
+      "same_metadata": true,
+      "same_page_geometry": true,
+      "same_page_drawing_streams": true,
+      "same_page_extracted_text": true,
+      "matching_decoded_font_program_streams": 0,
+      "streams_compared": 68,
+      "changed_encoded_streams": 66,
+      "changed_decoded_streams": [],
+      "changed_indirect_stream_lengths": 1,
+      "changed_object_keys_other_than_indirect_stream_lengths": [],
+      "streams_reproduced_by_current_zlib": {
+        "submitted": 2,
+        "fresh": 67
+      }
+    },
+    {
+      "path": "experiment/figures/02_clinical_context.pdf",
+      "submitted_sha256": "474d4048b39836cfd80823080997ec81e2ce94b4f4bfa1ed9b15c83926c53e20",
+      "fresh_sha256": "3995b41804b1a16aff4d096fde2af947d051f6219d368a03fca042c377c9e2e1",
+      "same_object_numbers": true,
+      "same_header": true,
+      "same_trailer_references_and_values": true,
+      "same_metadata": true,
+      "same_page_geometry": true,
+      "same_page_drawing_streams": true,
+      "same_page_extracted_text": true,
+      "matching_decoded_font_program_streams": 0,
+      "streams_compared": 81,
+      "changed_encoded_streams": 79,
+      "changed_decoded_streams": [],
+      "changed_indirect_stream_lengths": 1,
+      "changed_object_keys_other_than_indirect_stream_lengths": [],
+      "streams_reproduced_by_current_zlib": {
+        "submitted": 2,
+        "fresh": 80
+      }
+    },
+    {
+      "path": "experiment/figures/03_metabolic_connections.pdf",
+      "submitted_sha256": "a485c66d575f4e0dd7741c6e0ed582907cab53a55431442a83618949eb92668f",
+      "fresh_sha256": "c6e33e7e651c31f39a2084b741e8a56329b210c296d3324d644aa4c66895ede7",
+      "same_object_numbers": true,
+      "same_header": true,
+      "same_trailer_references_and_values": true,
+      "same_metadata": true,
+      "same_page_geometry": true,
+      "same_page_drawing_streams": true,
+      "same_page_extracted_text": true,
+      "matching_decoded_font_program_streams": 0,
+      "streams_compared": 79,
+      "changed_encoded_streams": 77,
+      "changed_decoded_streams": [],
+      "changed_indirect_stream_lengths": 1,
+      "changed_object_keys_other_than_indirect_stream_lengths": [],
+      "streams_reproduced_by_current_zlib": {
+        "submitted": 2,
+        "fresh": 78
+      }
+    },
+    {
+      "path": "experiment/figures/04_psychiatric_evidence.pdf",
+      "submitted_sha256": "ec19eaf94b69fc3a9ff7d98f1ab408f75f81fe28a066d564e83f6397d7f0a752",
+      "fresh_sha256": "39c9d88dadd5ece901b0a9e31ecde194ba895e3f5dbeef699f7c2e78cce00253",
+      "same_object_numbers": true,
+      "same_header": true,
+      "same_trailer_references_and_values": true,
+      "same_metadata": true,
+      "same_page_geometry": true,
+      "same_page_drawing_streams": true,
+      "same_page_extracted_text": true,
+      "matching_decoded_font_program_streams": 0,
+      "streams_compared": 79,
+      "changed_encoded_streams": 75,
+      "changed_decoded_streams": [],
+      "changed_indirect_stream_lengths": 1,
+      "changed_object_keys_other_than_indirect_stream_lengths": [],
+      "streams_reproduced_by_current_zlib": {
+        "submitted": 2,
+        "fresh": 76
+      }
+    },
+    {
+      "path": "experiment/figures/05_source_sensitivity.pdf",
+      "submitted_sha256": "34a6930e56595bc2a5d4bc4a0a71fdea78a7b4a189d734d9fd31bb79f6db0c4f",
+      "fresh_sha256": "83432ad6af6b835a036c175e9db291a2aac6d27c6ecdab7a38eb4d838ddf4e3b",
+      "same_object_numbers": true,
+      "same_header": true,
+      "same_trailer_references_and_values": true,
+      "same_metadata": true,
+      "same_page_geometry": true,
+      "same_page_drawing_streams": true,
+      "same_page_extracted_text": true,
+      "matching_decoded_font_program_streams": 0,
+      "streams_compared": 62,
+      "changed_encoded_streams": 60,
+      "changed_decoded_streams": [],
+      "changed_indirect_stream_lengths": 1,
+      "changed_object_keys_other_than_indirect_stream_lengths": [],
+      "streams_reproduced_by_current_zlib": {
+        "submitted": 2,
+        "fresh": 61
+      }
+    },
+    {
+      "path": "experiment/figures/06_pgx_gap.pdf",
+      "submitted_sha256": "608a1320ec191863171bf04a15ced2671461aca276c0294c57939d4865e8758b",
+      "fresh_sha256": "97fcb9ff14f804c31a361bc63fbc60911ca16519f2b9973362038574421c68ad",
+      "same_object_numbers": true,
+      "same_header": true,
+      "same_trailer_references_and_values": true,
+      "same_metadata": true,
+      "same_page_geometry": true,
+      "same_page_drawing_streams": true,
+      "same_page_extracted_text": true,
+      "matching_decoded_font_program_streams": 0,
+      "streams_compared": 62,
+      "changed_encoded_streams": 59,
+      "changed_decoded_streams": [],
+      "changed_indirect_stream_lengths": 1,
+      "changed_object_keys_other_than_indirect_stream_lengths": [],
+      "streams_reproduced_by_current_zlib": {
+        "submitted": 3,
+        "fresh": 61
+      }
+    },
+    {
+      "path": "experiment/visualization_v2/output/07_data_selection_sensitivity.pdf",
+      "submitted_sha256": "e33dc548f2efd4f9aa8d48c70e524dd0762fc273b4b7e57517e781c3d2fc6edd",
+      "fresh_sha256": "66402ae2ee7a768a56cc4deda016d6880b8ad1afa30be4b7efb4fb1bdf78e2be",
+      "same_object_numbers": true,
+      "same_header": true,
+      "same_trailer_references_and_values": true,
+      "same_metadata": true,
+      "same_page_geometry": true,
+      "same_page_drawing_streams": true,
+      "same_page_extracted_text": true,
+      "matching_decoded_font_program_streams": 4,
+      "streams_compared": 20,
+      "changed_encoded_streams": 18,
+      "changed_decoded_streams": [],
+      "changed_indirect_stream_lengths": 1,
+      "changed_object_keys_other_than_indirect_stream_lengths": [],
+      "streams_reproduced_by_current_zlib": {
+        "submitted": 2,
+        "fresh": 19
+      }
+    },
+    {
+      "path": "experiment/visualization_v2/output/08_evidence_lineage.pdf",
+      "submitted_sha256": "03cc41007b839b2fb3cba69e9733403d2a39580a0cbc0d1bba67889311128967",
+      "fresh_sha256": "94dfcc91c9fc7c939d8c130d9150b70441d45a1a8efb58599006ea274a878dfc",
+      "same_object_numbers": true,
+      "same_header": true,
+      "same_trailer_references_and_values": true,
+      "same_metadata": true,
+      "same_page_geometry": true,
+      "same_page_drawing_streams": true,
+      "same_page_extracted_text": true,
+      "matching_decoded_font_program_streams": 4,
+      "streams_compared": 13,
+      "changed_encoded_streams": 11,
+      "changed_decoded_streams": [],
+      "changed_indirect_stream_lengths": 1,
+      "changed_object_keys_other_than_indirect_stream_lengths": [],
+      "streams_reproduced_by_current_zlib": {
+        "submitted": 2,
+        "fresh": 12
+      }
+    },
+    {
+      "path": "experiment/visualization_v2/output/visualization_candidates.pdf",
+      "submitted_sha256": "6420c58c41fcbff72f9ead360cf0a25e2ffa128eb4e657b795bbc13babad3beb",
+      "fresh_sha256": "a610432440d16130d307aad12080a439c4460540a77659183cf67a0683f6e3fd",
+      "same_object_numbers": true,
+      "same_header": true,
+      "same_trailer_references_and_values": true,
+      "same_metadata": true,
+      "same_page_geometry": true,
+      "same_page_drawing_streams": true,
+      "same_page_extracted_text": true,
+      "matching_decoded_font_program_streams": 8,
+      "streams_compared": 33,
+      "changed_encoded_streams": 29,
+      "changed_decoded_streams": [],
+      "changed_indirect_stream_lengths": 0,
+      "changed_object_keys_other_than_indirect_stream_lengths": [],
+      "streams_reproduced_by_current_zlib": {
+        "submitted": 4,
+        "fresh": 31
+      }
+    }
+  ],
+  "json_artifacts": [
+    {
+      "path": "experiment/results/verification.json",
+      "byte_differences_exhausted_by_hash_substitutions": false,
+      "changes": [
+        {
+          "json_pointer": "/verified_artifacts/experiment~1acquire_public.py",
+          "change": "removed",
+          "submitted_sha256": "4908129aa24f3d12d96260aa30403ed093bcfe04c483ea7d2190d474104539d1",
+          "fresh_sha256": null
+        },
+        {
+          "json_pointer": "/verified_artifacts/experiment~1acquire_support.py",
+          "change": "removed",
+          "submitted_sha256": "50311928f282c07bb9485219c24c3f8994956c4c3566ef44e0dac4536a85371d",
+          "fresh_sha256": null
+        },
+        {
+          "json_pointer": "/verified_artifacts/experiment~1curate_evidence.py",
+          "change": "removed",
+          "submitted_sha256": "82b11355723a3758162e0671ae6da7bfd709e5523dc485121a4d1b48a4a7e612",
+          "fresh_sha256": null
+        },
+        {
+          "json_pointer": "/verified_artifacts/experiment~1http_cache.py",
+          "change": "removed",
+          "submitted_sha256": "6ea556030bb3afd8e8ba43051aefb9001d2eb7ae077a83c98e98b024e0a0f78f",
+          "fresh_sha256": null
+        },
+        {
+          "json_pointer": "/verified_artifacts/experiment~1prepare_inputs.py",
+          "change": "removed",
+          "submitted_sha256": "49b5e5bb7f9e79512ab1342ea6b9dfc8fa2c10be3f58a79dfb95c7bc6a886076",
+          "fresh_sha256": null
+        },
+        {
+          "json_pointer": "/verified_artifacts/experiment~1reproduce_report.py",
+          "change": "removed",
+          "submitted_sha256": "3e1fda83c9961fcb701dd75fd2fc28c6cd729c58f68ffd5575da30dd913e8d74",
+          "fresh_sha256": null
+        },
+        {
+          "json_pointer": "/verified_artifacts/experiment~1verify_raw_normalization.py",
+          "change": "removed",
+          "submitted_sha256": "7fb9a238c41bae862c0eef877a1d16e706d890f35d298494b1b76ae73b44de6e",
+          "fresh_sha256": null
+        }
+      ]
+    },
+    {
+      "path": "experiment/visualization_v2/output/validation.json",
+      "byte_differences_exhausted_by_hash_substitutions": true,
+      "changes": [
+        {
+          "json_pointer": "/preview_sha256",
+          "change": "changed",
+          "submitted_sha256": "6420c58c41fcbff72f9ead360cf0a25e2ffa128eb4e657b795bbc13babad3beb",
+          "fresh_sha256": "a610432440d16130d307aad12080a439c4460540a77659183cf67a0683f6e3fd"
+        }
+      ]
+    },
+    {
+      "path": "experiment/visualization_v2/output/sensitivity_manifest.json",
+      "byte_differences_exhausted_by_hash_substitutions": true,
+      "changes": [
+        {
+          "json_pointer": "/output_sha256/07_data_selection_sensitivity.pdf",
+          "change": "changed",
+          "submitted_sha256": "e33dc548f2efd4f9aa8d48c70e524dd0762fc273b4b7e57517e781c3d2fc6edd",
+          "fresh_sha256": "66402ae2ee7a768a56cc4deda016d6880b8ad1afa30be4b7efb4fb1bdf78e2be"
+        }
+      ]
+    },
+    {
+      "path": "experiment/visualization_v2/output/lineage_manifest.json",
+      "byte_differences_exhausted_by_hash_substitutions": true,
+      "changes": [
+        {
+          "json_pointer": "/output_sha256/experiment~1visualization_v2~1output~108_evidence_lineage.pdf",
+          "change": "changed",
+          "submitted_sha256": "03cc41007b839b2fb3cba69e9733403d2a39580a0cbc0d1bba67889311128967",
+          "fresh_sha256": "94dfcc91c9fc7c939d8c130d9150b70441d45a1a8efb58599006ea274a878dfc"
+        }
+      ]
+    },
+    {
+      "path": "report/solar_evidence_digest.json",
+      "byte_differences_exhausted_by_hash_substitutions": true,
+      "changes": [
+        {
+          "json_pointer": "/additional_figures/0/manifest/output_sha256/experiment~1visualization_v2~1output~108_evidence_lineage.pdf",
+          "change": "changed",
+          "submitted_sha256": "03cc41007b839b2fb3cba69e9733403d2a39580a0cbc0d1bba67889311128967",
+          "fresh_sha256": "94dfcc91c9fc7c939d8c130d9150b70441d45a1a8efb58599006ea274a878dfc"
+        },
+        {
+          "json_pointer": "/additional_figures/1/manifest/output_sha256/07_data_selection_sensitivity.pdf",
+          "change": "changed",
+          "submitted_sha256": "e33dc548f2efd4f9aa8d48c70e524dd0762fc273b4b7e57517e781c3d2fc6edd",
+          "fresh_sha256": "66402ae2ee7a768a56cc4deda016d6880b8ad1afa30be4b7efb4fb1bdf78e2be"
+        },
+        {
+          "json_pointer": "/source_hashes/experiment~1visualization_v2~1output~107_data_selection_sensitivity.pdf",
+          "change": "changed",
+          "submitted_sha256": "e33dc548f2efd4f9aa8d48c70e524dd0762fc273b4b7e57517e781c3d2fc6edd",
+          "fresh_sha256": "66402ae2ee7a768a56cc4deda016d6880b8ad1afa30be4b7efb4fb1bdf78e2be"
+        },
+        {
+          "json_pointer": "/source_hashes/experiment~1visualization_v2~1output~108_evidence_lineage.pdf",
+          "change": "changed",
+          "submitted_sha256": "03cc41007b839b2fb3cba69e9733403d2a39580a0cbc0d1bba67889311128967",
+          "fresh_sha256": "94dfcc91c9fc7c939d8c130d9150b70441d45a1a8efb58599006ea274a878dfc"
+        },
+        {
+          "json_pointer": "/source_hashes/experiment~1visualization_v2~1output~1lineage_manifest.json",
+          "change": "changed",
+          "submitted_sha256": "58dc2d62e70dfb8b8fc4a0fa81a724e8e6b73d6879c99508fd96f6c9e54b6979",
+          "fresh_sha256": "ef6023409f2e63b7b03e45a49d6db2e9d53cfb230619fbb5e913de86cc267003"
+        },
+        {
+          "json_pointer": "/source_hashes/experiment~1visualization_v2~1output~1sensitivity_manifest.json",
+          "change": "changed",
+          "submitted_sha256": "50cb098f47fa5e38760b79c832bff42ed0901aad462581453af71dba9d8379af",
+          "fresh_sha256": "c1c525f70c818d118ac834c39a26386736d3c8ead5e1e150481b9ac97b394d6a"
+        }
+      ]
+    }
+  ],
+  "source_references": [
+    "experiment/analyze.py:345-351",
+    "experiment/visualization_v2/build_sensitivity.py:141-151",
+    "experiment/visualization_v2/build_lineage.py:235-252",
+    "experiment/visualization_v2/run.py:25-43",
+    "skill/build_report_digest.py:100-129",
+    "experiment/verify.py:237-249"
+  ]
+}
