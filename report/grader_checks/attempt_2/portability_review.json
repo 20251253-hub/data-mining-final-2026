@@ -1,0 +1,133 @@
+{
+  "verdict": "PASS",
+  "github_commit": "e3b6536c2151c2b62aa7ad19e2be16511cd889b0",
+  "audited_at_utc": "2026-12-05T20:49:55.238377+00:00",
+  "claim": "Operations to regenerate a report from the current GitHub archive with a clean workspace, fresh Python venv and fresh OpenCode Solar Pro4 session.",
+  "scope": "Read-only examination of this trial and its GitHub archive. Prior reports and local projects were excluded. Tests, science and visual acceptance are separately reviewed.",
+  "archive": {
+    "sha256": "d49a2ef3792d89a087ea9f11708045849803ce7ebc2e581ea39d30e9d119650a",
+    "source_files_rehashed": 246,
+    "git_metadata_absent": true,
+    "blank_report_in_independent_copy": true,
+    "historical_artifacts_excluded": true,
+    "copied_input_count": 79,
+    "all_input_hashes_match_archive": true,
+    "input_file_counts": {
+      "data/curated": 4,
+      "data/processed": 17,
+      "data/provenance": 6,
+      "data/raw": 31,
+      "code_config_instructions": 21
+    }
+  },
+  "trial_status": "generated_pending_scientific_review",
+  "limitations": [
+    "Same physical Windows laptop. The separate working state does not establish cross-host or other-OS portability.",
+    "The GitHub inputs contain frozen extracts. Original course files and supporting response bodies remain excluded by submission scope.",
+    "GitHub reader authorization, external package wheels and a usable Upstage account remain documented runtime prerequisites.",
+    "Solar Pro4 provenance rests on the configured Upstage endpoint, OpenCode local attribution and exact bytes from the standalone export. The configured model is an unpinned provider alias.",
+    "This OpenCode event stream emitted no step_finish event. The completion evidence is the exported assistant finish value."
+  ],
+  "references": [
+    "download_validation.json",
+    "invocation.json",
+    "downloaded_project/experiment/regenerate_report.py:19-38",
+    "downloaded_project/experiment/regenerate_report.py:61-81",
+    "downloaded_project/REPRODUCING.md:9-32",
+    "downloaded_project/data/README.md:9-16",
+    "downloaded_project/data/SOURCES_AND_REUSE.md:14-15",
+    "downloaded_project/data/provenance/input_manifest.csv",
+    "downloaded_project/data/provenance/support_requests.jsonl",
+    "downloaded_project/data/provenance/public_requests.jsonl",
+    "runs/incb_fresh_solar_kpsz7m41/fresh_generation_validation.json",
+    "runs/incb_fresh_solar_kpsz7m41/logs/installed_versions.stdout.txt",
+    "runs/incb_fresh_solar_kpsz7m41/project/report/generation_manifest.json",
+    "runs/incb_fresh_solar_kpsz7m41/project/report/report_validation.json",
+    "runs/incb_fresh_solar_kpsz7m41/project/report/export_manifest.json",
+    "runs/incb_fresh_solar_kpsz7m41/opencode_data/opencode/opencode.db"
+  ],
+  "submitted_source_coverage": {
+    "course_snapshot_count": 4,
+    "course_snapshot_submitted": 0,
+    "support_cache_count": 11,
+    "support_cache_submitted": 0,
+    "public_raw_count": 31,
+    "public_raw_sha_matches_archive": 31
+  },
+  "deterministic_output_comparison": {
+    "artifact": "review/deterministic_artifact_diagnosis.json",
+    "plot_and_table_content": "PASS",
+    "pdf_and_digest_byte_identity": "FAIL",
+    "evidence": "The 24 analysis and four visualization CSVs match byte for byte. All eight PNGs match bytes and decoded pixels. All 497 decoded streams across eight plot PDFs and the merged preview match. Differing Flate encodings changed six PDF and manifest hash values in the evidence digest."
+  },
+  "trial_error": null,
+  "operational_checks": {
+    "github_archive_commit_unchanged": true,
+    "all_79_working_files_rehashed_against_archive": true,
+    "blank_report_and_no_historical_inputs": true,
+    "fresh_registry_opencode_2_1_0_binary": true,
+    "fresh_python_venv_all_23_exact_packages": true,
+    "chrome_pdf_preflight": true,
+    "all_subprocesses_completed": true,
+    "one_new_model_invocation": true,
+    "one_session_with_one_user_and_no_stored_credentials": true,
+    "upstage_solar_pro4_all_assistants_finish_stop": true,
+    "bound_export_and_only_expected_exact_inline_inputs": true,
+    "saved_content_matches_export_and_preserved_raw_response": true,
+    "docx_pdf_and_composed_content_hashes_match": true,
+    "automated_report_validation_and_actual_page_count": true
+  },
+  "runtime": {
+    "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "expected_exact_package_pins": 23,
+    "verified_exact_package_pins": 23,
+    "opencode": {
+      "path_in_this_trial": true,
+      "fresh_registry_install": true,
+      "receipt_sha256": "d54805414b0486b0b562713a9ec68da8aaacc655c8f77a199c2ccf5ac2fc5ebd",
+      "actual_sha256": "d54805414b0486b0b562713a9ec68da8aaacc655c8f77a199c2ccf5ac2fc5ebd",
+      "preflight_version": "opencode v2.1.0"
+    }
+  },
+  "run": "runs/incb_fresh_solar_kpsz7m41",
+  "validation_counts": {
+    "workflow_steps": 14,
+    "analysis": 147,
+    "figures": 20,
+    "report": 84,
+    "pdf_pages": 10
+  },
+  "model_session": {
+    "session_rows": 1,
+    "credential_rows": 0,
+    "user_messages": 1,
+    "assistant_messages": 1,
+    "synthetic_messages": 0,
+    "assistant_models": [
+      {
+        "id": "solar-pro4",
+        "providerID": "upstage",
+        "variant": "default"
+      }
+    ],
+    "assistant_finish": "stop",
+    "export_sha256": "1e68700eeacf3f0fe146f8c607f53e1a6e5fbd3419a064ce0994e8d2ecc79c53",
+    "export_sha256_matches_receipt": true,
+    "fresh_response_sha256": "bf7e9f99139e2297bc1a9dfb481f89d799601a8a61005bb7008bc7568a85dff8",
+    "exact_inline_attachment_paths": [
+      "report/solar_evidence_digest.json",
+      "skill/solar_request.md"
+    ],
+    "recorded_read_paths": [],
+    "observed_provider_step_finish_events": [],
+    "driver_event_types": {
+      "step_start": 1,
+      "text": 1
+    }
+  },
+  "report_artifact_sha256": {
+    "solar_report.json": "5feb47cd4b1202936782e816095d7aa41754d515bc67995694f10c5d8f8c32b3",
+    "final_report.docx": "3786d19f768ad0e0c994391824bc8ac27d9f2ba6acd43ac3f115aa58c16e1cd7",
+    "final_report.pdf": "d45a022ec56f5811e8a87e5d5f62605c9d507bb481e58befea2a6309c1c82269"
+  }
+}

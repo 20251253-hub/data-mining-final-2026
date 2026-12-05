@@ -1,0 +1,107 @@
+{
+  "pass": true,
+  "status": "github_only_fresh_generation_reviewed_and_adopted",
+  "reviewed_at_utc": "2026-12-05T20:55:00.908700+00:00",
+  "tested_source_commit": "e3b6536c2151c2b62aa7ad19e2be16511cd889b0",
+  "github_repository": "https://github.com/20251253-hub/data-mining-final-2026",
+  "repository_visibility": "private",
+  "grader_account_access_verified": false,
+  "assignment_submitted": false,
+  "claim": "Starting with the actual GitHub archive and no prior project/environment/session, install the documented runtimes, regenerate analysis and figures, and author a scientifically reviewed English report with Solar Pro4.",
+  "scope": "Same physical Windows computer with base CPython 3.14.7, Node/npm, Chrome and authorized Upstage API access. Fresh OpenCode install, Python venv, caches and model state. Frozen extracts, not complete source re-extraction.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_commit": "0de7428edfc19ae202c7d85f2628bb0c63cb6bdf",
+      "run": "incb_fresh_solar_wzzu696a",
+      "operational_pass": true,
+      "scientific_verdict": "REJECT",
+      "reason": "Unscoped AC50 exclusivity, unsupported whole-study absence claim, and implied cross-study numerical pooling.",
+      "evidence": "report/grader_checks/attempt_1/scientific_review.json"
+    },
+    {
+      "attempt": 2,
+      "source_commit": "e3b6536c2151c2b62aa7ad19e2be16511cd889b0",
+      "run": "incb_fresh_solar_kpsz7m41",
+      "operational_pass": true,
+      "scientific_verdict": "ACCEPT",
+      "visual_pass": true,
+      "evidence": "report/grader_checks/attempt_2/scientific_review.json"
+    }
+  ],
+  "repair": "Writing instructions and known-error validators were changed, with failing-before/passing-after regression cases. Report prose was not manually edited; the second report was generated afresh from another GitHub download.",
+  "fresh_inputs": {
+    "downloaded_files": 246,
+    "staged_files": 79,
+    "previous_reports_results_and_sessions_excluded": true,
+    "new_python_environment": true,
+    "new_opencode_registry_install": true,
+    "pinned_packages": 23
+  },
+  "checks": {
+    "analysis": 147,
+    "figures": 20,
+    "report": 84,
+    "regression_tests": 108,
+    "scientific_statements_reviewed": 102,
+    "table_rows_reviewed": 17,
+    "captions_reviewed": 5,
+    "references_reviewed": 23,
+    "pdf_pages_visually_reviewed": 10
+  },
+  "model": {
+    "name": "upstage/solar-pro4",
+    "session": "ses_db80a4b8afferFfo1aDSiUMMFU",
+    "finish": "stop",
+    "fresh_sessions": 1,
+    "stored_credentials": 0,
+    "saved_content_matches_export_bytes": true,
+    "snapshot_pinned": false,
+    "manuscript_edited_after_generation": false
+  },
+  "deterministic_comparison": {
+    "analysis_csv_files_byte_identical": 24,
+    "visualization_csv_files_byte_identical": 4,
+    "png_files_byte_and_pixel_identical": 8,
+    "plot_pdf_bytes_identical": false,
+    "decoded_pdf_streams_identical": 497,
+    "changed_digest_leaves": 6,
+    "meaning": "Only PDF compression and dependent artifact hashes differed from the tested archive; no chart values, pixels, drawing/resource content or evidence claims differed.",
+    "strict_byte_comparison": "report/grader_checks/attempt_2/independent_reproduction_checks.json",
+    "diagnosis": "report/grader_checks/attempt_2/deterministic_artifact_diagnosis.json"
+  },
+  "adopted_report": {
+    "pdf_pages": 10,
+    "approximate_words": 3167,
+    "figures": 5,
+    "tables": 3,
+    "artifact_sha256": {
+      "solar_content.json": "bf7e9f99139e2297bc1a9dfb481f89d799601a8a61005bb7008bc7568a85dff8",
+      "solar_report.json": "5feb47cd4b1202936782e816095d7aa41754d515bc67995694f10c5d8f8c32b3",
+      "final_report.pdf": "d45a022ec56f5811e8a87e5d5f62605c9d507bb481e58befea2a6309c1c82269",
+      "final_report.docx": "3786d19f768ad0e0c994391824bc8ac27d9f2ba6acd43ac3f115aa58c16e1cd7"
+    }
+  },
+  "saved_manuscript_replay": {
+    "pass": true,
+    "model_called": false,
+    "evidence": "report/reproduction_validation.json",
+    "sha256": "796954db769ad630cb299a747270d410d8d1446c1da816933cdde831cd91fc2d"
+  },
+  "evidence": {
+    "download": "report/grader_checks/attempt_2/download_validation.json",
+    "bootstrap": "report/grader_checks/attempt_2/invocation.json",
+    "fresh_run": "report/grader_checks/attempt_2/fresh_generation_validation.json",
+    "portability": "report/grader_checks/attempt_2/portability_review.json",
+    "science": "report/grader_checks/attempt_2/scientific_review.json",
+    "layout": "report/grader_checks/attempt_2/root_visual_review.json"
+  },
+  "limitations": [
+    "Same physical Windows x64 computer; a different computer/OS was not tested.",
+    "GitHub read access and the runner's own Upstage API account are required.",
+    "Public frozen extracts support analysis/report regeneration; classroom originals and full supporting responses are not redistributed.",
+    "Source-based acceptance applies to this response; regex gates cannot establish every future sentence's scientific correctness.",
+    "Solar attribution is corroborated by local OpenCode metadata and exact export-byte checks, not provider-signed attestation.",
+    "Fresh wording, page layout and binary PDF identity are not guaranteed. Core analytical results and bounded conclusions are the reproducibility criterion."
+  ]
+}

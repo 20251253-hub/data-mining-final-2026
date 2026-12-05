@@ -1,0 +1,102 @@
+{
+  "status": "reviewed_private_github_release",
+  "reviewed_date": "2026-12-05",
+  "selected_run": "incb_fresh_solar_makr642v",
+  "replica_run": "incb_fresh_solar_jfl0cqp4",
+  "scientific_review": "Both independent fresh generations accepted with no material errors; reservations are recorded in the individual reviews.",
+  "scientific_reviews": [
+    "report/regeneration/selected/scientific_review.json",
+    "report/regeneration/replica/scientific_review.json"
+  ],
+  "fresh_generation_evidence": "report/fresh_generation_validation.json",
+  "layout_review": "All 11 selected PDF pages visually inspected by root; five figures and their complete captions share pages; no clipping or overlap observed.",
+  "layout_evidence": "report/regeneration/selected/root_visual_review.json",
+  "analysis_checks_passed": 147,
+  "figure_checks_passed": 20,
+  "report_checks_passed": 84,
+  "pdf_pages": 11,
+  "report_figures": 5,
+  "report_tables": 3,
+  "approximate_words": 3507,
+  "artifact_sha256": {
+    "solar_content.json": "aa59724ec465e42dd7a6efa68038854953c5b300fc6d88668234ab6efc22a645",
+    "solar_report.json": "e6ccf47bae8be2fb33b90646a5b572bf3453e931e87bb6779db3d46300465680",
+    "solar_evidence_digest.json": "b39a15a93f683d99262162cc3f2c006d771b821364dc3b9634dc2cd6dd85be37",
+    "final_report.docx": "eaedaddac1bcbcb309ed2ff664fb4ee41cbe835bbc4fde4a96b7e8f4cf57345d",
+    "final_report.pdf": "6dc981501f60c2ae368635946bb3b8765a7614e6a429e72a4d110dcb053b87f7"
+  },
+  "selected_minor_reservations": [
+    "The methadone alternative compresses chronology. The cached case reports stable background methadone and diazepam at fluvoxamine addition, then changes to both after admission. The report implies attribution is confounded but does not explicitly state when those changes occurred. It does not claim simultaneous or pre-admission changes as facts.",
+    "Section 2 repeats typed edge details displayed in Figure 1, and Section 6 could make clearer that the condition tied to one source is AC50 for the fluvoxamine pairs. Exact alternative contexts in Section 3 are correct.",
+    "Some assay results, two clinical samples, and Figure 3 ratio values repeat across text and displays. The report is longer than GH6 and above the soft length goals. It meets the 20-page limit. Clinical interpretation is shorter and the draft gains explicit identity methods, source roles, and a bounded design."
+  ],
+  "layout_minor_reservations": [
+    "Table 1 spans pages 1-2 with repeated header.",
+    "Table 2 spans pages 2-3 with repeated header.",
+    "References 24 and 25 occupy a short last page.",
+    "All five plots and full captions are legible and kept together."
+  ],
+  "material_limitations": [
+    "Candidate-focused non-systematic search; not all original full texts reviewed.",
+    "Separate small clinical studies do not estimate a head-to-head regimen difference or demonstrate synergy.",
+    "Genotype-stratified clinical harm remains unestablished in the included exact-pair evidence.",
+    "Two independent fresh generations under the final frozen inputs were scientifically reviewed; this is observed reproducibility, not a guarantee for every future model response.",
+    "New prose differs between runs. Exact wording, pagination and binary PDF identity are not guaranteed for new generation.",
+    "Tests ran on the same physical Windows x64 machine; another physical computer was not tested.",
+    "One final run downloaded an exact private GitHub commit, installed the pinned requirements in a new isolated virtual environment, and generated a new Solar report in the same invocation. The other final run started a separate project/model session and reused a previously verified environment with the same pinned package versions. Exact run flags identify which environment was installed or reused; a reused environment need not come from the other final run.",
+    "Solar Pro4 attribution uses OpenCode provider/model records and local export-byte checks, not independent server attestation. Private session exports, credentials and state databases are excluded from publication.",
+    "Each operational run record retains its original generated_pending_scientific_review status; the later hash-bound scientific reviews and this aggregate record establish adoption.",
+    "Mechanical checks and reproducible calculations do not establish scientific truth; independent source review remains required for future generated reports."
+  ],
+  "github_uploaded": true,
+  "assignment_submitted": false,
+  "github_repository": {
+    "url": "https://github.com/20251253-hub/data-mining-final-2026",
+    "visibility": "private",
+    "branch": "main",
+    "tested_content_commit": "d504c372e5977f486ddfe22ae2669d5d5d92a690",
+    "evaluator_access_pending": true,
+    "tested_content_branch": "improve/editorial-synthesis-20261204"
+  },
+  "github_publication_evidence": {
+    "path": "report/github_publication_validation.json",
+    "sha256": "b09bd1b901caad3111fcbf6813489702b43a14a1eef126361513cc32c084a1b0",
+    "scope": "Historical model-free GitHub download test before the editorial revision. The current complete fresh-generation test is bound by github_full_generation_evidence."
+  },
+  "regression_tests": {
+    "command": "python -X utf8 -m unittest discover -s experiment/tests -v",
+    "tests_passed": 105,
+    "failures": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 22.2,
+    "checked_at": "2026-12-04T16:11:02.586975+00:00",
+    "selected_raw_sha256": "aa59724ec465e42dd7a6efa68038854953c5b300fc6d88668234ab6efc22a645",
+    "private_log_sha256": "c0a1309a491ec16546564a29f341e858c06fee00881a0044c614a7dfc4d65763"
+  },
+  "github_full_generation_evidence": {
+    "path": "report/github_full_generation_validation.json",
+    "sha256": "691e4a9d90563f51509801d86432f4d37f9212375e7e3f326226cb7403cc1685"
+  },
+  "saved_manuscript_replay": {
+    "pass": true,
+    "path": "report/reproduction_validation.json",
+    "sha256": "0ab3706573fdfd4897d34dc8f9962bf2fdd85c83393052e487d479f576368c6f",
+    "solar_source_sha256": "e6ccf47bae8be2fb33b90646a5b572bf3453e931e87bb6779db3d46300465680",
+    "analysis_csv_count": 24,
+    "plot_artifact_count": 16,
+    "docx_bytes_identical": true,
+    "pdf_page_count_and_extracted_text_identical": true,
+    "model_called": false,
+    "public_files_copied": 238,
+    "scope": "Saved-manuscript replay in the installed Windows environment; distinct from new Solar generation."
+  },
+  "selection_rationale": {
+    "basis": "Scientific interpretation and concision within sections, after both fresh outputs passed source and layout review.",
+    "selected_strengths": [
+      "Section 4 leaves detailed clinical means and p-values in Table 3 instead of repeating them in the narrative.",
+      "The conclusion explicitly connects strict-filter comparability and the source-dependent AC50 result to limits on the hypothesis."
+    ],
+    "tradeoffs": "Both PDFs are eleven pages. The selected report is about 101 words longer overall. Minor reservations in both source reviews remain visible; neither is claimed to be flawless.",
+    "manuscript_edits_after_generation": false
+  }
+}

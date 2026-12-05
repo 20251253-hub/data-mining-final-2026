@@ -1,6 +1,10 @@
 # 새 원고 생성 검증
 
-비공개 GitHub ZIP에서 새 가상환경 설치, 실제 Solar Pro4 원고 생성, PDF/DOCX 출력까지 검증했다. 두 개의 새 세션에서 작성한 원고를 원천과 대조한 뒤 11쪽 채택본을 골랐다. [전체 실행 기록](github_full_generation_validation.json) · [최종 검수](release_review.json)
+채점을 가정해 비공개 GitHub ZIP에서 두 번 실행했다. 두 번째 실행은 고정 입력으로 새 Solar Pro4 보고서를 생성했고, 독립 내용 심사와 PDF 전 페이지 검수를 통과했다. 이 10쪽 영문 보고서를 제출본으로 채택했다. [채점 모의 실행](grader_checks/summary.json) · [최종 검수](release_review.json)
+
+첫 시험은 `0de7428`에서 OpenCode 2.1.0과 Python 패키지 23개를 새로 설치했다. 분석 검사 147개, 추가 그림 검사 20개, 보고서 자동 검사 84개와 회귀 테스트 105개를 통과했다. 독립 심사는 AC50 필터의 개수 범위를 다른 대안까지 확대해 쓴 표현, 발췌본으로 확인할 수 없는 임상 결과의 측정 여부에 관한 단정, 서로 다른 연구 평균을 합친 듯한 표현을 지적해 원고를 반려했다. 작성 지침과 검증 코드에서 이 세 가지를 보완했고, 회귀 테스트 108개를 통과했다. [모의 실행 기록](grader_checks/summary.json)
+
+두 번째 시험은 수정된 GitHub `e3b6536` ZIP을 별도 경로에 풀고 새 npm 설치와 Python 가상환경, 빈 보고서 폴더와 새 Solar Pro4 세션에서 시작했다. 분석 검사 147개, 추가 그림 검사 20개, 보고서 자동 검사 84개를 통과했고 새 원고를 대상으로 회귀 테스트 108개를 통과했다. 독립 검토에서 문장과 주장 102개, 표 17행, 캡션 5개, 참고문헌 23개를 대조했다. 내용에 중대한 오류가 없었으며 PDF 10쪽의 배치를 모두 확인했다. Solar의 영문 원고를 사람의 문장 수정 없이 채택했다. 검증은 같은 Windows x64 컴퓨터와 Chrome에서 진행했다. [검증 소스](https://github.com/20251253-hub/data-mining-final-2026/tree/e3b6536c2151c2b62aa7ad19e2be16511cd889b0) · [실행·검토 기록](grader_checks/summary.json)
 
 ## 이전 실행에서 발견한 오류와 반영
 
@@ -66,11 +70,11 @@ UniProt의 원래 교차참조에서 버전 접미사를 제거한 Ensembl 안�
 
 | 생성본 | Python 환경 | 분량과 보고서 검사 | 증거 |
 |---|---|---|---|
-| 채택본 | 기존에 검증한 가상환경 사용 | 11쪽, 약 3,507단어, 검사 84개 통과 | [PDF](final_report.pdf) · [원천 검토](regeneration/selected/scientific_review.json) · [전 페이지 검수](regeneration/selected/root_visual_review.json) |
-| 독립 반복본 | 새 가상환경 설치 | 11쪽, 약 3,406단어, 검사 84개 통과 | [PDF](regeneration/replica/final_report.pdf) · [원천 검토](regeneration/replica/scientific_review.json) · [전 페이지 검수](regeneration/replica/root_visual_review.json) |
+| 이전 채택본 | 기존에 검증한 가상환경 사용 | 11쪽, 약 3,507단어, 검사 84개 통과 | [당시 PDF](regeneration/selected/final_report.pdf) · [원천 검토](regeneration/selected/scientific_review.json) · [전 페이지 검수](regeneration/selected/root_visual_review.json) |
+| 당시 독립 반복본 | 새 가상환경 설치 | 11쪽, 약 3,406단어, 검사 84개 통과 | [당시 PDF](regeneration/replica/final_report.pdf) · [원천 검토](regeneration/replica/scientific_review.json) · [전 페이지 검수](regeneration/replica/root_visual_review.json) |
 
-두 원고는 핵심 분석 수치와 결론을 유지했으나 표현과 반복 정도는 달랐다. 채택본은 표 3의 상세 측정값을 본문에서 덜 반복하고, 결론에서 엄격한 assay 비교 기준과 AC50 출처 의존성이 해석에 주는 제약을 더 직접적으로 설명한다. 분량만으로 선택하지 않았으며, 두 원고의 경미한 보완점은 각각의 원천 검토에 남겼다.
+당시 두 원고는 핵심 분석 수치와 결론을 유지했으며 표현과 반복 정도가 달랐다. 이전 채택본은 표 3의 상세 측정값을 본문에서 덜 반복하고, 결론에서 엄격한 assay 비교 기준과 AC50 출처 의존성이 해석에 주는 제약을 더 직접적으로 설명했다. 두 원고의 경미한 보완점은 각각의 원천 검토에 남겼다.
 
 중간 환경 설치 한 건은 사용자의 외장하드 분리 요청으로 중단했다. 모델을 호출하거나 원고를 생성하지 않았으며, 부분 설치 환경은 재사용하지 않았다. 이 기록은 원고 반려와 구분해 보존한다. [환경 설치 중단 기록](environment_interruption.json)
 
-검증은 같은 Windows x64 컴퓨터에서 진행했다. 새 원고 생성에는 실행자의 Upstage API 접근이 필요하다. 두 원고의 문장은 다르게 생성됐으며 이후 실행에서 문장과 페이지 배치가 달라질 수 있다. [저장 원고 재조판 결과](reproduction_validation.json)
+당시 검증도 같은 Windows x64 컴퓨터에서 진행했다. 두 원고의 문장은 다르게 생성됐으며 이후 실행에서 문장과 페이지 배치가 달라질 수 있다.

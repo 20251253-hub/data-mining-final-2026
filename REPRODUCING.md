@@ -54,14 +54,14 @@ try {
 
 `--generate`를 생략하면 설치·Windows PDF 출력·분석·그림·입력까지 시험하며 모델 사용량은 발생하지 않는다. 기본 명령은 새 환경을 설치한다. 여러 번 모델의 독립 생성을 시험할 때만 `--venv-from <앞선 실행 폴더>`로 이미 설치 검사를 통과한 Python 환경을 재사용할 수 있다. 이 경우에도 보고서 입력 폴더와 모델 세션은 매번 새로 만들며, 환경 재사용 사실을 결과에 기록한다.
 
-비공개 GitHub에서 검증 커밋 `d504c37`의 ZIP을 내려받아 파일 237개를 대조했다. 새 가상환경에 고정 패키지 23개를 설치하고 OpenCode 2.1.0의 새 Solar Pro4 세션에서 11쪽 PDF와 DOCX를 만들었다. 원천과 대조하고 PDF 전 페이지를 검수했다. [검증한 커밋](https://github.com/20251253-hub/data-mining-final-2026/tree/d504c372e5977f486ddfe22ae2669d5d5d92a690) · [전체 실행 기록](report/github_full_generation_validation.json)
+최신 채점 모의 실행은 비공개 GitHub의 `e3b6536` ZIP에서 출발했다. npm으로 OpenCode 2.1.0을 별도 경로에 설치하고 고정 Python 패키지 23개를 새 가상환경에 설치했다. 허용된 입력만 새 폴더에 복사해 빈 보고서 폴더와 새 Solar Pro4 세션에서 실행했다. 생성한 10쪽 PDF를 원천과 대조하고 모든 페이지를 검수했다. [검증한 소스 커밋](https://github.com/20251253-hub/data-mining-final-2026/tree/e3b6536c2151c2b62aa7ad19e2be16511cd889b0) · [채점 모의 실행](report/grader_checks/summary.json)
 
-다른 검증 실행은 고정 패키지 23개를 설치해 검증했던 가상환경을 재사용하고 빈 프로젝트와 새 Solar Pro4 세션을 만들었다. 입력 79개와 분석 CSV 24개, 그림 파일 16개, 검증 기록과 모델 입력 파일 6개의 해시가 일치했다. 두 원고의 핵심 결론을 각각 원천과 대조했다. 검증은 같은 Windows x64 컴퓨터에서 진행했다. 새 원고 생성에는 실행자의 Upstage API 접근이 필요하다. 두 원고의 문장은 다르게 생성됐으며 이후 실행에서 문장과 페이지 배치가 달라질 수 있다. [독립 생성 검토](report/fresh_generation_review.md)
-
-이전 `c3252f1` 검증은 실제 GitHub ZIP에서 모델 호출 없이 분석·그림·입력을 재생성한 기록이다. [이전 다운로드 검증](report/github_publication_validation.json) · [별도 설치·ZIP 시험](report/environment_reproduction_validation.json)
+검증은 같은 Windows x64 컴퓨터와 Chrome에서 수행했다. 교수님이 실행할 때는 비공개 저장소 접근 권한과 본인의 Upstage API 키가 필요하다. 재현은 제출한 데이터 추출본에서 시작한다. 강의 원본 파일이나 데이터베이스 전체를 다시 받아 추출하는 과정은 범위 밖이다. [데이터 범위](data/README.md) · [이전 검증 이력](report/fresh_generation_review.md)
 
 ## 무엇이 같아야 하는가
 
 과제 안내에 따라 문장이나 페이지 배치까지 완전히 같을 필요는 없다. 고정 입력의 분석 결과, 단위·출처·집단의 해석, 핵심 결론과 자료 공백이 유지되는지가 기준이다. [원천 기반 심사 기준](skill/fresh_review_contract.json)은 이 기준을 구체화한다. 자동 검사 통과는 과학적 정확성 전체의 보증이 아니며, `generated_pending_scientific_review`는 별도 내용 검토 전이라는 뜻이다. 실제 독립 생성본에 대한 판정은 [새 생성 검토 기록](report/fresh_generation_review.md)에서 확인한다.
+
+첫 채점 모의 실행에서 분석 CSV 24개와 그림 PNG 8개의 바이트가 일치했다. 바이트가 달랐던 그림 PDF는 압축을 풀어 페이지 내용과 리소스를 대조했으며, 비교한 내용은 일치했다. PDF 바이트는 압축 환경에 따라 달라질 수 있다. [산출물 비교 기록](report/grader_checks/summary.json)
 
 저장된 원고를 다시 조판하는 `python experiment/reproduce_report.py`는 Git checkout에서 실행하는 별도 검사다. 그 성공을 새로운 Solar 원고 생성의 성공으로 해석하지 않는다. API 접근, 패키지 설치, 모델 응답 또는 검토에 실패하면 실패 원인을 그대로 보고하며, 제출 당시 문서를 대신 출력하고 새 생성 성공으로 표시하지 않는다.

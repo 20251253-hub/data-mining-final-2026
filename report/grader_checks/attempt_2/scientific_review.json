@@ -1,0 +1,1716 @@
+{
+  "schema_version": 1,
+  "verdict": "ACCEPT",
+  "scientific_verdict": "ACCEPT",
+  "review_type": "Independent source-based scientific acceptance of this freshly generated candidate",
+  "review_contract_version": 7,
+  "source_commit": "e3b6536c2151c2b62aa7ad19e2be16511cd889b0",
+  "run": "incb_fresh_solar_kpsz7m41",
+  "candidate_sha256": "5feb47cd4b1202936782e816095d7aa41754d515bc67995694f10c5d8f8c32b3",
+  "artifacts_sha256": {
+    "solar_content.json": "bf7e9f99139e2297bc1a9dfb481f89d799601a8a61005bb7008bc7568a85dff8",
+    "solar_report.json": "5feb47cd4b1202936782e816095d7aa41754d515bc67995694f10c5d8f8c32b3",
+    "final_report.pdf": "d45a022ec56f5811e8a87e5d5f62605c9d507bb481e58befea2a6309c1c82269",
+    "final_report.docx": "3786d19f768ad0e0c994391824bc8ac27d9f2ba6acd43ac3f115aa58c16e1cd7"
+  },
+  "generation": {
+    "provider_model": {
+      "id": "solar-pro4",
+      "providerID": "upstage",
+      "variant": "default"
+    },
+    "model_build_pinned": false,
+    "session_id": "ses_db80a4b8afferFfo1aDSiUMMFU",
+    "input_hashes": {
+      "report/solar_input_bundle.json": "329584c949fba0152732b3f9cec691925a4333d01ea48bbbd84258211c780952",
+      "report/solar_evidence_digest.json": "13ad131d478d1c2854d59d6d2629c636ad8c8c813d7954429101c26f0234bfb1",
+      "skill/solar_request.md": "6b415b9a3cbf753a20e315b20c47fa90ba380e1068af754395d08c4263d18f23",
+      "skill/compose_report.py": "0f290762c8f389960ea4ebaef95e6170996526db087155567a34eb3b930f81a5",
+      "skill/build_report_digest.py": "bf3aaea41ca509fb234c270252c7547e27be92cdf0b3b22577fe7b0d22a76045",
+      "skill/SKILL.md": "b689c0d77afa2a94b5be34c07ec702f44cb873644c7abcf4f946abac93044295",
+      "skill/report_brief.md": "b3697abb1e7da4a8ec0eb59c5d420988744837a6b9e3d8cb4a0ff1217f533f57",
+      "skill/visualization_revision_brief.md": "507ef510b9e5cbd73d438e41c0da921c635905f68d68aee5a4e504000a27c525",
+      "opencode.json": "96ba7c05c7eec500762924552f266385a5fee0e795f097835bf908af81e26a3b",
+      "skill/run_solar_report.py": "d355200fe99f19303b0181b8bc8b269e0138338dd36c5a1c16cbcd47d5b85eb0"
+    },
+    "validation": {
+      "empty_report_before_processing": true,
+      "no_saved_results_figures_or_prose_copied": true,
+      "exact_inline_attachment_paths": [
+        "report/solar_evidence_digest.json",
+        "skill/solar_request.md"
+      ],
+      "recorded_read_paths": [],
+      "single_user_turn": true,
+      "solar_content_matches_export_bytes": true,
+      "pdf_pages": 10,
+      "report_checks": 84,
+      "finished_model": "upstage/solar-pro4",
+      "provider_session_id": "ses_db80a4b8afferFfo1aDSiUMMFU"
+    }
+  },
+  "scope": "Compared the new composed manuscript against the downloaded public extracts, analysis tables, manifests, code, proposed design and v7 prospective contract. No earlier candidate prose or acceptance record was used as evidence. Figure content and captions were checked; rendered-page appearance is a separate lead-review lane.",
+  "source_limitations": [
+    "The official original INCB PDFs and classroom XLSX are not redistributed. Identity and PDF page attributions are verified against frozen derived records and PubChem records.",
+    "Full original clinical publications, PubMed abstracts and the DailyMed label XML are excluded. Clinical observations were checked against per-source curated summaries, clinical numbers and publication metadata. The lorazepam study publication was not identified.",
+    "This is one fresh response from a named provider model whose underlying build is not pinned. Scientific acceptance applies to the hashes above."
+  ],
+  "material_findings": [],
+  "qualifications": [
+    {
+      "type": "minor citation placement",
+      "block": "Section 6, paragraph 1",
+      "text": "The paragraph ends with [17] immediately after the clinical genotype-harm gap. [17] is the ChEMBL API reference for the computational analysis; the gap is supported by the clinical matrix and Section 5's cited studies. The referenced human sources and correct interpretation are present elsewhere."
+    },
+    {
+      "type": "minor specificity",
+      "block": "Section 1, paragraph 2",
+      "text": "The codeine alternative describes inhibitor information in the four-opioid cohort without naming the screened antidepressant class. Table candidate_screen.csv identifies that class. The choice and the multivariate cohort's pain-visit outcome are correctly distinguished from codeine-specific CNS toxicity."
+    },
+    {
+      "type": "soft editorial target",
+      "block": "Section 1–6",
+      "text": "1,403 whitespace-delimited words including labels, commands and citations in section paragraphs against the editorial target 1,200–1,350. The 166-word abstract and 10-page report fit the project abstract/page targets. No material redundancy obscures the conclusions."
+    }
+  ],
+  "acceptance": {
+    "identity": "Three main anchors, correct IDS, Green-IV schedule, PDF pages, CID, lookup date and distinct external partner. Alternative screen contains six INCB anchors altogether.",
+    "public_sources_and_key_joins": "Nine public sources plus crosswalk; typed molecule and gene–protein–pathway links, including exact stable Ensembl-to-MONDO linkage, distinct count denominators and the unmatched CYP2D6 ID.",
+    "assay_analysis": "50 of 820 rows, zero strict aligned contexts. 64/1 AC50, 57/1 flagged. Distinct sources and members stated. Source deletion changes screening coverage only.",
+    "human_inference": "Direct E01 PK and separate E03 label comparator support a bounded directional research hypothesis. E02 retelling is identified. Both plotted ratios come only from E01; E03 is qualitative. No causal clinical-harm, equivalence, synergy or cross-study pooling claim.",
+    "psychiatric_and_PGx": "OCD source channels, observed/missing scores, PGx partners and endpoint distinctions all supported. E16 is outpatient within-person PK variability; E17 has independent PK/psychomotor observations. No patient-risk prediction.",
+    "prevention_and_followup": "Both existing-treatment groups share the same prescription index. Standardized 14-day direction, adjustment and falsification are explicit and prospective. No new experiment or administration advice.",
+    "figures": "Five captions consistent with their data and plot encodings; figure and block order correct. Separate all-page rendering review remains the responsibility of the lead.",
+    "authorship": "Fresh run records Solar Pro4, two inline inputs, no extra reads, and byte-matched raw model content. Reproduction instructions distinguish offline analysis/figures from fresh authorship."
+  },
+  "evidence_index": {
+    "SEL": [
+      "data/curated/candidate_screen.csv#BZD_DIA_FVX,BZD_LOR_FVX,BZD_ALP_FVX,ALT_CODEINE,ALT_METHADONE,ALT_MPH",
+      "Six assessed candidates with recorded roles and reasons."
+    ],
+    "ID": [
+      "experiment/results/tables/identity_audit.csv#diazepam,lorazepam,alprazolam,methadone,codeine,methylphenidate,fluvoxamine",
+      "All six selected workbook keys match their submitted PubChem keys; external partner has no classroom row."
+    ],
+    "BOOK": [
+      "data/provenance/workbook_audit.json#source_rows,sheets",
+      "197 Yellow plus 176 Green worksheet rows; this denominator counts entries."
+    ],
+    "MOL": [
+      "data/processed/public_molecules.csv#CHEMBL12,CHEMBL580,CHEMBL814,CHEMBL1409",
+      "CID, full InChIKey and parent identifiers are preserved for these four forms."
+    ],
+    "FORM": [
+      "experiment/results/tables/source_form_coverage.csv#CHEMBL12,CHEMBL580,CHEMBL814,CHEMBL1409",
+      "397, 276, 93 and 54 records, respectively."
+    ],
+    "JOIN": [
+      "experiment/results/tables/protein_disease_identifier_links.csv#P33261,P10635;MONDO_0008114",
+      "Terminal Ensembl version removal preserves raw IDs; 11 matched stable IDs for 11 accessions and one additional unmatched CYP2D6 ID."
+    ],
+    "PATH": [
+      "experiment/results/tables/chemical_gene_pathway_links.csv#C01/P33261/R-HSA-211981",
+      "Specific xenobiotics pathway membership; no activity measurement."
+    ],
+    "CL": [
+      "data/curated/clinical_evidence.csv#E01,E02,E03",
+      "One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    ],
+    "PK": [
+      "data/curated/clinical_measurements.csv#M01,M02",
+      "Two mean endpoints, n=8, same diazepam study and published p<0.01; no patient-level table or variance supplied."
+    ],
+    "RAT": [
+      "experiment/results/tables/clinical_measurement_ratios.csv#M01,M02",
+      "0.14/0.40 and 118/51 from E01; no numeric between-cohort contrast."
+    ],
+    "PG": [
+      "experiment/results/tables/clinical_evidence_matrix.csv#diazepam,lorazepam,fluvoxamine,alprazolam",
+      "Comparison distinguished by partner, phenotype, readout and data source."
+    ],
+    "GX": [
+      "data/curated/clinical_evidence.csv#E04,E05,E06,E07",
+      "Lorazepam/UGT2B15 with other partners, diazepam/diltiazem with CYP2C19 grouping, fluvoxamine guideline and ex vivo probe."
+    ],
+    "ED": [
+      "data/curated/mechanistic_edges.csv#C01,C02,C03,C04,C05",
+      "Five links represent four types of evidence; diltiazem, probe, label and other-partner sources remain distinct."
+    ],
+    "ALP": [
+      "data/curated/clinical_evidence.csv#E16,E17",
+      "Independent outpatient genotype/PK cohort and healthy-group PK/psychomotor study. No pooled genotype-specific harm estimate."
+    ],
+    "METH": [
+      "data/curated/clinical_evidence.csv#E09,E10",
+      "Single confounded case and separate CYP2B6 synthesis."
+    ],
+    "CODE": [
+      "data/curated/clinical_evidence.csv#E08",
+      "Four-opioid patient population; pain-related ED visits and CYP2D6 phenotype; no exact codeine/antidepressant CNS-toxicity estimate."
+    ],
+    "MPH": [
+      "data/curated/clinical_evidence.csv#E11,E12",
+      "SSRI-combination cohort and separate healthy CES1-genotype study."
+    ],
+    "SRC": [
+      "experiment/results/tables/source_coverage.csv#PubChem,ChEMBL,UniProt,Reactome,Open Targets,ClinPGx,CPIC,PubMed,DailyMed",
+      "Different source units, including four manually curated records from one label."
+    ],
+    "LIN": [
+      "experiment/visualization_v2/output/lineage_sources.csv#A/diazepam,A/lorazepam,B/C01-C05,B/pathway,C/diazepam,C/lorazepam",
+      "Panel-by-panel mapping to original selected CSV row keys."
+    ],
+    "FIL": [
+      "experiment/results/tables/quantitative_filter_sensitivity.csv#strict_primary,include_AC50_sensitivity,allow_flagged_ranges_diagnostic",
+      "50/0, 64/1, and 57/1 eligible records/profile-level shared contexts."
+    ],
+    "MATCH": [
+      "experiment/results/tables/sensitivity_matched_contexts.csv#CHEMBL5291853,CHEMBL650074",
+      "The two sensitivity profiles recover different aligned contexts, drug pairs and sources."
+    ],
+    "COV": [
+      "experiment/results/tables/activity_filter_audit.csv#diazepam,lorazepam,fluvoxamine",
+      "Strict eligible counts 43/397, 0/276 and 7/147."
+    ],
+    "ACT": [
+      "experiment/results/tables/activity_status_counts.csv#evidence_status",
+      "Activity categories include explicit inactive, active, inconclusive and other results."
+    ],
+    "ALG": [
+      "experiment/analyze.py#integrate:groupcols,filter_profiles",
+      "A context requires agreement on assay, target, endpoint, units and source; =, positive nM and quality/duplicate rules apply."
+    ],
+    "DROP": [
+      "experiment/visualization_v2/output/source_exclusion_summary.csv#diazepam/fluvoxamine,lorazepam/fluvoxamine,diazepam/lorazepam",
+      "60+15+52 comparisons. The first two minima involve PMID 37468498 and 61→14 / 59→12 screened targets."
+    ],
+    "DRA": [
+      "experiment/results/tables/clinical_claim_sensitivity.csv#exclude_PMID_7955810_and_label_retelling,exclude_DailyMed_label",
+      "Deleting sources changes available support without recalculating effects."
+    ],
+    "OCD": [
+      "data/curated/clinical_evidence.csv#E14,E15",
+      "Label captures the OCD treatment indication and distinctions in oxidative metabolism and glucuronidation."
+    ],
+    "OT": [
+      "experiment/results/tables/psychiatric_association_scores.csv#MONDO_0008114",
+      "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero."
+    ],
+    "OTR": [
+      "experiment/results/tables/psychiatric_evidence_sources.csv#MONDO_0008114 extract/gene_symbol,datasource_id; data/provenance/public_requests.jsonl#direct-evidence,direct-associations",
+      "Evidence rows form a separate query. Counts and model-organism associations cannot estimate personal risk."
+    ],
+    "PR": [
+      "skill/fresh_review_contract.json#scientific_checks/6/proposal",
+      "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    ],
+    "MAN": [
+      "report/generation_manifest.json#response_models,session_id,input_hashes; fresh_generation_validation.json#single_user_turn,exact_inline_attachment_paths,recorded_read_paths",
+      "Current run recorded Upstage Solar Pro4, two inline inputs and no tool file reads."
+    ],
+    "RUN": [
+      "experiment/run.py; experiment/visualization_v2/run.py",
+      "These analytic entry points build the tabular results and the two sets of figures."
+    ],
+    "METADATA": [
+      "data/processed/literature_metadata.csv#pmid; data/SOURCES_AND_REUSE.md#PubMed 원저·DailyMed",
+      "Bibliographic metadata and curated observations are included. Original articles, abstract XML and full label are excluded."
+    ],
+    "GAP": [
+      "experiment/results/tables/clinical_claim_sensitivity.csv#exact_pair_human_observations_only",
+      "No included genotype-stratified clinical outcome estimate for either core pair."
+    ],
+    "P1": [
+      "experiment/visualization_v2/build_lineage.py; experiment/visualization_v2/output/lineage_manifest.json",
+      "Figure 1 identity, five typed relations and provenance."
+    ],
+    "P2": [
+      "experiment/visualization_v2/build_sensitivity.py; experiment/visualization_v2/output/sensitivity_manifest.json",
+      "Figure 2 stacked drug counts, profile-level context markers, pairwise source-exclusion points."
+    ],
+    "P3": [
+      "experiment/results/figure_manifest.json#02_clinical_context.png",
+      "Figure 3 separates E01 mean ratios and the E03 description."
+    ],
+    "P4": [
+      "experiment/results/figure_manifest.json#04_psychiatric_evidence.png",
+      "Figure 4 covers source-channel scores and missing cells."
+    ],
+    "P5": [
+      "experiment/results/figure_manifest.json#06_pgx_gap.png",
+      "Figure 5 indicates evidence categories, no response prediction for an individual."
+    ]
+  },
+  "statement_audit": [
+    {
+      "block": "Abstract",
+      "sentence": 1,
+      "assertion": "This project examined whether cross-source chemical identity, assay comparability, and source-dependent coverage can narrow hypotheses about fluvoxamine–benzodiazepine adverse-interaction prevention.",
+      "evidence": [
+        "SEL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Six assessed candidates with recorded roles and reasons."
+    },
+    {
+      "block": "Abstract",
+      "sentence": 2,
+      "assertion": "We linked INCB list rows to PubChem identities, ChEMBL human-target records, UniProt accessions, Reactome memberships, Open Targets OCD associations, ClinPGx and CPIC annotations, PubMed metadata, and one DailyMed fluvoxamine label.",
+      "evidence": [
+        "ID",
+        "MOL",
+        "JOIN",
+        "PATH",
+        "SRC"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "All six selected workbook keys match their submitted PubChem keys; external partner has no classroom row. CID, full InChIKey and parent identifiers are preserved for these four forms. Terminal Ensembl version removal preserves raw IDs; 11 matched stable IDs for 11 accessions and one additional unmatched CYP2D6 ID. Specific xenobiotics pathway membership; no activity measurement. Different source units, including four manually curated records from one label."
+    },
+    {
+      "block": "Abstract",
+      "sentence": 3,
+      "assertion": "ChEMBL's 820 human-target binding and functional records yielded 50 records under strict quantitative filters but zero individually-tested shared assay contexts; allowing AC50 values produced one shared context (CHEMBL5291853, PMID 37468498) for diazepam and fluvoxamine only, while a separate quality-flagged alternative produced one different context for diazepam and lorazepam.",
+      "evidence": [
+        "FIL",
+        "MATCH"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "50/0, 64/1, and 57/1 eligible records/profile-level shared contexts. The two sensitivity profiles recover different aligned contexts, drug pairs and sources."
+    },
+    {
+      "block": "Abstract",
+      "sentence": 4,
+      "assertion": "Removing the AC50 source reduced shared screened targets from 61 to 14 and 59 to 12 for the two fluvoxamine pairs, so both the single comparable context and the coverage drop depend on the same original study.",
+      "evidence": [
+        "MATCH",
+        "DROP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "AC50 explicitly scoped by preceding sentence, which also names the distinct flagged pair. Both observed shared-target minima follow PMID 37468498 removal."
+    },
+    {
+      "block": "Abstract",
+      "sentence": 5,
+      "assertion": "Direct human PK observations and separate comparator studies support metabolism-route follow-up but do not establish clinical harm differences or synergistic toxicity between the two core combinations.",
+      "evidence": [
+        "CL",
+        "ED",
+        "GAP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified. Five links represent four types of evidence; diltiazem, probe, label and other-partner sources remain distinct. No included genotype-stratified clinical outcome estimate for either core pair."
+    },
+    {
+      "block": "Abstract",
+      "sentence": 6,
+      "assertion": "Exact-pair genotype-stratified clinical outcomes remain unestablished.",
+      "evidence": [
+        "ALP",
+        "GAP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Independent outpatient genotype/PK cohort and healthy-group PK/psychomotor study. No pooled genotype-specific harm estimate. No included genotype-stratified clinical outcome estimate for either core pair."
+    },
+    {
+      "block": "S1.1",
+      "sentence": 1,
+      "assertion": "We selected cases combining clear INCB/PubChem list and structure identity with human coadministration observations, comparative or counterevidence, psychiatric or individual-difference relevance, and traceable cross-source linkage in a small extract.",
+      "evidence": [
+        "SEL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Six assessed candidates with recorded roles and reasons."
+    },
+    {
+      "block": "S1.1",
+      "sentence": 2,
+      "assertion": "The core diazepam–fluvoxamine pair rests on a direct human PK study in eight healthy volunteers [1] and a label retelling of the same study [15].",
+      "evidence": [
+        "CL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    },
+    {
+      "block": "S1.1",
+      "sentence": 3,
+      "assertion": "The lorazepam–fluvoxamine comparator uses a separate label-described study in twelve healthy men reporting no significant PK interaction and descriptively no larger mean cognitive decrement [15].",
+      "evidence": [
+        "CL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    },
+    {
+      "block": "S1.1",
+      "sentence": 4,
+      "assertion": "Alprazolam–fluvoxamine extends the question to psychiatric outpatients with CYP2C19-genotyped PK observations [5] and a separate healthy-volunteer PK/psychomotor study [2].",
+      "evidence": [
+        "ALP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Independent outpatient genotype/PK cohort and healthy-group PK/psychomotor study. No pooled genotype-specific harm estimate."
+    },
+    {
+      "block": "S1.1",
+      "sentence": 5,
+      "assertion": "These two core combinations come from separate studies; their within-study comparisons are retained, but no head-to-head estimate compares the diazepam regimen against the lorazepam regimen.",
+      "evidence": [
+        "CL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    },
+    {
+      "block": "S1.1",
+      "sentence": 6,
+      "assertion": "Diazepam oxidative metabolism differs from lorazepam glucuronidation, and fluvoxamine inhibition evidence together with this metabolic difference motivate a clinical-outcome hypothesis.",
+      "evidence": [
+        "ED",
+        "OCD"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Five links represent four types of evidence; diltiazem, probe, label and other-partner sources remain distinct. Label captures the OCD treatment indication and distinctions in oxidative metabolism and glucuronidation."
+    },
+    {
+      "block": "S1.2",
+      "sentence": 1,
+      "assertion": "Three further candidates illustrate different evidence structures and were not adopted as core cases.",
+      "evidence": [
+        "SEL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Six assessed candidates with recorded roles and reasons."
+    },
+    {
+      "block": "S1.2",
+      "sentence": 2,
+      "assertion": "A methadone–fluvoxamine case report describes hypoventilation after fluvoxamine was added to stable methadone and diazepam, with both background therapies changed after admission, and a CYP2B6 guideline finds limited actionability [3,12]; attribution and PGx actionability are weaker, so this case is deferred.",
+      "evidence": [
+        "METH"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Single confounded case and separate CYP2B6 synthesis."
+    },
+    {
+      "block": "S1.2",
+      "sentence": 3,
+      "assertion": "A codeine candidate draws on a four-opioid cohort integrating CYP2D6 genotype and inhibitor information with pain-related emergency visits [14]; the outcome spans multiple opioids rather than codeine-specific CNS toxicity, so it is retained as a directional counterevidence case testing whether all metabolic inhibition is misread as toxicity increase.",
+      "evidence": [
+        "CODE",
+        "SEL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Four-opioid patient population; pain-related ED visits and CYP2D6 phenotype; no exact codeine/antidepressant CNS-toxicity estimate. Six assessed candidates with recorded roles and reasons."
+    },
+    {
+      "block": "S1.2",
+      "sentence": 4,
+      "assertion": "A methylphenidate–SSRI cohort found no significant overall adverse-event increase [13], with a separate CES1 PK study in different healthy participants [7]; the class-level pairing and disjoint genotype sample complicate the main mechanism, so it is an alternative if scope changes.",
+      "evidence": [
+        "MPH",
+        "SEL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "SSRI-combination cohort and separate healthy CES1-genotype study. Six assessed candidates with recorded roles and reasons."
+    },
+    {
+      "block": "S1.3.note",
+      "sentence": 1,
+      "assertion": "Identity lookup 2026-11-30 UTC; six purposively selected INCB anchors from 373 list rows (Yellow List: 197 rows; Green List: 176 rows), rows not unique compounds; external fluvoxamine CID 5324346, no classroom INCB row, crosswalk matching not applicable; full-key checks apply to INCB anchors; salts/free forms distinct.",
+      "evidence": [
+        "ID",
+        "BOOK",
+        "MOL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "All six selected workbook keys match their submitted PubChem keys; external partner has no classroom row. 197 Yellow plus 176 Green worksheet rows; this denominator counts entries. CID, full InChIKey and parent identifiers are preserved for these four forms."
+    },
+    {
+      "block": "S2.1",
+      "sentence": 1,
+      "assertion": "Classroom crosswalk PD 006 links to PubChem CID 3016 and then to ChEMBL molecule CHEMBL12; separately, literature-curated edge C01 and evidence E05 connect diazepam to CYP2C19 (UniProt P33261), and this accession joins Reactome pathway R-HSA-211981 as documented membership [4,16,17,18,19,23].",
+      "evidence": [
+        "ID",
+        "MOL",
+        "ED",
+        "PATH"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "All six selected workbook keys match their submitted PubChem keys; external partner has no classroom row. CID, full InChIKey and parent identifiers are preserved for these four forms. Five links represent four types of evidence; diltiazem, probe, label and other-partner sources remain distinct. Specific xenobiotics pathway membership; no activity measurement."
+    },
+    {
+      "block": "S2.1",
+      "sentence": 2,
+      "assertion": "ChEMBL did not establish C01 or C02's CYP metabolism relations; E05 used diltiazem as the interacting partner, so the exact fluvoxamine PK observation remains E01 [1].",
+      "evidence": [
+        "GX",
+        "CL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Lorazepam/UGT2B15 with other partners, diazepam/diltiazem with CYP2C19 grouping, fluvoxamine guideline and ex vivo probe. One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    },
+    {
+      "block": "S2.1",
+      "sentence": 3,
+      "assertion": "Reactome supplied documented pathway membership; this project did not measure pathway activity.",
+      "evidence": [
+        "PATH"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Specific xenobiotics pathway membership; no activity measurement."
+    },
+    {
+      "block": "S2.1",
+      "sentence": 4,
+      "assertion": "The InChIKeys used for classroom matching belong to the classroom crosswalk and PubChem, not to an official INCB PDF.",
+      "evidence": [
+        "ID",
+        "MOL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "All six selected workbook keys match their submitted PubChem keys; external partner has no classroom row. CID, full InChIKey and parent identifiers are preserved for these four forms."
+    },
+    {
+      "block": "S2.1",
+      "sentence": 5,
+      "assertion": "Protein–disease identifier links preserve original cross-references.",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Terminal Ensembl version removal preserves raw IDs; 11 matched stable IDs for 11 accessions and one additional unmatched CYP2D6 ID."
+    },
+    {
+      "block": "S2.1",
+      "sentence": 6,
+      "assertion": "For CYP2C19, UniProt P33261 carries the original Ensembl gene ID ENSG00000165841.12; removing the version suffix yields stable ID ENSG00000165841, which matches the Open Targets query for MONDO_0008114.",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Terminal Ensembl version removal preserves raw IDs; 11 matched stable IDs for 11 accessions and one additional unmatched CYP2D6 ID."
+    },
+    {
+      "block": "S2.1",
+      "sentence": 7,
+      "assertion": "The project distinguishes matched UniProt accessions (11), queried Ensembl IDs (12), and Ensembl IDs with returned disease associations (11), because CYP2D6 has two Ensembl cross-references and one returned no association.",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Terminal Ensembl version removal preserves raw IDs; 11 matched stable IDs for 11 accessions and one additional unmatched CYP2D6 ID."
+    },
+    {
+      "block": "S2.1",
+      "sentence": 8,
+      "assertion": "Identifier agreement verifies record correspondence within this selection; it is not confirmation of disease causation or adverse-event risk.",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Terminal Ensembl version removal preserves raw IDs; 11 matched stable IDs for 11 accessions and one additional unmatched CYP2D6 ID."
+    },
+    {
+      "block": "S2.2.note",
+      "sentence": 1,
+      "assertion": "Record counts are project extracts, not full databases, and each source uses a different counting unit.",
+      "evidence": [
+        "SRC"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Different source units, including four manually curated records from one label."
+    },
+    {
+      "block": "S2.2.note",
+      "sentence": 2,
+      "assertion": "ChEMBL identity and assay linkage covers diazepam, lorazepam, and fluvoxamine free forms and the fluvoxamine maleate salt, while alprazolam received only INCB/PubChem identity confirmation and literature extension; fluvoxamine has one free form and one salt form, not two salt forms, and Figure 1A shows diazepam and lorazepam.",
+      "evidence": [
+        "FORM",
+        "ID",
+        "MOL",
+        "LIN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "397, 276, 93 and 54 records, respectively. All six selected workbook keys match their submitted PubChem keys; external partner has no classroom row. CID, full InChIKey and parent identifiers are preserved for these four forms. Panel-by-panel mapping to original selected CSV row keys."
+    },
+    {
+      "block": "S2.3.caption",
+      "sentence": 2,
+      "assertion": "Typed chemical–gene relations and human-study sourcing.",
+      "evidence": [
+        "P1"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Figure 1 identity, five typed relations and provenance."
+    },
+    {
+      "block": "S2.3.caption",
+      "sentence": 3,
+      "assertion": "Panel A traces INCB list identity to PubChem and ChEMBL for diazepam and lorazepam.",
+      "evidence": [
+        "ID",
+        "MOL",
+        "LIN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "All six selected workbook keys match their submitted PubChem keys; external partner has no classroom row. CID, full InChIKey and parent identifiers are preserved for these four forms. Panel-by-panel mapping to original selected CSV row keys."
+    },
+    {
+      "block": "S2.3.caption",
+      "sentence": 4,
+      "assertion": "Panel B shows five curated chemical–gene edges with distinct relation types and partners: C01 diazepam–CYP2C19 metabolism, C02 diazepam–CYP3A4 metabolism, C03 fluvoxamine–CYP2C19 ex vivo probe inhibition, C04 fluvoxamine–CYP3A4 label inhibition annotation, and C05 lorazepam–UGT2B15 genotype–clearance association.",
+      "evidence": [
+        "ED",
+        "LIN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Five links represent four types of evidence; diltiazem, probe, label and other-partner sources remain distinct. Panel-by-panel mapping to original selected CSV row keys."
+    },
+    {
+      "block": "S2.3.caption",
+      "sentence": 5,
+      "assertion": "Panel C separates a same-study label retelling (E02 retells E01) from a separate human study (E03).",
+      "evidence": [
+        "CL",
+        "LIN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified. Panel-by-panel mapping to original selected CSV row keys."
+    },
+    {
+      "block": "S2.3.caption",
+      "sentence": 6,
+      "assertion": "Edge roles, study scope, and partner drugs differ; exact-pair genotype effects are not established.",
+      "evidence": [
+        "ED",
+        "GAP",
+        "LIN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Figure 1 specifically depicts the two core drugs. E05 and E04 have different partner drugs; separate alprazolam-pair PGx on concentration variability remains correctly described in Section 5."
+    },
+    {
+      "block": "S3.1",
+      "sentence": 1,
+      "assertion": "ChEMBL's 820 human-target binding and functional records are a coverage count of mixed activity statuses, not an active-hit or participant count; active annotations exist among them.",
+      "evidence": [
+        "ACT",
+        "COV"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Activity categories include explicit inactive, active, inconclusive and other results. Strict eligible counts 43/397, 0/276 and 7/147."
+    },
+    {
+      "block": "S3.1",
+      "sentence": 2,
+      "assertion": "Under strict quantitative filters requiring Ki/Kd/IC50/EC50 values with relation exactly '=', positive nanomolar units, excluded quality flags and potential duplicates, 50 records remained: 43 diazepam, 0 lorazepam, 7 fluvoxamine, with zero individually-tested shared assay contexts.",
+      "evidence": [
+        "FIL",
+        "ALG"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "50/0, 64/1, and 57/1 eligible records/profile-level shared contexts. A context requires agreement on assay, target, endpoint, units and source; =, positive nM and quality/duplicate rules apply."
+    },
+    {
+      "block": "S3.1",
+      "sentence": 3,
+      "assertion": "Lorazepam's complete absence and the two other drugs' eligible records without a fully aligned shared context are different gaps; neither absence implies no biological interaction.",
+      "evidence": [
+        "FIL",
+        "COV"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "50/0, 64/1, and 57/1 eligible records/profile-level shared contexts. Strict eligible counts 43/397, 0/276 and 7/147."
+    },
+    {
+      "block": "S3.1",
+      "sentence": 4,
+      "assertion": "Adding AC50 values yields 64 records and one shared context, CHEMBL5291853 with PMID 37468498, whose members are diazepam and fluvoxamine only; lorazepam's single AC50-eligible record is not a member.",
+      "evidence": [
+        "FIL",
+        "MATCH"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "50/0, 64/1, and 57/1 eligible records/profile-level shared contexts. The two sensitivity profiles recover different aligned contexts, drug pairs and sources."
+    },
+    {
+      "block": "S3.1",
+      "sentence": 5,
+      "assertion": "Allowing quality-flagged values diagnostically yields 57 records and one different context, CHEMBL650074 with PMID 8978853, whose members are diazepam and lorazepam.",
+      "evidence": [
+        "FIL",
+        "MATCH"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "50/0, 64/1, and 57/1 eligible records/profile-level shared contexts. The two sensitivity profiles recover different aligned contexts, drug pairs and sources."
+    },
+    {
+      "block": "S3.1",
+      "sentence": 6,
+      "assertion": "These profiles are alternatives, not sequential stages, and matched contexts use individually tested drugs, not mixtures.",
+      "evidence": [
+        "ALG",
+        "MATCH"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "A context requires agreement on assay, target, endpoint, units and source; =, positive nM and quality/duplicate rules apply. The two sensitivity profiles recover different aligned contexts, drug pairs and sources."
+    },
+    {
+      "block": "S3.1",
+      "sentence": 7,
+      "assertion": "Removing PMID 37468498 lowers shared screened targets from 61 to 14 for diazepam–fluvoxamine and from 59 to 12 for lorazepam–fluvoxamine; this source is also the only AC50 comparable source, so the single comparable context and the coverage drop are two views of one source, not independent confirmations.",
+      "evidence": [
+        "DROP",
+        "MATCH"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "60+15+52 comparisons. The first two minima involve PMID 37468498 and 61→14 / 59→12 screened targets. The two sensitivity profiles recover different aligned contexts, drug pairs and sources."
+    },
+    {
+      "block": "S3.1",
+      "sentence": 8,
+      "assertion": "Coverage includes inactive records, and exclusion ranges are not confidence intervals.",
+      "evidence": [
+        "ACT",
+        "DROP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Activity categories include explicit inactive, active, inconclusive and other results. 60+15+52 comparisons. The first two minima involve PMID 37468498 and 61→14 / 59→12 screened targets."
+    },
+    {
+      "block": "S3.1",
+      "sentence": 9,
+      "assertion": "The analysis therefore weights quantitative comparability, source dependence, and the distinct roles of metabolic mechanism and direct human coadministration more than raw shared-target counts when judging follow-up feasibility.",
+      "evidence": [
+        "ALG",
+        "CL",
+        "ED"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "A context requires agreement on assay, target, endpoint, units and source; =, positive nM and quality/duplicate rules apply. One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified. Five links represent four types of evidence; diltiazem, probe, label and other-partner sources remain distinct."
+    },
+    {
+      "block": "S3.2.caption",
+      "sentence": 2,
+      "assertion": "Filter sensitivity and source dependence.",
+      "evidence": [
+        "P2"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Figure 2 stacked drug counts, profile-level context markers, pairwise source-exclusion points."
+    },
+    {
+      "block": "S3.2.caption",
+      "sentence": 3,
+      "assertion": "Top panel A shows per-drug eligible-record counts under three alternative profiles and separate profile-level matched-context counts; denominators are in the extraction coverage table.",
+      "evidence": [
+        "P2",
+        "FIL",
+        "COV"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Figure 2 stacked drug counts, profile-level context markers, pairwise source-exclusion points. 50/0, 64/1, and 57/1 eligible records/profile-level shared contexts. Strict eligible counts 43/397, 0/276 and 7/147."
+    },
+    {
+      "block": "S3.2.caption",
+      "sentence": 4,
+      "assertion": "Bottom panel B displays all 127 pair-specific source-group removals with selected minima labeled.",
+      "evidence": [
+        "P2",
+        "DROP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Figure 2 stacked drug counts, profile-level context markers, pairwise source-exclusion points. 60+15+52 comparisons. The first two minima involve PMID 37468498 and 61→14 / 59→12 screened targets."
+    },
+    {
+      "block": "S3.2.caption",
+      "sentence": 5,
+      "assertion": "Diazepam–lorazepam appears only as a coverage reference.",
+      "evidence": [
+        "P2",
+        "DROP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "In sensitivity panel B this third pair is the coverage reference; Section 3 explicitly identifies it as the flagged shared context under the alternative panel-A filter."
+    },
+    {
+      "block": "S3.2.caption",
+      "sentence": 6,
+      "assertion": "The three profiles are not consecutive screening stages, matched contexts use separately tested drugs, and minima are explicitly selected across tested exclusions, not confidence bounds.",
+      "evidence": [
+        "P2",
+        "FIL",
+        "MATCH"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Figure 2 stacked drug counts, profile-level context markers, pairwise source-exclusion points. 50/0, 64/1, and 57/1 eligible records/profile-level shared contexts. The two sensitivity profiles recover different aligned contexts, drug pairs and sources."
+    },
+    {
+      "block": "S3.2.caption",
+      "sentence": 7,
+      "assertion": "Source dependence is not effect size, toxicity, or causation.",
+      "evidence": [
+        "ACT",
+        "DROP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Activity categories include explicit inactive, active, inconclusive and other results. 60+15+52 comparisons. The first two minima involve PMID 37468498 and 61→14 / 59→12 screened targets."
+    },
+    {
+      "block": "S4.1",
+      "sentence": 1,
+      "assertion": "The diazepam–fluvoxamine PK study in eight healthy volunteers reported decreased clearance and increased half-life [1], while the separate lorazepam–fluvoxamine label-described study in twelve healthy men reported no significant PK interaction and descriptively no larger mean cognitive decrement [15].",
+      "evidence": [
+        "CL",
+        "PK"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified. Two mean endpoints, n=8, same diazepam study and published p<0.01; no patient-level table or variance supplied."
+    },
+    {
+      "block": "S4.1",
+      "sentence": 2,
+      "assertion": "These are different studies with different participants and protocols; their within-study comparisons are retained, but no head-to-head estimate compares the two regimens, so clinical harm differences or synergistic toxicity cannot be estimated.",
+      "evidence": [
+        "CL",
+        "PK",
+        "GAP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Within-study comparisons from separate small cohorts do not support a comparative harm or synergy estimate. The sentence addresses inference from these reports, without claiming which outcomes the researchers never measured."
+    },
+    {
+      "block": "S4.1",
+      "sentence": 3,
+      "assertion": "The alprazolam extension adds genotype-stratified PK variability in psychiatric outpatients [5] and PK/psychomotor changes in healthy volunteers [2], but these involve different participants and cannot be combined into a genotype-stratified clinical harm estimate.",
+      "evidence": [
+        "ALP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Independent outpatient genotype/PK cohort and healthy-group PK/psychomotor study. No pooled genotype-specific harm estimate."
+    },
+    {
+      "block": "S4.2.note",
+      "sentence": 1,
+      "assertion": "E02 is a label retelling of E01, not independent replication.",
+      "evidence": [
+        "CL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    },
+    {
+      "block": "S4.2.note",
+      "sentence": 2,
+      "assertion": "Figure 3 ratios (0.35 and approximately 2.31) are calculated from E01 published means only; E03 observations are shown qualitatively.",
+      "evidence": [
+        "RAT",
+        "CL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "0.14/0.40 and 118/51 from E01; no numeric between-cohort contrast. One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    },
+    {
+      "block": "S4.2.note",
+      "sentence": 3,
+      "assertion": "Included extract has reported means and p-values without CI/SD or patient-level data.",
+      "evidence": [
+        "PK",
+        "METADATA"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Two mean endpoints, n=8, same diazepam study and published p<0.01; no patient-level table or variance supplied. Bibliographic metadata and curated observations are included. Original articles, abstract XML and full label are excluded."
+    },
+    {
+      "block": "S4.3.caption",
+      "sentence": 2,
+      "assertion": "Published-mean diazepam ratios from the fluvoxamine coadministration study (left) and qualitative lorazepam observations from a separate label-described study (right).",
+      "evidence": [
+        "P3",
+        "RAT",
+        "CL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Figure 3 separates E01 mean ratios and the E03 description. 0.14/0.40 and 118/51 from E01; no numeric between-cohort contrast. One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    },
+    {
+      "block": "S4.3.caption",
+      "sentence": 3,
+      "assertion": "Left panel: apparent oral clearance ratio 0.35 and elimination half-life ratio approximately 2.31, calculated from E01 published means only; confidence intervals were not available.",
+      "evidence": [
+        "RAT",
+        "PK"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "0.14/0.40 and 118/51 from E01; no numeric between-cohort contrast. Two mean endpoints, n=8, same diazepam study and published p<0.01; no patient-level table or variance supplied."
+    },
+    {
+      "block": "S4.3.caption",
+      "sentence": 4,
+      "assertion": "Right panel: descriptive comparison of lorazepam with and without fluvoxamine from E03.",
+      "evidence": [
+        "CL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    },
+    {
+      "block": "S4.3.caption",
+      "sentence": 5,
+      "assertion": "The two panels come from different studies and cannot be read as a head-to-head comparison.",
+      "evidence": [
+        "CL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    },
+    {
+      "block": "S5.1",
+      "sentence": 1,
+      "assertion": "The fluvoxamine label includes an OCD indication and describes placebo-controlled trials [15].",
+      "evidence": [
+        "OCD"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Label captures the OCD treatment indication and distinctions in oxidative metabolism and glucuronidation."
+    },
+    {
+      "block": "S5.1",
+      "sentence": 2,
+      "assertion": "For MONDO_0008114, Open Targets association scores and evidence records were retrieved through separate API queries [20]; the project retained 302 evidence records and used the separately retrieved scores as supplied, without calculating them from those records.",
+      "evidence": [
+        "OT",
+        "OTR",
+        "SRC"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero. Evidence rows form a separate query. Counts and model-organism associations cannot estimate personal risk. Different source units, including four manually curated records from one label."
+    },
+    {
+      "block": "S5.1",
+      "sentence": 3,
+      "assertion": "Scores summarize database associations and evidence-row counts describe the retrieved subset; neither gives causal probabilities or adverse-event risks.",
+      "evidence": [
+        "OT",
+        "OTR"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero. Evidence rows form a separate query. Counts and model-organism associations cannot estimate personal risk."
+    },
+    {
+      "block": "S5.1",
+      "sentence": 4,
+      "assertion": "Missing scores remain missing, and clinical-precedence evidence can reuse indication or target information.",
+      "evidence": [
+        "OT",
+        "OTR"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero. Evidence rows form a separate query. Counts and model-organism associations cannot estimate personal risk."
+    },
+    {
+      "block": "S5.1",
+      "sentence": 5,
+      "assertion": "SLC6A4 shows high scores across multiple channels including clinical_precedence (0.977) and europepmc (0.896), while metabolic genes appear only in the europepmc literature channel.",
+      "evidence": [
+        "OT"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero."
+    },
+    {
+      "block": "S5.1",
+      "sentence": 6,
+      "assertion": "GABA subunit genes show clinical_precedence scores of approximately 0.557, with some also having low europepmc scores and others having no returned europepmc scores.",
+      "evidence": [
+        "OT"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero."
+    },
+    {
+      "block": "S5.1",
+      "sentence": 7,
+      "assertion": "This channel contrast illustrates database evidence distribution without establishing susceptibility loci or adverse-event risk.",
+      "evidence": [
+        "OT",
+        "OTR"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero. Evidence rows form a separate query. Counts and model-organism associations cannot estimate personal risk."
+    },
+    {
+      "block": "S5.2",
+      "sentence": 1,
+      "assertion": "Pharmacogenetic evidence in this extract comes from studies with different partners and designs, and none establishes exact-pair genotype-stratified clinical harm for the core combinations.",
+      "evidence": [
+        "GX",
+        "GAP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Lorazepam/UGT2B15 with other partners, diazepam/diltiazem with CYP2C19 grouping, fluvoxamine guideline and ex vivo probe. No included genotype-stratified clinical outcome estimate for either core pair."
+    },
+    {
+      "block": "S5.2",
+      "sentence": 2,
+      "assertion": "The diazepam study E05 used diltiazem, genotyped CYP2C19, and pharmacologically inhibited CYP3A4; the PGx gene is CYP2C19 only, and CYP3A4 evidence is pharmacological inhibition, not genotyped PGx [4].",
+      "evidence": [
+        "GX",
+        "ED",
+        "METADATA"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Lorazepam/UGT2B15 with other partners, diazepam/diltiazem with CYP2C19 grouping, fluvoxamine guideline and ex vivo probe. Five links represent four types of evidence; diltiazem, probe, label and other-partner sources remain distinct. Bibliographic metadata and curated observations are included. Original articles, abstract XML and full label are excluded."
+    },
+    {
+      "block": "S5.2",
+      "sentence": 3,
+      "assertion": "The lorazepam study E04 observed UGT2B15 genotype–clearance associations with valproate or rifampin, different from fluvoxamine [6].",
+      "evidence": [
+        "GX"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Lorazepam/UGT2B15 with other partners, diazepam/diltiazem with CYP2C19 grouping, fluvoxamine guideline and ex vivo probe."
+    },
+    {
+      "block": "S5.2",
+      "sentence": 4,
+      "assertion": "Fluvoxamine CYP2D6 guidance comes from CPIC guideline synthesis [10], and ex vivo CYP2C19 probe inhibition from human liver microsomes [11]; neither is a pair-specific harm result.",
+      "evidence": [
+        "GX"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Lorazepam/UGT2B15 with other partners, diazepam/diltiazem with CYP2C19 grouping, fluvoxamine guideline and ex vivo probe."
+    },
+    {
+      "block": "S5.2",
+      "sentence": 5,
+      "assertion": "Two studies concern the exact alprazolam–fluvoxamine pair: E16 genotyped CYP2C19 in psychiatric outpatients and reported genotype-group variability in alprazolam concentration changes [5], while E17 measured PK and psychomotor outcomes in healthy volunteers with no reported genotype stratification [2]; they have different participants.",
+      "evidence": [
+        "ALP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Independent outpatient genotype/PK cohort and healthy-group PK/psychomotor study. No pooled genotype-specific harm estimate."
+    },
+    {
+      "block": "S5.2",
+      "sentence": 6,
+      "assertion": "E16's abstract does not report genotype-stratified clinical harm, and the core pairs lack included genotype-stratified clinical-harm evidence.",
+      "evidence": [
+        "ALP",
+        "GAP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Independent outpatient genotype/PK cohort and healthy-group PK/psychomotor study. No pooled genotype-specific harm estimate. No included genotype-stratified clinical outcome estimate for either core pair."
+    },
+    {
+      "block": "S5.2",
+      "sentence": 7,
+      "assertion": "Single-drug PGx does not establish individual combination risk.",
+      "evidence": [
+        "PG",
+        "GAP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Comparison distinguished by partner, phenotype, readout and data source. No included genotype-stratified clinical outcome estimate for either core pair."
+    },
+    {
+      "block": "S5.3.caption",
+      "sentence": 2,
+      "assertion": "OCD evidence classes by gene and Open Targets source channel.",
+      "evidence": [
+        "P4"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Figure 4 covers source-channel scores and missing cells."
+    },
+    {
+      "block": "S5.3.caption",
+      "sentence": 3,
+      "assertion": "Four source columns are shown: clinical_precedence, europepmc, eva, and impc.",
+      "evidence": [
+        "OT"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero."
+    },
+    {
+      "block": "S5.3.caption",
+      "sentence": 4,
+      "assertion": "Gray masked cells denote absent returned scores, distinct from numerical zero.",
+      "evidence": [
+        "OT",
+        "P4"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero. Figure 4 covers source-channel scores and missing cells."
+    },
+    {
+      "block": "S5.3.caption",
+      "sentence": 5,
+      "assertion": "Association scores are Open Targets source-specific values, not causal probabilities or adverse-event risks.",
+      "evidence": [
+        "OT"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero."
+    },
+    {
+      "block": "S5.3.caption",
+      "sentence": 6,
+      "assertion": "Clinical-precedence evidence can reuse drug-target or indication information.",
+      "evidence": [
+        "OT",
+        "OTR"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero. Evidence rows form a separate query. Counts and model-organism associations cannot estimate personal risk."
+    },
+    {
+      "block": "S5.3.caption",
+      "sentence": 7,
+      "assertion": "Metabolic genes appear only in the europepmc channel in this extract.",
+      "evidence": [
+        "OT"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Clinical precedence, Europe PMC, EVA and IMPC scores are separate; masking has meaning distinct from zero."
+    },
+    {
+      "block": "S5.4.caption",
+      "sentence": 2,
+      "assertion": "Clinical evidence matrix by drug and evidence category.",
+      "evidence": [
+        "P5"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Figure 5 indicates evidence categories, no response prediction for an individual."
+    },
+    {
+      "block": "S5.4.caption",
+      "sentence": 3,
+      "assertion": "Four drug-labeled rows (diazepam, lorazepam, fluvoxamine, alprazolam) cross four evidence columns: pair PK, pair cognition, drug-specific PGx, and pair-by-genotype outcome.",
+      "evidence": [
+        "PG"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Comparison distinguished by partner, phenotype, readout and data source."
+    },
+    {
+      "block": "S5.4.caption",
+      "sentence": 4,
+      "assertion": "Cells encode evidence categories, not numerical confidence levels or patient risk.",
+      "evidence": [
+        "PG",
+        "P5"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Comparison distinguished by partner, phenotype, readout and data source. Figure 5 indicates evidence categories, no response prediction for an individual."
+    },
+    {
+      "block": "S5.4.caption",
+      "sentence": 5,
+      "assertion": "Diazepam and alprazolam show observed PK changes; lorazepam shows measured PK with no significant change; fluvoxamine depends on partner and study.",
+      "evidence": [
+        "PG",
+        "CL",
+        "ALP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Comparison distinguished by partner, phenotype, readout and data source. One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified. Independent outpatient genotype/PK cohort and healthy-group PK/psychomotor study. No pooled genotype-specific harm estimate."
+    },
+    {
+      "block": "S5.4.caption",
+      "sentence": 6,
+      "assertion": "Core-pair genotype-stratified clinical outcomes are not established; single-drug PGx evidence comes from separate settings and does not extrapolate to pair-specific harm.",
+      "evidence": [
+        "GX",
+        "ALP",
+        "GAP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Lorazepam/UGT2B15 with other partners, diazepam/diltiazem with CYP2C19 grouping, fluvoxamine guideline and ex vivo probe. Independent outpatient genotype/PK cohort and healthy-group PK/psychomotor study. No pooled genotype-specific harm estimate. No included genotype-stratified clinical outcome estimate for either core pair."
+    },
+    {
+      "block": "S6.1",
+      "sentence": 1,
+      "assertion": "This cross-source analysis shows that chemical identity linkage, assay comparability, and source-dependent coverage can narrow follow-up questions around fluvoxamine–benzodiazepine adverse-interaction prevention, with the diazepam–fluvoxamine direct PK observation [1] and the metabolic-route difference from lorazepam [15] as central anchors.",
+      "evidence": [
+        "ID",
+        "MOL",
+        "FIL",
+        "MATCH",
+        "DROP",
+        "CL",
+        "ED"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "All six selected workbook keys match their submitted PubChem keys; external partner has no classroom row. CID, full InChIKey and parent identifiers are preserved for these four forms. 50/0, 64/1, and 57/1 eligible records/profile-level shared contexts. The two sensitivity profiles recover different aligned contexts, drug pairs and sources. 60+15+52 comparisons. The first two minima involve PMID 37468498 and 61→14 / 59→12 screened targets. One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified. Five links represent four types of evidence; diltiazem, probe, label and other-partner sources remain distinct."
+    },
+    {
+      "block": "S6.1",
+      "sentence": 2,
+      "assertion": "Source-support sensitivity is material: removing E01 and its label retelling E02 eliminates the inclusion basis for the diazepam PK estimate, and removing the DailyMed label eliminates the inclusion basis for the lorazepam PK and cognition observations; these are source-support availability results, not new effect re-estimates.",
+      "evidence": [
+        "DRA"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Deleting sources changes available support without recalculating effects."
+    },
+    {
+      "block": "S6.1",
+      "sentence": 3,
+      "assertion": "Candidate-focused, non-systematic searching, partial abstract and label review, and small samples from separate studies limit generalization to psychiatric-patient clinical outcomes.",
+      "evidence": [
+        "SEL",
+        "CL",
+        "METADATA"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Six assessed candidates with recorded roles and reasons. One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified. Bibliographic metadata and curated observations are included. Original articles, abstract XML and full label are excluded."
+    },
+    {
+      "block": "S6.1",
+      "sentence": 4,
+      "assertion": "Figure 3 ratios use E01 published means only, and E03 observations are shown qualitatively; no across-study means or samples were combined.",
+      "evidence": [
+        "RAT",
+        "CL"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "0.14/0.40 and 118/51 from E01; no numeric between-cohort contrast. One within-subject PK study and its label retelling, plus a different group in the same label. E01 abstract and E03 label summary limit what can be verified."
+    },
+    {
+      "block": "S6.1",
+      "sentence": 5,
+      "assertion": "Exact-pair genotype-stratified clinical harm remains unestablished.",
+      "evidence": [
+        "GAP",
+        "ALP"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "No exact-pair genotype-stratified harm estimate in the frozen clinical summaries. The trailing [17] covers ChEMBL only; the human-evidence rows are the appropriate support for this sentence."
+    },
+    {
+      "block": "S6.2",
+      "sentence": 1,
+      "assertion": "Follow-up: untested observational design.",
+      "evidence": [
+        "PR"
+      ],
+      "verdict": "untested_design",
+      "reason": "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    },
+    {
+      "block": "S6.2",
+      "sentence": 2,
+      "assertion": "Population: psychiatric outpatients.",
+      "evidence": [
+        "PR"
+      ],
+      "verdict": "untested_design",
+      "reason": "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    },
+    {
+      "block": "S6.2",
+      "sentence": 3,
+      "assertion": "Groups: A, existing diazepam users; B, existing lorazepam users.",
+      "evidence": [
+        "PR"
+      ],
+      "verdict": "untested_design",
+      "reason": "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    },
+    {
+      "block": "S6.2",
+      "sentence": 4,
+      "assertion": "Index event in both groups: new clinically recorded fluvoxamine prescription.",
+      "evidence": [
+        "PR"
+      ],
+      "verdict": "untested_design",
+      "reason": "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    },
+    {
+      "block": "S6.2",
+      "sentence": 5,
+      "assertion": "Outcome: standardized psychomotor performance.",
+      "evidence": [
+        "PR"
+      ],
+      "verdict": "untested_design",
+      "reason": "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    },
+    {
+      "block": "S6.2",
+      "sentence": 6,
+      "assertion": "Follow-up window: first 14 days after the index event.",
+      "evidence": [
+        "PR"
+      ],
+      "verdict": "untested_design",
+      "reason": "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    },
+    {
+      "block": "S6.2",
+      "sentence": 7,
+      "assertion": "Predicted greater deterioration: existing diazepam users.",
+      "evidence": [
+        "PR"
+      ],
+      "verdict": "untested_design",
+      "reason": "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    },
+    {
+      "block": "S6.3",
+      "sentence": 1,
+      "assertion": "This project has not yet collected the proposed observational data; the design remains a future data-collection plan rather than an executed analysis.",
+      "evidence": [
+        "PR"
+      ],
+      "verdict": "untested_design",
+      "reason": "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    },
+    {
+      "block": "S6.3",
+      "sentence": 2,
+      "assertion": "Planned adjustment would include baseline performance, age, indication, other sedatives, exposure duration, and, if available, PK or genotype information.",
+      "evidence": [
+        "PR"
+      ],
+      "verdict": "untested_design",
+      "reason": "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    },
+    {
+      "block": "S6.3",
+      "sentence": 3,
+      "assertion": "A precise near-null or opposite-direction estimate would weaken the hypothesis, while a wide interval would indicate an inconclusive result rather than confirmation.",
+      "evidence": [
+        "PR"
+      ],
+      "verdict": "untested_design",
+      "reason": "Prespecified design for the manuscript, explicitly untested and requiring additional data."
+    },
+    {
+      "block": "S6.4",
+      "sentence": 1,
+      "assertion": "The English manuscript was authored by Solar Pro4 from frozen data and the supplied skill instructions.",
+      "evidence": [
+        "MAN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Current run recorded Upstage Solar Pro4, two inline inputs and no tool file reads."
+    },
+    {
+      "block": "S6.4",
+      "sentence": 2,
+      "assertion": "Data curation and analysis code were prepared separately; numerical analysis and figures were computed with Python code.",
+      "evidence": [
+        "RUN",
+        "ED"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "These analytic entry points build the tabular results and the two sets of figures. Five links represent four types of evidence; diltiazem, probe, label and other-partner sources remain distinct."
+    },
+    {
+      "block": "S6.4",
+      "sentence": 3,
+      "assertion": "Analysis reproduction used python experiment/run.py and python experiment/visualization_v2/run.py.",
+      "evidence": [
+        "RUN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "These analytic entry points build the tabular results and the two sets of figures."
+    },
+    {
+      "block": "S6.4",
+      "sentence": 4,
+      "assertion": "The new manuscript was produced in a separate Solar-generation step.",
+      "evidence": [
+        "MAN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Current run recorded Upstage Solar Pro4, two inline inputs and no tool file reads."
+    },
+    {
+      "block": "S6.4",
+      "sentence": 5,
+      "assertion": "Computational reproduction and biological validity are distinct.",
+      "evidence": [
+        "MAN",
+        "RUN"
+      ],
+      "verdict": "supported_within_review_scope",
+      "reason": "Current run recorded Upstage Solar Pro4, two inline inputs and no tool file reads. These analytic entry points build the tabular results and the two sets of figures."
+    }
+  ],
+  "table_audit": [
+    {
+      "caption": "Table 1. Selected INCB anchors with identity verification [16, 23, 24]",
+      "heads": [
+        "Substance",
+        "IDS",
+        "Schedule",
+        "Original PDF page",
+        "CID"
+      ],
+      "caption_verdict": "consistent with table scope",
+      "rows": [
+        {
+          "cells": [
+            "diazepam",
+            "PD 006",
+            "IV",
+            "10",
+            "3016"
+          ],
+          "source": "experiment/results/tables/identity_audit.csv#diazepam",
+          "verdict": "supported_within_review_scope",
+          "reason": "Crosswalk source fields, PDF page provenance and CID match the frozen identity rows."
+        },
+        {
+          "cells": [
+            "lorazepam",
+            "PL 004",
+            "IV",
+            "11",
+            "3958"
+          ],
+          "source": "experiment/results/tables/identity_audit.csv#lorazepam",
+          "verdict": "supported_within_review_scope",
+          "reason": "Crosswalk source fields, PDF page provenance and CID match the frozen identity rows."
+        },
+        {
+          "cells": [
+            "alprazolam",
+            "PA 004",
+            "IV",
+            "10",
+            "2118"
+          ],
+          "source": "experiment/results/tables/identity_audit.csv#alprazolam",
+          "verdict": "supported_within_review_scope",
+          "reason": "Crosswalk source fields, PDF page provenance and CID match the frozen identity rows."
+        }
+      ],
+      "note": "Identity lookup 2026-11-30 UTC; six purposively selected INCB anchors from 373 list rows (Yellow List: 197 rows; Green List: 176 rows), rows not unique compounds; external fluvoxamine CID 5324346, no classroom INCB row, crosswalk matching not applicable; full-key checks apply to INCB anchors; salts/free forms distinct."
+    },
+    {
+      "caption": "Table 2. Cross-source extraction summary",
+      "heads": [
+        "Source",
+        "Extracted information",
+        "Connection/use"
+      ],
+      "caption_verdict": "consistent with table scope",
+      "rows": [
+        {
+          "cells": [
+            "Classroom crosswalk",
+            "373 list rows",
+            "IDS, schedule, and PDF page trace the starting list row for each selected anchor [23, 24]"
+          ],
+          "source": "data/provenance/workbook_audit.json#sheets,source_rows",
+          "verdict": "supported_within_review_scope",
+          "reason": "Source, count/unit, and analytical linkage or role agree with the submitted files."
+        },
+        {
+          "cells": [
+            "PubChem",
+            "8 chemical forms",
+            "CID and InChIKey verify chemical identity and distinguish free forms from salts [16]"
+          ],
+          "source": "data/processed/public_pubchem.csv#8 CIDs",
+          "verdict": "supported_within_review_scope",
+          "reason": "Source, count/unit, and analytical linkage or role agree with the submitted files."
+        },
+        {
+          "cells": [
+            "ChEMBL",
+            "820 human-target binding and functional records",
+            "Molecule and parent IDs connect to assays, targets, and documents for eligibility and source-dependence analysis [17]"
+          ],
+          "source": "data/processed/public_activities.csv#820 records; experiment/results/tables/source_form_coverage.csv",
+          "verdict": "supported_within_review_scope",
+          "reason": "Source, count/unit, and analytical linkage or role agree with the submitted files."
+        },
+        {
+          "cells": [
+            "UniProt",
+            "11 reviewed human proteins",
+            "Accession and Ensembl stable IDs link protein and gene records across sources [18]"
+          ],
+          "source": "data/processed/public_uniprot.csv#11 accessions",
+          "verdict": "supported_within_review_scope",
+          "reason": "Source, count/unit, and analytical linkage or role agree with the submitted files."
+        },
+        {
+          "cells": [
+            "Reactome",
+            "19 membership rows; 16 distinct pathways",
+            "UniProt accession to documented pathway membership; membership is not activation [19]"
+          ],
+          "source": "data/processed/public_reactome.csv#19 rows, 16 distinct pathway_id",
+          "verdict": "supported_within_review_scope",
+          "reason": "Source, count/unit, and analytical linkage or role agree with the submitted files."
+        },
+        {
+          "cells": [
+            "Open Targets",
+            "302 OCD evidence records",
+            "Ensembl stable ID and MONDO disease ID connect evidence records and separately retrieved association scores [20]"
+          ],
+          "source": "data/processed/public_ot_evidence.csv#MONDO_0008114, 302 rows; data/processed/public_ot_associations.csv#11 stable IDs",
+          "verdict": "supported_within_review_scope",
+          "reason": "Source, count/unit, and analytical linkage or role agree with the submitted files."
+        },
+        {
+          "cells": [
+            "ClinPGx",
+            "3 drug-gene annotations",
+            "Drug–gene annotations and evidence levels define the scope of individual-difference data [21]"
+          ],
+          "source": "data/processed/clinpgx_annotations.csv#1183688999,1450826374,1183700410",
+          "verdict": "supported_within_review_scope",
+          "reason": "Source, count/unit, and analytical linkage or role agree with the submitted files."
+        },
+        {
+          "cells": [
+            "CPIC",
+            "12 drug-gene pair records",
+            "Drug–gene pair records indicate guideline scope and actionability context [22]"
+          ],
+          "source": "data/processed/cpic_pairs.csv#12 genesymbol,drugname pairs",
+          "verdict": "supported_within_review_scope",
+          "reason": "Source, count/unit, and analytical linkage or role agree with the submitted files."
+        },
+        {
+          "cells": [
+            "PubMed",
+            "14 publication metadata records; 3 guidelines",
+            "PMID retrieval tracks original-study and guideline identity and detects repeated sources [25]"
+          ],
+          "source": "data/processed/literature_metadata.csv#14 PMIDs; guidelines 33387367,37032427,38863207; data/curated/clinical_evidence.csv#E01,E02",
+          "verdict": "supported_within_review_scope",
+          "reason": "Source, count/unit, and analytical linkage or role agree with the submitted files."
+        },
+        {
+          "cells": [
+            "DailyMed",
+            "4 curated evidence records; 1 product label",
+            "Curated evidence records from one fluvoxamine label distinguish separate comparator observations from original-study retellings [15]"
+          ],
+          "source": "data/curated/clinical_evidence.csv#E02,E03,E14,E15",
+          "verdict": "supported_within_review_scope",
+          "reason": "Source, count/unit, and analytical linkage or role agree with the submitted files."
+        }
+      ],
+      "note": "Record counts are project extracts, not full databases, and each source uses a different counting unit. ChEMBL identity and assay linkage covers diazepam, lorazepam, and fluvoxamine free forms and the fluvoxamine maleate salt, while alprazolam received only INCB/PubChem identity confirmation and literature extension; fluvoxamine has one free form and one salt form, not two salt forms, and Figure 1A shows diazepam and lorazepam."
+    },
+    {
+      "caption": "Table 3. Direct human observations and their interpretation limits",
+      "heads": [
+        "Study/source",
+        "Population and observed comparison",
+        "Observed finding",
+        "Interpretation limit"
+      ],
+      "caption_verdict": "consistent with table scope",
+      "rows": [
+        {
+          "cells": [
+            "E01, PMID 7955810 [1]",
+            "8 healthy volunteers; within-subject diazepam alone versus diazepam during fluvoxamine coadministration",
+            "Apparent oral clearance decreased from 0.40 to 0.14 mL/min/kg (p<0.01); elimination half-life increased from 51 to 118 hours (p<0.01); active-metabolite exposure increased; parent-drug peak concentration difference not significant",
+            "Small healthy-volunteer study; abstract reports neither clinical harm incidence nor genotype-specific effects; CI/SD not supplied"
+          ],
+          "source": "data/curated/clinical_evidence.csv#E01; data/curated/clinical_measurements.csv#M01,M02",
+          "verdict": "supported_within_review_scope",
+          "reason": "Both measurements and p-values derive from E01. Clinical limitations are correctly scoped to the abstract."
+        },
+        {
+          "cells": [
+            "E03, DailyMed fluvoxamine label section 7.2 [15]",
+            "12 healthy men; separate label-described study of lorazepam alone versus lorazepam with fluvoxamine; original publication not identified",
+            "No significant PK interaction reported; average cognitive decrements not larger with coadministration than with lorazepam alone; lorazepam alone impaired cognition",
+            "Null result is not equivalence or general safety; not head-to-head with diazepam study; original publication not identified"
+          ],
+          "source": "data/curated/clinical_evidence.csv#E03",
+          "verdict": "supported_within_review_scope",
+          "reason": "Distinct n=12 study described in DailyMed section 7.2. Nonsignificance and descriptive cognition are correctly separated from equivalence."
+        },
+        {
+          "cells": [
+            "E17, PMID 8005185 [2]",
+            "60 healthy men in three parallel groups of 20; fluvoxamine alone, alprazolam alone, or coadministration",
+            "Combination increased alprazolam exposure and produced greater psychomotor performance reductions on the final assessment day; genotype stratification not reported",
+            "Healthy volunteers and short follow-up; no genotype-stratified clinical outcomes; do not pool with E16 as same patients or study"
+          ],
+          "source": "data/curated/clinical_evidence.csv#E17",
+          "verdict": "supported_within_review_scope",
+          "reason": "Three parallel groups of 20, final-day psychomotor outcome and independent sample agree with E17."
+        },
+        {
+          "cells": [
+            "E16, PMID 12698310 [5]",
+            "23 Japanese psychiatric outpatients; within-patient alprazolam monotherapy versus alprazolam with fluvoxamine; random ordering not reported in abstract",
+            "Mean plasma alprazolam concentrations increased during coadministration; variability of concentration changes differed across groups with zero, one, or two CYP2C19 mutated alleles",
+            "Group counts, CI, and confounder control unavailable in abstract; variance difference is not a genotype-by-treatment mean interaction coefficient; genotype-stratified clinical harm not reported"
+          ],
+          "source": "data/curated/clinical_evidence.csv#E16",
+          "verdict": "supported_within_review_scope",
+          "reason": "Observation of genotype-group variance pertains to alprazolam PK. No clinical-harm interaction coefficient is inferred."
+        }
+      ],
+      "note": "E02 is a label retelling of E01, not independent replication. Figure 3 ratios (0.35 and approximately 2.31) are calculated from E01 published means only; E03 observations are shown qualitatively. Included extract has reported means and p-values without CI/SD or patient-level data."
+    }
+  ],
+  "reference_audit": [
+    {
+      "reference": "1",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#7955810",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "2",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#8005185",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "3",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#10197892",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "4",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#11560871",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "5",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#12698310",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "6",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#15961980",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "7",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#28087982",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "10",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#37032427",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "11",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#37361233",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "12",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#38863207",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "13",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#39382893",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "14",
+      "registry_id_text_url_match": true,
+      "source": "data/processed/literature_metadata.csv#40720122",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "15",
+      "registry_id_text_url_match": true,
+      "source": "data/curated/clinical_evidence.csv#E01,E02,E03; data/curated/clinical_evidence.csv#E14,E15",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "16",
+      "registry_id_text_url_match": true,
+      "source": "experiment/results/tables/identity_audit.csv#diazepam,lorazepam,alprazolam,methadone,codeine,methylphenidate,fluvoxamine; data/processed/public_molecules.csv#CHEMBL12,CHEMBL580,CHEMBL814,CHEMBL1409",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "17",
+      "registry_id_text_url_match": true,
+      "source": "experiment/results/tables/quantitative_filter_sensitivity.csv#strict_primary,include_AC50_sensitivity,allow_flagged_ranges_diagnostic; experiment/results/tables/sensitivity_matched_contexts.csv#CHEMBL5291853,CHEMBL650074; experiment/results/tables/activity_status_counts.csv#evidence_status; experiment/visualization_v2/output/source_exclusion_summary.csv#diazepam/fluvoxamine,lorazepam/fluvoxamine,diazepam/lorazepam",
+      "review": "Correct for the assay analysis. The paragraph-final [17] in Section 6 is poorly placed for the immediately preceding clinical PGx gap, supported by Section 5 and the clinical evidence table."
+    },
+    {
+      "reference": "18",
+      "registry_id_text_url_match": true,
+      "source": "experiment/results/tables/protein_disease_identifier_links.csv#P33261,P10635;MONDO_0008114; experiment/results/tables/chemical_gene_pathway_links.csv#C01/P33261/R-HSA-211981",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "19",
+      "registry_id_text_url_match": true,
+      "source": "experiment/results/tables/chemical_gene_pathway_links.csv#C01/P33261/R-HSA-211981",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "20",
+      "registry_id_text_url_match": true,
+      "source": "experiment/results/tables/protein_disease_identifier_links.csv#P33261,P10635;MONDO_0008114; experiment/results/tables/psychiatric_association_scores.csv#MONDO_0008114; experiment/results/tables/psychiatric_evidence_sources.csv#MONDO_0008114 extract/gene_symbol,datasource_id; data/provenance/public_requests.jsonl#direct-evidence,direct-associations",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "21",
+      "registry_id_text_url_match": true,
+      "source": "experiment/results/tables/source_coverage.csv#PubChem,ChEMBL,UniProt,Reactome,Open Targets,ClinPGx,CPIC,PubMed,DailyMed; experiment/results/tables/clinical_evidence_matrix.csv#diazepam,lorazepam,fluvoxamine,alprazolam",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "22",
+      "registry_id_text_url_match": true,
+      "source": "experiment/results/tables/source_coverage.csv#PubChem,ChEMBL,UniProt,Reactome,Open Targets,ClinPGx,CPIC,PubMed,DailyMed; data/curated/clinical_evidence.csv#E04,E05,E06,E07",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "23",
+      "registry_id_text_url_match": true,
+      "source": "experiment/results/tables/identity_audit.csv#diazepam,lorazepam,alprazolam,methadone,codeine,methylphenidate,fluvoxamine; data/provenance/workbook_audit.json#source_rows,sheets",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "24",
+      "registry_id_text_url_match": true,
+      "source": "data/provenance/workbook_audit.json#source_rows,sheets",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    },
+    {
+      "reference": "25",
+      "registry_id_text_url_match": true,
+      "source": "experiment/results/tables/source_coverage.csv#PubChem,ChEMBL,UniProt,Reactome,Open Targets,ClinPGx,CPIC,PubMed,DailyMed; data/processed/literature_metadata.csv#pmid; data/SOURCES_AND_REUSE.md#PubMed 원저·DailyMed",
+      "review": "Citation identity and adjoining statement are consistent with the frozen data, within original-source limitations."
+    }
+  ],
+  "counts": {
+    "audited_statements": 102,
+    "table_rows": 17,
+    "figure_captions": 5,
+    "references": 23,
+    "pdf_pages": 10
+  }
+}

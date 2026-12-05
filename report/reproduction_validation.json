@@ -1,6 +1,6 @@
 {
   "pass": true,
-  "replay_directory": ".omx/tmp/report_reproduction_bdo5mhfx",
+  "replay_directory": ".omx/tmp/report_reproduction_7aucs0if",
   "steps": [
     {
       "name": "network_guard",
@@ -12,42 +12,42 @@
     {
       "name": "verify_saved_without_bundle",
       "exit_code": 0,
-      "seconds": 2.3,
+      "seconds": 1.0,
       "stdout": ".replay_logs/verify_saved_without_bundle.stdout.txt",
       "stderr": ".replay_logs/verify_saved_without_bundle.stderr.txt"
     },
     {
       "name": "analysis",
       "exit_code": 0,
-      "seconds": 24.8,
+      "seconds": 12.4,
       "stdout": ".replay_logs/analysis.stdout.txt",
       "stderr": ".replay_logs/analysis.stderr.txt"
     },
     {
       "name": "figures_v2",
       "exit_code": 0,
-      "seconds": 10.4,
+      "seconds": 4.6,
       "stdout": ".replay_logs/figures_v2.stdout.txt",
       "stderr": ".replay_logs/figures_v2.stderr.txt"
     },
     {
       "name": "render",
       "exit_code": 0,
-      "seconds": 1.3,
+      "seconds": 0.5,
       "stdout": ".replay_logs/render.stdout.txt",
       "stderr": ".replay_logs/render.stderr.txt"
     },
     {
       "name": "export_pdf",
       "exit_code": 0,
-      "seconds": 12.8,
+      "seconds": 17.3,
       "stdout": ".replay_logs/export_pdf.stdout.txt",
       "stderr": ".replay_logs/export_pdf.stderr.txt"
     },
     {
       "name": "verify_rebuilt_without_bundle",
       "exit_code": 0,
-      "seconds": 1.5,
+      "seconds": 0.8,
       "stdout": ".replay_logs/verify_rebuilt_without_bundle.stdout.txt",
       "stderr": ".replay_logs/verify_rebuilt_without_bundle.stderr.txt"
     }
@@ -57,7 +57,7 @@
     "Generated PDF page text and count are compared. Browser PDF bytes may differ.",
     "The replay does not call a report model. Python INET connections are blocked."
   ],
-  "public_files_copied": 238,
+  "public_files_copied": 263,
   "analysis_checks_passed": 147,
   "analysis_csv_sha256_matches": {
     "experiment/results/tables/activities_with_context.csv": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2",
@@ -87,27 +87,27 @@
   },
   "analysis_summary_sha256_match": "6c78c91948be50509c1e124d442684c760a97fbad7c2ebdcf1355a3613b281cb",
   "plot_sha256_matches": {
-    "experiment/figures/01_assay_coverage.pdf": "375fcd517ed941752591a6157765cea7c9105e5052eab02a980aa1ce7fde4507",
+    "experiment/figures/01_assay_coverage.pdf": "a3910c02e6e259b206cad1279416ce37ec4e622cf2f285ba2e5ee5b06cfef93b",
     "experiment/figures/01_assay_coverage.png": "c0d2352c6af8dc1233c94bd74a40b9dd5bbe3a0a179a242b34683b5c81734b13",
-    "experiment/figures/02_clinical_context.pdf": "474d4048b39836cfd80823080997ec81e2ce94b4f4bfa1ed9b15c83926c53e20",
+    "experiment/figures/02_clinical_context.pdf": "3995b41804b1a16aff4d096fde2af947d051f6219d368a03fca042c377c9e2e1",
     "experiment/figures/02_clinical_context.png": "72bf9f157c3f120989c0656ee9f35ae9a5cc72dc15cd9d06376069633866f6f7",
-    "experiment/figures/03_metabolic_connections.pdf": "a485c66d575f4e0dd7741c6e0ed582907cab53a55431442a83618949eb92668f",
+    "experiment/figures/03_metabolic_connections.pdf": "c6e33e7e651c31f39a2084b741e8a56329b210c296d3324d644aa4c66895ede7",
     "experiment/figures/03_metabolic_connections.png": "deacf6a842a827e7dcb035cd44d62cd531a694b91557ae1d0ff436c3176e2c14",
-    "experiment/figures/04_psychiatric_evidence.pdf": "ec19eaf94b69fc3a9ff7d98f1ab408f75f81fe28a066d564e83f6397d7f0a752",
+    "experiment/figures/04_psychiatric_evidence.pdf": "39c9d88dadd5ece901b0a9e31ecde194ba895e3f5dbeef699f7c2e78cce00253",
     "experiment/figures/04_psychiatric_evidence.png": "1bd9608d57d624acd08fba955502076a275a8bcd195e55910e2fb52ebaa786be",
-    "experiment/figures/05_source_sensitivity.pdf": "34a6930e56595bc2a5d4bc4a0a71fdea78a7b4a189d734d9fd31bb79f6db0c4f",
+    "experiment/figures/05_source_sensitivity.pdf": "83432ad6af6b835a036c175e9db291a2aac6d27c6ecdab7a38eb4d838ddf4e3b",
     "experiment/figures/05_source_sensitivity.png": "d53d3b993b647e8b76ef90d335caac3c01a8e4e09d6bd63888fd081ee6280bd5",
-    "experiment/figures/06_pgx_gap.pdf": "608a1320ec191863171bf04a15ced2671461aca276c0294c57939d4865e8758b",
+    "experiment/figures/06_pgx_gap.pdf": "97fcb9ff14f804c31a361bc63fbc60911ca16519f2b9973362038574421c68ad",
     "experiment/figures/06_pgx_gap.png": "bbf15be8ccfaedba96e0a9c98d657e7bf136b62ca861561ef692d99b96965a0b",
-    "experiment/visualization_v2/output/07_data_selection_sensitivity.pdf": "e33dc548f2efd4f9aa8d48c70e524dd0762fc273b4b7e57517e781c3d2fc6edd",
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.pdf": "66402ae2ee7a768a56cc4deda016d6880b8ad1afa30be4b7efb4fb1bdf78e2be",
     "experiment/visualization_v2/output/07_data_selection_sensitivity.png": "3f92a2f90b4ab0e68d2d551ab08e2f5770c21ebb29819bffb74e0e50cf13be61",
-    "experiment/visualization_v2/output/08_evidence_lineage.pdf": "03cc41007b839b2fb3cba69e9733403d2a39580a0cbc0d1bba67889311128967",
+    "experiment/visualization_v2/output/08_evidence_lineage.pdf": "94dfcc91c9fc7c939d8c130d9150b70441d45a1a8efb58599006ea274a878dfc",
     "experiment/visualization_v2/output/08_evidence_lineage.png": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97"
   },
   "report_checks_passed": 84,
-  "solar_source_sha256": "e6ccf47bae8be2fb33b90646a5b572bf3453e931e87bb6779db3d46300465680",
-  "docx_sha256_match": "eaedaddac1bcbcb309ed2ff664fb4ee41cbe835bbc4fde4a96b7e8f4cf57345d",
-  "pdf_pages_match": 11,
-  "pdf_page_text_sha256_match": "79c28cd7bb217a8cec3f077507e80b4fbefbd2d87abca4b2362e93471d98a47a",
+  "solar_source_sha256": "5feb47cd4b1202936782e816095d7aa41754d515bc67995694f10c5d8f8c32b3",
+  "docx_sha256_match": "3786d19f768ad0e0c994391824bc8ac27d9f2ba6acd43ac3f115aa58c16e1cd7",
+  "pdf_pages_match": 10,
+  "pdf_page_text_sha256_match": "ba2d0d706ca7314184f63ace6d67246a233d394aafe0d14f92a02141f28f57ef",
   "bundle_absent_for_both_report_verifications": true
 }
