@@ -3,6 +3,9 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -34,6 +37,10 @@ class ReportFactsTests(unittest.TestCase):
         self.digest = json.loads((report / 'solar_evidence_digest.json').read_bytes())
         self.digest['report_facts'] = deepcopy(FACTS)
         self.content.update(schema_version=5, facts=deepcopy(FACTS))
+        ot = next(r for r in self.content['sections'][1]['table']['rows'] if r['source'] == 'Open Targets')
+        ot['measures'] = [{'count': 302, 'unit': 'OCD evidence records'}]
+        e01 = next(r for r in self.content['sections'][3]['table']['rows'] if r['evidence_id'] == 'E01')
+        e01['population'] = '8 healthy volunteers'
         for paragraph in self.content['sections'][3]['paragraphs']:
             paragraph['text'] = paragraph['text'].replace('the lorazepam label', 'the fluvoxamine label')
 
@@ -100,6 +107,46 @@ class ReportFactsTests(unittest.TestCase):
         self.assertEqual(compose_report_v5.compose(reordered, self.digest),
                          compose_report_v5.compose(self.content, self.digest))
 
+    def test_redundant_verified_open_targets_measure_keeps_only_one_display(self):
+        with_extra = deepcopy(self.content)
+        row = next(r for r in with_extra['sections'][1]['table']['rows'] if r['source'] == 'Open Targets')
+        row['measures'].append({'count': 12, 'unit': 'queried Ensembl IDs'})
+        snapshot = deepcopy(with_extra)
+        self.assertEqual(compose_report_v5.compose(with_extra, self.digest),
+                         compose_report_v5.compose(self.content, self.digest))
+        self.assertEqual(with_extra, snapshot)
+
+    def test_other_open_targets_measure_variants_stay_invalid(self):
+        correct = {'count': 12, 'unit': 'queried Ensembl IDs'}
+        cases = (
+            [{'count': 11, 'unit': correct['unit']}],
+            [{'count': 12.0, 'unit': correct['unit']}],
+            [{'count': 12, 'unit': 'returned Ensembl IDs'}],
+            [{**correct, 'extra': True}],
+            [correct, correct],
+        )
+        for extras in cases:
+            with self.subTest(extras=extras):
+                content = deepcopy(self.content)
+                row = next(r for r in content['sections'][1]['table']['rows'] if r['source'] == 'Open Targets')
+                row['measures'].extend(extras)
+                with self.assertRaisesRegex(ValueError, 'Table 2'):
+                    compose_report_v5.compose(content, self.digest)
+        content = deepcopy(self.content)
+        row = next(r for r in content['sections'][1]['table']['rows'] if r['source'] == 'Open Targets')
+        row['measures'] = [correct]
+        with self.assertRaisesRegex(ValueError, 'Table 2 Open Targets'):
+            compose_report_v5.compose(content, self.digest)
+
+    def test_e01_does_not_repeat_the_exact_comparison_design(self):
+        content = deepcopy(self.content)
+        e01 = next(r for r in content['sections'][3]['table']['rows'] if r['evidence_id'] == 'E01')
+        exact_design = FACTS['e01_design']['comparison_design']
+        e01['population'] = '8 healthy volunteers; ' + exact_design.lower().replace('control versus', 'control  versus').rstrip('.')
+        with_design = compose_report_v5.compose(content, self.digest)
+        t3 = next(b for b in with_design['sections'][3]['blocks'] if b['type'] == 'table')
+        self.assertEqual(next(r[1] for r in t3['rows'] if r[0].startswith('E01;')), e01['population'])
+
     def test_fresh_observed_contradictions_are_rejected_individually(self):
         cases = (
             (1, 'The linkage of 11 proteins and the return of 12 queried IDs are not the same denominator.',
@@ -135,6 +182,89 @@ class ReportFactsTests(unittest.TestCase):
     def test_wrapper_and_core_are_both_mandatory_staged_inputs(self):
         self.assertIn('skill/compose_report_v5.py', regenerate_report.PUBLIC_CODE)
         self.assertIn('skill/compose_report.py', regenerate_report.PUBLIC_CODE)
+
+    def test_fresh_l_linkage_scope_variant_and_k_endpoint_split_are_rejected(self):
+        mistakes = [
+            (5, 'paragraphs', 'text',
+             'Identifier correspondence confirmed INCB-to-PubChem and PubChem-to-ChEMBL record matching for the selected anchors [16,17]; the patterns were useful.',
+             'limited ChEMBL'),
+            (4, 'figures', 'caption',
+             'Pair PK and pair cognition come from separate studies and are not head-to-head comparisons.',
+             'same study'),
+        ]
+        for section, kind, field, sentence, error in mistakes:
+            with self.subTest(sentence=sentence):
+                content = deepcopy(self.content)
+                content['sections'][section][kind][0][field] += ' ' + sentence
+                with self.assertRaisesRegex(ValueError, error):
+                    run_solar_report.validate_fresh_response(content, compose_report_v5.compose(content, self.digest))
+
+    def test_separate_study_controls_preserve_scoped_and_nonasserted_claims(self):
+        controls = (
+            'E01 diazepam PK and E03 lorazepam cognition come from separate studies [1,15].',
+            'It would be incorrect to say that pair PK and pair cognition come from separate studies.',
+            'The wording "pair PK and pair cognition come from separate studies" overlooks E03 [15].',
+            'E03 reported PK and cognition in one study [15]. E17 assessed PK and psychomotor performance together [2].',
+            'INCB-to-PubChem and PubChem-to-ChEMBL record matching for diazepam and lorazepam supports correspondence.',
+            'We cannot confirm INCB-to-PubChem and PubChem-to-ChEMBL record matching for the selected anchors [16,17].',
+        )
+        for sentence in controls:
+            with self.subTest(sentence=sentence):
+                content = deepcopy(self.content)
+                content['sections'][4]['figures'][1]['caption'] += ' ' + sentence
+                run_solar_report.validate_fresh_response(content, compose_report_v5.compose(content, self.digest))
+
+    def test_output_gate_does_not_create_bytecode_in_downloaded_source(self):
+        # Exercise the real import in fresh isolated Python using synthetic run metadata.
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel in ('experiment/regenerate_report.py', 'skill/compose_report_v5.py', 'skill/compose_report.py'):
+                target = root / rel
+                target.parent.mkdir(exist_ok=True)
+                shutil.copyfile(ROOT / rel, target)
+            project = root / 'staged'
+            private = project / 'report/private/test'
+            private.mkdir(parents=True)
+            model = {'providerID': 'upstage', 'id': 'solar-pro4'}
+            raw = '{"schema_version":5}'
+            (project / 'report/solar_content.json').write_bytes(raw.encode())
+            (project / 'report/solar_report.json').write_bytes(b'{}')
+            (private / 'solar_response.txt').write_bytes(raw.encode())
+            (private / 'session_export.json').write_text(json.dumps({'messages': [
+                {'type': 'user'},
+                {'type': 'assistant', 'model': model, 'finish': 'stop', 'content': [{'type': 'text', 'text': raw}]},
+            ]}), encoding='utf-8')
+            manifest = {
+                'private_run_directory': 'report/private/test', 'finish': 'stop', 'response_models': [model],
+                'private_export_sha256': regenerate_report.sha(private / 'session_export.json'),
+                'output_sha256': regenerate_report.sha(project / 'report/solar_report.json'),
+                'fresh_content_sha256': regenerate_report.sha(project / 'report/solar_content.json'),
+            }
+            for file in (root / 'skill').iterdir():
+                target = project / 'skill' / file.name
+                target.parent.mkdir(exist_ok=True)
+                shutil.copyfile(file, target)
+            # Omit the recorded composer hashes to finish at the first gate after import.
+            (project / 'report/generation_manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
+            code = (
+                'import importlib.util, sys\n'
+                'from pathlib import Path\n'
+                'spec = importlib.util.spec_from_file_location("fresh", "experiment/regenerate_report.py")\n'
+                'module = importlib.util.module_from_spec(spec)\n'
+                'sys.dont_write_bytecode = True\n'
+                'spec.loader.exec_module(module)\n'
+                'sys.dont_write_bytecode = False\n'
+                'try:\n'
+                '    module.output_gate((Path.cwd() / "staged").resolve(), 0)\n'
+                'except ValueError as exc:\n'
+                '    assert str(exc).startswith("The composition wrapper"), str(exc)\n'
+                'else:\n'
+                '    raise AssertionError("Expected the hash gate to fail")\n'
+                'assert sys.dont_write_bytecode is False\n'
+            )
+            proc = subprocess.run([sys.executable, '-I', '-c', code], cwd=root, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(list((root / 'skill').rglob('*.pyc')), [])
 
     def test_wrapper_and_core_hashes_each_reject_tampering(self):
         with TemporaryDirectory() as tmp:

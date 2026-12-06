@@ -192,7 +192,13 @@ def output_gate(project, model_started):
             or (private_export.parent / "solar_response.txt").read_bytes() != response):
         raise ValueError("Saved Solar content is not byte-identical to the exported assistant response.")
     sys.path.insert(0, str(ROOT / "skill"))
-    from compose_report_v5 import FRESH_SCHEMA_VERSION, composition_matches
+    original_bytecode_setting = sys.dont_write_bytecode
+    try:
+        sys.dont_write_bytecode = True
+        from compose_report_v5 import FRESH_SCHEMA_VERSION, composition_matches
+    finally:
+        sys.dont_write_bytecode = original_bytecode_setting
+        sys.path.pop(0)
     if read_json(raw_source).get("schema_version") != FRESH_SCHEMA_VERSION:
         raise ValueError("The report response does not use the current fresh composition schema.")
     if not composition_matches(project, generation):

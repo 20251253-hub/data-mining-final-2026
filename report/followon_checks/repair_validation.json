@@ -1,0 +1,59 @@
+{
+  "validated_at_utc": "2026-12-06T22:34:25.957544+00:00",
+  "pass": true,
+  "schema_version": 5,
+  "review_contract_version": 13,
+  "scope": "Source/composition repair only. Prospective M/N model trials have not run.",
+  "full_regression_tests": 143,
+  "analysis_checks": 147,
+  "figure_checks": 20,
+  "legacy_report_checks": 84,
+  "old_v4_composer_byte_identical": true,
+  "old_v4_composer_sha256": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+  "prior_report_bytes_unchanged": true,
+  "deterministic_outputs_vs_I_source": {
+    "analysis_csv": {
+      "count": 24,
+      "differing": []
+    },
+    "visualization_csv": {
+      "count": 4,
+      "differing": []
+    },
+    "individual_plots": {
+      "count": 16,
+      "differing": []
+    }
+  },
+  "source_sha256": {
+    "experiment/analyze.py": "671fbdad5af75e0b22859ecbe69910f15ec3be89bbfc39f2d74c61d98e45dde9",
+    "experiment/regenerate_report.py": "705357aae166c4452c3c34615c44c5200bfac008441819bf4ed6018e078a0ee4",
+    "experiment/verify_report.py": "eec12d9ca8b887f4e8d0ddfaef683aca670ec50f0bb8081664e2415827c100a4",
+    "experiment/tests/test_digest_evidence_projection.py": "c905bc95b9b0225215f97242c9dffa5409da9cfe9a18ec6a04584157d423c5e9",
+    "experiment/tests/test_fresh_generation.py": "cad022b82febca64b5624c328c7a2916a027143cdb21823838db90326f985210",
+    "experiment/tests/test_structured_generation.py": "411ecaef46ea735272f98c869202275ded2fe00067068aa7fbd4f6975b9bf677",
+    "experiment/tests/test_report_facts_v5.py": "78490655164ac800b688f1fd4799cb4912173b580b31373066bfcc2395b94ff3",
+    "skill/build_report_digest.py": "3bf699b00ab4343d61d7fad5181d669be999fcbff5ee6e52a95f834eca6cfdfd",
+    "skill/compose_report_v5.py": "dba8a6baecd6f30f2a4105aef5d77941ff04287d9a0a5f97b0a0b7aa8dff95a7",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/run_solar_report.py": "44b8e1a553cd3045ab6e1161dd73c04e221b6a9442e9ba821b3245c5813b8df4",
+    "skill/solar_request.md": "95b26ce46a22310792713d92d02f498fc2231121c464f64356227d538bbf6835",
+    "skill/fresh_review_contract.json": "b8e43e082f0c928babc7d8d12b8bf3e95abb8098fa4f71d90eaf91e52af2b3a8",
+    "experiment/results/analysis_summary.json": "43ecf3256ea71216fae11d0ac83c23888456a9c3a92165b0974b7af5f64a264f",
+    "experiment/results/verification.json": "b4ae7dd1a6b730de5dc28c6212a3c60f7c2d1a1eb135c2deb060f05f466ed267",
+    "report/solar_evidence_digest.json": "ccd9004cce64019af5887754427e76024642aeb34c26b6c19f33a868e0872131"
+  },
+  "evidence_sha256": {
+    "analysis_root.log": "47b52ff7fefdb6a8501af783668c499fe9ad19eaa6a1799efefd077fa513b79b",
+    "figures_root.log": "720ddb795d2ab08b9889dda48c4eeae31e77bcca0efd50431781c8a640114d28",
+    "digest_root.log": "eb6c5f8c23a2df921ce49da4d56567f27deb4ed47f849c26638f2939d9eb2fe5",
+    "full_regression.txt": "ae4e1fa7465d506be25b8efc216b12e177b11fdbc88c7f9517dae6105ac98434",
+    "targeted_regression.txt": "6fb3221d4c0d4bcb772a001958bd817cbcf2a131b11876d3a86912a0e106d7c2",
+    "observed_failures_before.txt": "e9d71e6fd7b6d11c5213cfe66b4371001de0075028caafc84637470a9517b765",
+    "legacy_replay.json": "4bba8d4724a57747bd5d775b2d3c96ff13a7cff2ef00b55cb45503c5925a8b62",
+    "fact_lane_comparison.json": "03731714931f867f99929544b24f4f947d1544792ce3505840bf8d0665906feb"
+  },
+  "manuscript_hand_edited": false,
+  "prior_fact_lane_review": "PASS from schema5 initial round; unchanged scientific-data facts.",
+  "limitations": "Guards cover observed affirmative contradiction families, not arbitrary semantic mistakes. All future manuscripts require source and visual review."
+}

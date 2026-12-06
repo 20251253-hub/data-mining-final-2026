@@ -1,0 +1,67 @@
+.F..FF...FE...
+======================================================================
+ERROR: test_redundant_verified_open_targets_measure_keeps_only_one_display (experiment.tests.test_report_facts_v5.ReportFactsTests.test_redundant_verified_open_targets_measure_keeps_only_one_display)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 111, in test_redundant_verified_open_targets_measure_keeps_only_one_display
+    self.assertEqual(compose_report_v5.compose(with_extra, self.digest),
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\compose_report_v5.py", line 75, in compose
+    doc = compose_core(core_content, registry)
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\compose_report.py", line 339, in compose
+    rows = source_rows(rows)
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\compose_report.py", line 219, in source_rows
+    raise ValueError(f'Table 2 {source} counts or units differ from the frozen extract.')
+ValueError: Table 2 Open Targets counts or units differ from the frozen extract.
+
+======================================================================
+FAIL: test_e01_does_not_repeat_the_exact_comparison_design (experiment.tests.test_report_facts_v5.ReportFactsTests.test_e01_does_not_repeat_the_exact_comparison_design)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 144, in test_e01_does_not_repeat_the_exact_comparison_design
+    self.assertEqual(next(r[1] for r in t3['rows'] if r[0].startswith('E01;')), e01['population'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '8 he[111 chars]tment. Within-person control versus single dia[55 chars]ent.' != '8 he[111 chars]tment'
+- 8 healthy volunteers; within-person control  versus single diazepam administration during repeated fluvoxamine treatment. Within-person control versus single diazepam administration during repeated fluvoxamine treatment.
++ 8 healthy volunteers; within-person control  versus single diazepam administration during repeated fluvoxamine treatment
+
+
+======================================================================
+FAIL: test_fresh_l_linkage_scope_variant_and_k_endpoint_split_are_rejected (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_l_linkage_scope_variant_and_k_endpoint_split_are_rejected) (sentence='Identifier correspondence confirmed INCB-to-PubChem and PubChem-to-ChEMBL record matching for the selected anchors [16,17]; the patterns were useful.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 195, in test_fresh_l_linkage_scope_variant_and_k_endpoint_split_are_rejected
+    with self.assertRaisesRegex(ValueError, error):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_l_linkage_scope_variant_and_k_endpoint_split_are_rejected (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_l_linkage_scope_variant_and_k_endpoint_split_are_rejected) (sentence='Pair PK and pair cognition come from separate studies and are not head-to-head comparisons.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 195, in test_fresh_l_linkage_scope_variant_and_k_endpoint_split_are_rejected
+    with self.assertRaisesRegex(ValueError, error):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_output_gate_does_not_create_bytecode_in_downloaded_source (experiment.tests.test_report_facts_v5.ReportFactsTests.test_output_gate_does_not_create_bytecode_in_downloaded_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 263, in test_output_gate_does_not_create_bytecode_in_downloaded_source
+    self.assertEqual(list((root / 'skill').rglob('*.pyc')), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [WindowsPath('C:/Users/bokyung/AppData/Loc[182 chars]yc')] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+WindowsPath('C:/Users/bokyung/AppData/Local/Temp/tmp0wuf2j37/skill/__pycache__/compose_report.cpython-314.pyc')
+
++ []
+- [WindowsPath('C:/Users/bokyung/AppData/Local/Temp/tmp0wuf2j37/skill/__pycache__/compose_report.cpython-314.pyc'),
+-  WindowsPath('C:/Users/bokyung/AppData/Local/Temp/tmp0wuf2j37/skill/__pycache__/compose_report_v5.cpython-314.pyc')]
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.209s
+
+FAILED (failures=4, errors=1)

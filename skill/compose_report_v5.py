@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 import hashlib
+import re
 
 if __package__:
     from .compose_report import compose as compose_core
@@ -63,6 +64,30 @@ def checked_facts(supplied, verified):
     return verified
 
 
+def omit_redundant_ot_measure(content, queried):
+    """Leave the rendered query counts to the dedicated stable-ID field."""
+    sections = content.get('sections')
+    if not isinstance(sections, list) or len(sections) != 6 or not isinstance(sections[1], dict):
+        return
+    table = sections[1].get('table')
+    if not isinstance(table, dict) or not isinstance(table.get('rows'), list):
+        return
+    for row in table['rows']:
+        if not isinstance(row, dict) or row.get('source') != 'Open Targets':
+            continue
+        measures = row.get('measures')
+        if not isinstance(measures, list):
+            continue
+        redundant = [
+            index for index, measure in enumerate(measures)
+            if isinstance(measure, dict) and measure.keys() == {'count', 'unit'}
+            and type(measure['count']) is int and measure['count'] == queried
+            and measure['unit'] == 'queried Ensembl IDs'
+        ]
+        if len(redundant) == 1:
+            measures.pop(redundant[0])
+
+
 def compose(content, digest):
     if not isinstance(content, dict) or type(content.get('schema_version')) is not int \
             or content['schema_version'] != FRESH_SCHEMA_VERSION:
@@ -72,6 +97,7 @@ def compose(content, digest):
     core_content = deepcopy(content)
     core_content.pop('facts')
     core_content['schema_version'] = 4
+    omit_redundant_ot_measure(core_content, facts['ot_ids']['queried'])
     doc = compose_core(core_content, registry)
     doc['schema_version'] = FRESH_SCHEMA_VERSION
     sections = doc['sections']
@@ -101,8 +127,11 @@ def compose(content, digest):
     design = facts['e01_design']
     e01 = next(row for row in first_block(4, 'table')['rows']
                if row[0].startswith(design['evidence_id'] + ';'))
-    separator = ' ' if e01[1].endswith(('.', '?', '!')) else '. '
-    e01[1] += separator + design['comparison_design']
+    checked_comparison = ' '.join(design['comparison_design'].casefold().rstrip('.!?').split())
+    written_clauses = {' '.join(part.split()) for part in re.split(r'[.!?;:]', e01[1].casefold())}
+    if checked_comparison not in written_clauses:
+        separator = ' ' if e01[1].endswith(('.', '?', '!')) else '. '
+        e01[1] += separator + design['comparison_design']
 
     scope = facts['identity_scope']
     anchors, chembl = ', '.join(scope['incb_pubchem']), ', '.join(scope['chembl'])

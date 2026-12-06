@@ -194,7 +194,8 @@ E03_WRONG_LABEL_ASSERTION = re.compile(
 QUOTED_SOURCE_WORDING = re.compile(r'"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|(?<!\w)\'[^\'\n]*\'(?!\w)')
 SOURCE_ASSERTION_DENIAL = re.compile(
     r'\b(?:(?:not true|not correct|false)\s+that|'
-    r'(?:incorrect|misleading|wrong)\s+to\s+(?:claim|state|assert)\s+(?:that)?|rather\s+than)\s*$',
+    r'(?:incorrect|misleading|wrong)\s+to\s+(?:claim|state|assert)\s+(?:that)?|rather\s+than|'
+    r'cannot\s+confirm)\s*$',
     re.IGNORECASE,
 )
 ALL_ANCHORS_TO_CHEMBL = re.compile(
@@ -206,8 +207,14 @@ OT_QUERY_COUNT_AS_RETURNED = re.compile(
     r'(?:queried\s+)?(?:stable\s+)?(?:Ensembl\s+)?(?:IDs|identifiers)\b', re.IGNORECASE,
 )
 SUMMARY_CHEMBL_SCOPE = re.compile(
-    r'\b(?:matching|correspondence|linkage)\s+across\s+INCB,\s*PubChem,?\s+and\s+ChEMBL\s+'
-    r'for\s+(?:all\s+)?(?:the\s+)?selected\s+(?:INCB\s+)?anchors\s*(?=[.!?;]|$)', re.IGNORECASE,
+    r'\b(?:(?:matching|correspondence|linkage)\s+across\s+INCB,\s*PubChem,?\s+and\s+ChEMBL|'
+    r'INCB[- ]to[- ]PubChem\s+and\s+PubChem[- ]to[- ]ChEMBL\s+(?:record\s+)?matching)\s+'
+    r'for\s+(?:all\s+)?(?:the\s+)?selected\s+(?:INCB\s+)?anchors\b'
+    r'(?=\s*(?:\[[\d,;\s]+\]\s*)*(?:[.!?;]|$))', re.IGNORECASE,
+)
+PAIR_ENDPOINTS_WRONG_STUDY_SPLIT = re.compile(
+    r'\bpair\s+PK\s+and\s+pair\s+cognition\s+(?:come\s+from|were\s+(?:reported|assessed)\s+in)'
+    r'\s+(?:separate|different)\s+studies\b', re.IGNORECASE,
 )
 CANDIDATE_SOURCE_IDS = {'3', '7', '12', '13', '14'}
 OFFLINE_REPORT_COMMANDS = ('python experiment/run.py', 'python experiment/visualization_v2/run.py')
@@ -544,12 +551,13 @@ def validate_fresh_response(content, doc):
         if affirmative_claim(E03_WRONG_LABEL_ASSERTION, field):
             raise ValueError('E03 is reported in the fluvoxamine product label [15], section 7.2; '
                              'lorazepam is the comparator drug.')
-        if content.get('schema_version') == 5 and affirmative_claim(OT_QUERY_COUNT_AS_RETURNED, field):
-            raise ValueError('The Open Targets query count is not the returned matching ID count.')
-    if content.get('schema_version') == 5:
-        synthesis = content['sections'][5]['paragraphs'][0]['text']
-        if affirmative_claim(SUMMARY_CHEMBL_SCOPE, synthesis):
-            raise ValueError('Section 6 must preserve the limited ChEMBL identity scope.')
+        if content.get('schema_version') == 5:
+            if affirmative_claim(OT_QUERY_COUNT_AS_RETURNED, field):
+                raise ValueError('The Open Targets query count is not the returned matching ID count.')
+            if affirmative_claim(SUMMARY_CHEMBL_SCOPE, field):
+                raise ValueError('The report must preserve the limited ChEMBL identity scope.')
+            if affirmative_claim(PAIR_ENDPOINTS_WRONG_STUDY_SPLIT, field):
+                raise ValueError('E03 reports PK and cognition in the same study; E17 reports PK and psychomotor outcomes together.')
 
 
 def main():
