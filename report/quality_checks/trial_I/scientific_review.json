@@ -1,0 +1,2207 @@
+{
+  "trial": "I",
+  "verdict": "REJECT",
+  "scientific_verdict": "REJECT",
+  "editorial_submission_verdict": "REJECT",
+  "reason": "The report misstates the returned-ID count for a featured cross-database join, omits the governing primary assay eligibility definition, and locally obscures which product label supplied E03. The study results and displayed numbers otherwise largely hold. Fixed analysis outputs and authentic authorship do not cure manuscript errors.",
+  "candidate_sha256": "01b246b0ca544c507438dba127290c7d5c7b5c15058877ce25c4d6fdc2b6f456",
+  "artifacts_sha256": {
+    "solar_content.json": "8ae1f59245a68394edd736310d90057dbddeadef8d6352ae694041dacb821fc5",
+    "solar_report.json": "01b246b0ca544c507438dba127290c7d5c7b5c15058877ce25c4d6fdc2b6f456",
+    "final_report.pdf": "55988697cf8a2775b7b84be7d8680eea539eb6953a69af1e33d6b0201e686592",
+    "final_report.docx": "3bddbb3afc16eefcd64d893ca0204aa6c8e1c175a852f1873c356881efa9c32e",
+    "solar_evidence_digest.json": "03d6d991f889b3d3985883e12cdc7d96b008cdba49e5c9c7c5f0a276e203f40b",
+    "solar_input_bundle.json": "cabbf2ef298f39bdba9836d44174704de341c26776ae477194c8d286d0421a0d",
+    "generation_manifest.json": "b54968e0f340b35b2ba7eb55f572e2123131714d1c403d21396810940144176d"
+  },
+  "source_commit": "6dd6f8b7c59ad5c134414537341c131894558026",
+  "review_contract_version": 11,
+  "source_archive_sha256": "8917fe1056d301af942f2e99179b742c05866f626d8d29515c32d0686865edd3",
+  "counts": {
+    "sections": 6,
+    "tables": 3,
+    "table_rows": 17,
+    "table_row_cells": 61,
+    "figure_captions": 5,
+    "reference_entries": 23,
+    "reference_registry_exact": 23,
+    "statement_entries": 121,
+    "pdf_pages": 9,
+    "abstract_whitespace_words": 178,
+    "body_paragraph_whitespace_words": 1497
+  },
+  "qualifications": [
+    "Review grounded in the fresh trial's submitted data and code. Original INCB PDFs and classroom workbook, full cited clinical papers, full abstracts and DailyMed SPL XML are excluded from the GitHub submission (data/SOURCES_AND_REUSE.md). Clinical factual review therefore used the archived curated extract, measurement rows, source locators and publication metadata.",
+    "English PDF has 9 pages. Page-level layout and visual legibility are a separate adjudication owned by the parent reviewer. Figure evidence and caption correspondence were checked against the frozen generating code and manifests.",
+    "Abstract length meets the soft target. Body prose is above the soft word target and sometimes repetitive, e.g. Table 2 repeats PubMed and DailyMed counts within the same row. Neither drove rejection. No patient-level analysis, new clinical effect, validated safety decision, or unearned synergy claim was found.",
+    "Figure 3's plural 'abstracts' is a minor issue. The actual ratio source is clear in the caption. The E03 population, endpoint and citation are correct in prose and Table 3; the local label-attribution ambiguity remains under the prospective contract."
+  ],
+  "findings": [
+    {
+      "id": "I-1",
+      "classification": "material_factual_error",
+      "location": "S2.1.text#12",
+      "exact": "Because CYP2D6 has multiple Ensembl cross-references, the linkage of 11 proteins and the return of 12 queried IDs are not the same denominator.",
+      "evidence": [
+        "JOIN"
+      ],
+      "reason": "Twelve are the distinct queried stable IDs. Eleven have returned association matches, representing all 11 proteins. The extra CYP2D6 ID has no return. Calling 12 the return changes the project's empirical matching result. The following sentence recognizes missing records without reporting the correct count."
+    },
+    {
+      "id": "I-2",
+      "classification": "substantive_methods_reporting_omission",
+      "location": "Section 3 narrative and Figure 2",
+      "exact": "The strict filter retained 50 of 820 human-target binding and functional records but yielded zero individually tested shared assay contexts.",
+      "evidence": [
+        "FIL",
+        "ACT",
+        "P2"
+      ],
+      "reason": "Eligibility is central to the 50/820 result, yet the article never defines its primary endpoints, equality selector, positive numeric value in nM, acceptable quality, or duplicate criterion. The caption and graphic give correct totals, source exclusion scope and alternative comparisons. The frozen analysis actually implements these rules. This is an omitted method, not an incorrect calculation or a claim that a unit is positive."
+    },
+    {
+      "id": "I-3",
+      "classification": "local_product_label_attribution_ambiguity",
+      "location": "S4.1.text#2",
+      "exact": "The diazepam study measured within-subject clearance and half-life changes in 8 healthy volunteers [1]; the lorazepam label description reports no significant PK interaction and no larger mean cognitive decrement in 12 healthy men [15].",
+      "evidence": [
+        "E03",
+        "DML"
+      ],
+      "reason": "The clinical results and sample sizes are correct. The wording 'the lorazepam label description' naturally makes the drug modify 'label.' A topic reading is possible, but this wording does not reliably identify the product owner. Ref 15 and Table 3 point to fluvoxamine maleate tablets §7.2, whose section topic and comparator is lorazepam. v11 requires local source ownership."
+    },
+    {
+      "id": "I-4",
+      "classification": "minor_editorial_precision",
+      "location": "Figure 3 caption",
+      "exact": "The available abstracts do not provide confidence intervals or standard deviations for these means.",
+      "evidence": [
+        "MEAS",
+        "P3"
+      ],
+      "reason": "Only the E01 abstract supplies these means. The same caption expressly separates E03's qualitative label finding."
+    }
+  ],
+  "operational": {
+    "schema_version": 4,
+    "provider_model": "upstage/solar-pro4",
+    "provider_session_id": "ses_db2b3ee76ffeBfDBuxonbKdSMj",
+    "requested_model": "upstage/solar-pro4",
+    "model_version_pinned": false,
+    "finish": "stop",
+    "preexisting_report_artifacts_copied": false,
+    "empty_report_before_processing": true,
+    "fresh_venv": true,
+    "no_system_packages": true,
+    "analysis_checks": 147,
+    "new_figure_checks": 20,
+    "mechanical_report_checks": 84,
+    "model_attempts_started": 1,
+    "isolated_state": true,
+    "single_user_turn": true,
+    "inline_attachment_paths": [
+      "report/solar_evidence_digest.json",
+      "skill/solar_request.md"
+    ],
+    "recorded_model_file_reads": [],
+    "raw_matches_export_bytes": true,
+    "input_hashes": {
+      "report/solar_input_bundle.json": "cabbf2ef298f39bdba9836d44174704de341c26776ae477194c8d286d0421a0d",
+      "report/solar_evidence_digest.json": "03d6d991f889b3d3985883e12cdc7d96b008cdba49e5c9c7c5f0a276e203f40b",
+      "skill/solar_request.md": "7d8a1550a81e72627e2ae6ccb6bd7d9d23c7c4616f7d0ff50388810a05335a43",
+      "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+      "skill/build_report_digest.py": "a0bf6a055d3c82bd012ff32ce5a6ce729659152f0cf2a08f572ad9516facc623",
+      "skill/SKILL.md": "b689c0d77afa2a94b5be34c07ec702f44cb873644c7abcf4f946abac93044295",
+      "skill/report_brief.md": "b3697abb1e7da4a8ec0eb59c5d420988744837a6b9e3d8cb4a0ff1217f533f57",
+      "skill/visualization_revision_brief.md": "507ef510b9e5cbd73d438e41c0da921c635905f68d68aee5a4e504000a27c525",
+      "opencode.json": "96ba7c05c7eec500762924552f266385a5fee0e795f097835bf908af81e26a3b",
+      "skill/run_solar_report.py": "57f4abbadb3522fe16e1b13a8a75f72d43f90e31d9e0439089993d0283caa345"
+    },
+    "inline_input_inspection": "Fresh digest contains fixed evidence, typed tables, data-derived figure definitions, registry and skill instructions. Prompt contains generation instructions and source facts. Neither prior narrative nor a saved response was a model attachment or file read.",
+    "artifact_hashes_match_manifest": true
+  },
+  "evidence_index": {
+    "SEL": [
+      "data/curated/candidate_screen.csv",
+      "BZD_DIA_FVX, BZD_LOR_FVX, BZD_ALP_FVX, ALT_CODEINE, ALT_METHADONE, ALT_MPH",
+      "Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented."
+    ],
+    "ID": [
+      "experiment/results/tables/identity_audit.csv",
+      "PD 006, PL 004, PA 004, NC 005, NM 002, PM 007, external fluvoxamine",
+      "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external."
+    ],
+    "BOOK": [
+      "data/processed/incb_records.csv",
+      "Yellow and Green list counts",
+      "373 rows = 197 Yellow + 176 Green list rows."
+    ],
+    "FORM": [
+      "experiment/results/tables/source_form_coverage.csv",
+      "CHEMBL12, CHEMBL580, CHEMBL814, CHEMBL1409",
+      "397, 276, 93 and 54 assay records respectively; maleate 1409 shares parent 814. Audit covers two designated INCB drugs plus external fluvoxamine."
+    ],
+    "SRC": [
+      "experiment/results/tables/source_coverage.csv",
+      "PubChem, ChEMBL, UniProt, Reactome, Open Targets, ClinPGx, CPIC, PubMed/NCBI EFetch, DailyMed",
+      "Eight forms, 820 activity rows, 11 proteins, 19 membership rows in 16 pathways, 302 OCD evidence records, 3 PGx annotations, 12 pair rows, 14 metadata rows including 3 guidelines, 4 evidence records from one label."
+    ],
+    "CHEM": [
+      "data/processed/public_molecules.csv",
+      "CID3016/CHEMBL12; CID3958/CHEMBL580; fluvoxamine free/salt",
+      "Full-key/CID chemistry is distinct from clinical, protein or disease evidence."
+    ],
+    "PATH": [
+      "experiment/results/tables/chemical_gene_pathway_links.csv",
+      "C01/P33261/R-HSA-211981 and C02–C05",
+      "Typed edges and pathway membership. E05 supplies diltiazem context; no pathway activity measured."
+    ],
+    "JOIN": [
+      "experiment/results/tables/protein_disease_identifier_links.csv",
+      "all 12 cross-reference rows; P33261/ENSG00000165841.12; P10635/ENSG00000275211.4; disease MONDO_0008114",
+      "11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed."
+    ],
+    "LI": [
+      "experiment/visualization_v2/output/lineage_sources.csv",
+      "A/diazepam, A/lorazepam, B/C01–C05, B/pathway, C/diazepam, C/lorazepam",
+      "Chemical identity, five chemical–gene edges (different relation types), one membership and two clinical study groups, including E01 retelling."
+    ],
+    "E01": [
+      "data/curated/clinical_evidence.csv",
+      "E01; PMID 7955810",
+      "Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review."
+    ],
+    "E03": [
+      "data/curated/clinical_evidence.csv",
+      "E03; SPL set 35b377d9-5b7a-4d8e-b6c1-4291d02f5dae, §7.2/Lorazepam; E02 §5.8/Diazepam",
+      "Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01."
+    ],
+    "ALP": [
+      "data/curated/clinical_evidence.csv",
+      "E16 PMID 12698310; E17 PMID 8005185",
+      "E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate."
+    ],
+    "MEAS": [
+      "data/curated/clinical_measurements.csv",
+      "M01 and M02; both E01",
+      "Apparent oral clearance 0.40→0.14 mL/min/kg, p<0.01 and elimination half-life 51→118 h, p<0.01. Only E01 abstract is source of plotted means, uncertainty not supplied."
+    ],
+    "RAT": [
+      "experiment/results/tables/clinical_measurement_ratios.csv",
+      "M01, M02",
+      "Ratios of the reported E01 means, 0.35 and 2.31372549, not pooled across studies."
+    ],
+    "DRUG": [
+      "data/curated/clinical_evidence.csv",
+      "E04, E05, E06, E07, E15",
+      "Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated."
+    ],
+    "ALT1": [
+      "data/curated/clinical_evidence.csv",
+      "E09, E10",
+      "Confounded methadone/fluvoxamine case with concurrent diazepam. Both medications changed after admission; limited guideline actionability."
+    ],
+    "ALT2": [
+      "data/curated/clinical_evidence.csv",
+      "E08",
+      "Four-opioid cohort with genotype/inhibitor-based reduced CYP2D6 activity and pain-related ED visits. No codeine-specific CNS or activation measurement."
+    ],
+    "ALT3": [
+      "data/curated/clinical_evidence.csv",
+      "E11, E12",
+      "Psychiatric methylphenidate/SSRI claims cohort with no significant overall increase versus monotherapy. Separate healthy CES1 PK study."
+    ],
+    "ACT": [
+      "experiment/results/tables/activity_filter_audit.csv; experiment/results/tables/activity_status_counts.csv",
+      "diazepam, lorazepam, fluvoxamine; explicit_active_annotation, explicit_inactive_annotation and screen_negative_at_reported_concentration",
+      "Selected human-target B/F rows 397, 276, 147. Strict eligible 43, 0, 7; mixed activities."
+    ],
+    "FIL": [
+      "experiment/analyze.py; experiment/results/tables/quantitative_filter_sensitivity.csv",
+      "quantitative_eligible and three alternative profiles, three drugs each",
+      "Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile."
+    ],
+    "MAT": [
+      "experiment/results/tables/sensitivity_matched_contexts.csv",
+      "25129264, 25129628, 124576, 141812",
+      "AC50 diazepam+fluvoxamine, CHEMBL5291853/PMID37468498; flagged diagnostic diazepam+lorazepam, CHEMBL650074/PMID8978853. No lorazepam in AC50 shared context."
+    ],
+    "DROP": [
+      "experiment/visualization_v2/output/source_exclusion_summary.csv",
+      "diazepam–fluvoxamine, lorazepam–fluvoxamine, diazepam–lorazepam",
+      "Pair-specific deletions 60/15/52=127. Source PMID37468498 yields 61→14 and 59→12, same source as AC50. Reference 114→68 under CHEMBL1909046; coverage, not clinical effects."
+    ],
+    "CLIN": [
+      "experiment/results/tables/clinical_claim_sensitivity.csv; experiment/results/tables/clinical_source_independence.csv",
+      "K01, K02, exclude_PMID_7955810_and_label_retelling, exclude_DailyMed_label",
+      "E01/E02 share a study. Removing both removes K01 support. Removing the label loses K02 E03 cognition and PK, retains E01. Alternative studies do not supply exact-pair genotype harm data."
+    ],
+    "OCD": [
+      "data/curated/clinical_evidence.csv; experiment/results/tables/psychiatric_evidence_sources.csv",
+      "E14 §§1.1/14.1; MONDO_0008114 records",
+      "Fluvoxamine OCD indication from one label. Evidence rows counted separately from Open Targets association scores."
+    ],
+    "OT": [
+      "experiment/results/tables/psychiatric_association_scores.csv; data/processed/public_ot_associations.csv",
+      "MONDO_0008114, SLC6A4, six GABA and four metabolic genes",
+      "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm."
+    ],
+    "PG": [
+      "experiment/results/tables/pgx_evidence_map.csv; experiment/results/tables/clinical_evidence_matrix.csv",
+      "diazepam, lorazepam, fluvoxamine and alprazolam rows",
+      "Retrieved annotations and types differ by drug, partner, endpoint and source. No core pair genotype-stratified clinical outcome."
+    ],
+    "P1": [
+      "experiment/visualization_v2/output/lineage_manifest.json",
+      "08_evidence_lineage, panels A–C",
+      "Verified panel roles and displayed row selection."
+    ],
+    "P2": [
+      "experiment/visualization_v2/output/sensitivity_manifest.json; experiment/visualization_v2/build_sensitivity.py",
+      "07_data_selection_sensitivity, panels A/B",
+      "Shows eligible records and profile-level contexts, all pair-specific exclusions and selected minima. No inferential intervals."
+    ],
+    "P3": [
+      "experiment/results/figure_manifest.json",
+      "02_clinical_context.png",
+      "Left E01 mean ratios; right E03 qualitative, distinct studies."
+    ],
+    "P4": [
+      "experiment/results/figure_manifest.json",
+      "04_psychiatric_evidence.png",
+      "Heatmap of four sources; gray means absent."
+    ],
+    "P5": [
+      "experiment/results/figure_manifest.json",
+      "06_pgx_gap.png",
+      "Four-drug categorical evidence map."
+    ],
+    "DES": [
+      "skill/fresh_review_contract.json",
+      "scientific_checks section 6 proposal; project_editorial_contract.structured_generation",
+      "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    ],
+    "RUN": [
+      "experiment/run.py; experiment/visualization_v2/run.py; report/generation_manifest.json; ../fresh_generation_validation.json",
+      "offline entry points; solar-pro4 finished model, isolated single turn, observed replay and export",
+      "Code computes and plots; authoring from fixed facts and skill is a separate provider run."
+    ],
+    "BIB": [
+      "report/solar_evidence_digest.json",
+      "citation_registry",
+      "All listed bibliography id/text/URL triples individually checked with the registry."
+    ],
+    "PV": [
+      "data/processed/literature_metadata.csv",
+      "14 publication records; publication_types include three guidelines",
+      "Local metadata for summaries and stable PMID traceability. No source full text inferred."
+    ],
+    "DML": [
+      "data/curated/clinical_evidence.csv",
+      "E02, E03, E14, E15 and their identical DailyMed SPL set identifier",
+      "Four curated evidence rows from a single fluvoxamine maleate tablet product label."
+    ]
+  },
+  "statement_audit": [
+    {
+      "location": "A#1",
+      "assertion": "This project examined whether publicly available chemical, assay, protein, and clinical evidence can support a testable hypothesis about adverse-effect prevention when fluvoxamine is coadministered with benzodiazepines.",
+      "evidence": [
+        "SEL",
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented. Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "A#2",
+      "assertion": "We linked INCB list identifiers to PubChem, ChEMBL, UniProt, Reactome, Open Targets, ClinPGx, CPIC, PubMed, and DailyMed records, then applied strict and alternative activity filters to human-target binding and functional records.",
+      "evidence": [
+        "ID",
+        "SRC",
+        "JOIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external. Eight forms, 820 activity rows, 11 proteins, 19 membership rows in 16 pathways, 302 OCD evidence records, 3 PGx annotations, 12 pair rows, 14 metadata rows including 3 guidelines, 4 evidence records from one label. 11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed."
+    },
+    {
+      "location": "A#3",
+      "assertion": "Of 820 ChEMBL records, a strict filter retained 50 records but yielded zero individually tested shared assay contexts; allowing AC50 values produced one shared context, CHEMBL5291853 with study key PMID 37468498, whose members are only diazepam and fluvoxamine, while a separate quality-flagged alternative produced one different context, CHEMBL650074 with study key PMID 8978853, whose members are diazepam and lorazepam.",
+      "evidence": [
+        "FIL",
+        "MAT",
+        "ACT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile. AC50 diazepam+fluvoxamine, CHEMBL5291853/PMID37468498; flagged diagnostic diazepam+lorazepam, CHEMBL650074/PMID8978853. No lorazepam in AC50 shared context. Selected human-target B/F rows 397, 276, 147. Strict eligible 43, 0, 7; mixed activities."
+    },
+    {
+      "location": "A#4",
+      "assertion": "Removing PMID 37468498 reduced shared screened targets from 61 to 14 and from 59 to 12 for the two fluvoxamine pairs, so the AC50 context and the target-overlap reduction depend on the same source.",
+      "evidence": [
+        "MAT",
+        "DROP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "AC50 diazepam+fluvoxamine, CHEMBL5291853/PMID37468498; flagged diagnostic diazepam+lorazepam, CHEMBL650074/PMID8978853. No lorazepam in AC50 shared context. Pair-specific deletions 60/15/52=127. Source PMID37468498 yields 61→14 and 59→12, same source as AC50. Reference 114→68 under CHEMBL1909046; coverage, not clinical effects."
+    },
+    {
+      "location": "A#5",
+      "assertion": "Direct human PK observations and separate comparator studies support a metabolism-route hypothesis but do not establish clinical harm differences or synergistic toxicity.",
+      "evidence": [
+        "E01",
+        "E03",
+        "DRUG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01. Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated."
+    },
+    {
+      "location": "A#6",
+      "assertion": "Exact-pair genotype-stratified clinical outcomes remain unestablished.",
+      "evidence": [
+        "PG",
+        "ALP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Retrieved annotations and types differ by drug, partner, endpoint and source. No core pair genotype-stratified clinical outcome. E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate."
+    },
+    {
+      "location": "S1.1.text#1",
+      "assertion": "We selected cases combining clear INCB or PubChem list and structure identity with human coadministration observations, comparator or counterevidence, psychiatric or individual-difference relevance, and traceable cross-source linkage in a small reproducible extract.",
+      "evidence": [
+        "SEL",
+        "ID"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented. PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external."
+    },
+    {
+      "location": "S1.1.text#2",
+      "assertion": "The three adopted cases serve different roles.",
+      "evidence": [
+        "SEL"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented."
+    },
+    {
+      "location": "S1.1.text#3",
+      "assertion": "Diazepam with fluvoxamine provides a direct human PK interaction study [1].",
+      "evidence": [
+        "E01"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review."
+    },
+    {
+      "location": "S1.1.text#4",
+      "assertion": "Lorazepam with fluvoxamine provides a separate study comparing a glucuronidation-cleared benzodiazepine against the same partner [15].",
+      "evidence": [
+        "E03",
+        "DRUG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01. Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated."
+    },
+    {
+      "location": "S1.1.text#5",
+      "assertion": "Alprazolam with fluvoxamine extends the question to psychiatric outpatients and CYP2C19 genotype/PK observations [5] alongside a separate healthy-volunteer PK and psychomotor study [2].",
+      "evidence": [
+        "ALP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate."
+    },
+    {
+      "location": "S1.1.text#6",
+      "assertion": "ChEMBL linkage was collected only for diazepam, lorazepam, and external fluvoxamine; it was not a shared selection condition for alprazolam.",
+      "evidence": [
+        "FORM",
+        "SEL"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "397, 276, 93 and 54 assay records respectively; maleate 1409 shares parent 814. Audit covers two designated INCB drugs plus external fluvoxamine. Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented."
+    },
+    {
+      "location": "S1.1.text#7",
+      "assertion": "This is not a full list risk ranking.",
+      "evidence": [
+        "SEL"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented."
+    },
+    {
+      "location": "S1.1.text#8",
+      "assertion": "Diazepam oxidative metabolism and lorazepam glucuronidation differ, and fluvoxamine inhibition evidence with that difference motivate a clinical-outcome hypothesis.",
+      "evidence": [
+        "DRUG",
+        "E01",
+        "E03"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated. Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01."
+    },
+    {
+      "location": "S1.1.text#9",
+      "assertion": "The core two pairs lack coadministration genotype evidence here.",
+      "evidence": [
+        "CLIN",
+        "PG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "E01/E02 share a study. Removing both removes K01 support. Removing the label loses K02 E03 cognition and PK, retains E01. Alternative studies do not supply exact-pair genotype harm data. Retrieved annotations and types differ by drug, partner, endpoint and source. No core pair genotype-stratified clinical outcome."
+    },
+    {
+      "location": "S1.1.text#10",
+      "assertion": "Diazepam CYP2C19/CYP3A4 evidence with a different partner [4] and lorazepam UGT2B15 evidence [6] appear in Section 5; [6] is not diazepam evidence.",
+      "evidence": [
+        "DRUG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated."
+    },
+    {
+      "location": "S1.1.text#11",
+      "assertion": "List scope, identifiers, and lookup date are in Table 1 and its note.",
+      "evidence": [
+        "ID",
+        "BOOK"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external. 373 rows = 197 Yellow + 176 Green list rows."
+    },
+    {
+      "location": "S1.2.text#1",
+      "assertion": "Three additional candidates were evaluated but not adopted as main cases.",
+      "evidence": [
+        "SEL"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented."
+    },
+    {
+      "location": "S1.2.text#2",
+      "assertion": "Methadone was deferred because the available case report [3] added fluvoxamine to stable methadone and diazepam with both background therapies changed after admission, and the CYP2B6 guideline [12] offers limited actionability.",
+      "evidence": [
+        "ALT1"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Confounded methadone/fluvoxamine case with concurrent diazepam. Both medications changed after admission; limited guideline actionability."
+    },
+    {
+      "location": "S1.2.text#3",
+      "assertion": "Codeine was retained as a directional counterevidence case: a four-opioid cohort [14] reported pain-related emergency visits for a reduced-metabolism phenotype integrating CYP2D6 genotype and inhibitor information, but the result is not codeine-specific CNS toxicity or a direct activation measurement.",
+      "evidence": [
+        "ALT2"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four-opioid cohort with genotype/inhibitor-based reduced CYP2D6 activity and pain-related ED visits. No codeine-specific CNS or activation measurement."
+    },
+    {
+      "location": "S1.2.text#4",
+      "assertion": "Methylphenidate served as a scope comparison: a psychiatric claims cohort found no significant overall adverse-event increase with SSRI coadministration [13], while a separate CES1 study used different healthy participants [7].",
+      "evidence": [
+        "ALT3"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Psychiatric methylphenidate/SSRI claims cohort with no significant overall increase versus monotherapy. Separate healthy CES1 PK study."
+    },
+    {
+      "location": "S1.3.caption#2",
+      "assertion": "Selected INCB anchors with identifiers and PubChem CIDs [16, 23]",
+      "evidence": [
+        "ID",
+        "BIB"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external. All listed bibliography id/text/URL triples individually checked with the registry."
+    },
+    {
+      "location": "S1.3.note#1",
+      "assertion": "Identity lookup 2026-11-30 UTC.",
+      "evidence": [
+        "ID"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external."
+    },
+    {
+      "location": "S1.3.note#2",
+      "assertion": "Six purposively selected INCB anchors come from 373 list rows (Yellow List: 197 rows; Green List: 176 rows); rows are not unique compounds.",
+      "evidence": [
+        "BOOK",
+        "SEL"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "373 rows = 197 Yellow + 176 Green list rows. Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented."
+    },
+    {
+      "location": "S1.3.note#3",
+      "assertion": "External fluvoxamine CID 5324346 has no classroom INCB row, so crosswalk matching is not applicable.",
+      "evidence": [
+        "ID"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external."
+    },
+    {
+      "location": "S1.3.note#4",
+      "assertion": "Full-key checks apply to INCB anchors.",
+      "evidence": [
+        "ID"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external."
+    },
+    {
+      "location": "S1.3.note#5",
+      "assertion": "Salts and free forms are distinct.",
+      "evidence": [
+        "ID",
+        "FORM"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external. 397, 276, 93 and 54 assay records respectively; maleate 1409 shares parent 814. Audit covers two designated INCB drugs plus external fluvoxamine."
+    },
+    {
+      "location": "S2.1.text#1",
+      "assertion": "Two linkage examples show how the extract connects records.",
+      "evidence": [
+        "CHEM",
+        "PATH",
+        "JOIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Full-key/CID chemistry is distinct from clinical, protein or disease evidence. Typed edges and pathway membership. E05 supplies diltiazem context; no pathway activity measured. 11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed."
+    },
+    {
+      "location": "S2.1.text#2",
+      "assertion": "Classroom crosswalk PD 006 maps to PubChem CID 3016 and then to ChEMBL molecule CHEMBL12; separately, literature-curated edge C01 and evidence E05 link diazepam to CYP2C19 accession P33261 and then to Reactome pathway R-HSA-211981 [4,16,17,18,19,23].",
+      "evidence": [
+        "ID",
+        "CHEM",
+        "PATH",
+        "DRUG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external. Full-key/CID chemistry is distinct from clinical, protein or disease evidence. Typed edges and pathway membership. E05 supplies diltiazem context; no pathway activity measured. Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated."
+    },
+    {
+      "location": "S2.1.text#3",
+      "assertion": "PubChem identity confirmation targeted INCB candidates.",
+      "evidence": [
+        "ID"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external."
+    },
+    {
+      "location": "S2.1.text#4",
+      "assertion": "ChEMBL molecule and assay linkage was limited to diazepam, lorazepam, and external fluvoxamine; alprazolam and other INCB candidates were not linked to ChEMBL.",
+      "evidence": [
+        "FORM"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "397, 276, 93 and 54 assay records respectively; maleate 1409 shares parent 814. Audit covers two designated INCB drugs plus external fluvoxamine."
+    },
+    {
+      "location": "S2.1.text#5",
+      "assertion": "ChEMBL did not establish the CYP metabolism relations in C01 or C02; E05 used diltiazem, and the exact fluvoxamine PK observation is E01 [1].",
+      "evidence": [
+        "PATH",
+        "DRUG",
+        "E01"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Typed edges and pathway membership. E05 supplies diltiazem context; no pathway activity measured. Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated. Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review."
+    },
+    {
+      "location": "S2.1.text#6",
+      "assertion": "Reactome supplied documented pathway membership; pathway activity was not measured.",
+      "evidence": [
+        "PATH"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Typed edges and pathway membership. E05 supplies diltiazem context; no pathway activity measured."
+    },
+    {
+      "location": "S2.1.text#7",
+      "assertion": "The InChIKeys in Figure 1A belong to the classroom crosswalk and PubChem, not the official INCB PDF.",
+      "evidence": [
+        "ID",
+        "LI"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external. Chemical identity, five chemical–gene edges (different relation types), one membership and two clinical study groups, including E01 retelling."
+    },
+    {
+      "location": "S2.1.text#8",
+      "assertion": "Protein-disease linkage follows the new identifier-link results [18,20].",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed."
+    },
+    {
+      "location": "S2.1.text#9",
+      "assertion": "A worked example is CYP2C19, UniProt P33261, Ensembl stable ID ENSG00000165841, and Open Targets MONDO_0008114.",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed."
+    },
+    {
+      "location": "S2.1.text#10",
+      "assertion": "The original UniProt cross-reference was preserved and only the Ensembl version suffix was removed for stable-ID matching; gene-name similarity was not used.",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed."
+    },
+    {
+      "location": "S2.1.text#11",
+      "assertion": "Protein count, cross-reference ID count, and returned association ID count are different denominators.",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed."
+    },
+    {
+      "location": "S2.1.text#12",
+      "assertion": "Because CYP2D6 has multiple Ensembl cross-references, the linkage of 11 proteins and the return of 12 queried IDs are not the same denominator.",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "CONTRADICTED",
+      "reason": "Twelve are the distinct queried stable IDs. Eleven have returned association matches, representing all 11 proteins. The extra CYP2D6 ID has no return. Calling 12 the return changes the project's empirical matching result. The following sentence recognizes missing records without reporting the correct count."
+    },
+    {
+      "location": "S2.1.text#13",
+      "assertion": "Non-returned additional IDs are retained as such, not treated as zero.",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed."
+    },
+    {
+      "location": "S2.1.text#14",
+      "assertion": "Identifier agreement confirms record correspondence, not disease causality or adverse-event risk.",
+      "evidence": [
+        "JOIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed."
+    },
+    {
+      "location": "S2.2.caption#2",
+      "assertion": "Extracted source records and cross-source linkage roles",
+      "evidence": [
+        "SRC"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Eight forms, 820 activity rows, 11 proteins, 19 membership rows in 16 pathways, 302 OCD evidence records, 3 PGx annotations, 12 pair rows, 14 metadata rows including 3 guidelines, 4 evidence records from one label."
+    },
+    {
+      "location": "S2.2.note#1",
+      "assertion": "Counts are stored extracts for this project, not full databases, and each source has a different counting unit.",
+      "evidence": [
+        "SRC"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Eight forms, 820 activity rows, 11 proteins, 19 membership rows in 16 pathways, 302 OCD evidence records, 3 PGx annotations, 12 pair rows, 14 metadata rows including 3 guidelines, 4 evidence records from one label."
+    },
+    {
+      "location": "S2.2.note#2",
+      "assertion": "ChEMBL identity and assay linkage covers diazepam, lorazepam, and fluvoxamine free form and maleate salt; alprazolam received only INCB/PubChem identity confirmation and literature extension.",
+      "evidence": [
+        "FORM",
+        "SEL"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "397, 276, 93 and 54 assay records respectively; maleate 1409 shares parent 814. Audit covers two designated INCB drugs plus external fluvoxamine. Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented."
+    },
+    {
+      "location": "S2.2.note#3",
+      "assertion": "Fluvoxamine has one free form and one salt form, not two salt forms.",
+      "evidence": [
+        "FORM"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "397, 276, 93 and 54 assay records respectively; maleate 1409 shares parent 814. Audit covers two designated INCB drugs plus external fluvoxamine."
+    },
+    {
+      "location": "S2.2.note#4",
+      "assertion": "Figure 1A drugs are diazepam and lorazepam.",
+      "evidence": [
+        "LI",
+        "P1"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Chemical identity, five chemical–gene edges (different relation types), one membership and two clinical study groups, including E01 retelling. Verified panel roles and displayed row selection."
+    },
+    {
+      "location": "S2.3.caption#2",
+      "assertion": "Panel A traces chemical identity from INCB list rows through PubChem to ChEMBL for diazepam and lorazepam.",
+      "evidence": [
+        "ID",
+        "CHEM",
+        "LI"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external. Full-key/CID chemistry is distinct from clinical, protein or disease evidence. Chemical identity, five chemical–gene edges (different relation types), one membership and two clinical study groups, including E01 retelling."
+    },
+    {
+      "location": "S2.3.caption#3",
+      "assertion": "Panel B shows five typed chemical-gene relations: C01 diazepam metabolized by CYP2C19, C02 diazepam metabolized by CYP3A4, C03 fluvoxamine inhibition of CYP2C19 probe metabolism in human liver microsomes, C04 fluvoxamine CYP3A4 inhibition annotation from the label, and C05 lorazepam UGT2B15 genotype-metabolism association; C01 and C02 used diltiazem, C05 used valproate or rifampin.",
+      "evidence": [
+        "PATH",
+        "DRUG",
+        "LI"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Typed edges and pathway membership. E05 supplies diltiazem context; no pathway activity measured. Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated. Chemical identity, five chemical–gene edges (different relation types), one membership and two clinical study groups, including E01 retelling."
+    },
+    {
+      "location": "S2.3.caption#4",
+      "assertion": "Panel C separates a same-study label retelling from an independent observation.",
+      "evidence": [
+        "E01",
+        "E03",
+        "CLIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01. E01/E02 share a study. Removing both removes K01 support. Removing the label loses K02 E03 cognition and PK, retains E01. Alternative studies do not supply exact-pair genotype harm data."
+    },
+    {
+      "location": "S2.3.caption#5",
+      "assertion": "Identifier agreement verifies record correspondence within this selection; mechanism records have different contexts and the Reactome link establishes pathway membership, not measured activity.",
+      "evidence": [
+        "LI",
+        "PATH",
+        "JOIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Chemical identity, five chemical–gene edges (different relation types), one membership and two clinical study groups, including E01 retelling. Typed edges and pathway membership. E05 supplies diltiazem context; no pathway activity measured. 11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed."
+    },
+    {
+      "location": "S3.1.text#1",
+      "assertion": "The strict filter retained 50 of 820 human-target binding and functional records but yielded zero individually tested shared assay contexts.",
+      "evidence": [
+        "FIL",
+        "ACT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile. Selected human-target B/F rows 397, 276, 147. Strict eligible 43, 0, 7; mixed activities."
+    },
+    {
+      "location": "S3.1.text#2",
+      "assertion": "The 820 count measures coverage of records with mixed activity statuses; active annotations exist and the total is not an active-hit or participant count.",
+      "evidence": [
+        "ACT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Selected human-target B/F rows 397, 276, 147. Strict eligible 43, 0, 7; mixed activities."
+    },
+    {
+      "location": "S3.1.text#3",
+      "assertion": "Strict retention was 43 of 397 diazepam, 0 of 276 lorazepam, and 7 of 147 fluvoxamine records.",
+      "evidence": [
+        "ACT",
+        "FORM"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Selected human-target B/F rows 397, 276, 147. Strict eligible 43, 0, 7; mixed activities. 397, 276, 93 and 54 assay records respectively; maleate 1409 shares parent 814. Audit covers two designated INCB drugs plus external fluvoxamine."
+    },
+    {
+      "location": "S3.1.text#4",
+      "assertion": "Lorazepam has no individually eligible record in this extract; diazepam and fluvoxamine have eligible records but no fully aligned shared context under these filters.",
+      "evidence": [
+        "FIL",
+        "ACT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile. Selected human-target B/F rows 397, 276, 147. Strict eligible 43, 0, 7; mixed activities."
+    },
+    {
+      "location": "S3.1.text#5",
+      "assertion": "Neither absence is evidence of no biological interaction.",
+      "evidence": [
+        "FIL"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile."
+    },
+    {
+      "location": "S3.1.text#6",
+      "assertion": "Figure 2A displays eligible counts; drug-specific denominators are in the source-form coverage data, and Table 2 displays the combined ChEMBL total.",
+      "evidence": [
+        "P2",
+        "FORM",
+        "SRC"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Shows eligible records and profile-level contexts, all pair-specific exclusions and selected minima. No inferential intervals. 397, 276, 93 and 54 assay records respectively; maleate 1409 shares parent 814. Audit covers two designated INCB drugs plus external fluvoxamine. Eight forms, 820 activity rows, 11 proteins, 19 membership rows in 16 pathways, 302 OCD evidence records, 3 PGx annotations, 12 pair rows, 14 metadata rows including 3 guidelines, 4 evidence records from one label."
+    },
+    {
+      "location": "S3.1.text#7",
+      "assertion": "Allowing AC50 values produced 64 records and one shared context, CHEMBL5291853 with study key PMID 37468498, whose members are only diazepam and fluvoxamine; lorazepam's single AC50-eligible record is not a member.",
+      "evidence": [
+        "FIL",
+        "MAT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile. AC50 diazepam+fluvoxamine, CHEMBL5291853/PMID37468498; flagged diagnostic diazepam+lorazepam, CHEMBL650074/PMID8978853. No lorazepam in AC50 shared context."
+    },
+    {
+      "location": "S3.1.text#8",
+      "assertion": "Allowing quality-flagged quantitative values diagnostically produced 57 records and one different context, CHEMBL650074 with study key PMID 8978853, whose members are diazepam and lorazepam.",
+      "evidence": [
+        "FIL",
+        "MAT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile. AC50 diazepam+fluvoxamine, CHEMBL5291853/PMID37468498; flagged diagnostic diazepam+lorazepam, CHEMBL650074/PMID8978853. No lorazepam in AC50 shared context."
+    },
+    {
+      "location": "S3.1.text#9",
+      "assertion": "These three profiles are alternatives, not sequential stages.",
+      "evidence": [
+        "FIL"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile."
+    },
+    {
+      "location": "S3.1.text#10",
+      "assertion": "The analysis groups records of compounds tested individually by assay, target, endpoint, unit, and source; its zero-context result measures the availability of aligned individual-compound measurements under the strict filter, not combination-trial evidence, which comes from Section 4.",
+      "evidence": [
+        "FIL",
+        "MAT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile. AC50 diazepam+fluvoxamine, CHEMBL5291853/PMID37468498; flagged diagnostic diazepam+lorazepam, CHEMBL650074/PMID8978853. No lorazepam in AC50 shared context."
+    },
+    {
+      "location": "S3.1.text#11",
+      "assertion": "Removing PMID 37468498 lowers shared screened targets from 61 to 14 and from 59 to 12 for the two fluvoxamine pairs, and it is also the only AC50 comparable source: two views of one source, not independent confirmations.",
+      "evidence": [
+        "DROP",
+        "MAT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Pair-specific deletions 60/15/52=127. Source PMID37468498 yields 61→14 and 59→12, same source as AC50. Reference 114→68 under CHEMBL1909046; coverage, not clinical effects. AC50 diazepam+fluvoxamine, CHEMBL5291853/PMID37468498; flagged diagnostic diazepam+lorazepam, CHEMBL650074/PMID8978853. No lorazepam in AC50 shared context."
+    },
+    {
+      "location": "S3.1.text#12",
+      "assertion": "Coverage includes inactive records, and exclusion ranges are not confidence intervals or risk estimates.",
+      "evidence": [
+        "DROP",
+        "ACT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Pair-specific deletions 60/15/52=127. Source PMID37468498 yields 61→14 and 59→12, same source as AC50. Reference 114→68 under CHEMBL1909046; coverage, not clinical effects. Selected human-target B/F rows 397, 276, 147. Strict eligible 43, 0, 7; mixed activities."
+    },
+    {
+      "location": "S3.1.text#13",
+      "assertion": "Follow-up feasibility rests on quantitative comparability, source dependence, role-distinguished metabolic mechanism, and direct human coadministration observations rather than shared target count alone; clinical values and design are in Sections 4 and 6.",
+      "evidence": [
+        "SEL",
+        "DRUG",
+        "E01",
+        "E03",
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented. Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated. Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01. Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S3.2.caption#2",
+      "assertion": "Panel A shows per-drug eligible record counts and separate profile-level matched-context counts.",
+      "evidence": [
+        "P2",
+        "FIL"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Shows eligible records and profile-level contexts, all pair-specific exclusions and selected minima. No inferential intervals. Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile."
+    },
+    {
+      "location": "S3.2.caption#3",
+      "assertion": "Panel B displays all 127 pair-specific source-group removals with selected minima.",
+      "evidence": [
+        "P2",
+        "DROP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Shows eligible records and profile-level contexts, all pair-specific exclusions and selected minima. No inferential intervals. Pair-specific deletions 60/15/52=127. Source PMID37468498 yields 61→14 and 59→12, same source as AC50. Reference 114→68 under CHEMBL1909046; coverage, not clinical effects."
+    },
+    {
+      "location": "S3.2.caption#4",
+      "assertion": "Diazepam/lorazepam serves as a coverage reference only.",
+      "evidence": [
+        "DROP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Pair-specific deletions 60/15/52=127. Source PMID37468498 yields 61→14 and 59→12, same source as AC50. Reference 114→68 under CHEMBL1909046; coverage, not clinical effects."
+    },
+    {
+      "location": "S3.2.caption#5",
+      "assertion": "Record counts measure screening coverage, not toxicity, activity, or evidence of causation; the three filter profiles are not consecutive stages, and matched contexts use separately tested drugs, not mixture experiments.",
+      "evidence": [
+        "ACT",
+        "FIL",
+        "MAT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Selected human-target B/F rows 397, 276, 147. Strict eligible 43, 0, 7; mixed activities. Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile. AC50 diazepam+fluvoxamine, CHEMBL5291853/PMID37468498; flagged diagnostic diazepam+lorazepam, CHEMBL650074/PMID8978853. No lorazepam in AC50 shared context."
+    },
+    {
+      "location": "S3.2.caption#6",
+      "assertion": "Minima are explicitly selected across tested source-group exclusions, not confidence bounds.",
+      "evidence": [
+        "P2",
+        "DROP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Shows eligible records and profile-level contexts, all pair-specific exclusions and selected minima. No inferential intervals. Pair-specific deletions 60/15/52=127. Source PMID37468498 yields 61→14 and 59→12, same source as AC50. Reference 114→68 under CHEMBL1909046; coverage, not clinical effects."
+    },
+    {
+      "location": "S4.1.text#1",
+      "assertion": "Separate-study PK differences cannot estimate clinical harm differences or synergistic toxicity between the diazepam-fluvoxamine and lorazepam-fluvoxamine regimens, because the observations come from different studies with different participants.",
+      "evidence": [
+        "E01",
+        "E03",
+        "CLIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01. E01/E02 share a study. Removing both removes K01 support. Removing the label loses K02 E03 cognition and PK, retains E01. Alternative studies do not supply exact-pair genotype harm data."
+    },
+    {
+      "location": "S4.1.text#2",
+      "assertion": "The diazepam study measured within-subject clearance and half-life changes in 8 healthy volunteers [1]; the lorazepam label description reports no significant PK interaction and no larger mean cognitive decrement in 12 healthy men [15].",
+      "evidence": [
+        "E01",
+        "E03",
+        "DML"
+      ],
+      "verdict": "SOURCE_ATTRIBUTION_AMBIGUITY",
+      "reason": "The clinical results and sample sizes are correct. The wording 'the lorazepam label description' naturally makes the drug modify 'label.' A topic reading is possible, but this wording does not reliably identify the product owner. Ref 15 and Table 3 point to fluvoxamine maleate tablets §7.2, whose section topic and comparator is lorazepam. v11 requires local source ownership."
+    },
+    {
+      "location": "S4.1.text#3",
+      "assertion": "Alprazolam studies add PK and psychomotor data from 60 healthy men [2] and CYP2C19 genotype/PK variability from 23 psychiatric outpatients [5], but these are separate populations that do not yield a joint genotype-stratified clinical estimate.",
+      "evidence": [
+        "ALP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate."
+    },
+    {
+      "location": "S4.1.text#4",
+      "assertion": "Table 3 and Figure 3 present study details and observed values.",
+      "evidence": [
+        "MEAS",
+        "RAT",
+        "P3"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Apparent oral clearance 0.40→0.14 mL/min/kg, p<0.01 and elimination half-life 51→118 h, p<0.01. Only E01 abstract is source of plotted means, uncertainty not supplied. Ratios of the reported E01 means, 0.35 and 2.31372549, not pooled across studies. Left E01 mean ratios; right E03 qualitative, distinct studies."
+    },
+    {
+      "location": "S4.2.caption#2",
+      "assertion": "Observed human PK and comparator findings with study-specific interpretation limits",
+      "evidence": [
+        "E01",
+        "E03",
+        "ALP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01. E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate."
+    },
+    {
+      "location": "S4.3.caption#2",
+      "assertion": "Left panel shows diazepam apparent oral clearance and elimination half-life ratios calculated from E01 reported means; right panel shows the separate E03 label-described qualitative result.",
+      "evidence": [
+        "MEAS",
+        "E03",
+        "P3"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Apparent oral clearance 0.40→0.14 mL/min/kg, p<0.01 and elimination half-life 51→118 h, p<0.01. Only E01 abstract is source of plotted means, uncertainty not supplied. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01. Left E01 mean ratios; right E03 qualitative, distinct studies."
+    },
+    {
+      "location": "S4.3.caption#3",
+      "assertion": "E01 ratios are 0.35 for clearance and about 2.31 for half-life.",
+      "evidence": [
+        "RAT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Ratios of the reported E01 means, 0.35 and 2.31372549, not pooled across studies."
+    },
+    {
+      "location": "S4.3.caption#4",
+      "assertion": "The available abstracts do not provide confidence intervals or standard deviations for these means.",
+      "evidence": [
+        "MEAS",
+        "RAT"
+      ],
+      "verdict": "SUPPORTED_WITH_MINOR_QUALIFICATION",
+      "reason": "Abstract-level CI/SD absence for these means is supported by E01 alone. The plural 'abstracts' is imprecise here, while the preceding sentences unequivocally attribute the ratios solely to E01 and E03 to a qualitative label description."
+    },
+    {
+      "location": "S4.3.caption#5",
+      "assertion": "Studies are not head-to-head.",
+      "evidence": [
+        "CLIN",
+        "E03"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "E01/E02 share a study. Removing both removes K01 support. Removing the label loses K02 E03 cognition and PK, retains E01. Alternative studies do not supply exact-pair genotype harm data. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01."
+    },
+    {
+      "location": "S5.1.text#1",
+      "assertion": "The OCD indication comes from the fluvoxamine product label [15].",
+      "evidence": [
+        "OCD",
+        "DML"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Fluvoxamine OCD indication from one label. Evidence rows counted separately from Open Targets association scores. Four curated evidence rows from a single fluvoxamine maleate tablet product label."
+    },
+    {
+      "location": "S5.1.text#2",
+      "assertion": "For MONDO_0008114, Open Targets association scores and individual evidence records were retrieved through separate API queries [20].",
+      "evidence": [
+        "OT",
+        "OCD"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm. Fluvoxamine OCD indication from one label. Evidence rows counted separately from Open Targets association scores."
+    },
+    {
+      "location": "S5.1.text#3",
+      "assertion": "The project retained 302 evidence records and used the separately retrieved scores as supplied; it did not calculate those scores from the 302 records.",
+      "evidence": [
+        "OT",
+        "OCD",
+        "SRC"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm. Fluvoxamine OCD indication from one label. Evidence rows counted separately from Open Targets association scores. Eight forms, 820 activity rows, 11 proteins, 19 membership rows in 16 pathways, 302 OCD evidence records, 3 PGx annotations, 12 pair rows, 14 metadata rows including 3 guidelines, 4 evidence records from one label."
+    },
+    {
+      "location": "S5.1.text#4",
+      "assertion": "Scores summarize database associations; evidence-row counts describe the retrieved subset.",
+      "evidence": [
+        "OT",
+        "OCD"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm. Fluvoxamine OCD indication from one label. Evidence rows counted separately from Open Targets association scores."
+    },
+    {
+      "location": "S5.1.text#5",
+      "assertion": "Neither gives causal probabilities or adverse-event risks, and missing scores remain missing.",
+      "evidence": [
+        "OT",
+        "OCD"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm. Fluvoxamine OCD indication from one label. Evidence rows counted separately from Open Targets association scores."
+    },
+    {
+      "location": "S5.1.text#6",
+      "assertion": "Clinical precedent can reuse indication or target evidence.",
+      "evidence": [
+        "OT",
+        "OCD"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm. Fluvoxamine OCD indication from one label. Evidence rows counted separately from Open Targets association scores."
+    },
+    {
+      "location": "S5.1.text#7",
+      "assertion": "Figure 4 has four source columns: clinical_precedence, europepmc, eva, and impc.",
+      "evidence": [
+        "OT",
+        "P4"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm. Heatmap of four sources; gray means absent."
+    },
+    {
+      "location": "S5.1.text#8",
+      "assertion": "Among returned channels, CYP2C19, CYP2D6, CYP3A4, and UGT2B15 scores appear only in the Europe PMC channel.",
+      "evidence": [
+        "OT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm."
+    },
+    {
+      "location": "S5.1.text#9",
+      "assertion": "GABRG2, GABRA1, and GABRA2 have low Europe PMC scores, while GABRB2, GABRA3, and GABRA5 have no returned Europe PMC scores; all six GABA genes share a clinical_precedence score of about 0.5573.",
+      "evidence": [
+        "OT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm."
+    },
+    {
+      "location": "S5.1.text#10",
+      "assertion": "SLC6A4's multiple channels and the metabolic genes' literature-channel scores illustrate database evidence distribution, not established susceptibility loci.",
+      "evidence": [
+        "OT",
+        "OCD"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm. Fluvoxamine OCD indication from one label. Evidence rows counted separately from Open Targets association scores."
+    },
+    {
+      "location": "S5.2.text#1",
+      "assertion": "Study-specific pharmacogenetic evidence comes from different drug-partner settings.",
+      "evidence": [
+        "DRUG",
+        "ALP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated. E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate."
+    },
+    {
+      "location": "S5.2.text#2",
+      "assertion": "E05 [4] studied diazepam with diltiazem: CYP2C19 was genotyped and CYP3A4 was pharmacologically inhibited by diltiazem; these are two different relation types, and diltiazem is not fluvoxamine.",
+      "evidence": [
+        "DRUG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated."
+    },
+    {
+      "location": "S5.2.text#3",
+      "assertion": "E04 [6] studied lorazepam's UGT2B15 genotype-clearance association with valproate or rifampin, not fluvoxamine.",
+      "evidence": [
+        "DRUG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated."
+    },
+    {
+      "location": "S5.2.text#4",
+      "assertion": "E06 [10] provides fluvoxamine-CYP2D6 CPIC guideline synthesis; E07 [11] found fluvoxamine inhibited CYP2C19 probe metabolism in human liver microsomes.",
+      "evidence": [
+        "DRUG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated."
+    },
+    {
+      "location": "S5.2.text#5",
+      "assertion": "E16 [5] and E17 [2] both address alprazolam-fluvoxamine in different populations: E16 measured CYP2C19 alleles and alprazolam concentration changes in 23 psychiatric outpatients, with genotype-group variability limited to alprazolam concentration changes and no genotype-stratified clinical harm in the abstract; E17 reported PK and psychomotor changes in 60 healthy men with no genotype stratification in the abstract.",
+      "evidence": [
+        "ALP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate."
+    },
+    {
+      "location": "S5.2.text#6",
+      "assertion": "Exact-pair genotype-stratified clinical harm is not established here.",
+      "evidence": [
+        "PG",
+        "ALP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Retrieved annotations and types differ by drug, partner, endpoint and source. No core pair genotype-stratified clinical outcome. E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate."
+    },
+    {
+      "location": "S5.3.caption#2",
+      "assertion": "Open Targets association scores for MONDO_0008114 across four datasource channels.",
+      "evidence": [
+        "OT",
+        "P4"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm. Heatmap of four sources; gray means absent."
+    },
+    {
+      "location": "S5.3.caption#3",
+      "assertion": "Gray masked cells denote absent returned scores, distinct from numerical zero.",
+      "evidence": [
+        "OT",
+        "P4"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm. Heatmap of four sources; gray means absent."
+    },
+    {
+      "location": "S5.3.caption#4",
+      "assertion": "Association scores summarize database relationships and do not establish drug-induced disease or adverse-event risk.",
+      "evidence": [
+        "OT"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four channels for SLC6A4; four metabolic genes literature alone. Clinical precedence 0.5572926435 for six GABA genes, EuropePMC 0.086630/0.060793/0.012159 or missing for other three. Associations, absent values and counts cannot establish harm."
+    },
+    {
+      "location": "S5.4.caption#2",
+      "assertion": "Matrix of evidence types by drug and evaluation dimension.",
+      "evidence": [
+        "P5",
+        "PG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four-drug categorical evidence map. Retrieved annotations and types differ by drug, partner, endpoint and source. No core pair genotype-stratified clinical outcome."
+    },
+    {
+      "location": "S5.4.caption#3",
+      "assertion": "Rows are diazepam, lorazepam, fluvoxamine, and alprazolam; columns are pair PK, pair cognition, drug-specific PGx, and pair-by-genotype outcome.",
+      "evidence": [
+        "P5",
+        "PG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Four-drug categorical evidence map. Retrieved annotations and types differ by drug, partner, endpoint and source. No core pair genotype-stratified clinical outcome."
+    },
+    {
+      "location": "S5.4.caption#4",
+      "assertion": "Diazepam and alprazolam show observed PK changes; lorazepam shows no significant PK change reported; fluvoxamine evidence varies by partner and study.",
+      "evidence": [
+        "E01",
+        "E03",
+        "ALP",
+        "PG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01. E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate. Retrieved annotations and types differ by drug, partner, endpoint and source. No core pair genotype-stratified clinical outcome."
+    },
+    {
+      "location": "S5.4.caption#5",
+      "assertion": "Cells indicate evidence type, not a numerical confidence level.",
+      "evidence": [
+        "PG"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Retrieved annotations and types differ by drug, partner, endpoint and source. No core pair genotype-stratified clinical outcome."
+    },
+    {
+      "location": "S5.4.caption#6",
+      "assertion": "Pair-by-genotype clinical outcomes are not established for the core pairs.",
+      "evidence": [
+        "PG",
+        "ALP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Retrieved annotations and types differ by drug, partner, endpoint and source. No core pair genotype-stratified clinical outcome. E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate."
+    },
+    {
+      "location": "S6.1.text#1",
+      "assertion": "This analysis narrows the adverse-effect-prevention question by separating record correspondence, assay comparability, and screening coverage from clinical effect estimation.",
+      "evidence": [
+        "ID",
+        "JOIN",
+        "FIL",
+        "DROP",
+        "CLIN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external. 11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed. Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile. Pair-specific deletions 60/15/52=127. Source PMID37468498 yields 61→14 and 59→12, same source as AC50. Reference 114→68 under CHEMBL1909046; coverage, not clinical effects. E01/E02 share a study. Removing both removes K01 support. Removing the label loses K02 E03 cognition and PK, retains E01. Alternative studies do not supply exact-pair genotype harm data."
+    },
+    {
+      "location": "S6.1.text#2",
+      "assertion": "Identifier agreement confirms correspondence between selected records [16,17,18,19,23]; the strict filter measures whether individually tested drugs have aligned assay contexts [17]; source-group exclusion measures shared screened-target coverage change [17].",
+      "evidence": [
+        "JOIN",
+        "ID",
+        "FIL",
+        "DROP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed. PDF pages, schedules, CIDs, UTC lookup and full InChIKey status are separate from classroom worksheet row numbers. Fluvoxamine is external. Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile. Pair-specific deletions 60/15/52=127. Source PMID37468498 yields 61→14 and 59→12, same source as AC50. Reference 114→68 under CHEMBL1909046; coverage, not clinical effects."
+    },
+    {
+      "location": "S6.1.text#3",
+      "assertion": "None estimates clinical effect.",
+      "evidence": [
+        "JOIN",
+        "FIL",
+        "DROP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "11 proteins contribute 12 distinct queried stable Ensembl IDs. Eleven matching returned IDs cover all 11 proteins. The additional CYP2D6 stable ID ENSG00000275211 has no returned association, row_count=0; its score remains missing. Only terminal numeric version removed. Under human-target B/F, strict eligible requires Ki/Kd/IC50/EC50, exact equality, positive numeric value in nM, blank/manually validated quality and no flagged potential duplicate. 50/0, 64/1, 57/1 are totals and shared contexts counted once per profile. Pair-specific deletions 60/15/52=127. Source PMID37468498 yields 61→14 and 59→12, same source as AC50. Reference 114→68 under CHEMBL1909046; coverage, not clinical effects."
+    },
+    {
+      "location": "S6.1.text#4",
+      "assertion": "Diazepam oxidative metabolism via CYP2C19 and CYP3A4 and lorazepam glucuronidation via UGT2B15 differ, and fluvoxamine's oxidative-enzyme inhibition evidence with separate human PK observations support a metabolism-route hypothesis for follow-up [4,6,11,15].",
+      "evidence": [
+        "DRUG",
+        "E01",
+        "E03"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Induction/inhibition with valproate or rifampin and UGT2B15/lorazepam; diltiazem acts on CYP3A4, CYP2C19 genotyped with diazepam; guideline CYP2D6/fluvoxamine; ex-vivo CYP2C19 probe and label inhibition annotation separated. Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01."
+    },
+    {
+      "location": "S6.1.text#5",
+      "assertion": "Clinical source exclusion shows that removing E01 and its label retelling E02 removes the diazepam PK estimate's included support, and removing the DailyMed label removes the lorazepam observation's included support; this is source-support availability, not effect re-estimation [1,15].",
+      "evidence": [
+        "CLIN",
+        "E01",
+        "E03",
+        "DML"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "E01/E02 share a study. Removing both removes K01 support. Removing the label loses K02 E03 cognition and PK, retains E01. Alternative studies do not supply exact-pair genotype harm data. Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01. Four curated evidence rows from a single fluvoxamine maleate tablet product label."
+    },
+    {
+      "location": "S6.1.text#6",
+      "assertion": "Generalization is limited by non-systematic search, abstract-and-label review, and small samples from separate studies.",
+      "evidence": [
+        "SEL",
+        "E01",
+        "E03",
+        "ALP"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Six purposively selected anchors. Main, same-partner comparator, extension, and alternative decisions explicitly documented. Eight healthy volunteers, within-person; diazepam apparent oral clearance fell, elimination half-life rose, active metabolite exposure rose; parent peak change nonsignificant. Abstract-level clinical review. Fluvoxamine maleate tablets is the product. E03 is the separate N=12 healthy-men lorazepam topic, unidentified original, nonsignificant PK, no larger mean cognitive decrement, lorazepam alone impaired cognition. E02 retells E01. E16 within-patient, 23 Japanese psychiatric outpatients; alprazolam concentration increased, variance of change depends on CYP2C19 allele group. E17 3 parallel groups of 20 healthy men; PK change and greater psychomotor decrement on final day. Abstract-checked; populations and outcomes separate."
+    },
+    {
+      "location": "S6.2.text#1",
+      "assertion": "Follow-up: untested observational design.",
+      "evidence": [
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S6.2.text#2",
+      "assertion": "Population: psychiatric outpatients.",
+      "evidence": [
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S6.2.text#3",
+      "assertion": "Groups: A, existing diazepam users; B, existing lorazepam users.",
+      "evidence": [
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S6.2.text#4",
+      "assertion": "Index event in both groups: new clinically recorded fluvoxamine prescription.",
+      "evidence": [
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S6.2.text#5",
+      "assertion": "Outcome: standardized psychomotor performance.",
+      "evidence": [
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S6.2.text#6",
+      "assertion": "Follow-up window: first 14 days after the index event.",
+      "evidence": [
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S6.2.text#7",
+      "assertion": "Predicted greater deterioration: existing diazepam users.",
+      "evidence": [
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S6.3.text#1",
+      "assertion": "Existing clinical records are planned for use, but no such data have been collected in this project yet.",
+      "evidence": [
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S6.3.text#2",
+      "assertion": "Planned adjustments include baseline performance, age, indication, other sedatives, exposure duration, and, if available, PK or genotype information.",
+      "evidence": [
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S6.3.text#3",
+      "assertion": "A precise near-null or opposite-direction estimate would weaken the hypothesis, and a wide interval would indicate an uncertain result rather than confirmation.",
+      "evidence": [
+        "DES"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Untested existing-care design, common new fluvoxamine index, baseline-adjusted 14-day standardized performance, greater deterioration predicted in existing diazepam users; precision matters. No individual data used."
+    },
+    {
+      "location": "S6.4.text#1",
+      "assertion": "The English manuscript was written by Solar Pro4.",
+      "evidence": [
+        "RUN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Code computes and plots; authoring from fixed facts and skill is a separate provider run."
+    },
+    {
+      "location": "S6.4.text#2",
+      "assertion": "Fixed data and the supplied skill were used for the text, and figures and numerical values were computed in Python.",
+      "evidence": [
+        "RUN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Code computes and plots; authoring from fixed facts and skill is a separate provider run."
+    },
+    {
+      "location": "S6.4.text#3",
+      "assertion": "Full analysis reproduction requires both python experiment/run.py and python experiment/visualization_v2/run.py.",
+      "evidence": [
+        "RUN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Code computes and plots; authoring from fixed facts and skill is a separate provider run."
+    },
+    {
+      "location": "S6.4.text#4",
+      "assertion": "Writing a new Solar manuscript is a separate step from computational reproduction.",
+      "evidence": [
+        "RUN"
+      ],
+      "verdict": "SUPPORTED",
+      "reason": "Code computes and plots; authoring from fixed facts and skill is a separate provider run."
+    }
+  ],
+  "table_audit": [
+    {
+      "number": 1,
+      "title": "Table 1. Selected INCB anchors with identifiers and PubChem CIDs [16, 23]",
+      "columns": [
+        "Substance",
+        "IDS",
+        "Schedule",
+        "Original PDF page",
+        "CID"
+      ],
+      "note": "Identity lookup 2026-11-30 UTC. Six purposively selected INCB anchors come from 373 list rows (Yellow List: 197 rows; Green List: 176 rows); rows are not unique compounds. External fluvoxamine CID 5324346 has no classroom INCB row, so crosswalk matching is not applicable. Full-key checks apply to INCB anchors. Salts and free forms are distinct.",
+      "caption_and_note_verdict": "SUPPORTED",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            "diazepam",
+            "PD 006",
+            "IV",
+            "10",
+            "3016"
+          ],
+          "evidence": [
+            "ID",
+            "BOOK"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "PD 006, IV, PDF page 10, CID 3016; full-key identity and date checked."
+        },
+        {
+          "row": 2,
+          "cells": [
+            "lorazepam",
+            "PL 004",
+            "IV",
+            "11",
+            "3958"
+          ],
+          "evidence": [
+            "ID",
+            "BOOK"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "PL 004, IV, PDF page 11, CID 3958; full-key identity and date checked."
+        },
+        {
+          "row": 3,
+          "cells": [
+            "alprazolam",
+            "PA 004",
+            "IV",
+            "10",
+            "2118"
+          ],
+          "evidence": [
+            "ID",
+            "BOOK"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "PA 004, IV, PDF page 10, CID 2118; full-key identity and date checked."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Table 2. Extracted source records and cross-source linkage roles",
+      "columns": [
+        "Source",
+        "Extracted information",
+        "Connection/use"
+      ],
+      "note": "Counts are stored extracts for this project, not full databases, and each source has a different counting unit. ChEMBL identity and assay linkage covers diazepam, lorazepam, and fluvoxamine free form and maleate salt; alprazolam received only INCB/PubChem identity confirmation and literature extension. Fluvoxamine has one free form and one salt form, not two salt forms. Figure 1A drugs are diazepam and lorazepam.",
+      "caption_and_note_verdict": "SUPPORTED",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            "Classroom crosswalk",
+            "373 list rows",
+            "IDS, schedule, and PDF page trace starting list rows [23, 24]"
+          ],
+          "evidence": [
+            "BOOK",
+            "ID"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "IDS, schedule and source page connect 373 list rows to classroom entries across both lists."
+        },
+        {
+          "row": 2,
+          "cells": [
+            "PubChem",
+            "8 chemical forms",
+            "CID and InChIKey compare chemical identity and form [16]"
+          ],
+          "evidence": [
+            "ID",
+            "SRC",
+            "FORM"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "Eight selected chemical forms; CID/full key supports comparison of identity and form."
+        },
+        {
+          "row": 3,
+          "cells": [
+            "ChEMBL",
+            "820 human-target binding and functional records",
+            "Molecule and parent IDs link to assays, targets, and documents for eligibility and source-dependence analysis [17]"
+          ],
+          "evidence": [
+            "SRC",
+            "FORM",
+            "ACT"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "820 human-target binding/functional records; molecule/parent to assay, target and document mapping matches extraction."
+        },
+        {
+          "row": 4,
+          "cells": [
+            "UniProt",
+            "11 reviewed human proteins",
+            "Accession and Ensembl stable ID link protein and gene records [18]"
+          ],
+          "evidence": [
+            "SRC",
+            "JOIN"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "11 reviewed human proteins; accession and Ensembl ID are actual identifier keys."
+        },
+        {
+          "row": 5,
+          "cells": [
+            "Reactome",
+            "19 membership rows; 16 distinct pathways",
+            "UniProt accession links to documented pathway membership [19]"
+          ],
+          "evidence": [
+            "SRC",
+            "PATH"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "19 membership rows across exactly 16 unique pathways. Accession links memberships."
+        },
+        {
+          "row": 6,
+          "cells": [
+            "Open Targets",
+            "302 OCD evidence records",
+            "Ensembl stable ID and MONDO disease ID link evidence records and separately queried association scores [20]"
+          ],
+          "evidence": [
+            "SRC",
+            "JOIN",
+            "OT"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "302 OCD evidence records; separate score query; stable gene ID and disease ID join."
+        },
+        {
+          "row": 7,
+          "cells": [
+            "ClinPGx",
+            "3 drug-gene annotations",
+            "Drug-gene annotations and evidence levels confirm individual-difference data scope [21]"
+          ],
+          "evidence": [
+            "SRC",
+            "PG"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "Three drug/gene annotations with evidence levels; interpreted as coverage."
+        },
+        {
+          "row": 8,
+          "cells": [
+            "CPIC",
+            "12 drug-gene pair records",
+            "Drug-gene pair records confirm guideline scope and actionability context [22]"
+          ],
+          "evidence": [
+            "SRC",
+            "DRUG"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "12 drug/gene pairs used for context. No universal actionable result suggested."
+        },
+        {
+          "row": 9,
+          "cells": [
+            "PubMed",
+            "14 publication metadata records; 3 guidelines",
+            "PMID retrieves original-study and guideline identity through EFetch and tracks duplicate sources; 14 metadata records include 3 guidelines [25]"
+          ],
+          "evidence": [
+            "SRC",
+            "PV"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "14 publication metadata rows. Practice Guidelines are PMIDs 33387367, 37032427 and 38863207. Study identity supports duplicate review."
+        },
+        {
+          "row": 10,
+          "cells": [
+            "DailyMed",
+            "4 curated evidence records; 1 product label",
+            "Interaction sections distinguish separate comparator observations from original-study retellings; 4 curated evidence records come from 1 product label [15]"
+          ],
+          "evidence": [
+            "SRC",
+            "E03",
+            "DML"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "Four curated evidence records E02, E03, E14, E15 use the same SPL ID. E03 is distinct from E01/E02."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Table 3. Observed human PK and comparator findings with study-specific interpretation limits",
+      "columns": [
+        "Study/source",
+        "Population and observed comparison",
+        "Observed finding",
+        "Interpretation limit"
+      ],
+      "note": "",
+      "caption_and_note_verdict": "SUPPORTED",
+      "rows": [
+        {
+          "row": 1,
+          "cells": [
+            "E01; PMID 7955810; abstract checked [1]",
+            "8 healthy volunteers; diazepam alone compared with diazepam during fluvoxamine coadministration; within-subject design",
+            "apparent oral clearance: 0.40 → 0.14 mL/min/kg (p<0.01); elimination half-life: 51 → 118 hours (p<0.01). Within-subject diazepam clearance decreased; half-life increased; active metabolite exposure increased; parent-drug peak concentration did not differ significantly.",
+            "Small healthy-volunteer study; abstract reports neither clinical harm incidence nor genotype-specific effects of coadministration; confidence intervals and standard deviations were not reported."
+          ],
+          "evidence": [
+            "E01",
+            "MEAS",
+            "RAT"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "Checked original locator, review scope, population/design, each E01 measurement and p-value, metabolite exposure, parent peak, and abstract-limited uncertainty. Values match M01 and M02 respectively."
+        },
+        {
+          "row": 2,
+          "cells": [
+            "E03; DailyMed fluvoxamine label; label section checked; SPL section 7.2 / Lorazepam [15]",
+            "12 healthy men; lorazepam alone compared with lorazepam plus fluvoxamine; separate label-described study, original publication not identified",
+            "No significant PK interaction reported; average cognitive decrements were not larger with coadministration than with lorazepam alone; lorazepam alone impaired cognition.",
+            "Original publication not identified; null result is not equivalence or general safety; not head-to-head with E01; cognitive comparison is descriptive."
+          ],
+          "evidence": [
+            "E03",
+            "DML",
+            "CLIN"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "Correct product owner and section locator; original publication unidentified. Nonsignificant PK and descriptive no larger mean decrement preserved; no equivalence or conclusion that impairment is absent."
+        },
+        {
+          "row": 3,
+          "cells": [
+            "E17; PMID 8005185; abstract checked [2]",
+            "60 healthy men in three parallel groups of 20; fluvoxamine alone, alprazolam alone, and coadministration compared; genotype stratification not reported",
+            "Combination increased alprazolam exposure and produced greater psychomotor performance reductions on the final assessment day.",
+            "Healthy volunteers and short follow-up; abstract does not report clinical outcomes by genotype; separate from E16 population."
+          ],
+          "evidence": [
+            "ALP"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "Checked PMID/scope, 60 healthy men in three parallel groups of 20, intervention groups, final assessment and outcome direction; no borrowing E16 genotypes."
+        },
+        {
+          "row": 4,
+          "cells": [
+            "E16; PMID 12698310; abstract checked [5]",
+            "23 Japanese psychiatric outpatients; alprazolam monotherapy compared with alprazolam plus fluvoxamine; within-patient observations, random ordering not reported in the available abstract",
+            "Mean plasma alprazolam concentrations increased during coadministration; variability of concentration changes differed across groups with zero, one, or two CYP2C19 mutated alleles.",
+            "No randomized order established; group counts, CI, and confounder control unavailable in abstract; variance difference is not a genotype-by-treatment mean interaction coefficient; genotype-stratified clinical harm not reported."
+          ],
+          "evidence": [
+            "ALP"
+          ],
+          "verdict": "SUPPORTED",
+          "reason": "Checked PMID/scope, Japanese psychiatric outpatients, within-patient design, increased mean concentration versus variance of concentration changes across CYP2C19 allele groups, no stratified clinical outcome in abstract."
+        }
+      ]
+    }
+  ],
+  "figure_audit": [
+    {
+      "section": 2,
+      "path": "experiment/visualization_v2/output/08_evidence_lineage.png",
+      "caption": "Figure 1. Panel A traces chemical identity from INCB list rows through PubChem to ChEMBL for diazepam and lorazepam. Panel B shows five typed chemical-gene relations: C01 diazepam metabolized by CYP2C19, C02 diazepam metabolized by CYP3A4, C03 fluvoxamine inhibition of CYP2C19 probe metabolism in human liver microsomes, C04 fluvoxamine CYP3A4 inhibition annotation from the label, and C05 lorazepam UGT2B15 genotype-metabolism association; C01 and C02 used diltiazem, C05 used valproate or rifampin. Panel C separates a same-study label retelling from an independent observation. Identifier agreement verifies record correspondence within this selection; mechanism records have different contexts and the Reactome link establishes pathway membership, not measured activity. [4, 11, 6, 1, 15, 16, 17, 18, 19, 23]",
+      "immutable_manifest_order": 1,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "section": 3,
+      "path": "experiment/visualization_v2/output/07_data_selection_sensitivity.png",
+      "caption": "Figure 2. Panel A shows per-drug eligible record counts and separate profile-level matched-context counts. Panel B displays all 127 pair-specific source-group removals with selected minima. Diazepam/lorazepam serves as a coverage reference only. Record counts measure screening coverage, not toxicity, activity, or evidence of causation; the three filter profiles are not consecutive stages, and matched contexts use separately tested drugs, not mixture experiments. Minima are explicitly selected across tested source-group exclusions, not confidence bounds. [17]",
+      "immutable_manifest_order": 2,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "section": 4,
+      "path": "experiment/figures/02_clinical_context.png",
+      "caption": "Figure 3. Left panel shows diazepam apparent oral clearance and elimination half-life ratios calculated from E01 reported means; right panel shows the separate E03 label-described qualitative result. E01 ratios are 0.35 for clearance and about 2.31 for half-life. The available abstracts do not provide confidence intervals or standard deviations for these means. Studies are not head-to-head. [1, 15]",
+      "immutable_manifest_order": 3,
+      "verdict": "SUPPORTED_WITH_MINOR_QUALIFICATION"
+    },
+    {
+      "section": 5,
+      "path": "experiment/figures/04_psychiatric_evidence.png",
+      "caption": "Figure 4. Open Targets association scores for MONDO_0008114 across four datasource channels. Gray masked cells denote absent returned scores, distinct from numerical zero. Association scores summarize database relationships and do not establish drug-induced disease or adverse-event risk. [20]",
+      "immutable_manifest_order": 4,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "section": 5,
+      "path": "experiment/figures/06_pgx_gap.png",
+      "caption": "Figure 5. Matrix of evidence types by drug and evaluation dimension. Rows are diazepam, lorazepam, fluvoxamine, and alprazolam; columns are pair PK, pair cognition, drug-specific PGx, and pair-by-genotype outcome. Diazepam and alprazolam show observed PK changes; lorazepam shows no significant PK change reported; fluvoxamine evidence varies by partner and study. Cells indicate evidence type, not a numerical confidence level. Pair-by-genotype clinical outcomes are not established for the core pairs. [1, 15, 4, 6, 10, 5, 2]",
+      "immutable_manifest_order": 5,
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "reference_audit": [
+    {
+      "id": "1",
+      "text": "Inhibition of diazepam metabolism by fluvoxamine: a pharmacokinetic study in normal volunteers. Clinical pharmacology and therapeutics. 1994. PMID 7955810. DOI: 10.1038/clpt.1994.167.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7955810/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.1",
+        "S2.1",
+        "S2.3",
+        "S4.1",
+        "S4.2",
+        "S4.3",
+        "S5.4",
+        "S6.1"
+      ],
+      "evidence": [
+        "E01",
+        "MEAS"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "2",
+      "text": "A pharmacokinetic and pharmacodynamic evaluation of the combined administration of alprazolam and fluvoxamine. European journal of clinical pharmacology. 1994. PMID 8005185. DOI: 10.1007/BF00195913.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8005185/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.1",
+        "S4.1",
+        "S4.2",
+        "S5.2",
+        "S5.4"
+      ],
+      "evidence": [
+        "ALP"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "3",
+      "text": "Fluvoxamine-methadone interaction. The Australian and New Zealand journal of psychiatry. 1999. PMID 10197892. DOI: 10.1046/j.1440-1614.1999.00522.x.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10197892/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.2"
+      ],
+      "evidence": [
+        "ALT1"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "4",
+      "text": "Effects of CYP3A4 inhibition by diltiazem on pharmacokinetics and dynamics of diazepam in relation to CYP2C19 genotype status. Drug metabolism and disposition: the biological fate of chemicals. 2001. PMID 11560871.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11560871/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.1",
+        "S2.1",
+        "S2.3",
+        "S5.2",
+        "S5.4",
+        "S6.1"
+      ],
+      "evidence": [
+        "DRUG",
+        "PATH"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "5",
+      "text": "Effects of concomitant fluvoxamine on the metabolism of alprazolam in Japanese psychiatric patients: interaction with CYP2C19 mutated alleles. European journal of clinical pharmacology. 2003. PMID 12698310. DOI: 10.1007/s00228-003-0563-9.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12698310/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.1",
+        "S4.1",
+        "S4.2",
+        "S5.2",
+        "S5.4"
+      ],
+      "evidence": [
+        "ALP"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "6",
+      "text": "Effect of the UGT2B15 genotype on the pharmacokinetics, pharmacodynamics, and drug interactions of intravenous lorazepam in healthy volunteers. Clinical pharmacology and therapeutics. 2005. PMID 15961980. DOI: 10.1016/j.clpt.2005.02.006.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15961980/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.1",
+        "S2.3",
+        "S5.2",
+        "S5.4",
+        "S6.1"
+      ],
+      "evidence": [
+        "DRUG"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "7",
+      "text": "The impact of CES1 genotypes on the pharmacokinetics of methylphenidate in healthy Danish subjects. British journal of clinical pharmacology. 2017. PMID 28087982. DOI: 10.1111/bcp.13237.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28087982/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.2"
+      ],
+      "evidence": [
+        "ALT3"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "10",
+      "text": "Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for CYP2D6, CYP2C19, CYP2B6, SLC6A4, and HTR2A Genotypes and Serotonin Reuptake Inhibitor Antidepressants. Clinical pharmacology and therapeutics. 2023. PMID 37032427. DOI: 10.1002/cpt.2903.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37032427/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S5.2",
+        "S5.4"
+      ],
+      "evidence": [
+        "DRUG"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "11",
+      "text": "The impact of CYP2C19 genotype on phenoconversion by concomitant medication. Frontiers in pharmacology. 2023. PMID 37361233. DOI: 10.3389/fphar.2023.1201906.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37361233/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S2.3",
+        "S5.2",
+        "S6.1"
+      ],
+      "evidence": [
+        "DRUG"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "12",
+      "text": "Clinical Pharmacogenetics Implementation Consortium Guideline for CYP2B6 Genotype and Methadone Therapy. Clinical pharmacology and therapeutics. 2024. PMID 38863207. DOI: 10.1002/cpt.3338.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38863207/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.2"
+      ],
+      "evidence": [
+        "ALT1"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "13",
+      "text": "Combined Methylphenidate and Selective Serotonin Reuptake Inhibitors in Adults With Attention-Deficit/Hyperactivity Disorder. JAMA network open. 2024. PMID 39382893. DOI: 10.1001/jamanetworkopen.2024.38398.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39382893/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.2"
+      ],
+      "evidence": [
+        "ALT3"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "14",
+      "text": "CYP2D6 Phenotypes and Emergency Department Visits Among Patients Receiving Opioid Treatment. JAMA network open. 2025. PMID 40720122. DOI: 10.1001/jamanetworkopen.2025.23543.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40720122/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.2"
+      ],
+      "evidence": [
+        "ALT2"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "15",
+      "text": "DailyMed: fluvoxamine maleate tablets, SPL set 35b377d9-5b7a-4d8e-b6c1-4291d02f5dae; sections 1.1, 5.8, 7.1, 7.2 and 14.1.",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35b377d9-5b7a-4d8e-b6c1-4291d02f5dae",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.1",
+        "S2.2",
+        "S2.3",
+        "S4.1",
+        "S4.2",
+        "S4.3",
+        "S5.1",
+        "S5.4",
+        "S6.1"
+      ],
+      "evidence": [
+        "DML",
+        "E03",
+        "OCD"
+      ],
+      "verdict": "SUPPORTED",
+      "qualification": "Correct registry entry; the ambiguous local owner wording in Section 4 is assessed independently."
+    },
+    {
+      "id": "16",
+      "text": "NIH/NLM PubChem. PUG REST: selected compound identity records.",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.3",
+        "S2.1",
+        "S2.2",
+        "S2.3",
+        "S6.1"
+      ],
+      "evidence": [
+        "ID",
+        "CHEM"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "17",
+      "text": "EMBL-EBI ChEMBL. Data API; release 37, selected molecule, assay, target, activity and document records.",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/docs",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S2.1",
+        "S2.2",
+        "S2.3",
+        "S3.1",
+        "S3.2",
+        "S6.1"
+      ],
+      "evidence": [
+        "FORM",
+        "FIL",
+        "MAT",
+        "DROP"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "18",
+      "text": "UniProt. API queries; selected reviewed human protein records.",
+      "url": "https://www.uniprot.org/help/api_queries",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S2.1",
+        "S2.2",
+        "S2.3",
+        "S6.1"
+      ],
+      "evidence": [
+        "JOIN",
+        "PATH"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "19",
+      "text": "Reactome. Content Service; selected UniProt-to-pathway memberships.",
+      "url": "https://reactome.org/ContentService/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S2.1",
+        "S2.2",
+        "S2.3",
+        "S6.1"
+      ],
+      "evidence": [
+        "PATH"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "20",
+      "text": "Open Targets Platform. GraphQL API; direct OCD evidence for MONDO_0008114.",
+      "url": "https://platform-docs.opentargets.org/data-access/graphql-api",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S2.1",
+        "S2.2",
+        "S5.1",
+        "S5.3"
+      ],
+      "evidence": [
+        "JOIN",
+        "OT",
+        "OCD"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "21",
+      "text": "ClinPGx. API: selected drug-gene summary annotations.",
+      "url": "https://api.clinpgx.org/openapi.json",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S2.2"
+      ],
+      "evidence": [
+        "PG",
+        "SRC"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "22",
+      "text": "CPIC. Data API documentation: pair records.",
+      "url": "https://github.com/cpicpgx/cpic-data/wiki#pair",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S2.2"
+      ],
+      "evidence": [
+        "DRUG",
+        "SRC"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "23",
+      "text": "INCB. Green List, 36th edition, 2025; supplied classroom INCB-PubChem crosswalk.",
+      "url": "https://www.incb.org/incb/en/psychotropics/green-list.html",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S1.3",
+        "S2.1",
+        "S2.2",
+        "S2.3",
+        "S6.1"
+      ],
+      "evidence": [
+        "ID",
+        "BOOK"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "24",
+      "text": "INCB. Yellow List, 65th edition, July 2026; supplied classroom INCB-PubChem crosswalk.",
+      "url": "https://www.incb.org/incb/en/narcotic-drugs/Yellowlist/yellow-list.html",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S2.2"
+      ],
+      "evidence": [
+        "BOOK"
+      ],
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "25",
+      "text": "NCBI/NLM. Entrez Programming Utilities Help: EFetch retrieval of PubMed records by PMID in XML.",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK25499/",
+      "registry_id_text_url_exact": true,
+      "locations": [
+        "S2.2"
+      ],
+      "evidence": [
+        "PV",
+        "SRC"
+      ],
+      "verdict": "SUPPORTED"
+    }
+  ]
+}

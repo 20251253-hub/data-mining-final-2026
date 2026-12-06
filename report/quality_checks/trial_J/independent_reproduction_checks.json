@@ -1,0 +1,356 @@
+{
+  "reviewed_at_utc": "2026-12-06T21:50:13.956221+00:00",
+  "github_commit": "6dd6f8b7c59ad5c134414537341c131894558026",
+  "source": "D:\\grader_exams\\grade_20261207_abj8dp7q\\downloaded_project",
+  "new_run": "D:\\grader_exams\\grade_20261207_abj8dp7q\\runs\\incb_fresh_solar_bx3yij6g",
+  "pass": true,
+  "checks": [
+    {
+      "name": "downloaded GitHub tree remains unchanged",
+      "pass": true,
+      "evidence": {
+        "downloaded_files": 414,
+        "current_files": 414,
+        "changed_or_extra": [],
+        "missing": []
+      }
+    },
+    {
+      "name": "79 copied inputs match downloaded source",
+      "pass": true,
+      "evidence": {
+        "count": 79,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "analysis tables",
+      "pass": true,
+      "evidence": {
+        "count": 24,
+        "files": [
+          {
+            "path": "experiment/results/tables/activities_with_context.csv",
+            "sha256": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/activity_filter_audit.csv",
+            "sha256": "f498f11862a9de7c0a8d6b52a2639d5ab8344ca27e366801749d5d9b59284502",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/matched_assay_contexts.csv",
+            "sha256": "38016d907919a7b8de1dedbc0d23d398bd9098c9a28981bfbc01d86603bcd06f",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/quantitative_filter_sensitivity.csv",
+            "sha256": "da4bf66df15670b2fbb07b310b41948912040b88d199eab39d840ab73403dc8d",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/sensitivity_matched_contexts.csv",
+            "sha256": "5b438f000f69cf6f729024cfd7e2283a948acb37411cea88f48108966fc2895d",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/matched_screening_contexts.csv",
+            "sha256": "dd6e294f594b7d0160bd5aa1901653b8a0f468582bee2cb2b59076dfe2d3fed2",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/activity_status_counts.csv",
+            "sha256": "2e1489c27777ddc97ae1b324c035a98e037ab490b508280badc7563da0f673e3",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/target_overlap.csv",
+            "sha256": "87785429475eb64b538bae65d42670df84a36e1e622663ee976538b78e63f14c",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/leave_one_source_group_out.csv",
+            "sha256": "fdab342fb4928ba308de757260c48dbfe7c6d773556c88737b396ca2ba567096",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/source_form_coverage.csv",
+            "sha256": "a814c2333878b9a1fdab273897856f60138779b09fdf02facb5898a4d0f99de1",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/drug_target_mechanisms.csv",
+            "sha256": "71b9a0882f54abfc4ca19c80b17ba140b973618875baf5026fc82473cdb2694a",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/target_gene_map.csv",
+            "sha256": "5093077e5e12e68b0bb9170c065aebdfec6133a23f2791c7b48046803d16669e",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/metabolic_gene_edges.csv",
+            "sha256": "6315a2421928ddf8665bc4380307e9f8425586a1388d0ccf9fd07e349dd83a64",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/chemical_gene_pathway_links.csv",
+            "sha256": "a64b6b83e4dbcf0e9affd1a9fca2765d4904eee18356666cc00f0a83cd820850",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/psychiatric_evidence_sources.csv",
+            "sha256": "0e18673225f9647e7b13c7513a6503d4abcef464dfc9abdeb8711f335328d96f",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/protein_disease_identifier_links.csv",
+            "sha256": "f991affa4b90e5e532c51ec6eccb020355ab44d3ec662eda223aeebd530cceab",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/psychiatric_association_scores.csv",
+            "sha256": "7240ff81cc6aca784ef10e047c882d40ef6d39343bcf77d163753a9c6d12e8e1",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/pgx_evidence_map.csv",
+            "sha256": "c64acbeddb45cdcd88215d66c4705c90c8064ba2aae00ee68dedb279b5556a5d",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/clinical_source_independence.csv",
+            "sha256": "0d66381deafac3d4445595959c86fb158412683e75bff351436e3d401346fd8b",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/clinical_claim_sensitivity.csv",
+            "sha256": "4e2dd40432e71c26a0da09e82ef29f918c6c639479e6b004a2f5dd21eb29ed45",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/clinical_evidence_matrix.csv",
+            "sha256": "4730252bd26e813e06713b51d9791e00afeafd969fede110a8ab8a431dda25cc",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/clinical_measurement_ratios.csv",
+            "sha256": "c49919189da4dec180aa4ffc1bd8d7e6620aeb3342dad71eca759afa83e11b51",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/identity_audit.csv",
+            "sha256": "e486be5eea8fbcc14d51a125b2011ab86024c122f2e4d6238937bc60563e70e3",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/results/tables/source_coverage.csv",
+            "sha256": "c82142ba1a2d8be7e9394da442c825981bf243c7477a7850cc43178d22c6a2c3",
+            "same_as_submission": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "individual plot files",
+      "pass": true,
+      "evidence": {
+        "count": 16,
+        "files": [
+          {
+            "path": "experiment/figures/01_assay_coverage.png",
+            "sha256": "c0d2352c6af8dc1233c94bd74a40b9dd5bbe3a0a179a242b34683b5c81734b13",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/01_assay_coverage.pdf",
+            "sha256": "a3910c02e6e259b206cad1279416ce37ec4e622cf2f285ba2e5ee5b06cfef93b",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/02_clinical_context.png",
+            "sha256": "2dcfd33da22b4485bc013b7592803204376c289cde18b8e6eb5da387dac8cd80",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/02_clinical_context.pdf",
+            "sha256": "9faaf6eb8e0ddc7567611672b108c91c6c3637307fbf3736ba4bfebd6fe995ce",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/03_metabolic_connections.png",
+            "sha256": "deacf6a842a827e7dcb035cd44d62cd531a694b91557ae1d0ff436c3176e2c14",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/03_metabolic_connections.pdf",
+            "sha256": "c6e33e7e651c31f39a2084b741e8a56329b210c296d3324d644aa4c66895ede7",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/04_psychiatric_evidence.png",
+            "sha256": "1bd9608d57d624acd08fba955502076a275a8bcd195e55910e2fb52ebaa786be",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/04_psychiatric_evidence.pdf",
+            "sha256": "39c9d88dadd5ece901b0a9e31ecde194ba895e3f5dbeef699f7c2e78cce00253",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/05_source_sensitivity.png",
+            "sha256": "d53d3b993b647e8b76ef90d335caac3c01a8e4e09d6bd63888fd081ee6280bd5",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/05_source_sensitivity.pdf",
+            "sha256": "83432ad6af6b835a036c175e9db291a2aac6d27c6ecdab7a38eb4d838ddf4e3b",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/06_pgx_gap.png",
+            "sha256": "bbf15be8ccfaedba96e0a9c98d657e7bf136b62ca861561ef692d99b96965a0b",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/figures/06_pgx_gap.pdf",
+            "sha256": "97fcb9ff14f804c31a361bc63fbc60911ca16519f2b9973362038574421c68ad",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/visualization_v2/output/07_data_selection_sensitivity.png",
+            "sha256": "3f92a2f90b4ab0e68d2d551ab08e2f5770c21ebb29819bffb74e0e50cf13be61",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/visualization_v2/output/07_data_selection_sensitivity.pdf",
+            "sha256": "66402ae2ee7a768a56cc4deda016d6880b8ad1afa30be4b7efb4fb1bdf78e2be",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/visualization_v2/output/08_evidence_lineage.png",
+            "sha256": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/visualization_v2/output/08_evidence_lineage.pdf",
+            "sha256": "94dfcc91c9fc7c939d8c130d9150b70441d45a1a8efb58599006ea274a878dfc",
+            "same_as_submission": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "visualization tables",
+      "pass": true,
+      "evidence": {
+        "count": 4,
+        "files": [
+          {
+            "path": "experiment/visualization_v2/output/filter_profile_points.csv",
+            "sha256": "da4bf66df15670b2fbb07b310b41948912040b88d199eab39d840ab73403dc8d",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/visualization_v2/output/source_exclusion_points.csv",
+            "sha256": "fdab342fb4928ba308de757260c48dbfe7c6d773556c88737b396ca2ba567096",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/visualization_v2/output/source_exclusion_summary.csv",
+            "sha256": "f405329baae347bf8de33e5764839de35ea910673e3b9db87be82b79cb26c8db",
+            "same_as_submission": true
+          },
+          {
+            "path": "experiment/visualization_v2/output/lineage_sources.csv",
+            "sha256": "4900b765730e12990081e4269d2f1b3fcb5aa9113f8bd16fd4bbbe46f5d12fdd",
+            "same_as_submission": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "experiment/results/analysis_summary.json",
+      "pass": true,
+      "evidence": {
+        "fresh_sha256": "6c78c91948be50509c1e124d442684c760a97fbad7c2ebdcf1355a3613b281cb",
+        "submitted_sha256": "6c78c91948be50509c1e124d442684c760a97fbad7c2ebdcf1355a3613b281cb"
+      }
+    },
+    {
+      "name": "experiment/results/figure_manifest.json",
+      "pass": true,
+      "evidence": {
+        "fresh_sha256": "81f74cbc29fc1e0d174747c04eab4a3b93a86b30901d73ef733d7f29a6872fae",
+        "submitted_sha256": "81f74cbc29fc1e0d174747c04eab4a3b93a86b30901d73ef733d7f29a6872fae"
+      }
+    },
+    {
+      "name": "experiment/visualization_v2/output/validation.json",
+      "pass": true,
+      "evidence": {
+        "fresh_sha256": "3e6a002395f40e897b8d37eaff5c3e3e92cf368598c8e98989fdeb40f5cfc748",
+        "submitted_sha256": "3e6a002395f40e897b8d37eaff5c3e3e92cf368598c8e98989fdeb40f5cfc748"
+      }
+    },
+    {
+      "name": "experiment/visualization_v2/output/sensitivity_manifest.json",
+      "pass": true,
+      "evidence": {
+        "fresh_sha256": "c1c525f70c818d118ac834c39a26386736d3c8ead5e1e150481b9ac97b394d6a",
+        "submitted_sha256": "c1c525f70c818d118ac834c39a26386736d3c8ead5e1e150481b9ac97b394d6a"
+      }
+    },
+    {
+      "name": "experiment/visualization_v2/output/lineage_manifest.json",
+      "pass": true,
+      "evidence": {
+        "fresh_sha256": "ef6023409f2e63b7b03e45a49d6db2e9d53cfb230619fbb5e913de86cc267003",
+        "submitted_sha256": "ef6023409f2e63b7b03e45a49d6db2e9d53cfb230619fbb5e913de86cc267003"
+      }
+    },
+    {
+      "name": "report/solar_evidence_digest.json",
+      "pass": true,
+      "evidence": {
+        "fresh_sha256": "03d6d991f889b3d3985883e12cdc7d96b008cdba49e5c9c7c5f0a276e203f40b",
+        "submitted_sha256": "03d6d991f889b3d3985883e12cdc7d96b008cdba49e5c9c7c5f0a276e203f40b"
+      }
+    },
+    {
+      "name": "analysis verification content and included artifact hashes",
+      "pass": true,
+      "evidence": {
+        "non_artifact_fields_equal": true,
+        "common_hash_mismatches": [],
+        "omitted_unstaged_helpers": [],
+        "note": "Verification JSON itself is not byte-identical: only staged helpers are hashed."
+      }
+    },
+    {
+      "name": "uploaded regression tests against newly generated manuscript",
+      "pass": true,
+      "evidence": {
+        "exit_code": 0,
+        "test_count": 128,
+        "command": [
+          "D:\\grader_exams\\grade_20261207_ie4z8bm0\\runs\\incb_fresh_solar_svldgwb5\\venv\\Scripts\\python.exe",
+          "-B",
+          "-X",
+          "utf8",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "experiment/tests",
+          "-v"
+        ],
+        "cwd": "D:\\grader_exams\\grade_20261207_abj8dp7q\\regression_project",
+        "stderr": "review/regression.stderr.txt",
+        "report_fixture_origin": "D:\\grader_exams\\grade_20261207_abj8dp7q\\runs\\incb_fresh_solar_bx3yij6g\\project\\report"
+      }
+    }
+  ],
+  "scope": "Operational/deterministic outputs and tests, not independent scientific/layout judgment."
+}
