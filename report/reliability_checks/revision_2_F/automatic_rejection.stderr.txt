@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\grader_exams\grade_20261206_wpweiaha\runs\incb_fresh_solar_l3334mn6\project\skill\run_solar_report.py", line 605, in <module>
+    main()
+    ~~~~^^
+  File "D:\grader_exams\grade_20261206_wpweiaha\runs\incb_fresh_solar_l3334mn6\project\skill\run_solar_report.py", line 574, in main
+    validate_document(doc, expected_figures=REPORT_FIGURES)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261206_wpweiaha\runs\incb_fresh_solar_l3334mn6\project\skill\run_solar_report.py", line 488, in validate_document
+    validate_claim_boundaries(value)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\grader_exams\grade_20261206_wpweiaha\runs\incb_fresh_solar_l3334mn6\project\skill\run_solar_report.py", line 200, in validate_claim_boundaries
+    raise ValueError('Writing instructions leaked into the report narrative.')
+ValueError: Writing instructions leaked into the report narrative.

@@ -1,14 +1,83 @@
-"""Select concise, unchanged evidence rows and a fixed citation registry for Solar."""
+"""Select verified evidence facts and a fixed citation registry for Solar."""
 import csv
 import hashlib
 import json
 from pathlib import Path
-from run_solar_report import REPORT_FIGURES
+if __package__:
+    from .run_solar_report import REPORT_FIGURES
+else:
+    from run_solar_report import REPORT_FIGURES
 
 ROOT=Path(__file__).resolve().parents[1]
 
+ANALYSIS_SCOPE_FACTS = {
+    'identity_correspondence': {
+        'unit': 'selected INCB-to-PubChem identifiers',
+        'check': 'crosswalk-to-returned InChIKey correspondence',
+        'scope_limit': 'identity robustness to source exclusion was not tested',
+        'source_tables': ['experiment/results/tables/identity_audit.csv'],
+    },
+    'strict_assay_eligibility': {
+        'unit': 'aligned contexts of individually assayed drugs',
+        'check': 'strict filter applied to separate compound activity records',
+        'scope_limit': 'no assay of a coadministration regimen is counted',
+        'source_tables': ['experiment/results/tables/quantitative_filter_sensitivity.csv',
+                          'experiment/results/tables/sensitivity_matched_contexts.csv'],
+    },
+    'screened_target_coverage': {
+        'unit': 'shared screened target IDs for each drug pair',
+        'check': 'coverage before and after exclusion of one source group',
+        'scope_limit': 'screening-coverage dependence only, including inactive records',
+        'source_tables': ['experiment/results/tables/leave_one_source_group_out.csv'],
+    },
+    'clinical_claim_support': {
+        'unit': 'included evidence records supporting each clinical claim',
+        'check': 'source-support availability after exclusion',
+        'scope_limit': 'no new effect estimate or imputation',
+        'source_tables': ['experiment/results/tables/clinical_claim_sensitivity.csv'],
+    },
+}
 
-def main():
+# These stored phrases include authoring instructions or internal field names.
+# The source files and their hashes stay intact. The model receives evidence facts.
+CLINICAL_LIMIT_PROJECTIONS = {
+    'E13': (
+        'Not a mixture study or human toxicity evidence; '
+        'high experimental concentrations must not be extrapolated to human exposure.',
+        'The data concern individual drugs in recombinant receptor assays and mice. '
+        'The concentrations do not establish human exposure or toxicity.',
+    ),
+    'E17': (
+        'Healthy volunteers and short follow-up; no genotype-stratified clinical outcomes. '
+        'Do not pool with E16 as if the same patients or study.',
+        'Healthy volunteers and short follow-up. The abstract does not report clinical outcomes by genotype. '
+        'E16 and E17 are separate studies with different participants, so they do not yield a joint '
+        'genotype-stratified clinical estimate.',
+    ),
+}
+DESIGN_PLACEHOLDER_IDS = {f'E{i:02}' for i in range(6, 16)}
+DESIGN_PLACEHOLDER = 'See source_locator; preserve the source-specific design and review scope.'
+SENSITIVITY_TRANSFORMATION_PROJECTIONS = {
+    'Sum per-drug record counts within each alternative profile.':
+        'The record total for each alternative profile sums its per-drug record counts.',
+    'Use one profile-level context count, never sum the repeated drug rows.':
+        'Each context count belongs to one profile and is repeated on the source drug rows.',
+    'Show every one-source-group exclusion; select and label the minimum for each pair.':
+        'The plot shows every one-source-group exclusion and labels the minimum for each pair.',
+}
+
+
+def measurement_facts(rows):
+    """Present reported uncertainty separately from the curation directive."""
+    directive = 'CI/SD not supplied in abstract; do not invent error bars'
+    factual_limit = 'Confidence intervals and standard deviations were not reported in the included abstract.'
+    return [
+        dict(row, uncertainty=factual_limit) if row['uncertainty'] == directive else row
+        for row in rows
+    ]
+
+
+def build_digest():
     verification=json.loads((ROOT/'experiment/results/verification.json').read_text(encoding='utf-8'))
     if verification.get('pass') is not True:
         raise ValueError('Run the analysis verification first.')
@@ -49,6 +118,13 @@ def main():
     clinical=rows('data/curated/clinical_evidence.csv')
     for item in clinical:
         item['citation_id']='15' if 'dailymed.nlm.nih.gov' in item['source_url'] else pmids.get(item['pmid'],'')
+        evidence_id = item['evidence_id']
+        if evidence_id in CLINICAL_LIMIT_PROJECTIONS:
+            original, factual_limit = CLINICAL_LIMIT_PROJECTIONS[evidence_id]
+            if item['limitation'] == original:
+                item['limitation'] = factual_limit
+        if evidence_id in DESIGN_PLACEHOLDER_IDS and item['comparison_design'] == DESIGN_PLACEHOLDER:
+            item['comparison_design'] = ''
     tables={}
     selected=['candidate_screen','clinical_measurements','mechanistic_edges']
     for name in selected:
@@ -60,6 +136,8 @@ def main():
                  'quantitative_filter_sensitivity','clinical_claim_sensitivity','clinical_evidence_matrix',
                  'clinical_measurement_ratios','pgx_evidence_map','psychiatric_association_scores','psychiatric_evidence_sources']:
         tables[name]=rows('experiment/results/tables/'+name+'.csv')
+    for name in ('clinical_measurements', 'clinical_measurement_ratios'):
+        tables[name] = measurement_facts(tables[name])
     linkage=rows('experiment/results/tables/protein_disease_identifier_links.csv')
     tables['protein_disease_identifier_links']=linkage
     linkage_sources={
@@ -126,26 +204,37 @@ def main():
         required=[image_name,'lineage_sources.csv' if manifest_name=='lineage_manifest.json' else 'source_exclusion_summary.csv']
         if not {(figure_dir/name).resolve() for name in required}.issubset(output_paths):
             raise ValueError('Supplemental manifest omits a consumed image or source table: '+manifest_name)
+        if manifest_name == 'sensitivity_manifest.json':
+            info['transformations'] = [
+                SENSITIVITY_TRANSFORMATION_PROJECTIONS.get(detail, detail)
+                for detail in info['transformations']
+            ]
+            info['rendering'].pop('report_layout_note', None)
         extra_figures.append({'path':(figure_dir/image_name).relative_to(ROOT).as_posix(),'manifest':info})
     for name in ['source_exclusion_summary','lineage_sources']:
         with (figure_dir/(name+'.csv')).open(encoding='utf-8-sig',newline='') as source:
             tables[name]=list(csv.DictReader(source))
     manifest=json.loads((ROOT/'experiment/results/figure_manifest.json').read_text(encoding='utf-8'))
     summary=json.loads((ROOT/'experiment/results/analysis_summary.json').read_text(encoding='utf-8'))
-    out={'status':'REPORT_READY','selection_method':'Verified rows/columns selected; repeated profile counts deduplicated and matching context member names grouped. No empirical estimates changed.',
+    return {'status':'REPORT_READY','selection_method':'Verified rows and columns selected; profile counts deduplicated, matching context members grouped, and selected presentation directions projected as factual source scope. No empirical estimates changed.',
          'source_hashes':used,'instructions':[(ROOT/'skill/SKILL.md').read_text(encoding='utf-8'),(ROOT/'skill/report_brief.md').read_text(encoding='utf-8'),(ROOT/'skill/visualization_revision_brief.md').read_text(encoding='utf-8')],
          'report_figure_paths':REPORT_FIGURES,'additional_figures':extra_figures,
          'citation_registry':registry,'clinical_evidence':clinical,'tables':tables,'figures':manifest['figures'],
          'analysis_summary':summary,
+         'analysis_scope_facts':ANALYSIS_SCOPE_FACTS,
          'source_cautions':{'INCB':'373 classroom list rows: Yellow 197 + Green 176. Six selected INCB anchors plus one external partner; seven selected entities are not seven INCB-listed substances.',
             'PubChem':'Eight identity records include the additional fluvoxamine maleate form (CID 9560989).',
             'ChEMBL':'Fluvoxamine free form CHEMBL814 (93 activities) and maleate CHEMBL1409 (54) remain distinguishable; maleate maps to parent CHEMBL814.',
             'Reactome':'19 protein-pathway membership rows are not necessarily 19 distinct pathways; membership is not activation.',
             'DailyMed':'Four curated evidence records (E02/E03/E14/E15) from one fluvoxamine product label. These are not four labels or exactly four unique sections. E02 retells E01.',
             'OCD':'Clinical-precedence evidence can reuse drug-target/indication information and is not independent disease-causal evidence. Missing sources remain missing.'}}
+
+
+def main():
+    out = build_digest()
     path=ROOT/'report/solar_evidence_digest.json'
     path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({'path':path.relative_to(ROOT).as_posix(),'bytes':path.stat().st_size,'references':len(registry),'source_tables':len(used)}))
+    print(json.dumps({'path':path.relative_to(ROOT).as_posix(),'bytes':path.stat().st_size,'references':len(out['citation_registry']),'source_tables':len(out['source_hashes'])}))
 
 
 if __name__=='__main__':

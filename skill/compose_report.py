@@ -1,14 +1,16 @@
 """Place new Solar-authored content in a fixed layout and resolve citation IDs.
 
-No narrative or empirical table cells are supplied by this module. The input is
-one new model response, never a previous report or a patch to one.
+Solar supplies the narrative and Table 3 measurements. This module checks the
+measurements and adds verified source metadata and layout. The input is one
+model response, never a patch to a previous report.
 """
 import csv
+from decimal import Decimal
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-FRESH_SCHEMA_VERSION = 3
+FRESH_SCHEMA_VERSION = 4
 
 FIGURES_BY_SECTION = {
     2: ['experiment/visualization_v2/output/08_evidence_lineage.png'],
@@ -18,6 +20,11 @@ FIGURES_BY_SECTION = {
         'experiment/figures/06_pgx_gap.png'],
 }
 TABLE_SECTIONS = (1, 2, 4)
+CLINICAL_EVIDENCE_IDS = {'E01', 'E03', 'E16', 'E17'}
+CLINICAL_TABLE_COLUMNS = ('Study/source', 'Population and observed comparison',
+                          'Observed finding', 'Interpretation limit')
+CLINICAL_REVIEW_SCOPES = {'abstract_checked': 'abstract checked',
+                          'full_label_section_checked': 'label section checked'}
 DESIGN_FIELDS = {
     'status': 'untested observational design',
     'population': 'psychiatric outpatients',
@@ -102,6 +109,38 @@ def compose_design(design):
     )
 
 
+def checked_measurement_text(measurements, expected):
+    if not isinstance(measurements, list) or len(measurements) != len(expected):
+        raise ValueError('Table 3 requires one measurement per frozen measure_id for that study.')
+    fields = {'measure_id', 'endpoint', 'before', 'after', 'unit', 'p'}
+    source_fields = {'endpoint': 'endpoint', 'before': 'baseline', 'after': 'coadministration',
+                     'unit': 'units', 'p': 'published_p'}
+    seen = set()
+    rendered = []
+    for measure in measurements:
+        if not isinstance(measure, dict) or measure.keys() != fields or any(
+                not isinstance(value, str) for value in measure.values()):
+            raise ValueError('Table 3 measurement fields must have the specified keys and string values.')
+        measure_id = measure['measure_id']
+        if measure_id not in expected or measure_id in seen:
+            raise ValueError(f'Table 3 unexpected or duplicate measure_id: {measure_id}.')
+        seen.add(measure_id)
+        source = expected[measure_id]
+        for key, source_key in source_fields.items():
+            value = measure[key]
+            expected_value = source[source_key]
+            if key in ('before', 'after'):
+                matches = bool(re.fullmatch(r'[0-9]+(?:\.[0-9]+)?', value)) and \
+                          Decimal(value) == Decimal(expected_value)
+            else:
+                matches = value == expected_value
+            if not matches:
+                raise ValueError(f'Table 3 measurement {measure_id} field {key} differs from the frozen source.')
+        rendered.append(f"{measure['endpoint']}: {measure['before']} → {measure['after']} "
+                        f"{measure['unit']} ({measure['p']})")
+    return rendered
+
+
 def compose(content, registry):
     version = content_schema_version(content)
     structured = version >= 2
@@ -183,6 +222,53 @@ def compose(content, registry):
             result.append([source, counts_cell, connection + citations({**row, 'text': connection})])
         return result
 
+    def clinical_rows(rows):
+        evidence = {row['evidence_id']: row for row in read_rows('data/curated/clinical_evidence.csv')
+                    if row['evidence_id'] in CLINICAL_EVIDENCE_IDS}
+        if set(evidence) != CLINICAL_EVIDENCE_IDS:
+            raise ValueError('Table 3 source rows are missing or inconsistent.')
+        measurements = {row['measure_id']: row for row in read_rows('data/curated/clinical_measurements.csv')
+                        if row['evidence_id'] == 'E01' and row['study_id'] == evidence['E01']['independence_group']}
+        if set(measurements) != {'M01', 'M02'}:
+            raise ValueError('Table 3 measurement source rows are missing or inconsistent.')
+        if len(rows) != len(evidence):
+            raise ValueError('Table 3 requires exactly E01, E03, E17 and E16.')
+        fields = {'evidence_id', 'citation_id', 'review_scope', 'source_locator', 'population',
+                  'observed_finding', 'interpretation_limit', 'measurements'}
+        seen = set()
+        result = []
+        for row in rows:
+            if not isinstance(row, dict) or row.keys() != fields:
+                raise ValueError('Table 3 requires exactly the structured clinical row fields.')
+            evidence_id = row['evidence_id']
+            if not isinstance(evidence_id, str) or evidence_id not in evidence or evidence_id in seen:
+                raise ValueError('Table 3 evidence_id is unknown or duplicated.')
+            source = evidence[evidence_id]
+            seen.add(evidence_id)
+            for key in ('review_scope', 'source_locator'):
+                if row[key] != source[key]:
+                    raise ValueError(f'Table 3 {evidence_id} {key} differs from the frozen source.')
+            citation_id = row['citation_id']
+            citation = registry.get(citation_id) if isinstance(citation_id, str) else None
+            if not citation or citation.get('url') != source['source_url']:
+                raise ValueError(f'Table 3 {evidence_id} citation_id does not match its source.')
+            scope = CLINICAL_REVIEW_SCOPES.get(row['review_scope'])
+            if scope is None:
+                raise ValueError(f'Table 3 {evidence_id} has an unsupported review_scope.')
+            origin = f"PMID {source['pmid']}" if source['pmid'] else 'DailyMed fluvoxamine label'
+            provenance = f'{evidence_id}; {origin}; {scope}'
+            # Abstract locators repeat the study design; show the check scope and PMID.
+            # The full validated locator remains in the unchanged model response.
+            if row['review_scope'] == 'full_label_section_checked':
+                provenance += f"; {row['source_locator']}"
+            provenance += citations({'citation_ids': [citation_id]})
+            values = checked_measurement_text(row['measurements'], measurements if evidence_id == 'E01' else {})
+            finding = text(row['observed_finding'])
+            if values:
+                finding = '; '.join(values) + '. ' + finding
+            result.append([provenance, text(row['population']), finding, text(row['interpretation_limit'])])
+        return result
+
     def design_notes_text(notes):
         if not isinstance(notes, dict) or notes.keys() != set(DESIGN_NOTE_FIELDS):
             raise ValueError('Section 6 design_notes requires data_status, adjustment and interpretation.')
@@ -251,6 +337,11 @@ def compose(content, registry):
                 if len(columns) != 3:
                     raise ValueError('Table 2 requires source, extracted information and connection/use columns.')
                 rows = source_rows(rows)
+                table = {**table, 'rows': rows}
+            if version >= 4 and number == 4:
+                if tuple(columns) != CLINICAL_TABLE_COLUMNS:
+                    raise ValueError('Table 3 requires the supplied clinical columns in their exact order.')
+                rows = clinical_rows(rows)
                 table = {**table, 'rows': rows}
             for row in rows:
                 if not isinstance(row, list) or len(row) != len(columns):

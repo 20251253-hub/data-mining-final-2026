@@ -496,7 +496,7 @@ def validate_document(doc, expected_figures=None):
         # Older saved reports preserve their existing prose-based check.
         if doc.get('schema_version', 1) == 1:
             validate_directional_hypothesis(doc['sections'][5])
-        elif doc.get('schema_version') == 3:
+        elif doc.get('schema_version') in (3, 4):
             validate_pgx_prose(doc['sections'][4])
             validate_reproducibility_paragraph(doc['sections'][5]['blocks'][-1])
         validate_primary_measurement_coverage(doc['sections'][3])
@@ -523,7 +523,7 @@ def main():
     command=[cli,'run','--standalone','--model',MODEL,'--agent','solar-report',
              '--format','json','--title','INCB English report '+stamp,
              '--file',str(digest),'--file',str(prompt),
-             f'Read both attached files completely. Use schema_version {FRESH_SCHEMA_VERSION} and follow the final NEW CONTENT output contract, including the structured source rows in section 2 and the structured design and design_notes in section 6. Do not return blocks, file paths or references. Return only the new English content JSON. No tools except reading supplied local evidence.']
+             f'Read both attached files completely. Use schema_version {FRESH_SCHEMA_VERSION} and the NEW CONTENT output contract: structured source rows in section 2, structured clinical rows in section 4, and structured design and design_notes in section 6. Return only the new English content JSON. No tools except reading supplied local evidence.']
     meta={'schema_version':1,'status':'started','started_at_utc':stamp,'requested_model':MODEL,
           'official_model_documentation':'https://console.upstage.ai/docs/models/solar-pro-4',
           'cli_documentation':'https://opencode.ai/docs/cli/commands/',

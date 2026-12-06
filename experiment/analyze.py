@@ -372,7 +372,7 @@ def figures(out,tables):
     axes[0].set(xlabel='Ratio of reported means: coadministration / control',title='Diazepam + fluvoxamine | n = 8',xlim=(0,2.8),ylim=(-.6,1.6))
     axes[1].axis('off');axes[1].text(0,.95,'Lorazepam comparator | n = 12',weight='bold',va='top')
     axes[1].text(0,.80,'No significant PK interaction reported.\nNo larger average cognitive decrement\nthan lorazepam alone.\n\nNumeric effect estimate unavailable here.\nNull result is not equivalence.\n\nDifferent study and protocol;\nno head-to-head comparison.',va='top',linespacing=1.6)
-    fig.text(.02,.01,'Sources: PMID 7955810 (left); DailyMed section 7.2 (right). No patient-level data or invented uncertainty bars.',fontsize=8)
+    fig.text(.02,.01,'Sources: PMID 7955810 abstract (left) and DailyMed section 7.2 (right).\nThe abstract does not report confidence intervals or standard deviations.',fontsize=8)
     fig.tight_layout(rect=(0,.06,1,1))
     done(fig,'02_clinical_context','Observed PK and comparator limitations','clinical_measurement_ratios','Right-panel qualitative source: clinical_evidence E03. Studies cannot be treated as head-to-head; no CI was available for plotted means.')
     edges=pd.read_csv(tables/'metabolic_gene_edges.csv')

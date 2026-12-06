@@ -78,7 +78,7 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 | PubMed | 14 publication metadata records including 3 guidelines; EFetch by PMID | PMID로 원저·가이드라인 신원과 중복 출처 추적 | 25 |
 | DailyMed | 4 curated evidence records from 1 fluvoxamine product label | 상호작용 절에서 별도 비교 관찰과 기존 연구 재인용 구별 | 15 |
 
-표 2는 schema_version=3에서 아래 JSON의 객체 행을 사용한다. source와 measures의 수치·단위는 추출 자료를 옮기는 필드이며 그대로 표시되고 원천 집계와 검증된다. connection에는 Solar가 실제 연결·사용 역할을 간결한 영문으로 작성한다. 참조 번호만 쓰지 않는다. Open Targets connection은 evidence 기록과 별도로 조회한 association scores를 구분한다. 두 개의 measures는 다른 집계 단위이며 합산하지 않는다. PubMed의 3 guidelines는 14건에 포함되고, DailyMed의 4 curated evidence records는 product label 1개에서 정리되었다. 이 네 기록은 정확히 네 개의 라벨 절을 뜻하지 않는다.
+표 2는 아래 JSON의 객체 행을 사용한다. source와 measures의 수치·단위는 추출 자료를 옮기는 필드이며 그대로 표시되고 원천 집계와 검증된다. connection에는 Solar가 실제 연결·사용 역할을 간결한 영문으로 작성한다. Open Targets connection은 evidence 기록과 별도로 조회한 association scores를 구분한다. 두 개의 measures는 다른 집계 단위이며 합산하지 않는다. PubMed의 3 guidelines는 14건에 포함되고, DailyMed의 4 curated evidence records는 product label 1개에서 정리되었다. 이 네 기록은 정확히 네 개의 라벨 절을 뜻하지 않는다.
 
 표 2 주석은 다음 두 사실을 담은 두 문장으로 한정한다: (1) 건수는 전체 데이터베이스가 아닌 이 프로젝트에 저장된 추출본이며 출처마다 집계 단위가 다르다. (2) ChEMBL 신원·assay 연결은 diazepam, lorazepam, fluvoxamine의 free form과 maleate salt까지이고, alprazolam은 INCB/PubChem 신원 확인과 문헌 확장만 수집했다. Fluvoxamine은 유리 형태 하나와 염 형태 하나로, 두 염 형태가 아니다. 그림 1A의 두 약물은 diazepam과 lorazepam이다.
 
@@ -108,9 +108,9 @@ Figure 2 has TOP panel A and BOTTOM panel B. A shows per-drug counts and separat
 
 임상 위해 발생률이나 상승독성 추정의 가용성을 말할 때 주어는 E01 초록, E03 라벨 기술 또는 이번에 수집한 근거로 한정한다. 두 연구 전체를 주어로 삼아 그 지표를 측정·평가·추정하지 않았다고 단정하지 않는다. 수집한 발췌본으로는 시행 여부를 알 수 없다.
 
-이 절의 결과 제시는 표 3과 그림 3이 담당한다. 본문 한 문단은 두 문장, 약 60–80단어의 해석만 제공한다. 첫 문장은 서로 다른 연구의 PK 변화·비유의 비교 결과로 두 요법의 임상 위해 차이나 상승작용을 추정할 수 없는 이유를 설명한다. 둘째 문장은 PGx 관찰과 정신운동 결과의 참여자가 달라 유전자형별 위해를 결합 추정할 수 없음을 설명한다. 연구 네 편의 소개, 표본 수, 측정값, 결과 방향을 본문에서 다시 나열하지 않는다. 표 3은 study/source, population and observed comparison, observed finding, interpretation limit의 네 열, E01/E03/E17/E16의 네 행이다. 각 연구의 해당 행에 [1,15,2,5]를 각각 인용한다. 관찰 결과 열은 수치·단위·보고된 결과, 마지막 열은 해당 연구에서 추론할 수 없는 범위를 담는다. 같은 결과를 두 열에서 반복 요약하지 않는다. 필수 수치와 설계 상세는 아래 사실을 모두 보존하여 표 3에 넣는다.
+이 절의 결과 제시는 표 3과 그림 3이 담당한다. 본문 한 문단은 약 60–80단어로, 별도 연구의 PK 차이로 두 요법의 임상 위해 차이나 상승작용을 추정할 수 없는 이유와 유전형·정신운동 자료의 참여자가 다르다는 점을 해석한다. 연구 소개와 정량값은 표에서 확인할 수 있다. 표 3은 study/source, population and observed comparison, observed finding, interpretation limit의 네 열로 표시된다. 입력은 각 연구당 객체 한 행(E01, E03, E17, E16)이다. `evidence_id`, `citation_id`, `review_scope`, `source_locator`는 아래 JSON의 고정된 원천 값이다. 독자에게 표시되는 모집단과 연구 비교, 관찰, 해석 한계의 세 문자열은 Solar가 아래 사실로 직접 작성한다. 네 근거의 인용은 각각의 출처 셀에 표시된다.
 
-표 3의 캡션은 표의 내용을 가리키는 짧은 제목만 쓴다. `note`는 빈 문자열로 둔다. 발췌 범위와 제약은 각 연구의 출처 셀 또는 해석 한계 셀에 분리해 적는다. E01·E16·E17은 초록을 검토했고, E03은 별도 원논문이 확인되지 않은 fluvoxamine 라벨 §7.2의 기술이다. E01의 불확실성 한계와 E03의 별도 정성 자료는 표의 해당 행 또는 그림 3 캡션에서 설명한다. E02의 E01 재인용 관계는 그림 1에 둔다.
+표 3의 캡션은 짧은 제목이다. `note`는 빈 문자열이다. 초록 검토(E01·E16·E17)와 라벨 검토(E03 §7.2)는 각 행의 고정 메타데이터로 표시한다. E03의 원논문을 확인하지 못했다는 점은 그 행의 해석 한계에 쓴다. E01의 불확실성과 E03의 정성 비교 범위는 해당 행 또는 그림 3 캡션에서 설명한다. E02와 E01의 재인용 관계는 그림 1에 둔다.
 
 표 3 비교 조건의 사실 필드:
 
@@ -123,7 +123,7 @@ Figure 2 has TOP panel A and BOTTOM panel B. A shows per-drug counts and separat
 
 배정 순서가 미보고인 경우 표에서 순서의 분류를 생략하거나 미보고로 표시한다. E01을 diazepam 단독군과 fluvoxamine 단독군의 비교로 바꾸지 않는다.
 
-4절의 필수 정량 결과는 아래 두 행이다. 원래 단위의 절대값과 p값을 표 3에 우선 배치한다. 그림 3의 비율만으로 대체하지 않는다.
+E01의 정량 결과 두 건은 `measurements`의 객체로만 입력한다. `measure_id`, `endpoint`, `before`, `after`, `unit`, `p`를 아래 값으로 채운다. 조판 코드가 평가변수별로 단독·병용 값, 단위와 p값을 함께 검증하여 관찰 열에 표시한다. E01의 `observed_finding`은 활성 대사체 노출과 모약물 최고 농도 관찰만 서술한다. E03, E17, E16의 `measurements`는 빈 배열이다. 각 행의 `observed_finding`에 해당 연구의 관찰 결과를 설명한다.
 
 | 원자료 행 | 평가변수 | 단독 시 평균 | 병용 시 평균 | 단위 | 보고 p값 |
 | --- | --- | --- | --- | --- | --- |
@@ -136,7 +136,7 @@ E03: 라벨이 기술한 별도 건강한 남성 12명 연구다. 약동학적 �
 
 E17: 건강한 남성 60명, 20명씩 독립된 세 군에서 alprazolam PK와 정신운동 수행 변화 관찰, 초록에 유전형 층화 결과 미보고. E16: 일본인 정신과 외래환자 23명에서 CYP2C19 대립유전자군과 두 약물 농도 측정. 유전형군별로 달랐던 변동성은 alprazolam의 농도 변화에 해당한다. 평균의 유전형–치료 상호작용 계수와 유전형별 임상 위해는 이 결과와 구별한다. E16과 E17의 참여자 집단은 서로 다르다.
 
-Figure 3: published-mean diazepam ratios left, separate qualitative lorazepam observations right [1,15].
+그림 3 왼쪽은 E01의 보고 평균에서 계산한 diazepam 비율이고 오른쪽은 별도 E03의 정성 결과다 [1,15]. 추정 정밀도가 필요하면 초록에서 CI·SD를 제공하지 않았다는 출처 범위를 직접 설명한다.
 
 ## Section 5: psychiatric and individual-difference interpretation
 
@@ -149,7 +149,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 둘째 문단의 근거 관계:
 - E05 [4]: diazepam + diltiazem. CYP2C19는 유전형을 분석했고, CYP3A4는 diltiazem의 약리학적 억제 대상이었다.
 - E04 [6]: lorazepam의 UGT2B15 유전형–청소율 연관, fluvoxamine과 다른 연구 상대약(valproate/rifampin).
-- E06 [10]: fluvoxamine–CYP2D6의 CPIC 가이드라인 종합 근거. E07 [11]을 언급한다면 사람 간 microsome에서 관찰한 별도 CYP2C19 탐침 대사의 억제 근거다.
+- E06 [10]: fluvoxamine–CYP2D6의 CPIC 가이드라인 종합 근거. 별도 E07을 설명한다면 사람 간 microsome에서 관찰한 CYP2C19 탐침 대사 억제이며 이 주장에 [11]을 붙인다.
 - E16 [5]과 E17 [2]는 모두 alprazolam–fluvoxamine을 다룬다. E16은 CYP2C19 유전형을 분석한 정신과 외래환자의 농도 변화 변동성이다. 두 약물 농도를 측정했으나 유전형군별 변동성 결과는 alprazolam 농도 변화에 한정되며 유전형별 임상 위해는 초록에 보고되지 않았다. E17은 별도 건강인 표본의 PK·정신운동 결과이며 유전형 층화는 초록에 보고되지 않았다.
 - 핵심 두 조합에서 유전형별 임상 위해는 이번 추출의 근거로 확립되지 않았다. 다른 상대약 연구와 단일 약물 PGx는 해당 조합의 개인별 위해를 추정하는 자료가 아니다.
 
@@ -159,17 +159,17 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 
 두 서술 문단(synthesis, reproducibility), 하나의 design 객체, 하나의 design_notes 객체를 작성한다. 표시 순서는 종합 문단 → design의 간결한 항목 → design_notes의 세 문장 → 재현 문단이다. 첫 문단 약 100단어, design_notes 합계 약 60단어(최대 85단어), 재현 문단 약 45단어로 배정한다. 절 제목에 결론이라는 기능이 드러나게 한다. 첫 문장은 이번 분석이 연구 질문에 주는 답으로 시작한다. 첫 문단은 최대 다섯 문장으로 종합 판단, 두 출처 제거의 의미, 일반화 한계를 결합한다. 문단 마지막에 첫 결론을 다시 쓰지 않는다. 아래 항목은 필요한 의미이며 완성된 문장이 아니다.
 
-1. 종합 결론과 한계: 약 110단어에 세 기능을 결합한다. (a) ID 연결·assay 비교 가능성·출처 의존성 분석이 어떤 후속 질문을 좁혔는지 답한다 [17,1,15]. 대사 경로는 한 문장에서 구체적으로 비교한다. Diazepam의 CYP2C19/CYP3A4 관련 **oxidative metabolism**과 lorazepam의 UGT2B15 관련 **glucuronidation**을 이름으로 밝히고, 이 경로 차이가 fluvoxamine의 산화효소 억제 근거 및 별도 사람 PK 관찰과 함께 후속 검증 가설을 뒷받침하는 이유를 설명한다 [4,6,11,15]. 이는 기전 가설이며 비교 임상 위해·상승독성 입증이나 약물 대체 조언이 아니다. (b) 출처 지지의 민감도: E01과 재인용 E02를 제외하면 diazepam PK 추정의 포함 근거가 사라지고, 라벨을 제외하면 lorazepam PK·인지 관찰의 포함 근거가 사라진다. 효과를 다시 추정하지 않았다. (c) 후보 중심의 비체계적 검색, 초록·라벨과 별도 연구의 작은 표본이 일반화를 제한한다. 그림 3의 정량 비율은 E01에서만 계산했고 E03은 정성적으로 보여준다. 상세 수치나 연구 소개를 반복하지 않는다.
+1. 종합 결론과 한계: 약 110단어에 세 기능을 결합한다. (a) 근거 요약의 `analysis_scope_facts`를 대조하여 이번 분석이 어떤 후속 질문을 좁혔는지 답한다. ID 연결(`identity_correspondence`)은 기록 대응 확인이고, 엄격 필터(`strict_assay_eligibility`)는 개별 시험 맥락의 비교 가능성이다. 스크리닝 출처 제외(`screened_target_coverage`)는 공유 표적 커버리지 변화다. 이 검사에서 신원 연결의 강건성이나 임상 효과를 추정하지 않았다. Diazepam의 CYP2C19/CYP3A4 관련 **oxidative metabolism**과 lorazepam의 UGT2B15 관련 **glucuronidation**을 이름으로 밝히고, fluvoxamine의 산화효소 억제 근거 및 별도 사람 PK 관찰과 함께 후속 기전 가설을 설명한다 [4,6,11,15]. (b) 임상 출처 제외(`clinical_claim_support`)는 포함 근거의 가용성을 확인했다. E01과 재인용 E02를 제외하면 diazepam PK 추정의 포함 근거가, 라벨을 제외하면 lorazepam PK·인지 관찰의 포함 근거가 사라진다. 효과 재추정이나 위해 증명이 아니다 [1,15]. (c) 비체계적 검색, 초록·라벨과 별도 연구의 작은 표본이 일반화를 제한한다. 그림 3의 E01 정량 비율과 E03 정성 자료는 분리된 근거다.
 2. 미검증 관찰 가설: 아래 design 객체의 짧은 사실 필드를 채운다. status="untested observational design", population="psychiatric outpatients", index_event="new clinically recorded fluvoxamine prescription", group_a="existing diazepam users", group_b="existing lorazepam users", outcome="standardized psychomotor performance", window_days=14, greater_deterioration_in="group_a". index_event는 두 군 모두에 적용되는 공통 시작 시점이다. 예측은 A군의 악화가 B군보다 크다는 방향이며 아직 검증하지 않았다.
    design_notes는 각 키마다 정확히 한 문장을 새로 작성한다: data_status는 기존 진료 기록을 사용할 계획이나 이 프로젝트에서 아직 수집하지 않았음을, adjustment는 baseline performance, age, indication, other sedatives, exposure duration 및 가능하면 PK/genotype을, interpretation은 정밀한 near-null 또는 반대 방향 추정이 가설을 약화하고 넓은 구간은 불확실한 결과임을 설명한다. 이 세 문장에 모집단·두 비교군·새 처방·결과 지표·14일·방향을 다시 나열하지 않는다. design에 이미 표시된 정보는 그대로 두고 새로운 해석에만 분량을 사용한다. 설계가 지시문이나 과제 안내에서 비롯되었다는 설명은 출판할 문장이 아니다.
 3. 마지막 서술 문단은 재현 설명이다 (citation_ids=[]). 영문 원고를 작성한 모델이 Solar Pro4라고 명시하고, 오프라인 실행 명령 `python experiment/run.py`와 `python experiment/visualization_v2/run.py`를 둘 다 이 문단에 그대로 적는다. 고정 데이터와 제공 skill로 원고를 작성했고 수치·그림은 Python으로 계산했음을 설명한다. 새 Solar 원고 작성은 계산 재현과 별도 단계다. 앞에 표시된 두 군, 시작 시점, 14일 가설을 마지막 문단에서 다시 서술하지 않는다.
 
 ## NEW CONTENT JSON 형식
 
-스키마 키와 필드 구조를 유지하고 표시할 값은 줄바꿈·Markdown·HTML 없이 영문으로 새로 작성한다. 제목과 캡션에 번호를 넣지 않는다. 표 1과 표 3은 같은 길이의 문자열 배열 행, 표 2는 세 열로 표시되는 객체 행이다. 3·5·6절의 `table`은 null이다. 그림 캡션 수는 [0,1,1,1,2,0], 본문 문단 수는 [2,1,1,1,2,2]다. 6절은 `design`과 `design_notes`를 추가한다. 150–180단어 안팎의 초록에 질문·연결 방법·비교 가능성과 출처 의존성·근거가 허용하는 결론을 담는다.
+스키마 키와 필드 구조를 유지하고 표시할 값은 줄바꿈·Markdown·HTML 없이 영문으로 새로 작성한다. 제목과 캡션에 번호를 넣지 않는다. 표 1은 문자열 배열 행, 표 2와 표 3은 아래처럼 객체 행이다. 3·5·6절의 `table`은 null이다. 그림 캡션 수는 [0,1,1,1,2,0], 본문 문단 수는 [2,1,1,1,2,2]다. 6절은 `design`과 `design_notes`를 추가한다. 150–180단어 안팎의 초록에 질문·연결 방법·비교 가능성과 출처 의존성·근거가 허용하는 결론을 담는다.
 
 {
- "schema_version":3, "title":"", "abstract_heading":"Abstract", "abstract":"",
+ "schema_version":4, "title":"", "abstract_heading":"Abstract", "abstract":"",
  "sections":[
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["16","23","24"]}, "figures":[]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","20","23","1"]}], "table":{"caption":"", "columns":["Source","Extracted information","Connection/use"], "rows":[
@@ -185,11 +185,16 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
    {"source":"DailyMed","measures":[{"count":4,"unit":"curated evidence records"},{"count":1,"unit":"product label"}],"connection":"","citation_ids":["15"]}
   ], "note":"", "citation_ids":["23","24","16","17","18","19","20","21","22","25","15"]}, "figures":[{"caption":"", "citation_ids":["4","11","6","1","15","16","17","18","19","23"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17"]}], "table":null, "figures":[{"caption":"", "citation_ids":["17"]}]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["1","15","2","5"]}, "figures":[{"caption":"", "citation_ids":["1","15"]}]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]}], "table":{"caption":"", "columns":["Study/source","Population and observed comparison","Observed finding","Interpretation limit"], "rows":[
+   {"evidence_id":"E01","citation_id":"1","review_scope":"abstract_checked","source_locator":"Abstract: control versus concurrent fluvoxamine","population":"","observed_finding":"","interpretation_limit":"","measurements":[{"measure_id":"M01","endpoint":"apparent oral clearance","before":"0.40","after":"0.14","unit":"mL/min/kg","p":"p<0.01"},{"measure_id":"M02","endpoint":"elimination half-life","before":"51","after":"118","unit":"hours","p":"p<0.01"}]},
+   {"evidence_id":"E03","citation_id":"15","review_scope":"full_label_section_checked","source_locator":"SPL section 7.2 / Lorazepam","population":"","observed_finding":"","interpretation_limit":"","measurements":[]},
+   {"evidence_id":"E17","citation_id":"2","review_scope":"abstract_checked","source_locator":"Abstract: three parallel groups, repeated administration","population":"","observed_finding":"","interpretation_limit":"","measurements":[]},
+   {"evidence_id":"E16","citation_id":"5","review_scope":"abstract_checked","source_locator":"Abstract: within-patient monotherapy and coadministration observations","population":"","observed_finding":"","interpretation_limit":"","measurements":[]}
+  ], "note":"", "citation_ids":[]}, "figures":[{"caption":"", "citation_ids":["1","15"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["15","20"]},{"text":"", "citation_ids":["4","6","10","5","2"]}], "table":null, "figures":[{"caption":"", "citation_ids":["20"]},{"caption":"", "citation_ids":["1","15","4","6","10","5","2"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17","1","15","4","6","11"]},{"text":"", "citation_ids":[]}], "design":{"status":"untested observational design","population":"psychiatric outpatients","index_event":"new clinically recorded fluvoxamine prescription","group_a":"existing diazepam users","group_b":"existing lorazepam users","outcome":"standardized psychomotor performance","window_days":14,"greater_deterioration_in":"group_a"}, "design_notes":{"data_status":"","adjustment":"","interpretation":""}, "table":null, "figures":[]}
  ],
  "references_heading":"References"
 }
 
-반환 전 내부 점검: schema_version=3, 여섯 절·표 세 개·그림 캡션 다섯 개, 원출처 신원·단위·맥락 구성원·모집단, 각 본문 문단의 주장과 인용 대응, 관찰 PK와 미검증 임상 가설의 구별을 확인한다. 표 2는 객체 행, 6절은 design과 design_notes 객체 및 두 서술 문단이다. 표 1 주석은 목록 행 수를 `Yellow List: 197 rows; Green List: 176 rows`처럼 이름과 직접 연결해서 표시한다. 두 수치를 다른 곳에 반복하지 않는다. 이 점검 문구를 보고서에 넣지 않는다. 이전 보고서 없이 새로 작성한 JSON만 반환한다.
+반환 전 내부 점검: schema_version=4, 여섯 절·표 세 개·그림 캡션 다섯 개, 표 2와 표 3의 객체 행, 표 3의 빈 주석, 6절의 설계와 재현 문단을 확인한다. 평가변수별 E01 단위·값·p값, 임상 행의 개별 검토 범위, 외부 인용과 연구 주장을 대조한다. 표 1 주석은 `Yellow List: 197 rows; Green List: 176 rows`처럼 자료별 행 수를 이름과 연결한다. 점검 문구는 원고에 넣지 않는다. 새 JSON만 반환한다.

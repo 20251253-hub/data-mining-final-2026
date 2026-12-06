@@ -1,6 +1,6 @@
 {
   "status": "REPORT_READY",
-  "selection_method": "Verified rows/columns selected; repeated profile counts deduplicated and matching context member names grouped. No empirical estimates changed.",
+  "selection_method": "Verified rows and columns selected; profile counts deduplicated, matching context members grouped, and selected presentation directions projected as factual source scope. No empirical estimates changed.",
   "source_hashes": {
     "data/processed/literature_metadata.csv": "d80b58b51deb70ddf67265a984c7ad1a411e7a11a8075ef297d5690791de8656",
     "data/curated/clinical_evidence.csv": "c56f71d979e26f5b3633a67c80658c5e44298c9555e8c224107ceda450d0f941",
@@ -125,9 +125,9 @@
           "B": "Unique shared screened target IDs"
         },
         "transformations": [
-          "Sum per-drug record counts within each alternative profile.",
-          "Use one profile-level context count, never sum the repeated drug rows.",
-          "Show every one-source-group exclusion; select and label the minimum for each pair.",
+          "The record total for each alternative profile sums its per-drug record counts.",
+          "Each context count belongs to one profile and is repeated on the source drug rows.",
+          "The plot shows every one-source-group exclusion and labels the minimum for each pair.",
           "Vertical point offsets separate identical values; no statistical or confidence interpretation."
         ],
         "source_bridge": [
@@ -140,8 +140,7 @@
           "width_inches": 7.0,
           "height_inches": 6.1,
           "png_dpi": 240,
-          "minimum_font_pt": 7.7,
-          "report_layout_note": "Print near 178 mm width. Increase the old 3.5-inch figure height cap for this panel figure; do not shrink it to that cap."
+          "minimum_font_pt": 7.7
         },
         "limits": [
           "Source dependence is not effect size, activity, toxicity, or evidence of causation.",
@@ -444,7 +443,7 @@
       "source_locator": "CPIC pair_view CYP2D6/fluvoxamine + guideline",
       "review_scope": "metadata_and_pair_table_checked",
       "limitation": "Not a new clinical trial; guideline membership alone does not imply every listed gene-drug pair has an actionable recommendation.",
-      "comparison_design": "See source_locator; preserve the source-specific design and review scope.",
+      "comparison_design": "",
       "citation_id": "10"
     },
     {
@@ -468,7 +467,7 @@
       "source_locator": "Abstract: microsomal phenoconversion experiments",
       "review_scope": "abstract_checked",
       "limitation": "Ex vivo liver and a probe substrate; not brain tissue, patient adverse events or the diazepam pair.",
-      "comparison_design": "See source_locator; preserve the source-specific design and review scope.",
+      "comparison_design": "",
       "citation_id": "11"
     },
     {
@@ -492,7 +491,7 @@
       "source_locator": "Abstract: retrospective EHR/WGS cohort",
       "review_scope": "abstract_checked",
       "limitation": "Total sample spans four opioids; not a codeine-specific sample or a specific antidepressant pair. Pain visits are not CNS toxicity.",
-      "comparison_design": "See source_locator; preserve the source-specific design and review scope.",
+      "comparison_design": "",
       "citation_id": "14"
     },
     {
@@ -516,7 +515,7 @@
       "source_locator": "Abstract: clinical course and medication history",
       "review_scope": "abstract_checked",
       "limitation": "Fluvoxamine was added to stable methadone and diazepam; both background therapies were changed after admission. Concurrent diazepam and combined post-admission changes limit attribution; no isolated two-drug effect or incidence estimate.",
-      "comparison_design": "See source_locator; preserve the source-specific design and review scope.",
+      "comparison_design": "",
       "citation_id": "3"
     },
     {
@@ -540,7 +539,7 @@
       "source_locator": "CPIC guideline and pair_view",
       "review_scope": "abstract_and_pair_table_checked",
       "limitation": "A guideline entry does not establish actionable treatment changes or mixture CNS toxicity.",
-      "comparison_design": "See source_locator; preserve the source-specific design and review scope.",
+      "comparison_design": "",
       "citation_id": "12"
     },
     {
@@ -564,7 +563,7 @@
       "source_locator": "Abstract: Korean claims cohort, propensity matching",
       "review_scope": "abstract_checked",
       "limitation": "Observational claims; class-level primary comparison; genotype not measured. Null result is not proof of universal safety.",
-      "comparison_design": "See source_locator; preserve the source-specific design and review scope.",
+      "comparison_design": "",
       "citation_id": "13"
     },
     {
@@ -588,7 +587,7 @@
       "source_locator": "Abstract: genotype-selected prospective study",
       "review_scope": "abstract_checked",
       "limitation": "44 treated participants were selected from 200 genotyped volunteers; not a study of SSRI coadministration.",
-      "comparison_design": "See source_locator; preserve the source-specific design and review scope.",
+      "comparison_design": "",
       "citation_id": "7"
     },
     {
@@ -611,8 +610,8 @@
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/35008465/",
       "source_locator": "Abstract: voltage clamp and mouse experiment",
       "review_scope": "abstract_checked",
-      "limitation": "Not a mixture study or human toxicity evidence; high experimental concentrations must not be extrapolated to human exposure.",
-      "comparison_design": "See source_locator; preserve the source-specific design and review scope.",
+      "limitation": "The data concern individual drugs in recombinant receptor assays and mice. The concentrations do not establish human exposure or toxicity.",
+      "comparison_design": "",
       "citation_id": "9"
     },
     {
@@ -636,7 +635,7 @@
       "source_locator": "SPL sections 1.1 and 14.1",
       "review_scope": "full_label_section_checked",
       "limitation": "Indication is not evidence that fluvoxamine causes OCD or that metabolism genes cause OCD.",
-      "comparison_design": "See source_locator; preserve the source-specific design and review scope.",
+      "comparison_design": "",
       "citation_id": "15"
     },
     {
@@ -660,7 +659,7 @@
       "source_locator": "SPL sections 5.8 and 7.1",
       "review_scope": "full_label_section_checked",
       "limitation": "Different evidence supports different enzymes; CYP3A4 source includes limited in-vitro data. No clinical rate or joint-genotype interaction inferred.",
-      "comparison_design": "See source_locator; preserve the source-specific design and review scope.",
+      "comparison_design": "",
       "citation_id": "15"
     },
     {
@@ -707,7 +706,7 @@
       "source_url": "https://pubmed.ncbi.nlm.nih.gov/8005185/",
       "source_locator": "Abstract: three parallel groups, repeated administration",
       "review_scope": "abstract_checked",
-      "limitation": "Healthy volunteers and short follow-up; no genotype-stratified clinical outcomes. Do not pool with E16 as if the same patients or study.",
+      "limitation": "Healthy volunteers and short follow-up. The abstract does not report clinical outcomes by genotype. E16 and E17 are separate studies with different participants, so they do not yield a joint genotype-stratified clinical estimate.",
       "comparison_design": "Parallel groups: fluvoxamine, alprazolam, or combination; psychomotor/memory assessments on three days.",
       "citation_id": "2"
     }
@@ -818,7 +817,7 @@
         "summary_statistic": "reported mean",
         "n": "8",
         "published_p": "p<0.01",
-        "uncertainty": "CI/SD not supplied in abstract; do not invent error bars"
+        "uncertainty": "Confidence intervals and standard deviations were not reported in the included abstract."
       },
       {
         "measure_id": "M02",
@@ -832,7 +831,7 @@
         "summary_statistic": "reported mean",
         "n": "8",
         "published_p": "p<0.01",
-        "uncertainty": "CI/SD not supplied in abstract; do not invent error bars"
+        "uncertainty": "Confidence intervals and standard deviations were not reported in the included abstract."
       }
     ],
     "mechanistic_edges": [
@@ -1389,7 +1388,7 @@
         "summary_statistic": "reported mean",
         "n": "8",
         "published_p": "p<0.01",
-        "uncertainty": "CI/SD not supplied in abstract; do not invent error bars",
+        "uncertainty": "Confidence intervals and standard deviations were not reported in the included abstract.",
         "ratio_of_reported_means": "0.35",
         "is_individual_patient_data": "False"
       },
@@ -1405,7 +1404,7 @@
         "summary_statistic": "reported mean",
         "n": "8",
         "published_p": "p<0.01",
-        "uncertainty": "CI/SD not supplied in abstract; do not invent error bars",
+        "uncertainty": "Confidence intervals and standard deviations were not reported in the included abstract.",
         "ratio_of_reported_means": "2.31372549",
         "is_individual_patient_data": "False"
       }
@@ -2548,6 +2547,41 @@
       "PGx summaries overlap source studies; database counts are not independent replications.",
       "Full original papers are not all reviewed; review_scope is retained per evidence row."
     ]
+  },
+  "analysis_scope_facts": {
+    "identity_correspondence": {
+      "unit": "selected INCB-to-PubChem identifiers",
+      "check": "crosswalk-to-returned InChIKey correspondence",
+      "scope_limit": "identity robustness to source exclusion was not tested",
+      "source_tables": [
+        "experiment/results/tables/identity_audit.csv"
+      ]
+    },
+    "strict_assay_eligibility": {
+      "unit": "aligned contexts of individually assayed drugs",
+      "check": "strict filter applied to separate compound activity records",
+      "scope_limit": "no assay of a coadministration regimen is counted",
+      "source_tables": [
+        "experiment/results/tables/quantitative_filter_sensitivity.csv",
+        "experiment/results/tables/sensitivity_matched_contexts.csv"
+      ]
+    },
+    "screened_target_coverage": {
+      "unit": "shared screened target IDs for each drug pair",
+      "check": "coverage before and after exclusion of one source group",
+      "scope_limit": "screening-coverage dependence only, including inactive records",
+      "source_tables": [
+        "experiment/results/tables/leave_one_source_group_out.csv"
+      ]
+    },
+    "clinical_claim_support": {
+      "unit": "included evidence records supporting each clinical claim",
+      "check": "source-support availability after exclusion",
+      "scope_limit": "no new effect estimate or imputation",
+      "source_tables": [
+        "experiment/results/tables/clinical_claim_sensitivity.csv"
+      ]
+    }
   },
   "source_cautions": {
     "INCB": "373 classroom list rows: Yellow 197 + Green 176. Six selected INCB anchors plus one external partner; seven selected entities are not seven INCB-listed substances.",

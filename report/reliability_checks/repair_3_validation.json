@@ -1,0 +1,149 @@
+{
+  "date_utc": "2026-12-06T04:05:05.448621+00:00",
+  "repair": "v10 / structured schema 4",
+  "regression_tests": 125,
+  "analysis_checks": 147,
+  "figure_checks": 20,
+  "data_and_numeric_tables": [
+    {
+      "scope": "data",
+      "files": 61,
+      "unchanged": true,
+      "different": []
+    },
+    {
+      "scope": "experiment/results/tables",
+      "files": 24,
+      "unchanged": true,
+      "different": []
+    },
+    {
+      "scope": "experiment/visualization_v2/output",
+      "files": 4,
+      "unchanged": true,
+      "different": []
+    }
+  ],
+  "changes": [
+    "Neutral model-facing evidence projection; original data preserved",
+    "Four distinct analysis scopes",
+    "Source-checked clinical rows and endpoint-specific measurements",
+    "Neutral Figure 3 uncertainty annotation",
+    "Fixed clinical-table column roles"
+  ],
+  "figure_3_visual_review": "Root inspected PNG: two-line source/uncertainty note visible and not clipped",
+  "acceptance": "Frozen before prospective G/H generation; independent scientific, editorial, full-page layout, source isolation and saved replay checks required",
+  "legacy_tamper_checks": [
+    {
+      "case": "original schema3 same-content replay",
+      "exit_code": 0,
+      "pass": true,
+      "failed": [],
+      "legacy_check": {
+        "name": "legacy_composer_hash_recorded",
+        "pass": true,
+        "detail": {
+          "recorded_generation_composer_sha256": "0f290762c8f389960ea4ebaef95e6170996526db087155567a34eb3b930f81a5",
+          "current_composer_sha256": "357711ab9b8256c237523050f001a0b39f6b07a3187aa9a736e9db0c6e144a4b",
+          "original_composer_verified": false,
+          "recomposition": "current code"
+        }
+      }
+    },
+    {
+      "case": "tampered solar_content.json",
+      "exit_code": 1,
+      "pass": false,
+      "failed": [
+        {
+          "name": "fresh_Solar_content_hash",
+          "pass": false,
+          "detail": null
+        }
+      ],
+      "legacy_check": {
+        "name": "legacy_composer_hash_recorded",
+        "pass": true,
+        "detail": {
+          "recorded_generation_composer_sha256": "0f290762c8f389960ea4ebaef95e6170996526db087155567a34eb3b930f81a5",
+          "current_composer_sha256": "357711ab9b8256c237523050f001a0b39f6b07a3187aa9a736e9db0c6e144a4b",
+          "original_composer_verified": false,
+          "recomposition": "current code"
+        }
+      }
+    },
+    {
+      "case": "tampered solar_report.json",
+      "exit_code": 1,
+      "pass": false,
+      "failed": [
+        {
+          "name": "unedited_Solar_source",
+          "pass": false,
+          "detail": null
+        },
+        {
+          "name": "render_source_hash",
+          "pass": false,
+          "detail": null
+        }
+      ],
+      "legacy_check": {
+        "name": "legacy_composer_hash_recorded",
+        "pass": true,
+        "detail": {
+          "recorded_generation_composer_sha256": "0f290762c8f389960ea4ebaef95e6170996526db087155567a34eb3b930f81a5",
+          "current_composer_sha256": "357711ab9b8256c237523050f001a0b39f6b07a3187aa9a736e9db0c6e144a4b",
+          "original_composer_verified": false,
+          "recomposition": "current code"
+        }
+      }
+    },
+    {
+      "case": "tampered final_report.pdf",
+      "exit_code": 1,
+      "pass": false,
+      "failed": [
+        {
+          "name": "PDF_export_hash",
+          "pass": false,
+          "detail": null
+        }
+      ],
+      "legacy_check": {
+        "name": "legacy_composer_hash_recorded",
+        "pass": true,
+        "detail": {
+          "recorded_generation_composer_sha256": "0f290762c8f389960ea4ebaef95e6170996526db087155567a34eb3b930f81a5",
+          "current_composer_sha256": "357711ab9b8256c237523050f001a0b39f6b07a3187aa9a736e9db0c6e144a4b",
+          "original_composer_verified": false,
+          "recomposition": "current code"
+        }
+      }
+    },
+    {
+      "case": "inconsistent archived composer hashes",
+      "exit_code": 1,
+      "pass": false,
+      "failed": [
+        {
+          "name": "legacy_composer_hash_records_agree",
+          "pass": false,
+          "detail": null
+        }
+      ],
+      "legacy_check": {
+        "name": "legacy_composer_hash_recorded",
+        "pass": true,
+        "detail": {
+          "recorded_generation_composer_sha256": "0f290762c8f389960ea4ebaef95e6170996526db087155567a34eb3b930f81a5",
+          "current_composer_sha256": "357711ab9b8256c237523050f001a0b39f6b07a3187aa9a736e9db0c6e144a4b",
+          "original_composer_verified": false,
+          "recomposition": "current code"
+        }
+      }
+    }
+  ],
+  "report_prose_hand_edited": false,
+  "new_model_trials": "pending"
+}

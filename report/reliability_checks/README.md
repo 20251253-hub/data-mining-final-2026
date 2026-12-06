@@ -1,9 +1,11 @@
-# 추가 새 원고 생성 시험
+# Independent fresh-generation reliability trials
 
-이 폴더의 `pre_repair_A`와 `pre_repair_B`는 제출본이 아닌 **반려된 시험 원고와 검토 증거**다. GitHub `8262f41`의 같은 데이터·코드·skill에서 서로 다른 Solar Pro4 세션으로 생성했다. 이전 원고는 생성 입력에 포함하지 않았다.
+These folders contain rejected trial manuscripts and review evidence, not submission reports. Every trial used a new Solar Pro4 session with downloaded GitHub inputs and no previous manuscript as input. Operational, scientific and editorial judgments are recorded separately.
 
-두 원고 모두 실행과 자동 검사를 통과했지만, 독립 검토에서 A는 비교 결과의 방향·ChEMBL 추출 범위·재현 설명에 문제가 있었고 B는 표 주석에 작성 지침이 노출됐다. 과학적 판정과 제출 품질 판정을 구분해 기록했다. 문제 원고를 직접 고치지 않고 skill과 검증 코드를 보완한 뒤 새로 생성하는 방식으로 확인한다.
+- `pre_repair_A` and `pre_repair_B` used commit `8262f41`. A misstated a comparison direction and extraction scope and omitted reproduction details. B exposed drafting instructions in a table note. Both passed the original automated checks but were rejected in independent review.
+- `revision_1_C` and `revision_1_D` used the first repair. C omitted required drug-gene evidence from the prose and exposed drafting instructions. D incorrectly applied abstract-review scope to a label-derived result. The second repair passed 116 regression tests ([record](repair_2_validation.json)).
+- `revision_2_E` passed execution checks but was rejected for an unsupported identity-robustness inference and incomplete source-scope presentation. `revision_2_F` was rejected automatically before PDF creation because a caption exposed drafting instructions. Rejected outputs are retained as evidence, not submission reports.
 
-이 반복 시험은 검증된 Python 환경과 OpenCode 실행 파일을 재사용했다. 새 설치 두 건과 A의 첫 PDF 사전 점검은 모델 호출 전에 실패했으며 실패 기록도 보존했다. 새 설치까지 통과한 이전 시험은 [채점 모의 실행 기록](../grader_checks/summary.json)에 있다. 운영체제·설치·문장 의미 검토는 각각 다른 검증 범위다.
+These repeat trials deliberately reused a verified Python environment and OpenCode executable. Two initial installation attempts and A's first PDF preflight failed before any model call; their records are retained. The earlier trial that included a successful fresh installation is documented in the [grader audit](../grader_checks/summary.json). These are separate scopes of verification on the same Windows machine, not tests on an independently provisioned operating system.
 
-? ?? ?? `revision_1_C`? `revision_1_D`? ????. C? ??? ?? ?? ??? ?? ?? ??, D? ???? ?? ?? ??? ?? ? ?? ??? ????. ?? ??? ? ???? ?? ??? ??? ??? ????????? ?? ??? ????. [? ?? ?? ??](repair_2_validation.json)?? ??? 116?? ?? ?? ??? ?? ??? ??? ? ??.
+The third repair projects neutral evidence facts into model input, distinguishes four analysis units, and validates structured clinical-table sources and measurements against frozen data. Scientific values and source files are unchanged. Two prospective trials will evaluate this frozen repair; failed attempts will remain in the record.

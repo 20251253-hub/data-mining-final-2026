@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import unittest
 
+from experiment.verify_report import composer_identity_check
 from skill import compose_report, run_solar_report
 
 
@@ -26,6 +27,9 @@ class StructuredGenerationTests(unittest.TestCase):
     def setUp(self):
         self.content = copy.deepcopy(self.saved_content)
         self.content['schema_version'] = 2
+        if self.saved_content.get('schema_version') == 4:
+            clinical = next(b for b in self.saved_document['sections'][3]['blocks'] if b['type'] == 'table')
+            self.content['sections'][3]['table']['rows'] = copy.deepcopy(clinical['rows'])
         section1, section2 = self.content['sections'][:2]
         section1['table']['note'] = 'Classroom counts (Yellow List: 197 rows; Green List: 176 rows).'
         section2['table']['columns'] = ['Source', 'Extracted information', 'Connection or use']
@@ -94,7 +98,7 @@ class StructuredGenerationTests(unittest.TestCase):
         self.assertEqual(daily_med[2], 'Fixture description of the connection. [15]')
 
     def test_unknown_or_noninteger_schema_is_rejected(self):
-        for value in (4, '3', 3.0, True, None):
+        for value in (5, '3', 3.0, True, None):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'schema_version'):
                 self.content['schema_version'] = value
                 self.compose()
@@ -150,6 +154,105 @@ class StructuredGenerationTests(unittest.TestCase):
             'adjustment': 'Fixture adjustment.',
             'data_status': 'Fixture source status.',
         }
+
+    def use_structured_clinical_rows(self):
+        self.use_design_notes()
+        self.content['schema_version'] = 4
+        table = self.content['sections'][3]['table']
+        table['columns'] = ['Study/source', 'Population and observed comparison',
+                            'Observed finding', 'Interpretation limit']
+        table['note'] = ''
+        sources = {row['evidence_id']: row for row in compose_report.read_rows('data/curated/clinical_evidence.csv')}
+        citations = {'E01': '1', 'E03': '15', 'E17': '2', 'E16': '5'}
+        rows = []
+        for evidence, citation in citations.items():
+            source = sources[evidence]
+            rows.append({
+                'evidence_id': evidence, 'citation_id': citation,
+                'review_scope': source['review_scope'], 'source_locator': source['source_locator'],
+                'population': source['population'], 'observed_finding': source['finding'],
+                'interpretation_limit': source['limitation'], 'measurements': [],
+            })
+        rows[0]['observed_finding'] = 'Active-metabolite exposure increased; parent peak difference was not significant.'
+        rows[0]['measurements'] = [
+            {'measure_id': 'M01', 'endpoint': 'apparent oral clearance', 'before': '0.40',
+             'after': '0.14', 'unit': 'mL/min/kg', 'p': 'p<0.01'},
+            {'measure_id': 'M02', 'endpoint': 'elimination half-life', 'before': '51',
+             'after': '118', 'unit': 'hours', 'p': 'p<0.01'},
+        ]
+        table['rows'] = rows
+        return rows
+
+    def test_schema_four_clinical_table_checks_and_displays_each_row(self):
+        rows = self.use_structured_clinical_rows()
+        source = copy.deepcopy(self.content)
+        doc = self.compose()
+        run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+        self.assertEqual(self.content, source)
+        self.assertEqual(doc['schema_version'], 4)
+        rendered = next(b for b in doc['sections'][3]['blocks'] if b['type'] == 'table')['rows']
+        self.assertIn('PMID 7955810', rendered[0][0])
+        self.assertIn('abstract checked', rendered[0][0])
+        self.assertIn('[1]', rendered[0][0])
+        self.assertIn('fluvoxamine label', rendered[1][0])
+        self.assertIn(rows[1]['source_locator'], rendered[1][0])
+        self.assertIn('[15]', rendered[1][0])
+        self.assertIn('apparent oral clearance: 0.40 → 0.14 mL/min/kg (p<0.01)', rendered[0][2])
+        self.assertIn('elimination half-life: 51 → 118 hours (p<0.01)', rendered[0][2])
+        self.assertTrue(rendered[0][2].endswith(rows[0]['observed_finding']))
+        self.assertEqual(rendered[1][1:], [rows[1]['population'], rows[1]['observed_finding'],
+                                            rows[1]['interpretation_limit']])
+        rows[0]['measurements'][0]['before'] = '0.4'
+        self.assertIn('0.4 → 0.14', self.compose()['sections'][3]['blocks'][1]['rows'][0][2])
+
+    def test_schema_four_clinical_table_cannot_swap_column_labels(self):
+        self.use_structured_clinical_rows()
+        columns = self.content['sections'][3]['table']['columns']
+        columns[0], columns[2] = columns[2], columns[0]
+        with self.assertRaisesRegex(ValueError, 'Table 3.*columns.*order'):
+            self.compose()
+
+    def test_schema_four_clinical_row_cannot_change_source_or_scope(self):
+        for index, field, wrong, error in [
+            (0, 'citation_id', '15', 'citation_id'),
+            (1, 'review_scope', 'abstract_checked', 'review_scope'),
+            (2, 'source_locator', 'Abstract: control versus concurrent fluvoxamine', 'source_locator'),
+            (3, 'evidence_id', 'E17', 'evidence_id'),
+        ]:
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, error):
+                self.setUp()
+                rows = self.use_structured_clinical_rows()
+                rows[index][field] = wrong
+                self.compose()
+
+    def test_schema_four_measurement_cannot_move_directions_units_or_p_values(self):
+        for index, fields, error in [
+            (0, {'before': '0.14', 'after': '0.40'}, 'M01.*before'),
+            (0, {'endpoint': 'elimination half-life', 'unit': 'hours'}, 'M01.*endpoint'),
+            (1, {'unit': 'mL/min/kg'}, 'M02.*unit'),
+            (1, {'p': 'p<0.05'}, 'M02.*p'),
+            (1, {'p': ''}, 'M02.*p'),
+            (1, {'measure_id': 'M01'}, 'measure_id'),
+        ]:
+            with self.subTest(fields=fields), self.assertRaisesRegex(ValueError, error):
+                self.setUp()
+                rows = self.use_structured_clinical_rows()
+                rows[0]['measurements'][index].update(fields)
+                self.compose()
+
+    def test_schema_four_composer_hash_cannot_use_legacy_recomposition(self):
+        recorded = '1' * 64
+        current = '2' * 64
+        self.assertEqual(composer_identity_check(4, recorded, current),
+                         ('fresh_composition_code_hash', False, None))
+        self.assertEqual(composer_identity_check(4, current, current),
+                         ('fresh_composition_code_hash', True, None))
+        name, passed, detail = composer_identity_check(3, recorded, current)
+        self.assertEqual(name, 'legacy_composer_hash_recorded')
+        self.assertTrue(passed)
+        self.assertFalse(detail['original_composer_verified'])
+        self.assertEqual(detail['recomposition'], 'current code')
+        self.assertFalse(composer_identity_check(3, None, current)[1])
 
     def test_version_three_notes_are_visible_in_order_and_unchanged(self):
         self.use_design_notes()

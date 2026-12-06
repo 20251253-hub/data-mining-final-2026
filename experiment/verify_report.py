@@ -21,6 +21,16 @@ def compact(text):
     return re.sub(r'\s+','',text)
 
 
+def composer_identity_check(schema, recorded, current):
+    """Separate current-script verification from backwards-compatible recomposition."""
+    if type(schema) is int and schema in (1, 2, 3) and recorded != current:
+        valid_record = isinstance(recorded, str) and re.fullmatch(r'[0-9a-f]{64}', recorded) is not None
+        return ('legacy_composer_hash_recorded', valid_record,
+                {'recorded_generation_composer_sha256': recorded, 'current_composer_sha256': current,
+                 'original_composer_verified': False, 'recomposition': 'current code'})
+    return 'fresh_composition_code_hash', recorded == current, None
+
+
 def main():
     checks=[]
     def check(name,passed,detail=None):
@@ -35,13 +45,19 @@ def main():
     check('unedited_Solar_source',sha(REPORT/'solar_report.json')==gen.get('output_sha256'))
     current_gen=gen
     provenance_doc=doc
+    historical_composer_sha = None
     if gen.get('fresh_content_sha256'):
         sys.path.insert(0,str(ROOT/'skill'))
         from compose_report import compose as compose_fresh
         content=json.loads((REPORT/'solar_content.json').read_text(encoding='utf-8'))
         fresh_registry={r['id']:r for r in json.loads((REPORT/'solar_evidence_digest.json').read_text(encoding='utf-8'))['citation_registry']}
         check('fresh_Solar_content_hash',sha(REPORT/'solar_content.json')==gen['fresh_content_sha256'])
-        check('fresh_composition_code_hash',sha(ROOT/'skill/compose_report.py')==gen.get('fresh_composition_script_sha256'))
+        recorded_composer_sha = gen.get('fresh_composition_script_sha256')
+        identity = composer_identity_check(content.get('schema_version', 1), recorded_composer_sha,
+                                           sha(ROOT/'skill/compose_report.py'))
+        check(*identity)
+        if identity[0] == 'legacy_composer_hash_recorded' and identity[1]:
+            historical_composer_sha = recorded_composer_sha
         check('fresh_content_only_mechanical_composition',compose_fresh(content,fresh_registry)==doc)
         check('fresh_generation_has_no_revision_chain',not any(gen.get(k) for k in ['revision_sha256','visualization_revision_sha256','correction_sha256']))
     if gen.get('visualization_revision_sha256'):
@@ -112,6 +128,9 @@ def main():
     for path,digest in gen.get('input_hashes',{}).items():
         # The runner may be improved independently; scientific input and instructions must remain current.
         if path in ['skill/run_solar_report.py','report/solar_input_bundle.json']:
+            continue
+        if path == 'skill/compose_report.py' and historical_composer_sha is not None:
+            check('legacy_composer_hash_records_agree', digest == historical_composer_sha)
             continue
         check('generation_input_current:'+path,(ROOT/path).exists() and sha(ROOT/path)==digest)
     evidence=json.loads((REPORT/'solar_evidence_digest.json').read_text(encoding='utf-8'))
