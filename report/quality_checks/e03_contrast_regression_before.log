@@ -1,0 +1,21 @@
+D:\grader_exams\grade_20261206_tur604hy\runs\incb_fresh_solar_kpsz7m41\venv\Scripts\python.exe -B -X utf8 -m unittest -v experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references
+test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references) ... 
+  test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references) (text='The fluvoxamine label rather than the lorazepam label describes E03 [15].') ... ERROR
+
+======================================================================
+ERROR: test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references) (text='The fluvoxamine label rather than the lorazepam label describes E03 [15].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 471, in test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references
+    run_solar_report.validate_fresh_response(content, doc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\run_solar_report.py", line 530, in validate_fresh_response
+    raise ValueError('E03 is reported in the fluvoxamine product label [15], section 7.2; '
+                     'lorazepam is the comparator drug.')
+ValueError: E03 is reported in the fluvoxamine product label [15], section 7.2; lorazepam is the comparator drug.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.128s
+
+FAILED (errors=1)
+Exit code: 1

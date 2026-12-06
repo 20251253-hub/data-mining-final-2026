@@ -1,0 +1,18 @@
+D:\grader_exams\grade_20261206_tur604hy\runs\incb_fresh_solar_kpsz7m41\venv\Scripts\python.exe -B -X utf8 -m unittest -v experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_fresh_e03_rejects_h_source_name_error_without_blocking_saved_replay experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references
+test_fresh_e03_rejects_h_source_name_error_without_blocking_saved_replay (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_fresh_e03_rejects_h_source_name_error_without_blocking_saved_replay) ... FAIL
+test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references) ... ok
+
+======================================================================
+FAIL: test_fresh_e03_rejects_h_source_name_error_without_blocking_saved_replay (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_fresh_e03_rejects_h_source_name_error_without_blocking_saved_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 451, in test_fresh_e03_rejects_h_source_name_error_without_blocking_saved_replay
+    with self.assertRaisesRegex(ValueError, 'fluvoxamine.*lorazepam'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.130s
+
+FAILED (failures=1)
+Exit code: 1

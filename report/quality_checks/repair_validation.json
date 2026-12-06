@@ -1,0 +1,36 @@
+{
+  "validated_at_utc": "2026-12-06T21:28:28.225992+00:00",
+  "pass": true,
+  "scope": "Source-attribution precision only; prospective fresh model/installation trials have not yet run.",
+  "baseline_commit": "d3d4abd41fc463fe0e5ae2da8d67daedceea3f4a",
+  "review_contract_version": 11,
+  "schema_version": 4,
+  "full_regression_tests": 128,
+  "focused_test_methods": 3,
+  "source_sha256": {
+    "skill/solar_request.md": "7d8a1550a81e72627e2ae6ccb6bd7d9d23c7c4616f7d0ff50388810a05335a43",
+    "skill/fresh_review_contract.json": "868b4d02df72c80c69b20e6d5c775cad6a71786189d38ee872642f6e68dc6384",
+    "skill/run_solar_report.py": "57f4abbadb3522fe16e1b13a8a75f72d43f90e31d9e0439089993d0283caa345",
+    "experiment/tests/test_scientific_scope_regressions.py": "7b47c8f82806e09585c8b5af21bf75773d208c9c053349ba3823f0c963baff81"
+  },
+  "evidence_sha256": {
+    "e03_source_regression_before.log": "271ac5f7bea48f440e679e7c607fcc6a8b4d775b7d4d6d96acf83e6fa6a2d235",
+    "e03_source_regression_after.log": "bce204eac93b5ca328406e9a4235bd05ff093f5521e5c85839f8643542a6342e",
+    "h_source_guard_actual_trial.log": "ffbbc263a74fcba563d776a5673b3085b10eefdccec9a58a727561fd875fc3f7",
+    "e03_contrast_regression_before.log": "e014933191be356321206b2cadb6f235f0def739f2c0f23c89330b526c67afe2",
+    "e03_isolation_and_contrast_focused.log": "db1e85603a5c75ac55889eedc76f8f8ef1240b0c7de1d1c71a4a07c5bdc82053",
+    "e03_isolation_and_contrast_full.log": "e31e17f69b8cc25f7acbf6acaa62267e68c8e90a91adb1f9b87dedb9c3bb14c2"
+  },
+  "observations": [
+    "The actual H source-name assertion was not rejected before the new fresh-response check; it is rejected afterward.",
+    "General stored-document validation still accepts original H. Fresh-only attribution checks do not edit its prose.",
+    "Independent review identified a masked traversal test and a valid contrast false positive. The final tests start from a passing baseline and isolate each erroneous field.",
+    "Correct product attribution, negation, quoted wording and the immediate rather-than contrast have positive controls.",
+    "The guard covers a narrow explicit affirmative wording family; independent review still checks all source attribution semantically."
+  ],
+  "frozen_data_and_analysis_unchanged": true,
+  "digest_and_composer_unchanged": true,
+  "previous_accepted_report_bytes_unchanged": true,
+  "manuscript_edits": false,
+  "new_model_calls_before_record": 0
+}

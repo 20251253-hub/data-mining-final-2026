@@ -1,5 +1,6 @@
 """Known semantic failures from independently reviewed fresh generations."""
 
+from copy import deepcopy
 import json
 from pathlib import Path
 import re
@@ -438,6 +439,56 @@ class ScientificScopeRegressionTests(unittest.TestCase):
         ]:
             with self.subTest(text=text):
                 run_solar_report.validate_claim_boundaries(text)
+
+    def test_fresh_e03_rejects_h_source_name_error_without_blocking_saved_replay(self):
+        report = Path(__file__).resolve().parents[2] / 'report'
+        doc = json.loads((report / 'solar_report.json').read_bytes())
+        content = json.loads((report / 'solar_content.json').read_bytes())
+        doc['sections'][3]['blocks'][0]['text'] = (
+            'The diazepam study reported decreased clearance and increased half-life in healthy volunteers [1]; '
+            'the lorazepam label describes a separate small study with no significant PK interaction '
+            'and no larger mean cognitive decrement [15].')
+        run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+        with self.assertRaisesRegex(ValueError, 'fluvoxamine.*lorazepam'):
+            run_solar_report.validate_fresh_response(content, doc)
+
+    def test_fresh_e03_source_attribution_allows_correct_or_nonasserted_references(self):
+        report = Path(__file__).resolve().parents[2] / 'report'
+        content = json.loads((report / 'solar_content.json').read_bytes())
+        for text in [
+            'The fluvoxamine label describes the separate lorazepam study [15].',
+            'The lorazepam section of the fluvoxamine label summarizes the separate study [15].',
+            'The comparator is described in the fluvoxamine label, not in the lorazepam label [15].',
+            'The fluvoxamine label rather than the lorazepam label describes E03 [15].',
+            'It would be incorrect to say that the lorazepam label describes E03. '
+            'The source is the fluvoxamine label [15].',
+            'It is not true that the label for lorazepam reported E03. The fluvoxamine label is the source [15].',
+            'The wording "the lorazepam label describes E03" misidentifies the fluvoxamine source [15].',
+        ]:
+            with self.subTest(text=text):
+                doc = json.loads((report / 'solar_report.json').read_bytes())
+                doc['sections'][3]['blocks'][0]['text'] = text
+                run_solar_report.validate_fresh_response(content, doc)
+
+    def test_fresh_e03_source_attribution_covers_abstract_caption_and_table_cells(self):
+        report = Path(__file__).resolve().parents[2] / 'report'
+        content = json.loads((report / 'solar_content.json').read_bytes())
+        baseline = json.loads((report / 'solar_report.json').read_bytes())
+        baseline['sections'][3]['blocks'][0]['text'] = (
+            'The separate lorazepam study is described in section 7.2 of the fluvoxamine label [15].')
+        run_solar_report.validate_fresh_response(content, baseline)
+        for location in ('abstract', 'caption', 'table cell'):
+            with self.subTest(location=location):
+                doc = deepcopy(baseline)
+                blocks = doc['sections'][3]['blocks']
+                field, key = {
+                    'abstract': (doc, 'abstract'),
+                    'caption': (next(b for b in blocks if b['type'] == 'figure'), 'caption'),
+                    'table cell': (next(b for b in blocks if b['type'] == 'table')['rows'][1], 3),
+                }[location]
+                field[key] += ' The label for lorazepam reports the comparator observation [15].'
+                with self.assertRaisesRegex(ValueError, 'fluvoxamine.*lorazepam'):
+                    run_solar_report.validate_fresh_response(content, doc)
 
     def test_chembl_identity_collection_is_not_all_classroom_anchors(self):
         with self.assertRaisesRegex(ValueError, 'ChEMBL collection'):

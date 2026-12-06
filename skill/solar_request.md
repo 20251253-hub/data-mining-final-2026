@@ -30,7 +30,7 @@ Solar Pro4가 영문 원고 전체를 작성한다. 첨부한 고정 근거 요�
 
 The core claim-source map is:
 - Diazepam/fluvoxamine human PK E01 -> [1]. E02 label retells E01 -> [15]; one underlying study.
-- Lorazepam/fluvoxamine E03 -> [15], the fluvoxamine label, not a lorazepam label.
+- 병용 비교 연구 E03 → [15], DailyMed의 fluvoxamine maleate tablets 제품 라벨 §7.2. 연구의 비교 약물은 lorazepam이다.
 - Alprazolam/fluvoxamine healthy volunteers E17 -> [2]; psychiatric-outpatient genotype/PK E16 -> [5].
 - Diazepam/diltiazem study E05 -> [4]: CYP2C19 was genotyped; CYP3A4 was an enzyme pharmacologically inhibited by diltiazem. E05 supplies CYP2C19 genotype evidence and CYP3A4 inhibition evidence, two different relation types. 두 유전자를 슬래시로 묶어 동일한 pharmacogenetic 근거로 서술하지 않는다. Lorazepam UGT2B15 with valproate/rifampin E04 -> [6]. These are DIFFERENT-PARTNER studies.
 - Fluvoxamine CYP2D6 CPIC synthesis E06 -> [10]; ex vivo CYP2C19 probe E07 -> [11]. Neither is a ChEMBL assay-comparison paper.
@@ -93,10 +93,12 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 이 절은 약 200–260단어의 한 문단으로 구성한다. 맥락 수와 구성원은 `profile_context_counts`, `shared_context_members` 표로 확인한다. 약물별 행 수로 공유 맥락의 구성원을 추측하지 않는다. 본문은 엄격 조건에서 비교 맥락이 사라지는 서로 다른 이유와 조건·출처 의존성을 해석하고, 이 발견이 최종 해석 기준을 어떻게 바꾸는지 연결한다. 그림 2에 보이는 모든 수치를 문장으로 다시 쓰지 않는다. 아래 사실 목록은 검수용이며 모두 본문에 나열할 의무가 없다. 대안 기준의 실제 차이, 공유 맥락이 개별 약물 시험이라는 점, 하나의 출처가 두 결과를 동시에 좌우한다는 연결은 보존한다.
 
 - 820 is a coverage count of human-target binding/functional records with mixed activity statuses. It is not an active-hit count or a participant/trial count. Active annotations do exist in these records; never imply that all 820 are inactive.
-- Strict filter: Ki/Kd/IC50/EC50, relation exactly '=', positive nM, quality flags and potential duplicates excluded. Total 50 records, ZERO comparable individually-tested shared assay contexts.
+- Strict filter: Ki/Kd/IC50/EC50, relation exactly '=', positive values expressed in nM, quality flags and potential duplicates excluded. Total 50 records, ZERO comparable individually-tested shared assay contexts.
 - Different data gaps: strict retention is 43/397 diazepam, 0/276 lorazepam and 7/147 fluvoxamine records. Lorazepam has no individually eligible record in this extract; diazepam and fluvoxamine have eligible records but no fully aligned shared context under these filters. Neither absence is evidence of no biological interaction. Figure 2A displays eligible counts. The drug-specific denominators are in the source-form coverage data. Table 2 displays the combined ChEMBL total.
 - Adding AC50: 64 records, ONE shared context CHEMBL5291853/PMID37468498. Members are ONLY diazepam and fluvoxamine. Lorazepam's one AC50-eligible record is not a member of that context.
 - Allowing quality-flagged quantitative values diagnostically: 57 records, ONE DIFFERENT context CHEMBL650074/PMID8978853, members diazepam and lorazepam. This is not an inequality/range-relations filter. Profiles are alternatives, not sequential steps.
+
+두 대안을 함께 요약할 때는 각각의 `study_key`를 구분한다. AC50 맥락과 공유 표적 겹침 감소의 공통 출처는 PMID 37468498이다. 품질 표지 대안의 맥락은 별도 연구인 PMID 8978853에서 왔다.
 - This analysis groups records of compounds tested individually by assay, target, endpoint, unit and source. Its zero-context result measures the availability of aligned individual-compound measurements under the strict filter. Combination-trial evidence comes from the separate literature and label review in Section 4.
 - Removing PMID37468498 lowers shared screened targets 61->14 and 59->12 for the two fluvoxamine pairs. It is also the only AC50 comparable source: two views of one source, not independent confirmations. Coverage includes inactive records. Exclusion ranges are not confidence intervals or risk estimates.
 
@@ -105,6 +107,8 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 Figure 2 has TOP panel A and BOTTOM panel B. A shows per-drug counts and separate PROFILE-level context counts. B displays all 127 pair-specific source-group removals, with selected minima. Diazepam/lorazepam is only a coverage reference. 해당 절·캡션의 citation_ids에는 "17"을 사용한다. 캡션은 패널 읽는 법과 커버리지·위험의 구분에 집중하고 본문에 이미 쓴 필터별 결과 숫자를 반복하지 않는다.
 
 ## Section 4: direct human observations
+
+E03 [15]의 출처 제품은 fluvoxamine maleate tablets이고, 해당 위치는 DailyMed 라벨 §7.2의 lorazepam 항목이다. 제품명과 연구의 비교 약물을 구분해 표현한다. E03을 초록·본문·표·캡션에서 라벨 출처로 설명할 때 제품명을 쓰려면 이 fluvoxamine 제품명을 사용한다.
 
 임상 위해 발생률이나 상승독성 추정의 가용성을 말할 때 주어는 E01 초록, E03 라벨 기술 또는 이번에 수집한 근거로 한정한다. 두 연구 전체를 주어로 삼아 그 지표를 측정·평가·추정하지 않았다고 단정하지 않는다. 수집한 발췌본으로는 시행 여부를 알 수 없다.
 
@@ -132,7 +136,7 @@ E01의 정량 결과 두 건은 `measurements`의 객체로만 입력한다. `me
 
 E01 사실: 건강인 8명의 피험자 내 비교에서 활성 대사체 노출이 증가했다. 모약물 최고 농도의 차이는 통계적으로 유의하지 않았다. 초록에는 평균과 p값이 있고 CI·SD·개별 자료는 없다. 그림 3은 E01의 보고 평균으로 계산한 0.35와 약 2.31의 비율을 보여준다. E02는 같은 E01 연구를 요약한 라벨 기록이다.
 
-E03: 라벨이 기술한 별도 건강한 남성 12명 연구다. 약동학적 상호작용은 유의하지 않았다. 병용 시 인지 기능 저하의 관찰 평균은 lorazepam 단독보다 크지 않았다. 이 기술은 두 평균이 같은 경우를 포함하며 인지 저하가 더 작았거나 인지 기능이 향상되었다는 결과를 뜻하지 않는다. Lorazepam 단독에서 인지 기능 저하가 관찰됐다. 원논문 미확인, 동등성·안전성 또는 diazepam 대비 임상 위해는 추정할 수 없다.
+E03: fluvoxamine 제품 라벨 §7.2 [15]가 기술한 별도 건강한 남성 12명 연구다. 약동학적 상호작용은 유의하지 않았다. 병용 시 인지 기능 저하의 관찰 평균은 lorazepam 단독보다 크지 않았다. 이 기술은 두 평균이 같은 경우를 포함하며 인지 저하가 더 작았거나 인지 기능이 향상되었다는 결과를 뜻하지 않는다. Lorazepam 단독에서 인지 기능 저하가 관찰됐다. 원논문 미확인, 동등성·안전성 또는 diazepam 대비 임상 위해는 추정할 수 없다.
 
 E17: 건강한 남성 60명, 20명씩 독립된 세 군에서 alprazolam PK와 정신운동 수행 변화 관찰, 초록에 유전형 층화 결과 미보고. E16: 일본인 정신과 외래환자 23명에서 CYP2C19 대립유전자군과 두 약물 농도 측정. 유전형군별로 달랐던 변동성은 alprazolam의 농도 변화에 해당한다. 평균의 유전형–치료 상호작용 계수와 유전형별 임상 위해는 이 결과와 구별한다. E16과 E17의 참여자 집단은 서로 다르다.
 

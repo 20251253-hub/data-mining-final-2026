@@ -186,6 +186,16 @@ E03_SMALLER_COGNITIVE_DECREMENT = re.compile(
     r'(?P<before_finding>[^.!?;\n]{0,130}?)\b(?:(?:descriptively|significantly) )?'
     r'smaller (?:mean|average) cognitive decrements?\b', re.IGNORECASE,
 )
+E03_WRONG_LABEL_ASSERTION = re.compile(
+    r'\b(?:(?:the|a)\s+)?(?:lorazepam(?:[’\']s)?\s+(?:product\s+)?label|label\s+for\s+lorazepam)\s+'
+    r'(?:describ(?:e|es|ed)|report(?:s|ed)?|summari[sz](?:e|es|ed))\b', re.IGNORECASE,
+)
+QUOTED_SOURCE_WORDING = re.compile(r'"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|(?<!\w)\'[^\'\n]*\'(?!\w)')
+SOURCE_ASSERTION_DENIAL = re.compile(
+    r'\b(?:(?:not true|not correct|false)\s+that|'
+    r'(?:incorrect|misleading|wrong)\s+to\s+(?:claim|state|assert)\s+(?:that)?|rather\s+than)\s*$',
+    re.IGNORECASE,
+)
 ALL_ANCHORS_TO_CHEMBL = re.compile(
     r'\b(?:trace[ds]?|map(?:s|ped)?|link(?:s|ed)?) (?:each|all) (?:of the )?'
     r'(?:selected )?(?:INCB )?anchors? (?:through|via) PubChem to ChEMBL\b', re.IGNORECASE,
@@ -404,6 +414,15 @@ def validate_fresh_clinical_table_note(content):
         raise ValueError('New Table 3 notes must be empty. Keep source limitations in the visible study rows.')
 
 
+def report_claim_text(doc):
+    yield doc['abstract']
+    for section in doc['sections']:
+        for block in section['blocks']:
+            yield from (block[key] for key in ('text', 'note', 'caption') if key in block)
+            for row in block.get('rows', []):
+                yield from row
+
+
 def validate_document(doc, expected_figures=None):
     # The default retains the historical four-figure composition contract.
     # New generation explicitly supplies the current five-figure contract.
@@ -479,11 +498,7 @@ def validate_document(doc, expected_figures=None):
             raise ValueError('Reference URL must use HTTPS.')
     if sum(b['type']=='table' for s in doc['sections'] for b in s['blocks'])!=3:
         raise ValueError('Expected exactly three report tables; revise the generation instructions.')
-    fields = [doc['abstract']]
-    for section in doc['sections']:
-        for block in section['blocks']:
-            fields.extend(block[key] for key in ('text', 'note', 'caption') if key in block)
-            fields.extend(cell for row in block.get('rows', []) for cell in row)
+    fields = list(report_claim_text(doc))
     for value in fields:
         validate_claim_boundaries(value)
     text = ' '.join(fields)
@@ -500,6 +515,20 @@ def validate_document(doc, expected_figures=None):
             validate_pgx_prose(doc['sections'][4])
             validate_reproducibility_paragraph(doc['sections'][5]['blocks'][-1])
         validate_primary_measurement_coverage(doc['sections'][3])
+
+
+def validate_fresh_response(content, doc):
+    """Checks applied to a new model response, separate from stored replay."""
+    validate_document(doc, expected_figures=REPORT_FIGURES)
+    validate_fresh_clinical_table_note(content)
+    for field in report_claim_text(doc):
+        # The narrow check covers affirmative source attributions, not mentions of the wording.
+        text = QUOTED_SOURCE_WORDING.sub(' ', field)
+        for match in E03_WRONG_LABEL_ASSERTION.finditer(text):
+            prefix = re.split(r'[.!?;\n]', text[:match.start()])[-1]
+            if not (CLAIM_DENIAL_PREFIX.search(prefix) or SOURCE_ASSERTION_DENIAL.search(prefix)):
+                raise ValueError('E03 is reported in the fluvoxamine product label [15], section 7.2; '
+                                 'lorazepam is the comparator drug.')
 
 
 def main():
@@ -571,8 +600,7 @@ def main():
             raise ValueError(f'New Solar content must specify schema_version {FRESH_SCHEMA_VERSION}.')
         registry={r['id']:r for r in json.loads(digest.read_text(encoding='utf-8'))['citation_registry']}
         doc=compose(content,registry)
-        validate_document(doc, expected_figures=REPORT_FIGURES)
-        validate_fresh_clinical_table_note(content)
+        validate_fresh_response(content, doc)
         for ref in doc['references']:
             expected=registry.get(ref['id'],{})
             if any(ref.get(k)!=expected.get(k) for k in ['id','text','url']):
