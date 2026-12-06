@@ -1,0 +1,65 @@
+.FE..EE...F...F......
+======================================================================
+ERROR: test_correct_compact_trial_o_list_counts_preserve_surrounding_text (experiment.tests.test_report_facts_v5.ReportFactsTests.test_correct_compact_trial_o_list_counts_preserve_surrounding_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 96, in test_correct_compact_trial_o_list_counts_preserve_surrounding_text
+    doc = compose_report_v5.compose(candidate, self.digest)
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\compose_report_v5.py", line 101, in compose
+    doc = compose_core(core_content, registry)
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\compose_report.py", line 358, in compose
+    validate_list_note(block.get('note', ''), list_counts)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\compose_report.py", line 69, in validate_list_note
+    raise ValueError('Table 1 note must give the verified Yellow List and Green List row counts once each.')
+ValueError: Table 1 note must give the verified Yellow List and Green List row counts once each.
+
+======================================================================
+ERROR: test_form_coverage_is_bound_to_the_molecules_and_the_activity_audit (experiment.tests.test_report_facts_v5.ReportFactsTests.test_form_coverage_is_bound_to_the_molecules_and_the_activity_audit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 118, in test_form_coverage_is_bound_to_the_molecules_and_the_activity_audit
+    self.assertEqual(digest['tables']['chembl_form_coverage'], FORMS)
+                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'chembl_form_coverage'
+
+======================================================================
+ERROR: test_form_coverage_rejects_tampered_source_parent_identity_and_count (experiment.tests.test_report_facts_v5.ReportFactsTests.test_form_coverage_rejects_tampered_source_parent_identity_and_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 130, in test_form_coverage_rejects_tampered_source_parent_identity_and_count
+    self.assertEqual(build_report_digest.chembl_form_coverage(molecules, coverage, activity, 820), FORMS)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'skill.build_report_digest' has no attribute 'chembl_form_coverage'
+
+======================================================================
+FAIL: test_compact_list_metadata_never_masks_wrong_missing_or_duplicate_values (experiment.tests.test_report_facts_v5.ReportFactsTests.test_compact_list_metadata_never_masks_wrong_missing_or_duplicate_values) (annotation='(176 Green, 197 Yellow). Yellow List: 197 rows. Green List: 176 rows.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 113, in test_compact_list_metadata_never_masks_wrong_missing_or_duplicate_values
+    with self.assertRaisesRegex(ValueError, 'Table 1 note'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_o_ac50_exclusivity_variant_but_not_profile_specific_controls (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_o_ac50_exclusivity_variant_but_not_profile_specific_controls) (sentence='The only comparable context appeared only when AC50 values were allowed.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 160, in test_fresh_o_ac50_exclusivity_variant_but_not_profile_specific_controls
+    with self.assertRaisesRegex(ValueError, 'AC50-inclusive profile'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_only_specified_fact_locations_change_from_core_composition (experiment.tests.test_report_facts_v5.ReportFactsTests.test_only_specified_fact_locations_change_from_core_composition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 86, in test_only_specified_fact_locations_change_from_core_composition
+    self.assertIn(fragment, new_row[column])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'fluvoxamine 147 pooled (93 free form + 54 maleate)' not found in '820 human-target binding and functional records'
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.699s
+
+FAILED (failures=3, errors=3)

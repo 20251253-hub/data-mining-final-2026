@@ -1,0 +1,63 @@
+{
+  "validated_at_utc": "2026-12-06T23:30:01.872795+00:00",
+  "pass": true,
+  "schema_version": 5,
+  "review_contract_version": 15,
+  "scope": "Source-derived required metadata and parser repair. Prospective Q/R model trials have not run.",
+  "full_regression_tests": 151,
+  "analysis_checks": 147,
+  "figure_checks": 20,
+  "legacy_report_checks": 84,
+  "old_v4_composer_byte_identical": true,
+  "old_v4_composer_sha256": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+  "prior_report_bytes_unchanged": true,
+  "deterministic_outputs_vs_I_source": {
+    "analysis_csv": {
+      "count": 24,
+      "differing": []
+    },
+    "visualization_csv": {
+      "count": 4,
+      "differing": []
+    },
+    "individual_plots": {
+      "count": 16,
+      "differing": []
+    }
+  },
+  "source_sha256": {
+    "experiment/analyze.py": "671fbdad5af75e0b22859ecbe69910f15ec3be89bbfc39f2d74c61d98e45dde9",
+    "experiment/regenerate_report.py": "705357aae166c4452c3c34615c44c5200bfac008441819bf4ed6018e078a0ee4",
+    "experiment/verify_report.py": "eec12d9ca8b887f4e8d0ddfaef683aca670ec50f0bb8081664e2415827c100a4",
+    "experiment/tests/test_digest_evidence_projection.py": "c905bc95b9b0225215f97242c9dffa5409da9cfe9a18ec6a04584157d423c5e9",
+    "experiment/tests/test_fresh_generation.py": "cad022b82febca64b5624c328c7a2916a027143cdb21823838db90326f985210",
+    "experiment/tests/test_structured_generation.py": "411ecaef46ea735272f98c869202275ded2fe00067068aa7fbd4f6975b9bf677",
+    "experiment/tests/test_report_facts_v5.py": "ebfb4f3aadc581f4eea7a0b3366beaae1cb59a9d1032a25a0ea3d7726c3af0b9",
+    "skill/SKILL.md": "b499fe1d693a5ebddd87e862550ec88ca67ac28a91be7a61cbeb97b9973f079c",
+    "skill/report_brief.md": "7c459757da447c28fc407bf7a31c54a634a4dfaee99d99fe55253458a18b1603",
+    "skill/build_report_digest.py": "3db5084a0fcb87ad72d35224ce0962d5468c6cdd92cdcedc6427c8af8d1212ea",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/run_solar_report.py": "d14ae88510664772c931d551f3a9e8afebc4b9240562cda6f1618d12f6b0ac5c",
+    "skill/solar_request.md": "3f45081c29e9caf98e0daaae004bd024b3a02fd0f1b4b9e0526e80aa50590609",
+    "skill/fresh_review_contract.json": "1675ecded07b1d3424959329efbe9681ba0dc3ed1ac4695a646fa54c595114df",
+    "data/processed/public_molecules.csv": "bc61bc96572fbf16b195f8b1e5339ecc43824ab5472509feadd5833482aa21e9",
+    "experiment/results/tables/source_form_coverage.csv": "a814c2333878b9a1fdab273897856f60138779b09fdf02facb5898a4d0f99de1",
+    "experiment/results/tables/activity_filter_audit.csv": "f498f11862a9de7c0a8d6b52a2639d5ab8344ca27e366801749d5d9b59284502",
+    "experiment/results/analysis_summary.json": "43ecf3256ea71216fae11d0ac83c23888456a9c3a92165b0974b7af5f64a264f",
+    "experiment/results/verification.json": "b4ae7dd1a6b730de5dc28c6212a3c60f7c2d1a1eb135c2deb060f05f466ed267",
+    "report/solar_evidence_digest.json": "732c6344e5bb0d28ceb11c5f681aaec6670b3723343a9a9101e37f838e6b0455"
+  },
+  "evidence_sha256": {
+    "analysis_root.log": "f089a1868ff1c2b2acb2e96f140bfed07e5565498a71f6ac34b628c3fcab2a44",
+    "figures_root.log": "b6baa0b4ec249ce37cda6b04251b4c8fae1a6d462db8cf776f095bfc91892ca8",
+    "digest_root.log": "3f69b56bbe7aac07d73fe6ca80226454e7d1e9371966bfad231f5b1e54433774",
+    "full_regression.txt": "a152abb0069861e21a83409365ee879925e66ca225dc72329083f83ddd2009e7",
+    "targeted_regression.txt": "10796d5ab408196c3cc938a01c2a0b04d6f1d2f311bc71524488117befe76a51",
+    "observed_failures_before.txt": "34a8d88811f1932b01be605cd74c39f407a59ab3bc1e50611057f871ccab8f82",
+    "profile_control_before.txt": "58bc7876fc62be1d4d802c69fea1dc37a2fac3fae7ad2c1f8a9af9659f0add5f",
+    "legacy_replay.json": "4bba8d4724a57747bd5d775b2d3c96ff13a7cff2ef00b55cb45503c5925a8b62"
+  },
+  "manuscript_hand_edited": false,
+  "limitations": "Known-claim guards are narrow. All future manuscripts still require scientific and visual review. Prior legacy replay evidence is historical and not a new fresh-generation trial."
+}

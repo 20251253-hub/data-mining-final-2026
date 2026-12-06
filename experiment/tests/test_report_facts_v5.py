@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiment import regenerate_report
-from skill import compose_report, compose_report_v5, run_solar_report
+from skill import build_report_digest, compose_report, compose_report_v5, run_solar_report
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,6 +28,16 @@ FACTS = {
         'chembl': ['diazepam', 'fluvoxamine', 'lorazepam'], 'external_partner': 'fluvoxamine',
     },
 }
+FORMS = [
+    {'source_molecule': source, 'parent_molecule': parent, 'drug': drug, 'form': form,
+     'activity_records': count, 'identity_status': 'exact_full_inchikey_match'}
+    for source, parent, drug, form, count in (
+        ('CHEMBL12', 'CHEMBL12', 'diazepam', 'captured form', 397),
+        ('CHEMBL580', 'CHEMBL580', 'lorazepam', 'captured form', 276),
+        ('CHEMBL814', 'CHEMBL814', 'fluvoxamine', 'free form', 93),
+        ('CHEMBL1409', 'CHEMBL814', 'fluvoxamine', 'maleate', 54),
+    )
+]
 
 
 class ReportFactsTests(unittest.TestCase):
@@ -36,7 +46,9 @@ class ReportFactsTests(unittest.TestCase):
         self.content = json.loads((report / 'solar_content.json').read_bytes())
         self.digest = json.loads((report / 'solar_evidence_digest.json').read_bytes())
         self.digest['report_facts'] = deepcopy(FACTS)
+        self.digest['tables']['chembl_form_coverage'] = deepcopy(FORMS)
         self.content.update(schema_version=5, facts=deepcopy(FACTS))
+        self.content['sections'][0]['table']['note'] = 'Yellow List: 197 rows. Green List: 176 rows.'
         ot = next(r for r in self.content['sections'][1]['table']['rows'] if r['source'] == 'Open Targets')
         ot['measures'] = [{'count': 302, 'unit': 'OCD evidence records'}]
         e01 = next(r for r in self.content['sections'][3]['table']['rows'] if r['evidence_id'] == 'E01')
@@ -44,7 +56,7 @@ class ReportFactsTests(unittest.TestCase):
         for paragraph in self.content['sections'][3]['paragraphs']:
             paragraph['text'] = paragraph['text'].replace('the lorazepam label', 'the fluvoxamine label')
 
-    def test_only_four_fact_locations_change_from_core_composition(self):
+    def test_only_specified_fact_locations_change_from_core_composition(self):
         baseline = deepcopy(self.content)
         baseline.pop('facts')
         baseline['schema_version'] = 4
@@ -58,6 +70,7 @@ class ReportFactsTests(unittest.TestCase):
         expected['schema_version'] = 5
         for index, kind, field, row_name, column, fragment in (
             (1, 'table', 'rows', 'Open Targets', 1, '12 queried Ensembl IDs'),
+            (1, 'table', 'rows', 'ChEMBL', 1, 'fluvoxamine 147 pooled (93 free form + 54 maleate)'),
             (2, 'figure', 'caption', None, None, 'Manually validated'),
             (3, 'table', 'rows', 'E01;', 1, FACTS['e01_design']['comparison_design']),
             (5, 'paragraph', 'text', None, None, 'ChEMBL: diazepam, fluvoxamine, lorazepam'),
@@ -75,6 +88,84 @@ class ReportFactsTests(unittest.TestCase):
                 self.assertIn(old_row[column], new_row[column])
                 old_row[column] = new_row[column]
         self.assertEqual(doc, expected)
+
+    def test_correct_compact_trial_o_list_counts_preserve_surrounding_text(self):
+        original = ('Identity lookup 2026-11-30 UTC. Six purposively selected INCB anchors from '
+                    '373 list rows (197 Yellow, 176 Green); rows are not unique compounds.')
+        candidate = deepcopy(self.content)
+        candidate['sections'][0]['table']['note'] = original
+        doc = compose_report_v5.compose(candidate, self.digest)
+        table = next(b for b in doc['sections'][0]['blocks'] if b['type'] == 'table')
+        self.assertEqual(candidate['sections'][0]['table']['note'], original)
+        self.assertEqual(table['note'], original.replace(
+            '(197 Yellow, 176 Green)', '(Yellow List: 197 rows; Green List: 176 rows)'))
+
+    def test_compact_list_metadata_never_masks_wrong_missing_or_duplicate_values(self):
+        cases = (
+            '(176 Yellow, 197 Green)', '(176 Green, 197 Yellow)', '(197 Yellow, 176 Yellow)',
+            '(197 Yellow)', '(197 Yellow, 176 Green) and (197 Yellow, 176 Green)',
+            '(197 Yellow, 176 Green) and (198 Yellow)',
+            '(0197 Yellow, 176 Green)',
+            '(197 Yellow, 176 Green). Yellow List: 197 rows.',
+            '(176 Green, 197 Yellow). Yellow List: 197 rows. Green List: 176 rows.',
+        )
+        for annotation in cases:
+            with self.subTest(annotation=annotation):
+                candidate = deepcopy(self.content)
+                candidate['sections'][0]['table']['note'] = '373 list rows ' + annotation
+                with self.assertRaisesRegex(ValueError, 'Table 1 note'):
+                    compose_report_v5.compose(candidate, self.digest)
+
+    def test_form_coverage_is_bound_to_the_molecules_and_the_activity_audit(self):
+        digest = build_report_digest.build_digest()
+        self.assertEqual(digest['tables']['chembl_form_coverage'], FORMS)
+        self.assertIn('data/processed/public_molecules.csv', digest['source_hashes'])
+
+    def test_form_coverage_rejects_tampered_source_parent_identity_and_count(self):
+        coverage = deepcopy(self.digest['tables']['source_form_coverage'])
+        activity = deepcopy(self.digest['tables']['activity_filter_audit'])
+        molecules = [
+            {'molecule_chembl_id': r['source_molecule'], 'chembl_parent_chembl_id': r['parent_molecule'],
+             'pref_name': (r['drug'] + (' maleate' if r['form'] == 'maleate' else '')).upper(),
+             'identity_status': r['identity_status']}
+            for r in FORMS
+        ]
+        self.assertEqual(build_report_digest.chembl_form_coverage(molecules, coverage, activity, 820), FORMS)
+        for target, key, bad in (
+            (0, 'chembl_parent_chembl_id', 'CHEMBL580'),
+            (0, 'identity_status', 'inexact'),
+            (0, 'molecule_chembl_id', 'CHEMBL580'),
+            (1, 'activity_records', '396'),
+            (2, 'all_human_target_BF_records', '398'),
+        ):
+            with self.subTest(key=key):
+                inputs = deepcopy([molecules, coverage, activity])
+                inputs[target][0][key] = bad
+                with self.assertRaisesRegex(ValueError, 'ChEMBL'):
+                    build_report_digest.chembl_form_coverage(*inputs, 820)
+
+    def test_fresh_o_ac50_exclusivity_variant_but_not_profile_specific_controls(self):
+        wrong = 'The only comparable context appeared only when AC50 values were allowed.'
+        for sentence, accepted in (
+            (wrong, False),
+            ('The AC50 profile has one comparable context; the flagged profile has another.', True),
+            ('The only comparable context in the AC50 profile occurred when AC50 was allowed.', True),
+            ('Comparing the strict and AC50-inclusive profiles, the only comparable context appeared '
+             'only when AC50 values were allowed; the flagged profile had a different context.', True),
+            ('Comparing the strict, AC50-inclusive, and flagged profiles, the only comparable context appeared '
+             'only when AC50 values were allowed.', False),
+            ('It would be incorrect to say that ' + wrong[0].lower() + wrong[1:], True),
+            ('The wording "' + wrong.rstrip('.') + '" ignores the separate flagged profile.', True),
+        ):
+            with self.subTest(sentence=sentence):
+                candidate = deepcopy(self.content)
+                candidate['abstract'] += ' ' + sentence
+                composed = compose_report_v5.compose(candidate, self.digest)
+                if accepted:
+                    run_solar_report.validate_fresh_response(candidate, composed)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'AC50-inclusive profile'):
+                        run_solar_report.validate_fresh_response(candidate, composed)
 
     def test_fact_mutations_fail_at_owning_boundary(self):
         cases = (

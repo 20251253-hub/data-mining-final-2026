@@ -21,6 +21,7 @@
     "experiment/results/tables/pgx_evidence_map.csv": "c64acbeddb45cdcd88215d66c4705c90c8064ba2aae00ee68dedb279b5556a5d",
     "experiment/results/tables/psychiatric_association_scores.csv": "7240ff81cc6aca784ef10e047c882d40ef6d39343bcf77d163753a9c6d12e8e1",
     "experiment/results/tables/psychiatric_evidence_sources.csv": "0e18673225f9647e7b13c7513a6503d4abcef464dfc9abdeb8711f335328d96f",
+    "data/processed/public_molecules.csv": "bc61bc96572fbf16b195f8b1e5339ecc43824ab5472509feadd5833482aa21e9",
     "experiment/results/tables/protein_disease_identifier_links.csv": "f991affa4b90e5e532c51ec6eccb020355ab44d3ec662eda223aeebd530cceab",
     "data/processed/public_ot_associations.csv": "5ad5477181f5e5f94338e34df77e945534fcbbce66fe2d98e49b5e2687d57c81",
     "data/processed/public_uniprot.csv": "3591bb2f3651c0e9ec513ca267d5aae1c7913085f23646349e57deefeb4627c2",
@@ -34,7 +35,6 @@
     "experiment/results/tables/metabolic_gene_edges.csv": "6315a2421928ddf8665bc4380307e9f8425586a1388d0ccf9fd07e349dd83a64",
     "experiment/visualization_v2/output/lineage_manifest.json": "ef6023409f2e63b7b03e45a49d6db2e9d53cfb230619fbb5e913de86cc267003",
     "experiment/visualization_v2/build_lineage.py": "73ba6819491083b931cb2961331a77a263e9c0cef2fce825ca416eaff826de02",
-    "data/processed/public_molecules.csv": "bc61bc96572fbf16b195f8b1e5339ecc43824ab5472509feadd5833482aa21e9",
     "data/processed/public_reactome.csv": "e83065641ee21e79a58f01a913a0fc30b9def844a499400514854821434b92e2",
     "experiment/visualization_v2/output/08_evidence_lineage.png": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97",
     "experiment/visualization_v2/output/08_evidence_lineage.pdf": "94dfcc91c9fc7c939d8c130d9150b70441d45a1a8efb58599006ea274a878dfc",
@@ -1704,6 +1704,40 @@
         "datatype_id": "literature",
         "records": "1",
         "interpretation": "direct disease term annotation; evidence class retained; not drug-induced OCD"
+      }
+    ],
+    "chembl_form_coverage": [
+      {
+        "source_molecule": "CHEMBL12",
+        "parent_molecule": "CHEMBL12",
+        "drug": "diazepam",
+        "form": "captured form",
+        "activity_records": 397,
+        "identity_status": "exact_full_inchikey_match"
+      },
+      {
+        "source_molecule": "CHEMBL580",
+        "parent_molecule": "CHEMBL580",
+        "drug": "lorazepam",
+        "form": "captured form",
+        "activity_records": 276,
+        "identity_status": "exact_full_inchikey_match"
+      },
+      {
+        "source_molecule": "CHEMBL814",
+        "parent_molecule": "CHEMBL814",
+        "drug": "fluvoxamine",
+        "form": "free form",
+        "activity_records": 93,
+        "identity_status": "exact_full_inchikey_match"
+      },
+      {
+        "source_molecule": "CHEMBL1409",
+        "parent_molecule": "CHEMBL814",
+        "drug": "fluvoxamine",
+        "form": "maleate",
+        "activity_records": 54,
+        "identity_status": "exact_full_inchikey_match"
       }
     ],
     "protein_disease_identifier_links": [

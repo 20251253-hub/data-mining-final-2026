@@ -168,6 +168,15 @@ OVERBROAD_AC50_CONTEXT_UNIQUENESS = re.compile(
     r'(?:appeared|arose|occurred|was found|emerged) (?:under|in|with) '
     r'(?:an? |the )?AC50[- ]inclusive\b', re.IGNORECASE,
 )
+AC50_ONLY_WHEN_ALLOWED = re.compile(
+    r'\b(?:the )?(?:only|sole) comparable (?:shared )?(?:assay )?context\s+'
+    r'(?:appeared|arose|occurred|was found|emerged)\s+only\s+when\s+AC50\s+values\s+were\s+allowed\b',
+    re.IGNORECASE,
+)
+STRICT_AND_AC50_COMPARISON = re.compile(
+    r'^\s*comparing\s+the\s+strict\s+and\s+AC50[- ]inclusive\s+profiles,\s*$',
+    re.IGNORECASE,
+)
 CROSS_STUDY_MEAN_POOLING = re.compile(
     r'\b(?:aggregation of|pooling of|pool(?:s|ed|ing)?|aggregat(?:es|ed|ing)) '
     r'(?:the )?reported means (?:from|across) '
@@ -568,6 +577,8 @@ def validate_fresh_response(content, doc):
                 raise ValueError('Strict eligibility accepts blank or Manually validated validity status.')
             if affirmative_claim(FIRST_PARAGRAPH_DRAFTING, field):
                 raise ValueError('Remove drafting instructions from the report and state the evidence directly.')
+            if affirmative_claim(AC50_ONLY_WHEN_ALLOWED, field, STRICT_AND_AC50_COMPARISON):
+                raise ValueError('Scope the single shared context to the AC50-inclusive profile; the flagged profile has a different context.')
 
 
 def main():
@@ -602,7 +613,7 @@ def main():
           'report_figure_paths':REPORT_FIGURES,
           'private_run_directory':run.relative_to(ROOT).as_posix(),
           'model_version_pinned':False,
-          'authorship_scope':'Solar supplies the title, headings, narrative interpretation, base captions, table text and structured values. Code validates source-bound values and displays labeled facts in Table 2, Figure 2, Table 3 and Section 6. Code supplies layout, numbering, citation brackets and registry metadata. No previous report is an input.'}
+          'authorship_scope':'Solar supplies the title, headings, narrative interpretation, base captions, table text and structured values. Code validates source-bound values and displays labeled facts in Table 2, Figure 2, Table 3 and Section 6. Verified ChEMBL form counts supply Table 2 metadata and a matching compact Table 1 list-count annotation may be reformatted. Code supplies layout, numbering, citation brackets and registry metadata. No previous report is an input.'}
     print('Starting Solar Pro4 report generation; private log: '+run.relative_to(ROOT).as_posix(),flush=True)
     try:
         with (run/'events.jsonl').open('wb') as output, (run/'stderr.log').open('wb') as errors:

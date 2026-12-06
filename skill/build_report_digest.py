@@ -1,5 +1,6 @@
 """Select verified evidence facts and a fixed citation registry for Solar."""
 import csv
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -100,6 +101,45 @@ def report_facts(summary, identity, activity_audit, clinical):
     }
 
 
+def chembl_form_coverage(molecules, form_coverage, activity_audit, total):
+    """Bind form-specific activity counts to verified ChEMBL parent identities."""
+    by_source = {r['molecule_chembl_id']: r for r in molecules}
+    coverage_ids = {r['source_molecule'] for r in form_coverage}
+    if len(molecules) != 4 or len(form_coverage) != 4 or len(by_source) != 4 or set(by_source) != coverage_ids:
+        raise ValueError('ChEMBL activity coverage must match four distinct verified source forms.')
+
+    result = []
+    per_parent = Counter()
+    for row in form_coverage:
+        source = row['source_molecule']
+        parent = row['parent_molecule']
+        molecule = by_source[source]
+        identity = molecule['identity_status']
+        parent_row = by_source.get(parent)
+        if (identity != 'exact_full_inchikey_match' or molecule['chembl_parent_chembl_id'] != parent
+                or parent_row is None or parent_row['chembl_parent_chembl_id'] != parent):
+            raise ValueError(f'ChEMBL identity or parent link disagrees for {source}.')
+        drug = parent_row['pref_name'].lower()
+        if source == parent:
+            form = 'free form' if drug == 'fluvoxamine' else 'captured form'
+        elif drug == 'fluvoxamine' and molecule['pref_name'].lower() == 'fluvoxamine maleate':
+            form = 'maleate'
+        else:
+            raise ValueError(f'ChEMBL source form is unexpected for {source}.')
+        count = int(row['activity_records'])
+        if count <= 0:
+            raise ValueError(f'ChEMBL activity count must be positive for {source}.')
+        per_parent[drug] += count
+        result.append({'source_molecule': source, 'parent_molecule': parent, 'drug': drug, 'form': form,
+                       'activity_records': count, 'identity_status': identity})
+
+    expected = {r['drug']: int(r['all_human_target_BF_records']) for r in activity_audit}
+    if (len(activity_audit) != 3 or set(expected) != {'diazepam', 'lorazepam', 'fluvoxamine'}
+            or per_parent != expected or sum(per_parent.values()) != total):
+        raise ValueError('ChEMBL activity counts disagree with the parent-drug audit or total.')
+    return result
+
+
 def build_digest():
     verification=json.loads((ROOT/'experiment/results/verification.json').read_text(encoding='utf-8'))
     if verification.get('pass') is not True:
@@ -163,6 +203,13 @@ def build_digest():
                  'quantitative_filter_sensitivity','clinical_claim_sensitivity','clinical_evidence_matrix',
                  'clinical_measurement_ratios','pgx_evidence_map','psychiatric_association_scores','psychiatric_evidence_sources']:
         tables[name]=rows('experiment/results/tables/'+name+'.csv')
+    molecules = rows('data/processed/public_molecules.csv',
+                     ['molecule_chembl_id', 'pref_name', 'chembl_parent_chembl_id', 'identity_status'])
+    chembl_total, = [int(row['records']) for row in tables['source_coverage'] if row['source'] == 'ChEMBL']
+    if chembl_total != summary['counts']['human_target_BF_activities']:
+        raise ValueError('ChEMBL activity total disagrees with the analysis summary.')
+    tables['chembl_form_coverage'] = chembl_form_coverage(
+        molecules, tables['source_form_coverage'], tables['activity_filter_audit'], chembl_total)
     for name in ('clinical_measurements', 'clinical_measurement_ratios'):
         tables[name] = measurement_facts(tables[name])
     linkage=rows('experiment/results/tables/protein_disease_identifier_links.csv')

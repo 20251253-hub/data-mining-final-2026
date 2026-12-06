@@ -1,0 +1,16 @@
+E
+======================================================================
+ERROR: test_fresh_o_ac50_exclusivity_variant_but_not_profile_specific_controls (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_o_ac50_exclusivity_variant_but_not_profile_specific_controls) (sentence='Comparing the strict and AC50-inclusive profiles, the only comparable context appeared only when AC50 values were allowed; the flagged profile had a different context.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 163, in test_fresh_o_ac50_exclusivity_variant_but_not_profile_specific_controls
+    run_solar_report.validate_fresh_response(candidate, composed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\run_solar_report.py", line 577, in validate_fresh_response
+    raise ValueError('Scope the single shared context to the AC50-inclusive profile; the flagged profile has a different context.')
+ValueError: Scope the single shared context to the AC50-inclusive profile; the flagged profile has a different context.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.196s
+
+FAILED (errors=1)

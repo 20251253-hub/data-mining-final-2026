@@ -5,14 +5,17 @@ import hashlib
 import re
 
 if __package__:
-    from .compose_report import compose as compose_core
+    from .compose_report import classroom_list_counts, compose as compose_core
 else:
-    from compose_report import compose as compose_core
+    from compose_report import classroom_list_counts, compose as compose_core
 
 
 FRESH_SCHEMA_VERSION = 5
 COMPOSER_PATH = 'skill/compose_report_v5.py'
 CORE_PATH = 'skill/compose_report.py'
+COMPACT_LIST_COUNTS = re.compile(r'\((\d+) (Yellow|Green), (\d+) (Yellow|Green)\)')
+COUNT_BEFORE_LIST_NAME = re.compile(r'\b\d+\s+(?:Yellow|Green)\b', re.IGNORECASE)
+CANONICAL_LIST_COUNT = re.compile(r'\b(?:Yellow|Green)\s+List\s*:\s*\d+\s+rows\b', re.IGNORECASE)
 FACT_FIELDS = {
     'ot_ids': {'queried': int, 'matched': int, 'no_return': int},
     'strict_filter': {
@@ -88,6 +91,42 @@ def omit_redundant_ot_measure(content, queried):
             measures.pop(redundant[0])
 
 
+def normalize_compact_list_counts(content):
+    """Recognize the verified two-list metadata without altering its surrounding text."""
+    sections = content.get('sections')
+    if not isinstance(sections, list) or len(sections) != 6 or not isinstance(sections[0], dict):
+        return
+    table = sections[0].get('table')
+    if not isinstance(table, dict) or not isinstance(table.get('note'), str):
+        return
+    note = table['note']
+    mentions = COUNT_BEFORE_LIST_NAME.findall(note)
+    if not mentions:
+        return
+    matches = list(COMPACT_LIST_COUNTS.finditer(note))
+    if len(mentions) != 2 or len(matches) != 1 or CANONICAL_LIST_COUNT.search(note):
+        raise ValueError('Table 1 note must supply one complete list-count annotation.')
+    match = matches[0]
+    yellow, first, green, second = match.groups()
+    counts = classroom_list_counts()
+    if (first, second) != ('Yellow', 'Green') or (yellow, green) != (str(counts['Yellow']), str(counts['Green'])):
+        raise ValueError('Table 1 note must give the verified Yellow and Green list counts in order.')
+    canonical = f'(Yellow List: {yellow} rows; Green List: {green} rows)'
+    table['note'] = note[:match.start()] + canonical + note[match.end():]
+
+
+def chembl_coverage_text(form_coverage):
+    """Format checked form counts with fluvoxamine as one pooled total."""
+    groups = {}
+    for form in form_coverage:
+        groups.setdefault(form['drug'], {})[form['form']] = form['activity_records']
+    fluvoxamine = groups['fluvoxamine']
+    free, maleate = fluvoxamine['free form'], fluvoxamine['maleate']
+    return (f"Captured forms: diazepam {groups['diazepam']['captured form']} (one form), "
+            f"lorazepam {groups['lorazepam']['captured form']} (one form), "
+            f"fluvoxamine {free + maleate} pooled ({free} free form + {maleate} maleate).")
+
+
 def compose(content, digest):
     if not isinstance(content, dict) or type(content.get('schema_version')) is not int \
             or content['schema_version'] != FRESH_SCHEMA_VERSION:
@@ -97,6 +136,7 @@ def compose(content, digest):
     core_content = deepcopy(content)
     core_content.pop('facts')
     core_content['schema_version'] = 4
+    normalize_compact_list_counts(core_content)
     omit_redundant_ot_measure(core_content, facts['ot_ids']['queried'])
     doc = compose_core(core_content, registry)
     doc['schema_version'] = FRESH_SCHEMA_VERSION
@@ -108,8 +148,12 @@ def compose(content, digest):
             raise ValueError(f'Schema 5 requires a {kind} in Section {section} to display verified facts.')
         return block
 
+    table2 = first_block(2, 'table')['rows']
+    chembl_row = next(row for row in table2 if row[0] == 'ChEMBL')
+    chembl_row[1] += '. ' + chembl_coverage_text(digest['tables']['chembl_form_coverage'])
+
     ot = facts['ot_ids']
-    ot_row = next(row for row in first_block(2, 'table')['rows'] if row[0] == 'Open Targets')
+    ot_row = next(row for row in table2 if row[0] == 'Open Targets')
     ot_row[1] += (f". Stable-ID query: {ot['queried']} queried Ensembl IDs, "
                   f"{ot['matched']} matched, {ot['no_return']} with no returned association.")
 

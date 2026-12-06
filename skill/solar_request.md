@@ -80,7 +80,7 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 
 표 2는 아래 JSON의 객체 행을 사용한다. source와 measures의 수치·단위는 추출 자료를 옮기는 필드이며 그대로 표시되고 원천 집계와 검증된다. connection에는 Solar가 실제 연결·사용 역할을 간결한 영문으로 작성한다. Open Targets connection은 evidence 기록과 별도로 조회한 association scores를 구분한다. 두 개의 measures는 다른 집계 단위이며 합산하지 않는다. PubMed의 3 guidelines는 14건에 포함되고, DailyMed의 4 curated evidence records는 product label 1개에서 정리되었다. 이 네 기록은 정확히 네 개의 라벨 절을 뜻하지 않는다.
 
-ChEMBL의 자료 범위는 ChEMBL 행에서 설명한다. Diazepam과 lorazepam은 각각 수집한 한 형태, fluvoxamine은 free form과 maleate salt 두 형태다. Alprazolam 확장은 INCB/PubChem과 문헌 근거를 사용한다. 그림 1A는 diazepam과 lorazepam의 신원 연결을 보여준다.
+ChEMBL 행의 `connection`에는 연결 키와 분석 역할을 쓴다. `chembl_form_coverage`의 확인된 수치는 코드가 같은 행의 집계 셀에 표시한다. Diazepam과 lorazepam은 각각 한 형태, fluvoxamine은 free form 93건과 maleate 54건을 같은 모물질 아래 총 147건으로 집계한다. 147은 두 형태 합계이며 별도 기록 수가 아니다. Alprazolam 확장은 INCB/PubChem과 문헌 근거를 사용한다. 그림 1A는 diazepam과 lorazepam의 신원 연결을 보여준다.
 
 본문은 다음 구체적인 연결 예와 그 의미에 집중하고 출처별 개수는 표 2에서 제시한다. Classroom PD 006 -> PubChem CID 3016 -> CHEMBL12; separately LITERATURE-CURATED C01/E05 -> CYP2C19/P33261 -> Reactome R-HSA-211981 [4,16,17,18,19,23]. PubChem 신원 확인은 INCB 후보를 대상으로 했다. ChEMBL을 이용한 분자·assay 연결은 그중 diazepam과 lorazepam, 그리고 별도 파트너 fluvoxamine에 한정한다. Alprazolam과 다른 INCB 후보까지 ChEMBL에 연결한 것으로 서술하지 않는다. ChEMBL did NOT establish C01/C02's CYP metabolism relations. E05 used diltiazem; exact fluvoxamine PK is E01 [1]. Reactome supplied documented pathway membership; this project did not measure pathway activity. InChIKeys belong to the classroom crosswalk/PubChem, not the official INCB PDF.
 
@@ -170,7 +170,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 
 ## NEW CONTENT JSON 형식
 
-최상위 `facts` 객체에 근거 요약의 `report_facts` 전체를 같은 키와 JSON 타입으로 옮긴다. 이 값은 원자료와 대조한 뒤 코드가 지정된 위치에 표시한다. 표 2 Open Targets 행에 쿼리·일치·미반환 ID 수, 그림 2 캡션에 엄격 필터 조건, 표 3 E01 모집단 셀에 동일 참가자 내 비교 설계, 6절 종합 문단 앞에 INCB–PubChem과 ChEMBL의 조사 대상 범위를 표시한다. 이 네 위치의 기본 문장에 자동 표시되는 문구나 값을 다시 적지 않는다. 2절은 식별자 분모가 다른 이유와 적용 범위, 3절은 필터에 따른 비교 가능성, 4절은 별도 비교 설계에 따른 해석 한계, 6절은 기전 가설과 분석의 의미를 설명한다. `facts`는 문장 생성이나 초안 안내를 위한 필드가 아니다.
+최상위 `facts` 객체에 근거 요약의 `report_facts` 전체를 같은 키와 JSON 타입으로 옮긴다. 이 값은 원자료와 대조한 뒤 코드가 지정된 위치에 표시한다. 표 2 Open Targets 행에 쿼리·일치·미반환 ID 수, 그림 2 캡션에 엄격 필터 조건, 표 3 E01 모집단 셀에 동일 참가자 내 비교 설계, 6절 종합 문단 앞에 INCB–PubChem과 ChEMBL의 조사 대상 범위를 표시한다. 표 2 ChEMBL 행의 형태별 집계는 별도로 검증된 `tables.chembl_form_coverage`에서 표시한다. 자동 표시되는 값과 문구의 반복을 줄이고 직접 작성하는 `connection`과 본문에는 연결과 해석을 설명한다. `facts`의 스키마는 그대로 유지한다.
 
 스키마 키와 필드 구조를 유지하고 표시할 값은 줄바꿈·Markdown·HTML 없이 영문으로 새로 작성한다. 제목과 캡션에 번호를 넣지 않는다. 표 1은 문자열 배열 행, 표 2와 표 3은 아래처럼 객체 행이다. 3·5·6절의 `table`은 null이다. 그림 캡션 수는 [0,1,1,1,2,0], 본문 문단 수는 [2,1,1,1,2,2]다. 6절은 `design`과 `design_notes`를 추가한다. 150–180단어 안팎의 초록에 질문·연결 방법·비교 가능성과 출처 의존성·근거가 허용하는 결론을 담는다.
 
