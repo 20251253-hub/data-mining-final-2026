@@ -214,6 +214,43 @@ class ReportFactsTests(unittest.TestCase):
                 content['sections'][4]['figures'][1]['caption'] += ' ' + sentence
                 run_solar_report.validate_fresh_response(content, compose_report_v5.compose(content, self.digest))
 
+    def test_fresh_validity_policy_rejects_actual_abstract_wording(self):
+        cases = (
+            "A strict filter (Ki/Kd/IC50/EC50, exact equality, positive nM values, validated flags only) retained 50 records.",
+            "The strict filter (Ki, Kd, IC50, EC50, '=', positive nM, validated flags only, duplicates excluded) retained 50 records.",
+        )
+        for sentence in cases:
+            with self.subTest(sentence=sentence):
+                content = deepcopy(self.content)
+                content['abstract'] += ' ' + sentence
+                with self.assertRaisesRegex(ValueError, 'blank or Manually validated'):
+                    run_solar_report.validate_fresh_response(content, compose_report_v5.compose(content, self.digest))
+
+    def test_fresh_editorial_leak_rejects_actual_first_paragraph_wording(self):
+        content = deepcopy(self.content)
+        content['sections'][0]['paragraphs'][0]['text'] += (
+            ' The first paragraph does not claim within-pair genotype evidence for the two core combinations; '
+            'diazepam [4] and lorazepam [6] pharmacogenetic evidence with different partners is described in Section 5, '
+            'and [6] is not diazepam evidence.'
+        )
+        with self.assertRaisesRegex(ValueError, 'drafting instructions'):
+            run_solar_report.validate_fresh_response(content, compose_report_v5.compose(content, self.digest))
+
+    def test_fresh_validity_and_drafting_guards_preserve_valid_controls(self):
+        cases = (
+            'The strict filter accepted blank or Manually validated validity status.',
+            'The strict filter accepted blank or manually validated flags only.',
+            'The strict filter accepted blank validity status or  manually validated flags only.',
+            'The filter did not require validated flags only.',
+            'The wording "validated flags only" would exclude the blank records.',
+            'The draft phrase "the first paragraph does not claim within-pair genotype evidence" is quoted.',
+        )
+        for sentence in cases:
+            with self.subTest(sentence=sentence):
+                content = deepcopy(self.content)
+                content['sections'][2]['figures'][0]['caption'] += ' ' + sentence
+                run_solar_report.validate_fresh_response(content, compose_report_v5.compose(content, self.digest))
+
     def test_output_gate_does_not_create_bytecode_in_downloaded_source(self):
         # Exercise the real import in fresh isolated Python using synthetic run metadata.
         with TemporaryDirectory() as tmp:

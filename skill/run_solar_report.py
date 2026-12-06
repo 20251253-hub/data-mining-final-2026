@@ -195,7 +195,7 @@ QUOTED_SOURCE_WORDING = re.compile(r'"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|(
 SOURCE_ASSERTION_DENIAL = re.compile(
     r'\b(?:(?:not true|not correct|false)\s+that|'
     r'(?:incorrect|misleading|wrong)\s+to\s+(?:claim|state|assert)\s+(?:that)?|rather\s+than|'
-    r'cannot\s+confirm)\s*$',
+    r'cannot\s+confirm|(?:do|does|did)\s+not\s+require)\s*$',
     re.IGNORECASE,
 )
 ALL_ANCHORS_TO_CHEMBL = re.compile(
@@ -216,6 +216,11 @@ PAIR_ENDPOINTS_WRONG_STUDY_SPLIT = re.compile(
     r'\bpair\s+PK\s+and\s+pair\s+cognition\s+(?:come\s+from|were\s+(?:reported|assessed)\s+in)'
     r'\s+(?:separate|different)\s+studies\b', re.IGNORECASE,
 )
+STRICT_VALIDATED_FLAGS_ONLY = re.compile(
+    r'\b(?:manually\s+)?validated\s+flags?\s+only\b', re.IGNORECASE,
+)
+BLANK_VALIDITY_ALTERNATIVE = re.compile(r'\bblank(?:\s+validity(?:\s+status)?)?\s+or\s+$', re.IGNORECASE)
+FIRST_PARAGRAPH_DRAFTING = re.compile(r"\bthe first paragraph (?:does not|doesn't) claim\b", re.IGNORECASE)
 CANDIDATE_SOURCE_IDS = {'3', '7', '12', '13', '14'}
 OFFLINE_REPORT_COMMANDS = ('python experiment/run.py', 'python experiment/visualization_v2/run.py')
 
@@ -533,12 +538,13 @@ def validate_document(doc, expected_figures=None):
         validate_primary_measurement_coverage(doc['sections'][3])
 
 
-def affirmative_claim(pattern, field):
+def affirmative_claim(pattern, field, allowed_prefix=None):
     """Detect the observed affirmative wording in a local clause."""
     text = QUOTED_SOURCE_WORDING.sub(' ', field)
     for match in pattern.finditer(text):
         prefix = re.split(r'[.!?;\n]', text[:match.start()])[-1]
-        if not (CLAIM_DENIAL_PREFIX.search(prefix) or SOURCE_ASSERTION_DENIAL.search(prefix)):
+        if not (CLAIM_DENIAL_PREFIX.search(prefix) or SOURCE_ASSERTION_DENIAL.search(prefix)
+                or (allowed_prefix and allowed_prefix.search(prefix))):
             return True
     return False
 
@@ -558,6 +564,10 @@ def validate_fresh_response(content, doc):
                 raise ValueError('The report must preserve the limited ChEMBL identity scope.')
             if affirmative_claim(PAIR_ENDPOINTS_WRONG_STUDY_SPLIT, field):
                 raise ValueError('E03 reports PK and cognition in the same study; E17 reports PK and psychomotor outcomes together.')
+            if affirmative_claim(STRICT_VALIDATED_FLAGS_ONLY, field, BLANK_VALIDITY_ALTERNATIVE):
+                raise ValueError('Strict eligibility accepts blank or Manually validated validity status.')
+            if affirmative_claim(FIRST_PARAGRAPH_DRAFTING, field):
+                raise ValueError('Remove drafting instructions from the report and state the evidence directly.')
 
 
 def main():

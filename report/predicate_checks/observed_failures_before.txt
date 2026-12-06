@@ -1,0 +1,32 @@
+....F...FF.......
+======================================================================
+FAIL: test_fresh_editorial_leak_rejects_actual_first_paragraph_wording (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_editorial_leak_rejects_actual_first_paragraph_wording)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 236, in test_fresh_editorial_leak_rejects_actual_first_paragraph_wording
+    with self.assertRaisesRegex(ValueError, 'drafting instructions'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_validity_policy_rejects_actual_abstract_wording (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_validity_policy_rejects_actual_abstract_wording) (sentence='A strict filter (Ki/Kd/IC50/EC50, exact equality, positive nM values, validated flags only) retained 50 records.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 226, in test_fresh_validity_policy_rejects_actual_abstract_wording
+    with self.assertRaisesRegex(ValueError, 'blank or Manually validated'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_validity_policy_rejects_actual_abstract_wording (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_validity_policy_rejects_actual_abstract_wording) (sentence="The strict filter (Ki, Kd, IC50, EC50, '=', positive nM, validated flags only, duplicates excluded) retained 50 records.")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 226, in test_fresh_validity_policy_rejects_actual_abstract_wording
+    with self.assertRaisesRegex(ValueError, 'blank or Manually validated'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.713s
+
+FAILED (failures=3)

@@ -18,7 +18,7 @@ Solar Pro4가 영문 원고 전체를 작성한다. 첨부한 고정 근거 요�
 
 아래 절별 근거 설명은 정확성을 확인하는 기준이며 그대로 옮길 완성 문안이 아니다. 초록은 약 150–180단어로 연구 질문 → 실제 자료 연결·필터·출처 제외 방법 → 이 프로젝트가 계산한 핵심 결과 → 근거가 허용하는 결론 순서로 구성한다. 핵심 결과는 820개 ChEMBL 기록에서 엄격한 기준의 50개가 남았으나 조건이 맞는 개별 약물의 공유 assay 맥락은 0개이고, AC50 대안의 유일한 비교 맥락과 표적 겹침이 같은 출처에 의존한다는 발견이다. 0개를 병용시험 부재나 생물학적 상호작용 부재로 바꾸지 않는다. 이어서 직접 사람 PK 관찰과 별도 비교 연구가 대사 경로에 따른 후속 검증을 뒷받침하지만, 두 조합의 임상 위해 차이나 상승독성은 입증하지 못했다는 결론을 간결하게 제시한다. 기존 논문에서 이미 알려진 PK 결과를 새로 발견한 것처럼 쓰지 않는다. 초록의 계산 결과는 이 프로젝트의 분석으로, 기존 임상 결과는 해당 연구 [1,15]로 구별한다. ChEMBL 수집 출처는 [17]이다. 미검증 임상 가설은 한 구절로 요약하고 자세한 14일 설계는 6절에 둔다. 전체 후보·유전자 목록, 모든 대안 필터 수치와 임상 연구별 인원·측정값은 초록에서 나열하지 않는다.
 
-초록과 결론은 본문 수치의 복사본이 아니라 연구 전체의 요약과 판단이다. 초록은 질문·방법·주요 결과·결론을 독립적으로 이해할 수 있어야 하고, 결론은 무엇을 확인했으며 그 결과가 후보 선정·후속 검증에 어떤 의미인지 답해야 한다. 새 결과를 결론에서 처음 도입하지 않는다. 숫자의 정확성을 유지하면서 표·그림에서 이미 설명한 상세값과 한계를 문단마다 반복하지 않는다. CYP3A4의 수집 근거는 약리학적 억제이며 CYP3A4를 유전형 분석·PGx 근거가 있는 유전자로 나열하지 않는다.
+초록의 방법은 실제 식별자 연결, 엄격한 assay 적격성 검사, 출처별 제외 분석을 짧게 설명한다. 개별 필터 조건은 검증된 `facts.strict_filter`에서 그림 2에 표시하므로 초록에 나열하지 않는다. 초록은 50/820·공유 맥락 0개와 AC50 맥락의 출처 의존성을 독립적으로 이해할 수 있게 쓴다. 결론은 계산으로 확인한 내용이 후보 선정·후속 검증에 어떤 의미인지 답한다. CYP3A4의 수집 근거는 약리학적 억제다.
 
 ## Source and citation discipline
 
@@ -41,7 +41,7 @@ The core claim-source map is:
 
 ## Section 1: question, selection, identity
 
-이 절은 두 문단, 약 220–280단어로 작성한다. 첫 문단은 선정 기준과 채택한 세 사례의 역할, 둘째 문단은 아래 세 추가 후보의 서로 다른 근거와 선정 판단이다. 공통 선정 기준: INCB/PubChem의 명확한 목록·구조 신원, 사람 병용 관찰, 비교·반대 근거, 정신과·개인차 관련성, 출처 간 연결과 작은 추출본의 재현 가능성. ChEMBL 연결은 두 핵심 목록 물질과 외부 fluvoxamine에만 수집했고 alprazolam 선정의 공통 조건이 아니다. 전체 목록 위험 순위나 점수화 결과는 아니다. 선정 이유의 출처를 사례별로 구분한다: diazepam/fluvoxamine은 직접 사람 PK [1], lorazepam/fluvoxamine은 별도 연구의 대사 경로 비교 [15], alprazolam/fluvoxamine은 정신과·PGx 확장 [5] 및 별도 건강인 관찰 [2]. 첫 문단에서 핵심 두 조합의 병용 유전형 근거를 주장하지 않는다. 다른 상대 약물을 사용한 diazepam [4]과 lorazepam [6]의 PGx 범위는 5절에서 설명한다. [6]은 diazepam의 근거가 아니다. 전체 목록 범위·ID·조회일의 배치 위치는 표 1과 주석이다.
+이 절은 두 문단, 약 220–280단어로 작성한다. 선정 기준과 세 사례의 연구 역할을 설명하고, 아래 세 추가 후보의 근거를 비교한다. 선정 기준은 INCB/PubChem 목록·구조 신원, 직접 사람 병용 관찰, 비교·반대 근거, 정신과·개인차 관련성, 출처 간 연결과 작은 추출본의 재현 가능성이다. ChEMBL 수집 대상은 diazepam, lorazepam, 외부 파트너 fluvoxamine이다. Diazepam/fluvoxamine [1]은 직접 사람 PK, lorazepam/fluvoxamine [15]은 별도 연구에서 기술한 같은 파트너 비교, alprazolam/fluvoxamine [5,2]은 유전형과 환자 PK 근거 및 별도의 건강인 관찰을 제공한다. 이 세 역할이 왜 후속 연구에 적합한지 근거 자체를 설명한다. 전체 목록 범위·ID·조회일은 표 1과 주석에 둔다.
 
 The included diazepam-fluvoxamine and lorazepam-fluvoxamine observations come from separate studies. Their within-study comparisons are retained. They provide no head-to-head estimate comparing the diazepam-fluvoxamine regimen against the lorazepam-fluvoxamine regimen.
 
@@ -63,7 +63,7 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 
 표 2의 PubMed 행은 EFetch 방법 [25]과 로컬 metadata CSV의 14건(지침 3건 포함)을 구별한다. 보고서 저자성·실행 명령은 6절의 별도 무인용 문단에 둔다.
 
-표 2의 캡션은 추출 자료나 출처 연결을 가리키는 짧은 제목만 쓴다. 범위와 집계 단위는 주석에서 설명한다. 표에는 source / extracted information / connection/use 세 열을 표시한다. 아래 네 열은 작성에 필요한 값과 인용 ID를 담는다. 각 `connection`에는 해당 출처의 연결 키나 사용 역할을 간결한 영문 구절로 작성한다.
+표 2의 캡션은 추출 자료나 출처 연결을 가리키는 짧은 제목만 쓴다. `note`는 빈 문자열이다. 표에는 source / extracted information / connection/use 세 열을 표시한다. 아래 네 열은 작성에 필요한 값과 인용 ID를 담는다. 각 `connection`에는 해당 출처의 연결 키나 사용 역할을 간결한 영문 구절로 작성한다.
 
 | 표 2 행 | 추출 단위·범위 | 실제 연결·사용 역할 | 인용 메타데이터 |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 
 표 2는 아래 JSON의 객체 행을 사용한다. source와 measures의 수치·단위는 추출 자료를 옮기는 필드이며 그대로 표시되고 원천 집계와 검증된다. connection에는 Solar가 실제 연결·사용 역할을 간결한 영문으로 작성한다. Open Targets connection은 evidence 기록과 별도로 조회한 association scores를 구분한다. 두 개의 measures는 다른 집계 단위이며 합산하지 않는다. PubMed의 3 guidelines는 14건에 포함되고, DailyMed의 4 curated evidence records는 product label 1개에서 정리되었다. 이 네 기록은 정확히 네 개의 라벨 절을 뜻하지 않는다.
 
-표 2 주석은 다음 두 사실을 담은 두 문장으로 한정한다: (1) 건수는 전체 데이터베이스가 아닌 이 프로젝트에 저장된 추출본이며 출처마다 집계 단위가 다르다. (2) ChEMBL 신원·assay 연결은 diazepam, lorazepam, fluvoxamine의 free form과 maleate salt까지이고, alprazolam은 INCB/PubChem 신원 확인과 문헌 확장만 수집했다. Fluvoxamine은 유리 형태 하나와 염 형태 하나로, 두 염 형태가 아니다. 그림 1A의 두 약물은 diazepam과 lorazepam이다.
+ChEMBL의 자료 범위는 ChEMBL 행에서 설명한다. Diazepam과 lorazepam은 각각 수집한 한 형태, fluvoxamine은 free form과 maleate salt 두 형태다. Alprazolam 확장은 INCB/PubChem과 문헌 근거를 사용한다. 그림 1A는 diazepam과 lorazepam의 신원 연결을 보여준다.
 
 본문은 다음 구체적인 연결 예와 그 의미에 집중하고 출처별 개수는 표 2에서 제시한다. Classroom PD 006 -> PubChem CID 3016 -> CHEMBL12; separately LITERATURE-CURATED C01/E05 -> CYP2C19/P33261 -> Reactome R-HSA-211981 [4,16,17,18,19,23]. PubChem 신원 확인은 INCB 후보를 대상으로 했다. ChEMBL을 이용한 분자·assay 연결은 그중 diazepam과 lorazepam, 그리고 별도 파트너 fluvoxamine에 한정한다. Alprazolam과 다른 INCB 후보까지 ChEMBL에 연결한 것으로 서술하지 않는다. ChEMBL did NOT establish C01/C02's CYP metabolism relations. E05 used diltiazem; exact fluvoxamine PK is E01 [1]. Reactome supplied documented pathway membership; this project did not measure pathway activity. InChIKeys belong to the classroom crosswalk/PubChem, not the official INCB PDF.
 
@@ -93,7 +93,7 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 이 절은 약 200–260단어의 한 문단으로 구성한다. 맥락 수와 구성원은 `profile_context_counts`, `shared_context_members` 표로 확인한다. 약물별 행 수로 공유 맥락의 구성원을 추측하지 않는다. 본문은 엄격 조건에서 비교 맥락이 사라지는 서로 다른 이유와 조건·출처 의존성을 해석하고, 이 발견이 최종 해석 기준을 어떻게 바꾸는지 연결한다. 그림 2에 보이는 모든 수치를 문장으로 다시 쓰지 않는다. 아래 사실 목록은 검수용이며 모두 본문에 나열할 의무가 없다. 대안 기준의 실제 차이, 공유 맥락이 개별 약물 시험이라는 점, 하나의 출처가 두 결과를 동시에 좌우한다는 연결은 보존한다.
 
 - 820 is a coverage count of human-target binding/functional records with mixed activity statuses. It is not an active-hit count or a participant/trial count. Active annotations do exist in these records; never imply that all 820 are inactive.
-- Strict filter: Ki/Kd/IC50/EC50, relation exactly '=', positive values expressed in nM, quality flags and potential duplicates excluded. Total 50 records, ZERO comparable individually-tested shared assay contexts.
+- Strict filter: Ki/Kd/IC50/EC50, relation exactly '=', positive values expressed in nM, blank or Manually validated validity status, and potential duplicates excluded. The rule accepts either validity status. All 50 retained records in this extract have blank validity status. There are ZERO comparable individually-tested shared assay contexts. The complete checked predicate appears in Figure 2.
 - Different data gaps: strict retention is 43/397 diazepam, 0/276 lorazepam and 7/147 fluvoxamine records. Lorazepam has no individually eligible record in this extract; diazepam and fluvoxamine have eligible records but no fully aligned shared context under these filters. Neither absence is evidence of no biological interaction. Figure 2A displays eligible counts. The drug-specific denominators are in the source-form coverage data. Table 2 displays the combined ChEMBL total.
 - Adding AC50: 64 records, ONE shared context CHEMBL5291853/PMID37468498. Members are ONLY diazepam and fluvoxamine. Lorazepam's one AC50-eligible record is not a member of that context.
 - Allowing quality-flagged quantitative values diagnostically: 57 records, ONE DIFFERENT context CHEMBL650074/PMID8978853, members diazepam and lorazepam. This is not an inequality/range-relations filter. Profiles are alternatives, not sequential steps.
@@ -183,7 +183,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
   "identity_scope":{"incb_pubchem":["alprazolam","codeine","diazepam","lorazepam","methadone","methylphenidate"],"chembl":["diazepam","fluvoxamine","lorazepam"],"external_partner":"fluvoxamine"}
  },
  "sections":[
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["16","23","24"]}, "figures":[]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"Identity lookup 2026-11-30 UTC. Yellow List: 197 rows. Green List: 176 rows.", "citation_ids":["16","23","24"]}, "figures":[]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","20","23","1"]}], "table":{"caption":"", "columns":["Source","Extracted information","Connection/use"], "rows":[
    {"source":"Classroom crosswalk","measures":[{"count":373,"unit":"list rows"}],"connection":"","citation_ids":["23","24"]},
    {"source":"PubChem","measures":[{"count":8,"unit":"chemical forms"}],"connection":"","citation_ids":["16"]},
@@ -209,4 +209,4 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
  "references_heading":"References"
 }
 
-반환 전 내부 점검: schema_version=5, `facts`의 네 항목, 여섯 절·표 세 개·그림 캡션 다섯 개, 표 2와 표 3의 객체 행, 표 3의 빈 주석, 6절의 설계와 재현 문단을 확인한다. 평가변수별 E01 단위·값·p값, 임상 행의 개별 검토 범위, 외부 인용과 연구 주장을 대조한다. 표 1 주석은 `Yellow List: 197 rows; Green List: 176 rows`처럼 자료별 행 수를 이름과 연결한다. 점검 문구는 원고에 넣지 않는다. 새 JSON만 반환한다.
+반환 전 내부 점검: schema_version=5, `facts`의 네 항목, 여섯 절·표 세 개·그림 캡션 다섯 개, 표 2와 표 3의 객체 행과 빈 주석, 6절의 설계와 재현 문단을 확인한다. 평가변수별 E01 단위·값·p값, 임상 행의 개별 검토 범위, 외부 인용과 연구 주장을 대조한다. 표 1 주석에 `Yellow List: 197 rows`, `Green List: 176 rows`와 조회일 `2026-11-30 UTC`를 표시한다. 점검 문구는 원고에 넣지 않는다. 새 JSON만 반환한다.
