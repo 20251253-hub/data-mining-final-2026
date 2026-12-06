@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "generated_pending_scientific_and_layout_review",
+  "started_at_utc": "20261206T224004457744Z",
+  "requested_model": "upstage/solar-pro4",
+  "official_model_documentation": "https://console.upstage.ai/docs/models/solar-pro-4",
+  "cli_documentation": "https://opencode.ai/docs/cli/commands/",
+  "opencode_version": "opencode v2.1.0",
+  "input_hashes": {
+    "report/solar_input_bundle.json": "4c3beba314841c04d8c7d33f70323abf2e0f23717bf0eb89971fa2f1eef5b04d",
+    "report/solar_evidence_digest.json": "ccd9004cce64019af5887754427e76024642aeb34c26b6c19f33a868e0872131",
+    "skill/solar_request.md": "95b26ce46a22310792713d92d02f498fc2231121c464f64356227d538bbf6835",
+    "skill/compose_report_v5.py": "dba8a6baecd6f30f2a4105aef5d77941ff04287d9a0a5f97b0a0b7aa8dff95a7",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/build_report_digest.py": "3bf699b00ab4343d61d7fad5181d669be999fcbff5ee6e52a95f834eca6cfdfd",
+    "skill/SKILL.md": "b689c0d77afa2a94b5be34c07ec702f44cb873644c7abcf4f946abac93044295",
+    "skill/report_brief.md": "b3697abb1e7da4a8ec0eb59c5d420988744837a6b9e3d8cb4a0ff1217f533f57",
+    "skill/visualization_revision_brief.md": "507ef510b9e5cbd73d438e41c0da921c635905f68d68aee5a4e504000a27c525",
+    "opencode.json": "96ba7c05c7eec500762924552f266385a5fee0e795f097835bf908af81e26a3b",
+    "skill/run_solar_report.py": "44b8e1a553cd3045ab6e1161dd73c04e221b6a9442e9ba821b3245c5813b8df4"
+  },
+  "report_figure_paths": [
+    "experiment/visualization_v2/output/08_evidence_lineage.png",
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.png",
+    "experiment/figures/02_clinical_context.png",
+    "experiment/figures/04_psychiatric_evidence.png",
+    "experiment/figures/06_pgx_gap.png"
+  ],
+  "private_run_directory": "report/private/20261206T224004457744Z",
+  "model_version_pinned": false,
+  "authorship_scope": "Solar supplies the title, headings, narrative interpretation, base captions, table text and structured values. Code validates source-bound values and displays labeled facts in Table 2, Figure 2, Table 3 and Section 6. Code supplies layout, numbering, citation brackets and registry metadata. No previous report is an input.",
+  "exit_code": 0,
+  "session_id": "ses_db27c4631ffekup4tvitE1TbuH",
+  "response_models": [
+    {
+      "id": "solar-pro4",
+      "providerID": "upstage",
+      "variant": "default"
+    }
+  ],
+  "finish": "stop",
+  "tokens": {
+    "input": 49397,
+    "output": 6175,
+    "reasoning": 24835,
+    "cache": {
+      "read": 0,
+      "write": 0
+    }
+  },
+  "reported_cost_usd": 0.0520311,
+  "output_path": "report/solar_report.json",
+  "output_sha256": "ae7d48b7126aeeeb6425b7e210ade90cbc704314cf0f29ee7a1ee610ce88fedf",
+  "fresh_content_sha256": "27c916b0df502d027d4e11bc9960140226e65bf5da188e28bb792fce740637c9",
+  "fresh_composition_script_sha256": "dba8a6baecd6f30f2a4105aef5d77941ff04287d9a0a5f97b0a0b7aa8dff95a7",
+  "fresh_composition_dependency_sha256": {
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882"
+  },
+  "private_export_sha256": "6718cdf26b6fe407613e706c28fc791b541eedce41d83317085c94365f850f23",
+  "sections": 6,
+  "references": 23
+}

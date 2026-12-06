@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\grader_exams\grade_20261207_q_iklho0\runs\incb_fresh_solar_zu1gy9fn\project\skill\run_solar_report.py", line 662, in <module>
+    main()
+    ~~~~^^
+  File "D:\grader_exams\grade_20261207_q_iklho0\runs\incb_fresh_solar_zu1gy9fn\project\skill\run_solar_report.py", line 631, in main
+    doc=compose(content,evidence)
+  File "D:\grader_exams\grade_20261207_q_iklho0\runs\incb_fresh_solar_zu1gy9fn\project\skill\compose_report_v5.py", line 101, in compose
+    doc = compose_core(core_content, registry)
+  File "D:\grader_exams\grade_20261207_q_iklho0\runs\incb_fresh_solar_zu1gy9fn\project\skill\compose_report.py", line 358, in compose
+    validate_list_note(block.get('note', ''), list_counts)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261207_q_iklho0\runs\incb_fresh_solar_zu1gy9fn\project\skill\compose_report.py", line 69, in validate_list_note
+    raise ValueError('Table 1 note must give the verified Yellow List and Green List row counts once each.')
+ValueError: Table 1 note must give the verified Yellow List and Green List row counts once each.
