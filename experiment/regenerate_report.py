@@ -26,7 +26,7 @@ PUBLIC_CODE = (
     "experiment/visualization_v2/build_sensitivity.py", "experiment/render_report.py",
     "experiment/export_report_pdf.ps1", "experiment/verify_report.py",
     "skill/SKILL.md", "skill/report_brief.md", "skill/visualization_revision_brief.md",
-    "skill/compose_report.py", "skill/fresh_review_contract.json",
+    "skill/compose_report.py", "skill/compose_report_v5.py", "skill/fresh_review_contract.json",
     "skill/prepare_solar_input.py", "skill/build_report_digest.py",
     "skill/run_solar_report.py", "skill/solar_request.md",
 )
@@ -191,9 +191,12 @@ def output_gate(project, model_started):
             or sha(raw_source) != generation.get("fresh_content_sha256")
             or (private_export.parent / "solar_response.txt").read_bytes() != response):
         raise ValueError("Saved Solar content is not byte-identical to the exported assistant response.")
-    composer = project / "skill/compose_report.py"
-    if sha(composer) != generation.get("fresh_composition_script_sha256"):
-        raise ValueError("The composition script differs from the recorded generation.")
+    sys.path.insert(0, str(ROOT / "skill"))
+    from compose_report_v5 import FRESH_SCHEMA_VERSION, composition_matches
+    if read_json(raw_source).get("schema_version") != FRESH_SCHEMA_VERSION:
+        raise ValueError("The report response does not use the current fresh composition schema.")
+    if not composition_matches(project, generation):
+        raise ValueError("The composition wrapper or its frozen dependency differs from the recorded generation.")
     step_finishes = []
     for line in (private_export.parent / "events.jsonl").read_text(encoding="utf-8-sig").splitlines():
         try:
@@ -269,6 +272,7 @@ def output_gate(project, model_started):
         "solar_content_matches_export_bytes": True,
         "composed_report_sha256": generation["output_sha256"],
         "composition_script_sha256": generation["fresh_composition_script_sha256"],
+        "composition_dependency_sha256": generation["fresh_composition_dependency_sha256"],
         "tokens": generation.get("tokens"), "reported_cost_usd": generation.get("reported_cost_usd"),
         "generation_log": "logs/solar_generation.stdout.txt", "model_run_started_unix": model_started,
     }

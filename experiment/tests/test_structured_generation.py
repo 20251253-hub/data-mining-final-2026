@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 from experiment.verify_report import composer_identity_check
-from skill import compose_report, run_solar_report
+from skill import compose_report, compose_report_v5, run_solar_report
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,13 +21,13 @@ class StructuredGenerationTests(unittest.TestCase):
         report = ROOT / 'report'
         cls.saved_content = json.loads((report / 'solar_content.json').read_bytes())
         cls.saved_document = json.loads((report / 'solar_report.json').read_bytes())
-        digest = json.loads((report / 'solar_evidence_digest.json').read_bytes())
-        cls.registry = {item['id']: item for item in digest['citation_registry']}
+        cls.digest = json.loads((report / 'solar_evidence_digest.json').read_bytes())
+        cls.registry = {item['id']: item for item in cls.digest['citation_registry']}
 
     def setUp(self):
         self.content = copy.deepcopy(self.saved_content)
         self.content['schema_version'] = 2
-        if self.saved_content.get('schema_version') == 4:
+        if self.saved_content.get('schema_version') in (4, 5):
             clinical = next(b for b in self.saved_document['sections'][3]['blocks'] if b['type'] == 'table')
             self.content['sections'][3]['table']['rows'] = copy.deepcopy(clinical['rows'])
         section1, section2 = self.content['sections'][:2]
@@ -74,7 +74,11 @@ class StructuredGenerationTests(unittest.TestCase):
         return next(row for row in self.content['sections'][1]['table']['rows'] if row['source'] == name)
 
     def test_saved_report_recomposes_without_changes(self):
-        self.assertEqual(compose_report.compose(self.saved_content, self.registry), self.saved_document)
+        if self.saved_content.get('schema_version') == 5:
+            actual = compose_report_v5.compose(self.saved_content, self.digest)
+        else:
+            actual = compose_report.compose(self.saved_content, self.registry)
+        self.assertEqual(actual, self.saved_document)
 
     def test_fresh_design_and_counts_are_visible_in_the_render_source(self):
         snapshot = copy.deepcopy(self.content)

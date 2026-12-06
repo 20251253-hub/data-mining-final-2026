@@ -170,10 +170,18 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 
 ## NEW CONTENT JSON 형식
 
+최상위 `facts` 객체에 근거 요약의 `report_facts` 전체를 같은 키와 JSON 타입으로 옮긴다. 이 값은 원자료와 대조한 뒤 코드가 지정된 위치에 표시한다. 표 2 Open Targets 행에 쿼리·일치·미반환 ID 수, 그림 2 캡션에 엄격 필터 조건, 표 3 E01 모집단 셀에 동일 참가자 내 비교 설계, 6절 종합 문단 앞에 INCB–PubChem과 ChEMBL의 조사 대상 범위를 표시한다. 이 네 위치의 기본 문장에 자동 표시되는 문구나 값을 다시 적지 않는다. 2절은 식별자 분모가 다른 이유와 적용 범위, 3절은 필터에 따른 비교 가능성, 4절은 별도 비교 설계에 따른 해석 한계, 6절은 기전 가설과 분석의 의미를 설명한다. `facts`는 문장 생성이나 초안 안내를 위한 필드가 아니다.
+
 스키마 키와 필드 구조를 유지하고 표시할 값은 줄바꿈·Markdown·HTML 없이 영문으로 새로 작성한다. 제목과 캡션에 번호를 넣지 않는다. 표 1은 문자열 배열 행, 표 2와 표 3은 아래처럼 객체 행이다. 3·5·6절의 `table`은 null이다. 그림 캡션 수는 [0,1,1,1,2,0], 본문 문단 수는 [2,1,1,1,2,2]다. 6절은 `design`과 `design_notes`를 추가한다. 150–180단어 안팎의 초록에 질문·연결 방법·비교 가능성과 출처 의존성·근거가 허용하는 결론을 담는다.
 
 {
- "schema_version":4, "title":"", "abstract_heading":"Abstract", "abstract":"",
+ "schema_version":5, "title":"", "abstract_heading":"Abstract", "abstract":"",
+ "facts":{
+  "ot_ids":{"queried":12,"matched":11,"no_return":1},
+  "strict_filter":{"endpoints":["Ki","Kd","IC50","EC50"],"relation":"=","unit":"nM","positive_only":true,"allowed_validity":["","Manually validated"],"exclude_potential_duplicates":true},
+  "e01_design":{"evidence_id":"E01","comparison_design":"Within-person control versus single diazepam administration during repeated fluvoxamine treatment."},
+  "identity_scope":{"incb_pubchem":["alprazolam","codeine","diazepam","lorazepam","methadone","methylphenidate"],"chembl":["diazepam","fluvoxamine","lorazepam"],"external_partner":"fluvoxamine"}
+ },
  "sections":[
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"caption":"", "columns":[], "rows":[], "note":"", "citation_ids":["16","23","24"]}, "figures":[]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","20","23","1"]}], "table":{"caption":"", "columns":["Source","Extracted information","Connection/use"], "rows":[
@@ -201,4 +209,4 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
  "references_heading":"References"
 }
 
-반환 전 내부 점검: schema_version=4, 여섯 절·표 세 개·그림 캡션 다섯 개, 표 2와 표 3의 객체 행, 표 3의 빈 주석, 6절의 설계와 재현 문단을 확인한다. 평가변수별 E01 단위·값·p값, 임상 행의 개별 검토 범위, 외부 인용과 연구 주장을 대조한다. 표 1 주석은 `Yellow List: 197 rows; Green List: 176 rows`처럼 자료별 행 수를 이름과 연결한다. 점검 문구는 원고에 넣지 않는다. 새 JSON만 반환한다.
+반환 전 내부 점검: schema_version=5, `facts`의 네 항목, 여섯 절·표 세 개·그림 캡션 다섯 개, 표 2와 표 3의 객체 행, 표 3의 빈 주석, 6절의 설계와 재현 문단을 확인한다. 평가변수별 E01 단위·값·p값, 임상 행의 개별 검토 범위, 외부 인용과 연구 주장을 대조한다. 표 1 주석은 `Yellow List: 197 rows; Green List: 176 rows`처럼 자료별 행 수를 이름과 연결한다. 점검 문구는 원고에 넣지 않는다. 새 JSON만 반환한다.

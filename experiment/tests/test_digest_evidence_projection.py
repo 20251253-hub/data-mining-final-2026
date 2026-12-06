@@ -4,7 +4,9 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
 from skill.build_report_digest import build_digest
 
@@ -25,6 +27,48 @@ class DigestEvidenceProjectionTests(unittest.TestCase):
     def assert_source_bound(self, path):
         digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
         self.assertEqual(self.digest['source_hashes'][path], digest)
+
+    def test_report_facts_keep_counts_filter_design_and_source_scope_distinct(self):
+        for path in ('experiment/analyze.py', 'experiment/results/analysis_summary.json',
+                     'experiment/results/tables/identity_audit.csv',
+                     'experiment/results/tables/activity_filter_audit.csv', 'data/curated/clinical_evidence.csv'):
+            self.assert_source_bound(path)
+        facts = self.digest['report_facts']
+        self.assertEqual(set(facts), {'ot_ids', 'strict_filter', 'e01_design', 'identity_scope'})
+        self.assertEqual(facts['ot_ids'], {'queried': 12, 'matched': 11, 'no_return': 1})
+        self.assertEqual(facts['strict_filter'], {
+            'endpoints': ['Ki', 'Kd', 'IC50', 'EC50'], 'relation': '=', 'unit': 'nM',
+            'positive_only': True, 'allowed_validity': ['', 'Manually validated'],
+            'exclude_potential_duplicates': True,
+        })
+        primary = next(row for row in source_rows('data/curated/clinical_evidence.csv')
+                       if row['evidence_id'] == 'E01')
+        self.assertEqual(facts['e01_design'], {
+            'evidence_id': 'E01', 'comparison_design': primary['comparison_design'],
+        })
+        self.assertEqual(facts['identity_scope'], {
+            'incb_pubchem': ['alprazolam', 'codeine', 'diazepam', 'lorazepam', 'methadone', 'methylphenidate'],
+            'chembl': ['diazepam', 'fluvoxamine', 'lorazepam'],
+            'external_partner': 'fluvoxamine',
+        })
+        comparator = next(claim for claim in self.digest['analysis_summary']['claims'] if claim['id'] == 'K02')
+        self.assertIn('fluvoxamine product label', comparator['claim'])
+        self.assertNotIn('lorazepam comparator label', comparator['claim'])
+
+    def test_unverified_queried_count_cannot_enter_report_facts(self):
+        summary_path = Path('experiment/results/analysis_summary.json')
+        summary = json.loads((ROOT / summary_path).read_bytes())
+        summary['counts']['ocd_matched_ensembl_ids'] = summary['counts']['ocd_queried_ensembl_ids']
+        with tempfile.TemporaryDirectory() as directory:
+            scratch = Path(directory)
+            for relative_path in ('experiment/analyze.py', 'experiment/results/verification.json'):
+                target = scratch / relative_path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / relative_path).read_bytes())
+            (scratch / summary_path).write_text(json.dumps(summary), encoding='utf-8')
+            with patch('skill.build_report_digest.ROOT', scratch):
+                with self.assertRaisesRegex(ValueError, 'Source differs from verification: .*analysis_summary.json'):
+                    build_digest()
 
     def test_measurement_and_ratio_projection_keeps_source_values_and_abstract_scope(self):
         paths = {

@@ -50,15 +50,22 @@ def main():
         sys.path.insert(0,str(ROOT/'skill'))
         from compose_report import compose as compose_fresh
         content=json.loads((REPORT/'solar_content.json').read_text(encoding='utf-8'))
-        fresh_registry={r['id']:r for r in json.loads((REPORT/'solar_evidence_digest.json').read_text(encoding='utf-8'))['citation_registry']}
+        fresh_evidence=json.loads((REPORT/'solar_evidence_digest.json').read_text(encoding='utf-8'))
         check('fresh_Solar_content_hash',sha(REPORT/'solar_content.json')==gen['fresh_content_sha256'])
-        recorded_composer_sha = gen.get('fresh_composition_script_sha256')
-        identity = composer_identity_check(content.get('schema_version', 1), recorded_composer_sha,
-                                           sha(ROOT/'skill/compose_report.py'))
-        check(*identity)
-        if identity[0] == 'legacy_composer_hash_recorded' and identity[1]:
-            historical_composer_sha = recorded_composer_sha
-        check('fresh_content_only_mechanical_composition',compose_fresh(content,fresh_registry)==doc)
+        if content.get('schema_version') == 5:
+            from compose_report_v5 import compose, composition_matches
+            check('fresh_composition_code_and_dependency_hashes',composition_matches(ROOT,gen))
+            recomposed=compose(content,fresh_evidence)
+        else:
+            fresh_registry={r['id']:r for r in fresh_evidence['citation_registry']}
+            recorded_composer_sha = gen.get('fresh_composition_script_sha256')
+            identity = composer_identity_check(content.get('schema_version', 1), recorded_composer_sha,
+                                               sha(ROOT/'skill/compose_report.py'))
+            check(*identity)
+            if identity[0] == 'legacy_composer_hash_recorded' and identity[1]:
+                historical_composer_sha = recorded_composer_sha
+            recomposed=compose_fresh(content,fresh_registry)
+        check('fresh_content_only_mechanical_composition',recomposed==doc)
         check('fresh_generation_has_no_revision_chain',not any(gen.get(k) for k in ['revision_sha256','visualization_revision_sha256','correction_sha256']))
     if gen.get('visualization_revision_sha256'):
         sys.path.insert(0,str(ROOT/'skill'))

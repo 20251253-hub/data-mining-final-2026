@@ -20,6 +20,14 @@ ORDER = ['diazepam','lorazepam','fluvoxamine']
 COLORS = {'diazepam':'#31688e','lorazepam':'#35a184','fluvoxamine':'#9363aa'}
 OCD_DISEASE_ID = 'MONDO_0008114'
 ENSEMBL_GENE_ID = re.compile(r'(ENSG[0-9]{11})(?:\.[0-9]+)?')
+STRICT_ACTIVITY_FILTER = {
+    'endpoints': ['Ki', 'Kd', 'IC50', 'EC50'],
+    'relation': '=',
+    'unit': 'nM',
+    'positive_only': True,
+    'allowed_validity': ['', 'Manually validated'],
+    'exclude_potential_duplicates': True,
+}
 
 
 def read(name, curated=False):
@@ -126,10 +134,15 @@ def integrate(out):
                           'DOI:'+str(r.doi).lower() if str(r.doi) else 'DOCUMENT:'+str(r.document_chembl_id),axis=1)
     # An exact nM result is eligible for contextual inspection, not automatically
     # a comparable potency, active result, or clinical effect.
-    a['quantitative_eligible']=(a.standard_relation.eq('=') & a.standard_units.eq('nM') &
-        a.standard_type.isin(['Ki','Kd','IC50','EC50']) & a.numeric_standard_value.gt(0) &
-        a.data_validity_comment.isin(['','Manually validated']) &
-        pd.to_numeric(a.potential_duplicate,errors='coerce').fillna(0).eq(0))
+    strict = STRICT_ACTIVITY_FILTER
+    quantitative_base = a.standard_relation.eq(strict['relation']) & a.standard_units.eq(strict['unit'])
+    if strict['positive_only']:
+        quantitative_base &= a.numeric_standard_value.gt(0)
+    if strict['exclude_potential_duplicates']:
+        quantitative_base &= pd.to_numeric(a.potential_duplicate, errors='coerce').fillna(0).eq(0)
+    strict_endpoints = a.standard_type.isin(strict['endpoints'])
+    strict_validity = a.data_validity_comment.isin(strict['allowed_validity'])
+    a['quantitative_eligible'] = quantitative_base & strict_endpoints & strict_validity
     def activity_status(row):
         comment=str(row.activity_comment).strip().lower()
         if comment in {'active','inhibitor [+]'}: return 'explicit_active_annotation'
@@ -164,13 +177,8 @@ def integrate(out):
     save('matched_assay_contexts',matched)
     filter_profiles={
         'strict_primary':a.quantitative_eligible,
-        'include_AC50_sensitivity':(a.standard_relation.eq('=') & a.standard_units.eq('nM') &
-            a.standard_type.isin(['Ki','Kd','IC50','EC50','AC50']) & a.numeric_standard_value.gt(0) &
-            a.data_validity_comment.isin(['','Manually validated']) &
-            pd.to_numeric(a.potential_duplicate,errors='coerce').fillna(0).eq(0)),
-        'allow_flagged_ranges_diagnostic':(a.standard_relation.eq('=') & a.standard_units.eq('nM') &
-            a.standard_type.isin(['Ki','Kd','IC50','EC50']) & a.numeric_standard_value.gt(0) &
-            pd.to_numeric(a.potential_duplicate,errors='coerce').fillna(0).eq(0))}
+        'include_AC50_sensitivity':quantitative_base & (strict_endpoints | a.standard_type.eq('AC50')) & strict_validity,
+        'allow_flagged_ranges_diagnostic':quantitative_base & strict_endpoints}
     diagnostics=[];diagnostic_rows=[]
     for profile,mask in filter_profiles.items():
         subset=a[mask]
@@ -323,9 +331,10 @@ def integrate(out):
                        'ocd_matched_ensembl_ids':int(matched_links.ensembl_gene_id_stable.nunique()),
                        'ocd_ensembl_ids_without_returned_association':int(missing_links.ensembl_gene_id_stable.nunique()),
                        'ocd_matched_uniprot_accessions':int(matched_links.uniprot_accession.nunique())},
+             'strict_activity_filter':STRICT_ACTIVITY_FILTER,
              'claims':[
                  {'id':'K01','claim':'Diazepam clearance decreased in a small within-subject fluvoxamine interaction study.','evidence_ids':['E01'],'boundary':'This PK estimate does not establish clinical harm incidence or synergy.'},
-                 {'id':'K02','claim':'The lorazepam comparator label reports no significant PK interaction and descriptively no larger average cognitive decrement in a different small study.','evidence_ids':['E03'],'boundary':'Cognitive comparison is descriptive; not equivalence, universal safety or direct comparative efficacy.'},
+                 {'id':'K02','claim':'Section 7.2 of the fluvoxamine product label reports no significant PK interaction and descriptively no larger average cognitive decrement in a separate small lorazepam study.','evidence_ids':['E03'],'boundary':'Cognitive comparison is descriptive; not equivalence, universal safety or direct comparative efficacy.'},
                  {'id':'K03','claim':'Drug-specific pharmacogenetic evidence exists for the selected drugs.','evidence_ids':['E04','E05','E06'],'boundary':'Exact-pair genotype-stratified clinical adverse effects remain unestablished.'},
                  {'id':'K04','claim':'Mechanism and measured assay coverage differ across source forms and endpoint/quality filters.','tables':['source_form_coverage','activity_filter_audit','quantitative_filter_sensitivity','sensitivity_matched_contexts'],'boundary':'Strict-filter zero matches does not mean no comparable record under another scope or no biological effect.'},
                  {'id':'K05','claim':'A separate alprazolam-fluvoxamine study measured CYP2C19 alleles and PK changes in 23 psychiatric outpatients.','evidence_ids':['E16'],'boundary':'Genotype-group variability finding; not a quantified mean interaction coefficient or genotype-stratified clinical harm.'}],

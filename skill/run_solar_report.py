@@ -188,6 +188,7 @@ E03_SMALLER_COGNITIVE_DECREMENT = re.compile(
 )
 E03_WRONG_LABEL_ASSERTION = re.compile(
     r'\b(?:(?:the|a)\s+)?(?:lorazepam(?:[’\']s)?\s+(?:product\s+)?label|label\s+for\s+lorazepam)\s+'
+    r'(?:description\s+)?'
     r'(?:describ(?:e|es|ed)|report(?:s|ed)?|summari[sz](?:e|es|ed))\b', re.IGNORECASE,
 )
 QUOTED_SOURCE_WORDING = re.compile(r'"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|(?<!\w)\'[^\'\n]*\'(?!\w)')
@@ -199,6 +200,14 @@ SOURCE_ASSERTION_DENIAL = re.compile(
 ALL_ANCHORS_TO_CHEMBL = re.compile(
     r'\b(?:trace[ds]?|map(?:s|ped)?|link(?:s|ed)?) (?:each|all) (?:of the )?'
     r'(?:selected )?(?:INCB )?anchors? (?:through|via) PubChem to ChEMBL\b', re.IGNORECASE,
+)
+OT_QUERY_COUNT_AS_RETURNED = re.compile(
+    r'\breturn(?:s|ed| of)?\s+(?:all\s+)?(?:12|twelve)\s+'
+    r'(?:queried\s+)?(?:stable\s+)?(?:Ensembl\s+)?(?:IDs|identifiers)\b', re.IGNORECASE,
+)
+SUMMARY_CHEMBL_SCOPE = re.compile(
+    r'\b(?:matching|correspondence|linkage)\s+across\s+INCB,\s*PubChem,?\s+and\s+ChEMBL\s+'
+    r'for\s+(?:all\s+)?(?:the\s+)?selected\s+(?:INCB\s+)?anchors\s*(?=[.!?;]|$)', re.IGNORECASE,
 )
 CANDIDATE_SOURCE_IDS = {'3', '7', '12', '13', '14'}
 OFFLINE_REPORT_COMMANDS = ('python experiment/run.py', 'python experiment/visualization_v2/run.py')
@@ -511,10 +520,20 @@ def validate_document(doc, expected_figures=None):
         # Older saved reports preserve their existing prose-based check.
         if doc.get('schema_version', 1) == 1:
             validate_directional_hypothesis(doc['sections'][5])
-        elif doc.get('schema_version') in (3, 4):
+        elif doc.get('schema_version') in (3, 4, 5):
             validate_pgx_prose(doc['sections'][4])
             validate_reproducibility_paragraph(doc['sections'][5]['blocks'][-1])
         validate_primary_measurement_coverage(doc['sections'][3])
+
+
+def affirmative_claim(pattern, field):
+    """Detect the observed affirmative wording in a local clause."""
+    text = QUOTED_SOURCE_WORDING.sub(' ', field)
+    for match in pattern.finditer(text):
+        prefix = re.split(r'[.!?;\n]', text[:match.start()])[-1]
+        if not (CLAIM_DENIAL_PREFIX.search(prefix) or SOURCE_ASSERTION_DENIAL.search(prefix)):
+            return True
+    return False
 
 
 def validate_fresh_response(content, doc):
@@ -522,17 +541,19 @@ def validate_fresh_response(content, doc):
     validate_document(doc, expected_figures=REPORT_FIGURES)
     validate_fresh_clinical_table_note(content)
     for field in report_claim_text(doc):
-        # The narrow check covers affirmative source attributions, not mentions of the wording.
-        text = QUOTED_SOURCE_WORDING.sub(' ', field)
-        for match in E03_WRONG_LABEL_ASSERTION.finditer(text):
-            prefix = re.split(r'[.!?;\n]', text[:match.start()])[-1]
-            if not (CLAIM_DENIAL_PREFIX.search(prefix) or SOURCE_ASSERTION_DENIAL.search(prefix)):
-                raise ValueError('E03 is reported in the fluvoxamine product label [15], section 7.2; '
-                                 'lorazepam is the comparator drug.')
+        if affirmative_claim(E03_WRONG_LABEL_ASSERTION, field):
+            raise ValueError('E03 is reported in the fluvoxamine product label [15], section 7.2; '
+                             'lorazepam is the comparator drug.')
+        if content.get('schema_version') == 5 and affirmative_claim(OT_QUERY_COUNT_AS_RETURNED, field):
+            raise ValueError('The Open Targets query count is not the returned matching ID count.')
+    if content.get('schema_version') == 5:
+        synthesis = content['sections'][5]['paragraphs'][0]['text']
+        if affirmative_claim(SUMMARY_CHEMBL_SCOPE, synthesis):
+            raise ValueError('Section 6 must preserve the limited ChEMBL identity scope.')
 
 
 def main():
-    from compose_report import FRESH_SCHEMA_VERSION, compose, content_schema_version
+    from compose_report_v5 import COMPOSER_PATH, CORE_PATH, FRESH_SCHEMA_VERSION, compose, composition_manifest
 
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--timeout', type=int, default=900)
@@ -545,24 +566,25 @@ def main():
     run=ROOT/'report/private'/stamp
     run.mkdir(parents=True)
     prompt=ROOT/'skill/solar_request.md'
-    for source in [bundle,digest,prompt,ROOT/'skill/compose_report.py',ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json']:
+    composition_sources = [ROOT / COMPOSER_PATH, ROOT / CORE_PATH]
+    for source in [bundle,digest,prompt,*composition_sources,ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json']:
         target=run/'inputs'/source.relative_to(ROOT)
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(source,target)
     command=[cli,'run','--standalone','--model',MODEL,'--agent','solar-report',
              '--format','json','--title','INCB English report '+stamp,
              '--file',str(digest),'--file',str(prompt),
-             f'Read both attached files completely. Use schema_version {FRESH_SCHEMA_VERSION} and the NEW CONTENT output contract: structured source rows in section 2, structured clinical rows in section 4, and structured design and design_notes in section 6. Return only the new English content JSON. No tools except reading supplied local evidence.']
+             f'Read both attached files completely. Use schema_version {FRESH_SCHEMA_VERSION} and the NEW CONTENT output contract: the root facts object, structured source rows in section 2, structured clinical rows in section 4, and structured design and design_notes in section 6. Return only the new English content JSON. No tools except reading supplied local evidence.']
     meta={'schema_version':1,'status':'started','started_at_utc':stamp,'requested_model':MODEL,
           'official_model_documentation':'https://console.upstage.ai/docs/models/solar-pro-4',
           'cli_documentation':'https://opencode.ai/docs/cli/commands/',
           'opencode_version':subprocess.check_output([cli,'--version'],text=True).strip(),
           'input_hashes':{str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in
-                          [bundle,digest,prompt,ROOT/'skill/compose_report.py',ROOT/'skill/build_report_digest.py',ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json',Path(__file__)]},
+                          [bundle,digest,prompt,*composition_sources,ROOT/'skill/build_report_digest.py',ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json',Path(__file__)]},
           'report_figure_paths':REPORT_FIGURES,
           'private_run_directory':run.relative_to(ROOT).as_posix(),
           'model_version_pinned':False,
-          'authorship_scope':'Solar supplies all narrative, headings, captions, table values and follow-up design values. Code validates and formats structured values and supplies layout, labels, numbering, citation brackets and registry metadata. No previous report is an input.'}
+          'authorship_scope':'Solar supplies the title, headings, narrative interpretation, base captions, table text and structured values. Code validates source-bound values and displays labeled facts in Table 2, Figure 2, Table 3 and Section 6. Code supplies layout, numbering, citation brackets and registry metadata. No previous report is an input.'}
     print('Starting Solar Pro4 report generation; private log: '+run.relative_to(ROOT).as_posix(),flush=True)
     try:
         with (run/'events.jsonl').open('wb') as output, (run/'stderr.log').open('wb') as errors:
@@ -596,10 +618,9 @@ def main():
         raw=''.join(c.get('text','') for c in final.get('content',[]) if c.get('type')=='text')
         (run/'solar_response.txt').write_bytes(raw.encode('utf-8'))
         content=json.loads(raw)
-        if content_schema_version(content) != FRESH_SCHEMA_VERSION:
-            raise ValueError(f'New Solar content must specify schema_version {FRESH_SCHEMA_VERSION}.')
-        registry={r['id']:r for r in json.loads(digest.read_text(encoding='utf-8'))['citation_registry']}
-        doc=compose(content,registry)
+        evidence=json.loads(digest.read_text(encoding='utf-8'))
+        registry={r['id']:r for r in evidence['citation_registry']}
+        doc=compose(content,evidence)
         validate_fresh_response(content, doc)
         for ref in doc['references']:
             expected=registry.get(ref['id'],{})
@@ -616,7 +637,7 @@ def main():
                     finish=final.get('finish'),tokens=record.get('info',{}).get('tokens'),
                     reported_cost_usd=record.get('info',{}).get('cost'),
                     output_path=destination.relative_to(ROOT).as_posix(),output_sha256=sha(destination),
-                    fresh_content_sha256=sha(content_path),fresh_composition_script_sha256=sha(ROOT/'skill/compose_report.py'),
+                    fresh_content_sha256=sha(content_path),**composition_manifest(ROOT),
                     private_export_sha256=sha(run/'session_export.json'),
                     sections=len(doc['sections']),references=len(doc['references']))
         print(json.dumps({k:meta[k] for k in ['status','requested_model','session_id','output_sha256','sections','references','tokens','reported_cost_usd']},ensure_ascii=False),flush=True)

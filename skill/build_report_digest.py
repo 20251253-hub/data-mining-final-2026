@@ -77,6 +77,29 @@ def measurement_facts(rows):
     ]
 
 
+def report_facts(summary, identity, activity_audit, clinical):
+    counts = summary['counts']
+    external_partner, = {
+        row['entity_key'] for row in identity if row['role'] == 'psychiatric_drug_partner'
+    }
+    e01, = [row for row in clinical if row['evidence_id'] == 'E01']
+    return {
+        'ot_ids': {
+            'queried': counts['ocd_queried_ensembl_ids'],
+            'matched': counts['ocd_matched_ensembl_ids'],
+            'no_return': counts['ocd_ensembl_ids_without_returned_association'],
+        },
+        'strict_filter': summary['strict_activity_filter'],
+        'e01_design': {'evidence_id': e01['evidence_id'], 'comparison_design': e01['comparison_design']},
+        'identity_scope': {
+            'incb_pubchem': sorted({row['entity_key'] for row in identity
+                                    if row['incb_ids_code'] and row['source_key_matches_live'] == 'yes'}),
+            'chembl': sorted({row['drug'] for row in activity_audit if int(row['all_human_target_BF_records']) > 0}),
+            'external_partner': external_partner,
+        },
+    }
+
+
 def build_digest():
     verification=json.loads((ROOT/'experiment/results/verification.json').read_text(encoding='utf-8'))
     if verification.get('pass') is not True:
@@ -94,6 +117,8 @@ def build_digest():
         with path.open(encoding='utf-8-sig',newline='') as f:
             content=list(csv.DictReader(f))
         return [{k:row[k] for k in fields} for row in content] if fields else content
+    bind_verified_source('experiment/analyze.py')
+    summary=json.loads(bind_verified_source('experiment/results/analysis_summary.json').read_text(encoding='utf-8'))
     literature=rows('data/processed/literature_metadata.csv',['pmid','title','publication_date','journal','doi','source_url'])
     registry=[]
     for n,paper in enumerate(literature,1):
@@ -129,9 +154,11 @@ def build_digest():
     selected=['candidate_screen','clinical_measurements','mechanistic_edges']
     for name in selected:
         tables[name]=rows('data/curated/'+name+'.csv')
-    tables['identity']=rows('experiment/results/tables/identity_audit.csv',[
+    identity=rows('experiment/results/tables/identity_audit.csv')
+    identity_fields=[
         'entity_key','incb_ids_code','incb_schedule','source_pdf_page','source_row','cid','inchikey',
-        'identity_status','lookup_date_utc','source_key_matches_live'])
+        'identity_status','lookup_date_utc','source_key_matches_live']
+    tables['identity']=[{key: row[key] for key in identity_fields} for row in identity]
     for name in ['source_coverage','source_form_coverage','activity_filter_audit','activity_status_counts',
                  'quantitative_filter_sensitivity','clinical_claim_sensitivity','clinical_evidence_matrix',
                  'clinical_measurement_ratios','pgx_evidence_map','psychiatric_association_scores','psychiatric_evidence_sources']:
@@ -215,13 +242,13 @@ def build_digest():
         with (figure_dir/(name+'.csv')).open(encoding='utf-8-sig',newline='') as source:
             tables[name]=list(csv.DictReader(source))
     manifest=json.loads((ROOT/'experiment/results/figure_manifest.json').read_text(encoding='utf-8'))
-    summary=json.loads((ROOT/'experiment/results/analysis_summary.json').read_text(encoding='utf-8'))
     return {'status':'REPORT_READY','selection_method':'Verified rows and columns selected; profile counts deduplicated, matching context members grouped, and selected presentation directions projected as factual source scope. No empirical estimates changed.',
          'source_hashes':used,'instructions':[(ROOT/'skill/SKILL.md').read_text(encoding='utf-8'),(ROOT/'skill/report_brief.md').read_text(encoding='utf-8'),(ROOT/'skill/visualization_revision_brief.md').read_text(encoding='utf-8')],
          'report_figure_paths':REPORT_FIGURES,'additional_figures':extra_figures,
          'citation_registry':registry,'clinical_evidence':clinical,'tables':tables,'figures':manifest['figures'],
          'analysis_summary':summary,
          'analysis_scope_facts':ANALYSIS_SCOPE_FACTS,
+         'report_facts':report_facts(summary, identity, tables['activity_filter_audit'], clinical),
          'source_cautions':{'INCB':'373 classroom list rows: Yellow 197 + Green 176. Six selected INCB anchors plus one external partner; seven selected entities are not seven INCB-listed substances.',
             'PubChem':'Eight identity records include the additional fluvoxamine maleate form (CID 9560989).',
             'ChEMBL':'Fluvoxamine free form CHEMBL814 (93 activities) and maleate CHEMBL1409 (54) remain distinguishable; maleate maps to parent CHEMBL814.',
