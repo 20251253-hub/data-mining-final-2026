@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\grader_exams\grade_20261207_fccaw5yw\runs\incb_fresh_solar_w0_fqf16\project\skill\run_solar_report.py", line 654, in <module>
+    main()
+    ~~~~^^
+  File "D:\grader_exams\grade_20261207_fccaw5yw\runs\incb_fresh_solar_w0_fqf16\project\skill\run_solar_report.py", line 623, in main
+    doc=compose(content,evidence)
+  File "D:\grader_exams\grade_20261207_fccaw5yw\runs\incb_fresh_solar_w0_fqf16\project\skill\compose_report_v5.py", line 75, in compose
+    doc = compose_core(core_content, registry)
+  File "D:\grader_exams\grade_20261207_fccaw5yw\runs\incb_fresh_solar_w0_fqf16\project\skill\compose_report.py", line 339, in compose
+    rows = source_rows(rows)
+  File "D:\grader_exams\grade_20261207_fccaw5yw\runs\incb_fresh_solar_w0_fqf16\project\skill\compose_report.py", line 219, in source_rows
+    raise ValueError(f'Table 2 {source} counts or units differ from the frozen extract.')
+ValueError: Table 2 Open Targets counts or units differ from the frozen extract.

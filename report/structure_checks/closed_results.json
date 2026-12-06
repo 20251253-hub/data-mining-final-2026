@@ -1,0 +1,30 @@
+{
+  "closed_at_utc": "2026-12-06T22:28:17.280838+00:00",
+  "tested_source_commit": "8645d3510213914e61d967f677da605db5573fc4",
+  "planned_trials": 2,
+  "completed_trials": 2,
+  "accepted_count": 0,
+  "adopted_trial": null,
+  "main_preserved": "d3d4abd41fc463fe0e5ae2da8d67daedceea3f4a",
+  "K": {
+    "operational_pass": false,
+    "science": "REJECT",
+    "reason": "Correct redundant OT measure in wrong structured location; independently false PK/cognition study separation."
+  },
+  "L": {
+    "operational_pass": true,
+    "science": "REJECT",
+    "editorial": "ACCEPT",
+    "report_checks": 87,
+    "regression_tests": 137,
+    "reason": "Conclusion expands ChEMBL identity linkage beyond verified compounds.",
+    "independent_reproduction_audit": {
+      "pass": false,
+      "passed_checks": 12,
+      "checks": 13,
+      "failure": "The downloaded folder gained two Python bytecode cache files when output_gate imported the new wrapper. All 465 original source files and 80 staged inputs remain byte-identical; original failure is preserved."
+    }
+  },
+  "visual_review": "Neither candidate received all-page visual approval after scientific rejection.",
+  "follow_on": "Separate source/schema placement, duplicate-display, scientific-scope and bytecode-side-effect repair; any additional model trials require a separately frozen prospective protocol. No rerendering or manual correction of K/L."
+}
