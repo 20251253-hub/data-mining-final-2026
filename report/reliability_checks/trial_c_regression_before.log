@@ -1,0 +1,89 @@
+D:\grader_exams\grade_20261206_tur604hy\runs\incb_fresh_solar_kpsz7m41\venv\Scripts\python.exe -B -X utf8 -m unittest -v experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_captions_and_notes_cannot_describe_drafting_rules experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources
+test_captions_and_notes_cannot_describe_drafting_rules (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_captions_and_notes_cannot_describe_drafting_rules) ... 
+  test_captions_and_notes_cannot_describe_drafting_rules (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_captions_and_notes_cannot_describe_drafting_rules) (text='Reported means and p-values are included without invented error bars.') ... FAIL
+  test_captions_and_notes_cannot_describe_drafting_rules (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_captions_and_notes_cannot_describe_drafting_rules) (text='Figure 3 uses reported means without fabricated error bars.') ... FAIL
+  test_captions_and_notes_cannot_describe_drafting_rules (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_captions_and_notes_cannot_describe_drafting_rules) (text='Connection/use describes the actual linkage or analytical role, not a citation number.') ... FAIL
+test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) ... 
+  test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) (missing='E05', prose='Figure 5 shows pair evidence and pharmacogenetic data by drug [4,6,10,2,5].') ... FAIL
+  test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) (missing='E05', prose='The diazepam and diltiazem study covers CYP2C19 and CYP3A4 [4]. Lorazepam clearance differed by UGT2B15 genotype in a study with other partners [6]. The fluvoxamine–CYP2D6 evidence is a CPIC guideline synthesis [10]. The two alprazolam studies concern differing populations and outcomes [2,5].') ... FAIL
+  test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) (missing='E04', prose='In diazepam participants, CYP2C19 was genotyped and diltiazem inhibited CYP3A4 [4]. Lorazepam clearance differed by UGT2B15 genotype [6]. The fluvoxamine–CYP2D6 evidence is a CPIC guideline synthesis [10]. The two alprazolam studies concern differing populations and outcomes [2,5].') ... FAIL
+  test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) (missing='E06', prose='In diazepam participants, CYP2C19 was genotyped and diltiazem inhibited CYP3A4 [4]. Lorazepam clearance differed by UGT2B15 genotype in a study with other partners [6]. CYP2D6 and fluvoxamine appear in the data [10]. The two alprazolam studies concern differing populations and outcomes [2,5].') ... FAIL
+  test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) (missing='E05', prose='In diazepam participants, CYP2C19 was genotyped and diltiazem inhibited CYP3A4 [10]. Lorazepam clearance differed by UGT2B15 genotype in a study with other partners [6]. The fluvoxamine–CYP2D6 evidence is a CPIC guideline synthesis [10]. The two alprazolam studies concern differing populations and outcomes [2,5].') ... FAIL
+
+======================================================================
+FAIL: test_captions_and_notes_cannot_describe_drafting_rules (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_captions_and_notes_cannot_describe_drafting_rules) (text='Reported means and p-values are included without invented error bars.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 384, in test_captions_and_notes_cannot_describe_drafting_rules
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Writing instructions'):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_captions_and_notes_cannot_describe_drafting_rules (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_captions_and_notes_cannot_describe_drafting_rules) (text='Figure 3 uses reported means without fabricated error bars.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 384, in test_captions_and_notes_cannot_describe_drafting_rules
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Writing instructions'):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_captions_and_notes_cannot_describe_drafting_rules (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_captions_and_notes_cannot_describe_drafting_rules) (text='Connection/use describes the actual linkage or analytical role, not a citation number.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 384, in test_captions_and_notes_cannot_describe_drafting_rules
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Writing instructions'):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) (missing='E05', prose='Figure 5 shows pair evidence and pharmacogenetic data by drug [4,6,10,2,5].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 411, in test_section_five_prose_requires_typed_pgx_sources
+    with self.subTest(missing=missing, prose=prose), self.assertRaisesRegex(ValueError, missing):
+                                                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) (missing='E05', prose='The diazepam and diltiazem study covers CYP2C19 and CYP3A4 [4]. Lorazepam clearance differed by UGT2B15 genotype in a study with other partners [6]. The fluvoxamine–CYP2D6 evidence is a CPIC guideline synthesis [10]. The two alprazolam studies concern differing populations and outcomes [2,5].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 411, in test_section_five_prose_requires_typed_pgx_sources
+    with self.subTest(missing=missing, prose=prose), self.assertRaisesRegex(ValueError, missing):
+                                                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) (missing='E04', prose='In diazepam participants, CYP2C19 was genotyped and diltiazem inhibited CYP3A4 [4]. Lorazepam clearance differed by UGT2B15 genotype [6]. The fluvoxamine–CYP2D6 evidence is a CPIC guideline synthesis [10]. The two alprazolam studies concern differing populations and outcomes [2,5].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 411, in test_section_five_prose_requires_typed_pgx_sources
+    with self.subTest(missing=missing, prose=prose), self.assertRaisesRegex(ValueError, missing):
+                                                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) (missing='E06', prose='In diazepam participants, CYP2C19 was genotyped and diltiazem inhibited CYP3A4 [4]. Lorazepam clearance differed by UGT2B15 genotype in a study with other partners [6]. CYP2D6 and fluvoxamine appear in the data [10]. The two alprazolam studies concern differing populations and outcomes [2,5].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 411, in test_section_five_prose_requires_typed_pgx_sources
+    with self.subTest(missing=missing, prose=prose), self.assertRaisesRegex(ValueError, missing):
+                                                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_section_five_prose_requires_typed_pgx_sources (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_section_five_prose_requires_typed_pgx_sources) (missing='E05', prose='In diazepam participants, CYP2C19 was genotyped and diltiazem inhibited CYP3A4 [10]. Lorazepam clearance differed by UGT2B15 genotype in a study with other partners [6]. The fluvoxamine–CYP2D6 evidence is a CPIC guideline synthesis [10]. The two alprazolam studies concern differing populations and outcomes [2,5].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 411, in test_section_five_prose_requires_typed_pgx_sources
+    with self.subTest(missing=missing, prose=prose), self.assertRaisesRegex(ValueError, missing):
+                                                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.578s
+
+FAILED (failures=8)
+Exit code: 1

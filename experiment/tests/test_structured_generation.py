@@ -185,6 +185,21 @@ class StructuredGenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'at most 85 words'):
             self.compose()
 
+    def test_fresh_clinical_table_note_stays_empty_without_changing_replay(self):
+        self.use_design_notes()
+        table = self.content['sections'][3]['table']
+        for note in [
+            'Reported means and p-values are included without invented error bars.',
+            'The four studies were reviewed at an abstract-checked scope.',
+        ]:
+            with self.subTest(note=note), self.assertRaisesRegex(ValueError, 'Table 3 notes must be empty'):
+                table['note'] = note
+                run_solar_report.validate_fresh_clinical_table_note(self.content)
+        self.assertEqual(self.compose()['sections'][3]['blocks'][1]['note'], table['note'])
+        table['note'] = ''
+        run_solar_report.validate_fresh_clinical_table_note(self.content)
+        self.assertNotIn('note', self.compose()['sections'][3]['blocks'][1])
+
     def test_reported_scope_cannot_be_changed_to_nonmeasurement(self):
         for phrase in ('This motivates follow-up, but the included studies do not measure clinical harm incidence.',
                        'Clinical harm incidence was not measured.'):

@@ -82,6 +82,9 @@ EDITORIAL_LEAK = re.compile(
     r'\bnon[-‐‑ ]?significance (?:is not|should not be|must not be) (?:expressed|phrased|worded) '
     r'as ["“‘\']?(?:unchanged|no difference)\b|'
     r'\berror bars (?:are not|should not be|must not be) invented\b|'
+    r'\bwithout (?:invented|fabricated) error bars\b|'
+    r'\bconnection(?:s|\s*/\s*use)?\s+(?:describes?|explains?)\b[^.!?;\n]{0,100}'
+    r'\b(?:not|rather than)\s+(?:(?:just|merely)\s+)?(?:a\s+)?citation numbers?\b|'
     r'\b(?:clinical papers|database APIs) are cited[^.!?\n]{0,120}not in this coverage table\b',
     re.IGNORECASE,
 )
@@ -344,6 +347,33 @@ def validate_body_citations(sections):
                                  + ', '.join(sorted(missing, key=int)) + '.')
 
 
+def validate_pgx_prose(section):
+    """Check visible coverage of the three distinct PGx sources in Section 5 prose."""
+    def adjacent(gene, relation):
+        return (rf'(?:\b{gene}\b[^.!?;\n]{{0,55}}\b{relation}\b|'
+                rf'\b{relation}\b[^.!?;\n]{{0,55}}\b{gene}\b)')
+
+    genotype = r'(?:genotyp\w+|alleles?|variants?)'
+    other_partner = (r'\b(?:valproate|rifampin|rifampicin)\b|'
+                     r'\b(?:other|different|distinct) (?:study |drug )?partners?\b|'
+                     r'\b(?:not|without|rather than|instead of|different from) fluvoxamine\b')
+    requirements = (
+        ('E05', '4', 'diazepam/diltiazem, CYP2C19 genotype, and CYP3A4 inhibition',
+         (r'\bdiazepam\b', r'\bdiltiazem\b', adjacent('CYP2C19', genotype),
+          adjacent('CYP3A4', r'(?:inhibit\w+|blockade)'))),
+        ('E04', '6', 'lorazepam/UGT2B15 genotype-clearance with another partner',
+         (r'\blorazepam\b', adjacent('UGT2B15', genotype), r'\bclearance\b', other_partner)),
+        ('E06', '10', 'fluvoxamine/CYP2D6 guideline evidence',
+         (r'\bfluvoxamine\b', r'\bCYP2D6\b', r'\b(?:guidelines?|guidance|CPIC)\b')),
+    )
+    paragraphs = [block['text'] for block in section['blocks'] if block['type'] == 'paragraph']
+    for evidence, citation, description, patterns in requirements:
+        if not any(citation in citation_ids(text) and
+                   all(re.search(pattern, text, re.IGNORECASE) for pattern in patterns)
+                   for text in paragraphs):
+            raise ValueError(f'Section 5 prose must explain {evidence}: {description} [{citation}].')
+
+
 def validate_reproducibility_paragraph(block):
     """Check the last, model-written paragraph of the current structured report."""
     text = block['text'] if block['type'] == 'paragraph' else ''
@@ -366,6 +396,12 @@ def validate_reproducibility_paragraph(block):
         pattern = r'\b' + r'\s+'.join(map(re.escape, command.split())) + r'(?![\w/-]|\.[\w])'
         if not re.search(pattern, text, re.IGNORECASE):
             raise ValueError(f'The final reproducibility paragraph must include {command}.')
+
+
+def validate_fresh_clinical_table_note(content):
+    """New responses place study-specific review scope in rows; stored reports still replay."""
+    if content['sections'][3]['table'].get('note') != '':
+        raise ValueError('New Table 3 notes must be empty. Keep source limitations in the visible study rows.')
 
 
 def validate_document(doc, expected_figures=None):
@@ -461,6 +497,7 @@ def validate_document(doc, expected_figures=None):
         if doc.get('schema_version', 1) == 1:
             validate_directional_hypothesis(doc['sections'][5])
         elif doc.get('schema_version') == 3:
+            validate_pgx_prose(doc['sections'][4])
             validate_reproducibility_paragraph(doc['sections'][5]['blocks'][-1])
         validate_primary_measurement_coverage(doc['sections'][3])
 
@@ -535,6 +572,7 @@ def main():
         registry={r['id']:r for r in json.loads(digest.read_text(encoding='utf-8'))['citation_registry']}
         doc=compose(content,registry)
         validate_document(doc, expected_figures=REPORT_FIGURES)
+        validate_fresh_clinical_table_note(content)
         for ref in doc['references']:
             expected=registry.get(ref['id'],{})
             if any(ref.get(k)!=expected.get(k) for k in ['id','text','url']):

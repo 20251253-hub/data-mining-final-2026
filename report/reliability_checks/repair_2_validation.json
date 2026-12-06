@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "contract_version": 9,
+  "regression_tests": 116,
+  "changes": [
+    "Separate drafting instructions from source facts",
+    "Require drug-gene-partner PGx evidence bindings in Section 5 prose",
+    "Block actual caption metadata leaks",
+    "Require an empty Table3 note only for new model responses; per-study scope stays in rows"
+  ],
+  "manuscript_prose_edited": false,
+  "data_changed": false,
+  "evidence_files_sha256": {
+    "trial_c_regression_before.log": "8842694e79fea2eaea580bb2291b0f03a4e55701382b48d887a27a1686d74ba4",
+    "trial_c_regression_after.log": "3485a7d790900be66b545e7ad3d7ce4219bdf9a92ef3060f3a43c20c4ac54abe",
+    "trials_c_d_actual_guard_checks.log": "0e1c6924b41fc5969a824aeaca6e958da4512ab4d3153681091a9529f9ac184a",
+    "trials_c_d_all_regressions_after.log": "9b2906221e6dc72f7c89bcaac16802e4912862e7f351d5e166590eeea2fcf7bb"
+  },
+  "limitations": "Coverage guards and tests are not general semantic proof; independently review every fresh manuscript."
+}

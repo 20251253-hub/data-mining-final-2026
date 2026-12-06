@@ -375,6 +375,51 @@ class ScientificScopeRegressionTests(unittest.TestCase):
             with self.subTest(text=text):
                 run_solar_report.validate_claim_boundaries(text)
 
+    def test_captions_and_notes_cannot_describe_drafting_rules(self):
+        for text in [
+            'Reported means and p-values are included without invented error bars.',
+            'Figure 3 uses reported means without fabricated error bars.',
+            'Connection/use describes the actual linkage or analytical role, not a citation number.',
+        ]:
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Writing instructions'):
+                run_solar_report.validate_claim_boundaries(text)
+        for text in [
+            'Extracted information and cross-source linkage by data source.',
+            'Figure 3 presents ratios of reported means without error bars.',
+            'The source abstract does not report dispersion or confidence intervals.',
+        ]:
+            with self.subTest(text=text):
+                run_solar_report.validate_claim_boundaries(text)
+
+    def test_section_five_prose_requires_typed_pgx_sources(self):
+        report = Path(__file__).resolve().parents[2] / 'report/solar_report.json'
+        diazepam = ('In diazepam participants, CYP2C19 was genotyped and diltiazem inhibited CYP3A4 [4].')
+        lorazepam = ('Lorazepam clearance differed by UGT2B15 genotype in a study with other partners [6].')
+        fluvoxamine = ('The fluvoxamine–CYP2D6 evidence is a CPIC guideline synthesis [10].')
+        alprazolam = ('The two alprazolam studies concern differing populations and outcomes [2,5].')
+        cases = [
+            ('Figure 5 shows pair evidence and pharmacogenetic data by drug [4,6,10,2,5].', 'E05'),
+            ('The diazepam and diltiazem study covers CYP2C19 and CYP3A4 [4]. '
+             + lorazepam + ' ' + fluvoxamine + ' ' + alprazolam, 'E05'),
+            (diazepam + ' Lorazepam clearance differed by UGT2B15 genotype [6]. '
+             + fluvoxamine + ' ' + alprazolam, 'E04'),
+            (diazepam + ' ' + lorazepam + ' CYP2D6 and fluvoxamine appear in the data [10]. '
+             + alprazolam, 'E06'),
+            (diazepam.replace('[4]', '[10]') + ' ' + lorazepam + ' ' + fluvoxamine + ' ' + alprazolam, 'E05'),
+        ]
+        for prose, missing in cases:
+            with self.subTest(missing=missing, prose=prose), self.assertRaisesRegex(ValueError, missing):
+                doc = json.loads(report.read_bytes())
+                blocks = doc['sections'][4]['blocks']
+                blocks[-1]['caption'] += ' ' + ' '.join([diazepam, lorazepam, fluvoxamine])
+                blocks[1]['text'] = prose
+                run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+        doc = json.loads(report.read_bytes())
+        blocks = doc['sections'][4]['blocks']
+        blocks[0]['text'] += ' ' + lorazepam
+        blocks[1]['text'] = ' '.join([fluvoxamine, diazepam, alprazolam])
+        run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
     def test_e03_no_larger_mean_decrement_cannot_become_smaller(self):
         for text in [
             'Its label-described study [15] reports no significant PK interaction '
