@@ -1,10 +1,27 @@
 # 새 원고 생성 검증
 
-채점을 가정해 비공개 GitHub ZIP에서 두 번 실행했다. 두 번째 실행은 고정 입력으로 새 Solar Pro4 보고서를 생성했고, 독립 내용 심사와 PDF 전 페이지 검수를 통과했다. 이 10쪽 영문 보고서를 제출본으로 채택했다. [채점 모의 실행](grader_checks/summary.json) · [최종 검수](release_review.json)
+최종 독립 실행 G와 H는 사전에 고정한 작성 지침과 원천 검토 기준으로 모두 과학적 검토와 제출용 원고 검토를 통과했다. 같은 쪽수일 경우 참고문헌을 포함한 단어 수가 적은 원고를 채택한다는 기준에 따라 H를 제출본으로 선택했다. [최종 독립 실행](reliability_checks/summary.json) · [최종 검수](release_review.json)
+
+## 최종 독립 실행 G와 H
+
+두 실행은 소스 커밋 `16525c8`의 비공개 GitHub ZIP을 각각 내려받아 파일 361개를 확인했다. 실행마다 허용된 입력 파일 79개로 새 프로젝트를 만들고, 상태가 격리된 새 Solar Pro4 세션에서 원고를 한 번 생성했다. 같은 Windows x64 컴퓨터에서 확인된 Python 가상환경과 OpenCode 2.1.0 실행 파일을 두 번 모두 재사용했다. [검증 소스](https://github.com/20251253-hub/data-mining-final-2026/tree/16525c8235ab71c540e3356666bc2ee66a060b65) · [설치 조건을 별도로 확인한 이전 시험](grader_checks/summary.json)
+
+| 실행 | PDF 분량 | 새 원고 검수 |
+|---|---|---|
+| G | 11쪽, 약 3,615단어 | 회귀 테스트 125개 통과. [원천 검토](reliability_checks/prospective_G/scientific_review.json) · [전 페이지 검수](reliability_checks/prospective_G/root_visual_review.json) |
+| H | 11쪽, 약 3,340단어 | 회귀 테스트 125개 통과. [원천 검토](reliability_checks/prospective_H/scientific_review.json) · [전 페이지 검수](reliability_checks/prospective_H/root_visual_review.json) |
+
+새 원고의 `schema_version: 4`는 표 3의 연구별 출처와 검토 범위를 각 행에 묶는다. E01의 약동학 평가변수 두 개는 그 연구의 원천 값·단위·p값과 항목별로 대조한 뒤 표시한다. 비교 연구의 관찰과 제한은 별도로 유지했다. 두 원고의 영문 문장은 Solar가 작성했고, 채택본은 사람이 문장을 수정하지 않은 생성 결과다. 검토자는 결론을 바꾸지 않는 경미한 표현 차이도 기록했다. 예를 들어 H의 한 문장은 라벨 이름을 부정확하게 줄여 썼으나 인접 인용과 표의 실제 fluvoxamine 라벨 출처는 일치한다. [H의 구체적 검토 결과](reliability_checks/prospective_H/scientific_review.json)
+
+## 최종 기준을 고정하기 전의 반복 실행
+
+A–F 실행은 각각 자동 검사 또는 독립 심사에서 제출 후보로 반려됐다. A는 비교 방향·수집 범위·재현 설명, B는 작성 지시 노출, C는 약물유전학 근거 누락과 작성 지시 노출, D는 초록과 라벨의 검토 범위 혼동을 드러냈다. E에서는 검증 범위를 넘은 신원 연결 강건성 해석과 출처 범위 표기가 문제였고, F는 캡션의 작성 지시가 자동 검사에 걸려 PDF를 생성하지 못했다. 보완한 지침과 검사를 고정한 뒤 G와 H를 각각 실행했다. [반려 기록과 보완 내용](reliability_checks/README.md)
+
+## 이전 채점 모의 실행과 당시 채택본
 
 첫 시험은 `0de7428`에서 OpenCode 2.1.0과 Python 패키지 23개를 새로 설치했다. 분석 검사 147개, 추가 그림 검사 20개, 보고서 자동 검사 84개와 회귀 테스트 105개를 통과했다. 독립 심사는 AC50 필터의 개수 범위를 다른 대안까지 확대해 쓴 표현, 발췌본으로 확인할 수 없는 임상 결과의 측정 여부에 관한 단정, 서로 다른 연구 평균을 합친 듯한 표현을 지적해 원고를 반려했다. 작성 지침과 검증 코드에서 이 세 가지를 보완했고, 회귀 테스트 108개를 통과했다. [모의 실행 기록](grader_checks/summary.json)
 
-두 번째 시험은 수정된 GitHub `e3b6536` ZIP을 별도 경로에 풀고 새 npm 설치와 Python 가상환경, 빈 보고서 폴더와 새 Solar Pro4 세션에서 시작했다. 분석 검사 147개, 추가 그림 검사 20개, 보고서 자동 검사 84개를 통과했고 새 원고를 대상으로 회귀 테스트 108개를 통과했다. 독립 검토에서 문장과 주장 102개, 표 17행, 캡션 5개, 참고문헌 23개를 대조했다. 내용에 중대한 오류가 없었으며 PDF 10쪽의 배치를 모두 확인했다. Solar의 영문 원고를 사람의 문장 수정 없이 채택했다. 검증은 같은 Windows x64 컴퓨터와 Chrome에서 진행했다. [검증 소스](https://github.com/20251253-hub/data-mining-final-2026/tree/e3b6536c2151c2b62aa7ad19e2be16511cd889b0) · [실행·검토 기록](grader_checks/summary.json)
+두 번째 시험은 수정된 GitHub `e3b6536` ZIP을 별도 경로에 풀고 새 npm 설치와 Python 가상환경, 빈 보고서 폴더와 새 Solar Pro4 세션에서 시작했다. 분석 검사 147개, 추가 그림 검사 20개, 보고서 자동 검사 84개와 회귀 테스트 108개를 통과했다. 독립 검토에서 문장과 주장 102개, 표 17행, 캡션 5개, 참고문헌 23개를 대조하고 PDF 10쪽의 배치를 확인했다. 당시 이 원고를 사람의 문장 수정 없이 채택했다. 검증은 같은 Windows x64 컴퓨터와 Chrome에서 진행했다. [검증 소스](https://github.com/20251253-hub/data-mining-final-2026/tree/e3b6536c2151c2b62aa7ad19e2be16511cd889b0) · [실행·검토 기록](grader_checks/summary.json)
 
 ## 이전 실행에서 발견한 오류와 반영
 

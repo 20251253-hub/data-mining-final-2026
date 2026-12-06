@@ -54,7 +54,9 @@ try {
 
 `--generate`를 생략하면 설치·Windows PDF 출력·분석·그림·입력까지 시험하며 모델 사용량은 발생하지 않는다. 기본 명령은 새 환경을 설치한다. 여러 번 모델의 독립 생성을 시험할 때만 `--venv-from <앞선 실행 폴더>`로 이미 설치 검사를 통과한 Python 환경을 재사용할 수 있다. 이 경우에도 보고서 입력 폴더와 모델 세션은 매번 새로 만들며, 환경 재사용 사실을 결과에 기록한다.
 
-최신 채점 모의 실행은 비공개 GitHub의 `e3b6536` ZIP에서 출발했다. npm으로 OpenCode 2.1.0을 별도 경로에 설치하고 고정 Python 패키지 23개를 새 가상환경에 설치했다. 허용된 입력만 새 폴더에 복사해 빈 보고서 폴더와 새 Solar Pro4 세션에서 실행했다. 생성한 10쪽 PDF를 원천과 대조하고 모든 페이지를 검수했다. [검증한 소스 커밋](https://github.com/20251253-hub/data-mining-final-2026/tree/e3b6536c2151c2b62aa7ad19e2be16511cd889b0) · [채점 모의 실행](report/grader_checks/summary.json)
+최종 독립 실행 G와 H는 비공개 GitHub의 `16525c8` ZIP에서 각각 파일 361개를 내려받아 검증했다. 실행마다 허용된 입력 파일 79개를 새 프로젝트에 복사했고, 빈 보고서 폴더와 새 Solar Pro4 세션에서 원고를 한 번씩 생성했다. 두 실행은 동일한 검증된 Python 가상환경과 OpenCode 2.1.0 실행 파일을 재사용했다. 두 원고는 각각 회귀 테스트 125개, 원천 대조와 PDF 전 페이지 검수를 통과했다. [검증한 소스 커밋](https://github.com/20251253-hub/data-mining-final-2026/tree/16525c8235ab71c540e3356666bc2ee66a060b65) · [최종 독립 실행](report/reliability_checks/summary.json)
+
+앞선 `e3b6536` 채점 모의 실행에서는 npm으로 OpenCode 2.1.0을 별도 경로에 설치하고 고정 Python 패키지 23개를 새 가상환경에 설치했다. 이 설치 검증과 최종 두 실행의 환경 재사용 여부는 별도로 기록했다. [별도 설치 시험](report/grader_checks/summary.json)
 
 검증은 같은 Windows x64 컴퓨터와 Chrome에서 수행했다. 교수님이 실행할 때는 비공개 저장소 접근 권한과 본인의 Upstage API 키가 필요하다. 재현은 제출한 데이터 추출본에서 시작한다. 강의 원본 파일이나 데이터베이스 전체를 다시 받아 추출하는 과정은 범위 밖이다. [데이터 범위](data/README.md) · [이전 검증 이력](report/fresh_generation_review.md)
 

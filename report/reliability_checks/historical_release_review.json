@@ -1,0 +1,69 @@
+{
+  "status": "reviewed_private_github_release_after_grader_trial",
+  "reviewed_at_utc": "2026-12-05T20:55:00.908700+00:00",
+  "selected_run": "incb_fresh_solar_kpsz7m41",
+  "tested_content_commit": "e3b6536c2151c2b62aa7ad19e2be16511cd889b0",
+  "scientific_review": "ACCEPT within frozen-source scope; no material findings.",
+  "scientific_reviews": [
+    "report/grader_checks/attempt_2/scientific_review.json"
+  ],
+  "fresh_generation_evidence": "report/grader_checks/attempt_2/fresh_generation_validation.json",
+  "layout_evidence": "report/grader_checks/attempt_2/root_visual_review.json",
+  "analysis_checks_passed": 147,
+  "figure_checks_passed": 20,
+  "report_checks_passed": 84,
+  "regression_tests_passed": 108,
+  "pdf_pages": 10,
+  "report_figures": 5,
+  "report_tables": 3,
+  "approximate_words": 3167,
+  "artifact_sha256": {
+    "solar_content.json": "bf7e9f99139e2297bc1a9dfb481f89d799601a8a61005bb7008bc7568a85dff8",
+    "solar_report.json": "5feb47cd4b1202936782e816095d7aa41754d515bc67995694f10c5d8f8c32b3",
+    "solar_evidence_digest.json": "13ad131d478d1c2854d59d6d2629c636ad8c8c813d7954429101c26f0234bfb1",
+    "final_report.docx": "3786d19f768ad0e0c994391824bc8ac27d9f2ba6acd43ac3f115aa58c16e1cd7",
+    "final_report.pdf": "d45a022ec56f5811e8a87e5d5f62605c9d507bb481e58befea2a6309c1c82269"
+  },
+  "material_findings": [],
+  "selected_minor_reservations": [
+    {
+      "type": "minor citation placement",
+      "block": "Section 6, paragraph 1",
+      "text": "The paragraph ends with [17] immediately after the clinical genotype-harm gap. [17] is the ChEMBL API reference for the computational analysis; the gap is supported by the clinical matrix and Section 5's cited studies. The referenced human sources and correct interpretation are present elsewhere."
+    },
+    {
+      "type": "minor specificity",
+      "block": "Section 1, paragraph 2",
+      "text": "The codeine alternative describes inhibitor information in the four-opioid cohort without naming the screened antidepressant class. Table candidate_screen.csv identifies that class. The choice and the multivariate cohort's pain-visit outcome are correctly distinguished from codeine-specific CNS toxicity."
+    },
+    {
+      "type": "soft editorial target",
+      "block": "Section 1–6",
+      "text": "1,403 whitespace-delimited words including labels, commands and citations in section paragraphs against the editorial target 1,200–1,350. The 166-word abstract and 10-page report fit the project abstract/page targets. No material redundancy obscures the conclusions."
+    }
+  ],
+  "layout_minor_reservations": [
+    "Table 1 continues from page 1 to page 2 with a repeated header.",
+    "Table 2 continues from page 2 to page 3 with a repeated header.",
+    "References 24 and 25 occupy a short final page.",
+    "Some body pages are dense, while full figure-and-caption units leave whitespace elsewhere."
+  ],
+  "material_limitations": [
+    "Same physical Windows x64 computer; a different computer/OS was not tested.",
+    "GitHub read access and the runner's own Upstage API account are required.",
+    "Public frozen extracts support analysis/report regeneration; classroom originals and full supporting responses are not redistributed.",
+    "Source-based acceptance applies to this response; regex gates cannot establish every future sentence's scientific correctness.",
+    "Solar attribution is corroborated by local OpenCode metadata and exact export-byte checks, not provider-signed attestation.",
+    "Fresh wording, page layout and binary PDF identity are not guaranteed. Core analytical results and bounded conclusions are the reproducibility criterion."
+  ],
+  "manuscript_edits_after_generation": false,
+  "assignment_submitted": false,
+  "grader_trial_summary": "report/grader_checks/summary.json",
+  "saved_manuscript_replay": {
+    "pass": true,
+    "model_called": false,
+    "evidence": "report/reproduction_validation.json",
+    "sha256": "796954db769ad630cb299a747270d410d8d1446c1da816933cdde831cd91fc2d"
+  },
+  "historical_release": "report/grader_checks/historical_release_review.json"
+}

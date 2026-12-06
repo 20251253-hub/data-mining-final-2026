@@ -1,53 +1,53 @@
 {
   "pass": true,
-  "replay_directory": ".omx/tmp/report_reproduction_7aucs0if",
+  "replay_directory": ".omx/tmp/report_reproduction_ns55owfs",
   "steps": [
     {
       "name": "network_guard",
       "exit_code": 0,
-      "seconds": 0.1,
+      "seconds": 0.3,
       "stdout": ".replay_logs/network_guard.stdout.txt",
       "stderr": ".replay_logs/network_guard.stderr.txt"
     },
     {
       "name": "verify_saved_without_bundle",
       "exit_code": 0,
-      "seconds": 1.0,
+      "seconds": 4.7,
       "stdout": ".replay_logs/verify_saved_without_bundle.stdout.txt",
       "stderr": ".replay_logs/verify_saved_without_bundle.stderr.txt"
     },
     {
       "name": "analysis",
       "exit_code": 0,
-      "seconds": 12.4,
+      "seconds": 26.6,
       "stdout": ".replay_logs/analysis.stdout.txt",
       "stderr": ".replay_logs/analysis.stderr.txt"
     },
     {
       "name": "figures_v2",
       "exit_code": 0,
-      "seconds": 4.6,
+      "seconds": 14.7,
       "stdout": ".replay_logs/figures_v2.stdout.txt",
       "stderr": ".replay_logs/figures_v2.stderr.txt"
     },
     {
       "name": "render",
       "exit_code": 0,
-      "seconds": 0.5,
+      "seconds": 2.3,
       "stdout": ".replay_logs/render.stdout.txt",
       "stderr": ".replay_logs/render.stderr.txt"
     },
     {
       "name": "export_pdf",
       "exit_code": 0,
-      "seconds": 17.3,
+      "seconds": 24.5,
       "stdout": ".replay_logs/export_pdf.stdout.txt",
       "stderr": ".replay_logs/export_pdf.stderr.txt"
     },
     {
       "name": "verify_rebuilt_without_bundle",
       "exit_code": 0,
-      "seconds": 0.8,
+      "seconds": 1.9,
       "stdout": ".replay_logs/verify_rebuilt_without_bundle.stdout.txt",
       "stderr": ".replay_logs/verify_rebuilt_without_bundle.stderr.txt"
     }
@@ -57,7 +57,7 @@
     "Generated PDF page text and count are compared. Browser PDF bytes may differ.",
     "The replay does not call a report model. Python INET connections are blocked."
   ],
-  "public_files_copied": 263,
+  "public_files_copied": 401,
   "analysis_checks_passed": 147,
   "analysis_csv_sha256_matches": {
     "experiment/results/tables/activities_with_context.csv": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2",
@@ -89,8 +89,8 @@
   "plot_sha256_matches": {
     "experiment/figures/01_assay_coverage.pdf": "a3910c02e6e259b206cad1279416ce37ec4e622cf2f285ba2e5ee5b06cfef93b",
     "experiment/figures/01_assay_coverage.png": "c0d2352c6af8dc1233c94bd74a40b9dd5bbe3a0a179a242b34683b5c81734b13",
-    "experiment/figures/02_clinical_context.pdf": "3995b41804b1a16aff4d096fde2af947d051f6219d368a03fca042c377c9e2e1",
-    "experiment/figures/02_clinical_context.png": "72bf9f157c3f120989c0656ee9f35ae9a5cc72dc15cd9d06376069633866f6f7",
+    "experiment/figures/02_clinical_context.pdf": "9faaf6eb8e0ddc7567611672b108c91c6c3637307fbf3736ba4bfebd6fe995ce",
+    "experiment/figures/02_clinical_context.png": "2dcfd33da22b4485bc013b7592803204376c289cde18b8e6eb5da387dac8cd80",
     "experiment/figures/03_metabolic_connections.pdf": "c6e33e7e651c31f39a2084b741e8a56329b210c296d3324d644aa4c66895ede7",
     "experiment/figures/03_metabolic_connections.png": "deacf6a842a827e7dcb035cd44d62cd531a694b91557ae1d0ff436c3176e2c14",
     "experiment/figures/04_psychiatric_evidence.pdf": "39c9d88dadd5ece901b0a9e31ecde194ba895e3f5dbeef699f7c2e78cce00253",
@@ -105,9 +105,9 @@
     "experiment/visualization_v2/output/08_evidence_lineage.png": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97"
   },
   "report_checks_passed": 84,
-  "solar_source_sha256": "5feb47cd4b1202936782e816095d7aa41754d515bc67995694f10c5d8f8c32b3",
-  "docx_sha256_match": "3786d19f768ad0e0c994391824bc8ac27d9f2ba6acd43ac3f115aa58c16e1cd7",
-  "pdf_pages_match": 10,
-  "pdf_page_text_sha256_match": "ba2d0d706ca7314184f63ace6d67246a233d394aafe0d14f92a02141f28f57ef",
+  "solar_source_sha256": "f7e4a1091211da0edc13863146afcb5f0fa3493d42515a5533ca90648db63adf",
+  "docx_sha256_match": "3456956843ae5457c17cefff44b416f23ee93c1a17fec7b8161428af38144cf8",
+  "pdf_pages_match": 11,
+  "pdf_page_text_sha256_match": "267af1f5061431a3fd9d8aa5fef4d15dc505d3e6b94431c0e12985daad37074b",
   "bundle_absent_for_both_report_verifications": true
 }

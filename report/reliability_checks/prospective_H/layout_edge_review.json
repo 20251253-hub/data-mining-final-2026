@@ -1,0 +1,176 @@
+{
+  "verdict": "PASS",
+  "trial": "H",
+  "audited_at_utc": "2026-12-06T04:24:27.272629+00:00",
+  "scope": "Targeted layout check of references 15 and 23 on page 10 and the page 11 footer, with page 9 as a baseline comparison.",
+  "severity_under_visual_gate": "No blocking defect. Both references are complete and comfortably within the page boundary. Footer digits are aligned horizontally.",
+  "pdf": {
+    "path": "runs/incb_fresh_solar_x1w0lgos/project/report/final_report.pdf",
+    "sha256": "48d41387d67f92655f48a8409080e631ef376f7f374bdbf32d65e478dd5b107e"
+  },
+  "emitted_html": {
+    "path": "runs/incb_fresh_solar_x1w0lgos/project/report/final_report_print.html",
+    "sha256": "f69d9dc52f00d295a4d578e7bd333a911456622396190507f379a34af1e45751"
+  },
+  "page_pngs": {
+    "9": {
+      "path": "review/pdf_pages/page-09.png",
+      "sha256": "d68151831dcf578e3fe88d0b9cda12f2738359a5e3945f8e39cb456dcd272e23"
+    },
+    "10": {
+      "path": "review/pdf_pages/page-10.png",
+      "sha256": "1c8d1a26248adb207acd4b31b674c071620bf725ada670baf03c45104d632f7a"
+    },
+    "11": {
+      "path": "review/pdf_pages/page-11.png",
+      "sha256": "3309cb8f34b6b51370d46f28d5d1ba29da9040cdb4d18444551d7b710996d3d9"
+    }
+  },
+  "page_geometry": {
+    "pdf_media_and_crop_box_pts": [
+      0,
+      0,
+      594.95996,
+      841.91998
+    ],
+    "raster_dimensions_px": [
+      2200,
+      3113
+    ],
+    "raster_bounding_box_convention": "left, top, right exclusive, bottom exclusive"
+  },
+  "page_10": {
+    "grayscale_raster_pixel_sha256": "7c648ad44f691e5ca85296b67c114e03a9df41294287248ddba2cb856c92b5f8",
+    "page_10_pixels_equal_across_G_and_H": true,
+    "reference_ink_bounds": {
+      "ref15_title": {
+        "bbox_px": [
+          170,
+          2006,
+          2024,
+          2036
+        ],
+        "right_clearance_pt": 47.6,
+        "bottom_clearance_pt": 291.28,
+        "pdf_text_baseline_xy_pt": [
+          45.0,
+          292.92
+        ]
+      },
+      "ref15_url": {
+        "bbox_px": [
+          169,
+          2046,
+          1631,
+          2078
+        ],
+        "right_clearance_pt": 153.88,
+        "bottom_clearance_pt": 279.92,
+        "pdf_text_baseline_xy_pt": [
+          45.0,
+          281.67
+        ]
+      },
+      "ref23_title": {
+        "bbox_px": [
+          170,
+          2799,
+          1408,
+          2829
+        ],
+        "right_clearance_pt": 214.19,
+        "bottom_clearance_pt": 76.81,
+        "pdf_text_baseline_xy_pt": [
+          45.0,
+          78.42
+        ]
+      },
+      "ref23_url": {
+        "bbox_px": [
+          169,
+          2840,
+          1025,
+          2871
+        ],
+        "right_clearance_pt": 317.76,
+        "bottom_clearance_pt": 65.45,
+        "pdf_text_baseline_xy_pt": [
+          45.0,
+          67.17
+        ]
+      }
+    },
+    "minimum_reference_to_footer_ink_gap_pt": 38.95,
+    "reference_titles_and_urls_complete_in_pdf_text": true
+  },
+  "footer_glyphs": {
+    "page9": {
+      "pdf_text_run": "9",
+      "pdf_baseline_xy_pt": [
+        544.922,
+        19.92
+      ],
+      "glyph_bboxes_px": [
+        [
+          2016,
+          3015,
+          2031,
+          3040
+        ]
+      ]
+    },
+    "page10": {
+      "pdf_text_run": "10",
+      "pdf_baseline_xy_pt": [
+        539.93,
+        19.92
+      ],
+      "glyph_bboxes_px": [
+        [
+          1999,
+          3016,
+          2013,
+          3040
+        ],
+        [
+          2017,
+          3015,
+          2032,
+          3040
+        ]
+      ]
+    },
+    "page11": {
+      "pdf_text_run": "11",
+      "pdf_baseline_xy_pt": [
+        539.93,
+        19.92
+      ],
+      "glyph_bboxes_px": [
+        [
+          1999,
+          3016,
+          2013,
+          3040
+        ],
+        [
+          2018,
+          3016,
+          2031,
+          3040
+        ]
+      ]
+    },
+    "effective_font_size_pt": 9
+  },
+  "emitted_css_facts": {
+    "page_size": "A4",
+    "page_counter_placement": "@bottom-right",
+    "counter": "counter(page)",
+    "counter_font_size_pt": 9,
+    "horizontal_margins_mm": 16,
+    "reference_overflow_wrap": "anywhere"
+  },
+  "measurement_method": "Read PDF text positions with pypdf and measure dark ink at grayscale threshold 160 in the existing Windows PDF page rasters. Convert edge distances using the PDF page dimensions.",
+  "limitation": "The source of the earlier preview appearance was not established. The actual PDF text and rasterized footer contain one horizontal line."
+}

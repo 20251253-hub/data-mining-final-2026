@@ -1,6 +1,6 @@
 # 데이터마이닝 기말과제: INCB 약물과 이상반응 예방
 
-**GitHub에서 내려받은 파일로 새 영문 보고서를 생성하고 검수했다.** 제출본은 PDF 10쪽이며 참고문헌을 포함해 약 3,167단어다. 제출 기한은 12월 21일이다. 비공개 저장소의 교수님 열람 설정과 실제 제출은 남아 있다. [GitHub 저장소](https://github.com/20251253-hub/data-mining-final-2026) · [최종 PDF](report/final_report.pdf) · [DOCX](report/final_report.docx) · [채점 모의 실행](report/grader_checks/summary.json) · [재현 안내](REPRODUCING.md)
+**GitHub에서 받은 파일로 새 영문 보고서를 두 번 생성해 검수했다.** 제출본은 PDF 11쪽이며 참고문헌을 포함해 약 3,340단어다. 제출 기한은 12월 21일이다. 비공개 저장소의 교수님 열람 설정과 실제 제출은 남아 있다. [GitHub 저장소](https://github.com/20251253-hub/data-mining-final-2026) · [최종 PDF](report/final_report.pdf) · [DOCX](report/final_report.docx) · [독립 생성 검증](report/reliability_checks/summary.json) · [재현 안내](REPRODUCING.md)
 
 추가 공지의 목표는 목록 물질의 위험성을 목록 자체로 판정하는 것이 아니라, 공개 데이터와 문헌을 연결하여 **해독·독성 완화 또는 상호작용 이상반응 예방에 관한 검증 가능한 가설**을 만드는 것이다. 이 프로젝트는 마지막 목표에 초점을 둔다. 표적이 겹친다는 이유만으로 상승독성을 선언하지 않는다.
 
@@ -53,7 +53,7 @@
 | DB 다양성 20 | 출처별 질문·발췌 범위·사용 결과 | 출처별 커버리지와 역할 표 준비. DB 개수 자체를 성과로 주장하지 않음. |
 | 서로 다른 정보 연결 20 | 구조→assay→단백질→경로/질환/문헌 연결과 실패 기록 | ID·외래키·염 형태·근거 유형 검증. 보고서 2절에 실제 ID와 원저를 잇는 경로 제시. |
 | 시각화 20 | 원천 표가 명시된 matplotlib 그림 | 8종 중 5종을 보고서에 실었다. 출처 추적과 필터·출처 민감도 그림을 포함하며, 표 3개와 그림·캡션 배치를 최종 PDF 전 페이지에서 확인했다. |
-| skill 재현성 20 | 고정 입력·실행 명령·핵심 결과 검증·실제 Solar Pro4 기록 | 분석 검사 147개, 추가 그림 검사 20개, 보고서 검사 84개와 새 원고를 대상으로 한 회귀 테스트 108개를 통과했다. [실행 기록](report/grader_checks/summary.json) |
+| skill 재현성 20 | 고정 입력·실행 명령·핵심 결과 검증·실제 Solar Pro4 기록 | 새 원고 두 편을 각각 생성하고 회귀 테스트 125개씩과 독립 내용 검토를 통과했다. 표 3은 출처, 평가변수별 값·단위·p값을 원천과 대조한다. [실행 기록](report/reliability_checks/summary.json) |
 | 가산점 20 | 정신질환 맥락 + 개인차 + 간결한 보고서 | OCD 근거 유형과 정신과 외래환자의 병용 PGx 자료를 구분했다. 초록과 결론에 자체 분석의 의미를 요약했다. |
 
 이는 과제 요건을 충족하기 위한 계획이며 점수를 보장하지 않는다. [수업자료 점검](experiment/course_material_audit.md)에 강의별 필수 구분과 선택 도구를 정리했다.
@@ -86,6 +86,6 @@ python experiment/visualization_v2/run.py
 
 ## 환경과 남은 확인
 
-채점 모의 실행은 GitHub ZIP을 새 경로에 풀고 OpenCode 2.1.0과 고정 Python 패키지 23개를 새로 설치한 뒤, 빈 보고서 폴더에서 시작했다. 같은 Windows x64 컴퓨터와 Chrome에서 검증했다. 실행하려면 저장소 접근 권한과 Upstage API 키가 필요하다. [실행·검토 기록](report/grader_checks/summary.json) · [이전 검증 이력](report/fresh_generation_review.md)
+최종 두 실행은 비공개 GitHub ZIP에서 각각 파일 361개를 내려받아 새 프로젝트와 새 Solar 세션을 만들었다. 두 실행 모두 확인된 Python 가상환경과 OpenCode 2.1.0 실행 파일을 재사용했다. 앞선 채점 모의 실행에서는 두 도구를 새로 설치해 검증했다. 시험은 같은 Windows x64 컴퓨터와 Chrome에서 수행했다. 실행하려면 저장소 접근 권한과 Upstage API 키가 필요하다. [최종 실행 기록](report/reliability_checks/summary.json) · [별도 설치 시험](report/grader_checks/summary.json) · [검토 이력](report/fresh_generation_review.md)
 
 [출처별 재사용 기록](data/SOURCES_AND_REUSE.md)

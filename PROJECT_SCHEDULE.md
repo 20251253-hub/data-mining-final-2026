@@ -11,6 +11,6 @@
 | 12/8–20 | 여유 기간 | 교수님 추가 공지, 사용자의 검토 의견 반영 및 제출 전 확인 |
 | 12/21 | 최종 제출 기한 | LMS/GitHub 제출 방식과 마감 시각은 별도 확인 |
 
-**채점 모의 시험과 제출본 검수를 완료했다.** 비공개 GitHub ZIP을 별도 폴더에 내려받아 OpenCode와 Python 패키지를 새로 설치하고, 고정 입력으로 분석·그림·새 Solar Pro4 원고를 생성했다. 독립 검토에서 본문·표·캡션을 원천과 대조했고, PDF 10쪽의 배치를 모두 확인했다. [최종 제출본](report/final_report.pdf) · [실행 증거와 독립 판정](report/grader_checks/summary.json)
+**독립 실행 두 건과 제출본 검수를 완료했다.** 비공개 GitHub ZIP에서 새 프로젝트를 만들고 동일한 검증 환경에서 분석·그림·새 Solar Pro4 원고를 각각 생성했다. 두 원고 모두 원천 대조와 PDF 전 페이지 검수를 통과했다. 사전에 정한 분량 기준에 따라 11쪽, 약 3,340단어인 H를 채택했다. [최종 제출본](report/final_report.pdf) · [실행 증거와 독립 판정](report/reliability_checks/summary.json)
 
 **남은 실제 제출 작업**. 교수님이 비공개 저장소를 열람할 수 있도록 접근 방법을 정하고 과제를 제출한다. 12월 7일 내부 목표와 12월 21일 제출 기한을 유지한다. [GitHub 저장소](https://github.com/20251253-hub/data-mining-final-2026) · [재현 안내](REPRODUCING.md)
