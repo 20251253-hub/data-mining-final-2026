@@ -1,0 +1,29 @@
+D:\grader_exams\grade_20261206_tur604hy\runs\incb_fresh_solar_kpsz7m41\venv\Scripts\python.exe -B -X utf8 -m unittest -v experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_table_note_cannot_publish_result_writing_instructions experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_table_note_may_state_observed_nonsignificance_and_uncertainty_limits
+test_table_note_cannot_publish_result_writing_instructions (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_table_note_cannot_publish_result_writing_instructions) ... 
+  test_table_note_cannot_publish_result_writing_instructions (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_table_note_cannot_publish_result_writing_instructions) (text='Non-significance is not expressed as unchanged or as no difference.') ... FAIL
+  test_table_note_cannot_publish_result_writing_instructions (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_table_note_cannot_publish_result_writing_instructions) (text='The included extract has reported means and p-values without CI/SD or patient-level data; error bars are not invented.') ... FAIL
+test_table_note_may_state_observed_nonsignificance_and_uncertainty_limits (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_table_note_may_state_observed_nonsignificance_and_uncertainty_limits) ... ok
+
+======================================================================
+FAIL: test_table_note_cannot_publish_result_writing_instructions (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_table_note_cannot_publish_result_writing_instructions) (text='Non-significance is not expressed as unchanged or as no difference.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 364, in test_table_note_cannot_publish_result_writing_instructions
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Writing instructions'):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_table_note_cannot_publish_result_writing_instructions (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_table_note_cannot_publish_result_writing_instructions) (text='The included extract has reported means and p-values without CI/SD or patient-level data; error bars are not invented.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 364, in test_table_note_cannot_publish_result_writing_instructions
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Writing instructions'):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=2)
+Exit code: 1

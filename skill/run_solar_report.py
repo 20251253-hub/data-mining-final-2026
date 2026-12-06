@@ -79,6 +79,9 @@ EDITORIAL_LEAK = re.compile(
     r'\bannotation levels,? if used,? (?:have|use) (?:source|citation)\b|'
     r'\ba comparison without a predicted direction (?:is|would be) incomplete\b|'
     r'\binstructor requirement\b|'
+    r'\bnon[-‐‑ ]?significance (?:is not|should not be|must not be) (?:expressed|phrased|worded) '
+    r'as ["“‘\']?(?:unchanged|no difference)\b|'
+    r'\berror bars (?:are not|should not be|must not be) invented\b|'
     r'\b(?:clinical papers|database APIs) are cited[^.!?\n]{0,120}not in this coverage table\b',
     re.IGNORECASE,
 )
@@ -174,7 +177,18 @@ CLAIM_DENIAL_PREFIX = re.compile(
     r'(?:would be|is) (?:incorrect|misleading) to (?:say|conclude))\s+(?:that\s+)?$',
     re.IGNORECASE,
 )
+E03_SMALLER_COGNITIVE_DECREMENT = re.compile(
+    r'\b(?:the )?(?:E03|label(?:[- ]described)?(?: study)?|lorazepam[-– ]fluvoxamine study)\b'
+    r'(?P<before_report>[^.!?;\n]{0,100}?)\b(?:reports?|reported|found|showed|described)\b'
+    r'(?P<before_finding>[^.!?;\n]{0,130}?)\b(?:(?:descriptively|significantly) )?'
+    r'smaller (?:mean|average) cognitive decrements?\b', re.IGNORECASE,
+)
+ALL_ANCHORS_TO_CHEMBL = re.compile(
+    r'\b(?:trace[ds]?|map(?:s|ped)?|link(?:s|ed)?) (?:each|all) (?:of the )?'
+    r'(?:selected )?(?:INCB )?anchors? (?:through|via) PubChem to ChEMBL\b', re.IGNORECASE,
+)
 CANDIDATE_SOURCE_IDS = {'3', '7', '12', '13', '14'}
+OFFLINE_REPORT_COMMANDS = ('python experiment/run.py', 'python experiment/visualization_v2/run.py')
 
 
 def validate_claim_boundaries(text):
@@ -222,6 +236,16 @@ def validate_claim_boundaries(text):
     for match in SCORES_FROM_RECORD_COUNT.finditer(text):
         if not NEGATED_PREDICATE.search(match['predicate']):
             raise ValueError('Open Targets association scores were returned separately from the 302 evidence records.')
+    for match in E03_SMALLER_COGNITIVE_DECREMENT.finditer(text):
+        prefix = re.split(r'[.!?;\n]', text[:match.start()])[-1]
+        if not (CLAIM_DENIAL_PREFIX.search(prefix) or CLAIM_DENIAL_PREFIX.search(match['before_report']) or re.search(
+                r'\b(?:no|not|no evidence of)\s+(?:an?\s+)?$', match['before_finding'], re.IGNORECASE)):
+            raise ValueError('E03 describes no larger mean cognitive decrement, which does not establish a smaller one.')
+    for match in ALL_ANCHORS_TO_CHEMBL.finditer(text):
+        prefix = re.split(r'[.!?;\n]', text[:match.start()])[-1]
+        if not (CLAIM_DENIAL_PREFIX.search(prefix) or re.search(
+                r'\b(?:ChEMBL subset|(?:two|2) core anchors)\b', prefix, re.IGNORECASE)):
+            raise ValueError('ChEMBL collection covers diazepam and lorazepam plus external fluvoxamine.')
 
 
 def validate_directional_hypothesis(section):
@@ -320,6 +344,30 @@ def validate_body_citations(sections):
                                  + ', '.join(sorted(missing, key=int)) + '.')
 
 
+def validate_reproducibility_paragraph(block):
+    """Check the last, model-written paragraph of the current structured report."""
+    text = block['text'] if block['type'] == 'paragraph' else ''
+    subject = r'(?:manuscript|report|narrative|prose|English text)'
+    for clause in re.split(r'[!?;]|\.(?=\s|$)', text):
+        model = re.search(r'\bSolar\s+Pro\s*4\b', clause, re.IGNORECASE)
+        if not model or not re.search(rf'\b{subject}\b', clause, re.IGNORECASE):
+            continue
+        if re.search(rf'\bno (?:English )?{subject}\b', clause, re.IGNORECASE):
+            continue
+        if re.search(r'\bnot\s+(?:by\s+)?$', clause[:model.start()], re.IGNORECASE):
+            continue
+        actions = re.finditer(r'\b(?:authored|author|authorship|drafted|drafting|generated|generation|'
+                              r'produced|wrote|written)\b', clause, re.IGNORECASE)
+        if any(not CLAIM_DENIAL_PREFIX.search(clause[:action.start()]) for action in actions):
+            break
+    else:
+        raise ValueError('The final reproducibility paragraph must identify Solar Pro4 authorship of the report.')
+    for command in OFFLINE_REPORT_COMMANDS:
+        pattern = r'\b' + r'\s+'.join(map(re.escape, command.split())) + r'(?![\w/-]|\.[\w])'
+        if not re.search(pattern, text, re.IGNORECASE):
+            raise ValueError(f'The final reproducibility paragraph must include {command}.')
+
+
 def validate_document(doc, expected_figures=None):
     # The default retains the historical four-figure composition contract.
     # New generation explicitly supplies the current five-figure contract.
@@ -412,6 +460,8 @@ def validate_document(doc, expected_figures=None):
         # Older saved reports preserve their existing prose-based check.
         if doc.get('schema_version', 1) == 1:
             validate_directional_hypothesis(doc['sections'][5])
+        elif doc.get('schema_version') == 3:
+            validate_reproducibility_paragraph(doc['sections'][5]['blocks'][-1])
         validate_primary_measurement_coverage(doc['sections'][3])
 
 

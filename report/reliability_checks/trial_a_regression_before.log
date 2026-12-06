@@ -1,0 +1,89 @@
+D:\grader_exams\grade_20261206_tur604hy\runs\incb_fresh_solar_kpsz7m41\venv\Scripts\python.exe -B -X utf8 -m unittest -v experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_e03_no_larger_mean_decrement_cannot_become_smaller experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_chembl_identity_collection_is_not_all_classroom_anchors experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands
+test_e03_no_larger_mean_decrement_cannot_become_smaller (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_e03_no_larger_mean_decrement_cannot_become_smaller) ... 
+  test_e03_no_larger_mean_decrement_cannot_become_smaller (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_e03_no_larger_mean_decrement_cannot_become_smaller) (text='Its label-described study [15] reports no significant PK interaction and a descriptively smaller average cognitive decrement.') ... FAIL
+  test_e03_no_larger_mean_decrement_cannot_become_smaller (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_e03_no_larger_mean_decrement_cannot_become_smaller) (text='A separate label-described study in twelve healthy men reported no significant lorazepam PK interaction and a descriptively smaller average cognitive decrement [15].') ... FAIL
+test_chembl_identity_collection_is_not_all_classroom_anchors (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_chembl_identity_collection_is_not_all_classroom_anchors) ... FAIL
+test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) ... 
+  test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) (text='An untested observational design could examine whether new fluvoxamine prescribing in psychiatric outpatients is associated with greater psychomotor deterioration in existing diazepam users than in existing lorazepam users.') ... FAIL
+  test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) (text='Run python experiment/run.py and python experiment/visualization_v2/run.py.') ... FAIL
+  test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) (text='Solar Pro4 did not author the report. Run python experiment/run.py and python experiment/visualization_v2/run.py.') ... FAIL
+  test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) (text='Solar Pro4 drafted the English narrative. Run python experiment/run.py.') ... FAIL
+  test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) (text='Solar Pro4 drafted the English narrative. and python experiment/visualization_v2/run.py.') ... FAIL
+
+======================================================================
+FAIL: test_e03_no_larger_mean_decrement_cannot_become_smaller (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_e03_no_larger_mean_decrement_cannot_become_smaller) (text='Its label-described study [15] reports no significant PK interaction and a descriptively smaller average cognitive decrement.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 385, in test_e03_no_larger_mean_decrement_cannot_become_smaller
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'no larger'):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_e03_no_larger_mean_decrement_cannot_become_smaller (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_e03_no_larger_mean_decrement_cannot_become_smaller) (text='A separate label-described study in twelve healthy men reported no significant lorazepam PK interaction and a descriptively smaller average cognitive decrement [15].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 385, in test_e03_no_larger_mean_decrement_cannot_become_smaller
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'no larger'):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_chembl_identity_collection_is_not_all_classroom_anchors (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_chembl_identity_collection_is_not_all_classroom_anchors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 397, in test_chembl_identity_collection_is_not_all_classroom_anchors
+    with self.assertRaisesRegex(ValueError, 'ChEMBL collection'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) (text='An untested observational design could examine whether new fluvoxamine prescribing in psychiatric outpatients is associated with greater psychomotor deterioration in existing diazepam users than in existing lorazepam users.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 427, in test_final_paragraph_must_identify_author_and_both_offline_commands
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, message):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) (text='Run python experiment/run.py and python experiment/visualization_v2/run.py.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 427, in test_final_paragraph_must_identify_author_and_both_offline_commands
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, message):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) (text='Solar Pro4 did not author the report. Run python experiment/run.py and python experiment/visualization_v2/run.py.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 427, in test_final_paragraph_must_identify_author_and_both_offline_commands
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, message):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) (text='Solar Pro4 drafted the English narrative. Run python experiment/run.py.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 427, in test_final_paragraph_must_identify_author_and_both_offline_commands
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, message):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_final_paragraph_must_identify_author_and_both_offline_commands (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_final_paragraph_must_identify_author_and_both_offline_commands) (text='Solar Pro4 drafted the English narrative. and python experiment/visualization_v2/run.py.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 427, in test_final_paragraph_must_identify_author_and_both_offline_commands
+    with self.subTest(text=text), self.assertRaisesRegex(ValueError, message):
+                                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.167s
+
+FAILED (failures=8)
+Exit code: 1

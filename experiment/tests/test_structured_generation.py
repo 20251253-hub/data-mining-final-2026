@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class StructuredGenerationTests(unittest.TestCase):
+    V3_REPRODUCIBILITY = ('Solar Pro4 authored the manuscript. Run python experiment/run.py '
+                          'and python experiment/visualization_v2/run.py.')
+
     @classmethod
     def setUpClass(cls):
         report = ROOT / 'report'
@@ -141,6 +144,7 @@ class StructuredGenerationTests(unittest.TestCase):
     def use_design_notes(self):
         self.content['schema_version'] = 3
         del self.conclusion['paragraphs'][1]
+        self.conclusion['paragraphs'][-1]['text'] = self.V3_REPRODUCIBILITY
         self.conclusion['design_notes'] = {
             'interpretation': 'Fixture interpretation.',
             'adjustment': 'Fixture adjustment.',
@@ -159,7 +163,7 @@ class StructuredGenerationTests(unittest.TestCase):
         self.assertEqual(paragraphs[0], 'Fixture synthesis.')
         self.assertIn('Predicted greater deterioration: existing diazepam users.', paragraphs[1])
         self.assertEqual(paragraphs[2], 'Fixture source status. Fixture adjustment. Fixture interpretation.')
-        self.assertEqual(paragraphs[3], 'Fixture reproducibility.')
+        self.assertEqual(paragraphs[3], self.V3_REPRODUCIBILITY)
 
     def test_version_three_rejects_the_former_free_text_design_paragraph(self):
         self.use_design_notes()

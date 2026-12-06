@@ -1,0 +1,20 @@
+D:\grader_exams\grade_20261206_tur604hy\runs\incb_fresh_solar_kpsz7m41\venv\Scripts\python.exe -B -X utf8 -m unittest -v experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_e03_no_larger_mean_decrement_cannot_become_smaller
+test_e03_no_larger_mean_decrement_cannot_become_smaller (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_e03_no_larger_mean_decrement_cannot_become_smaller) ... 
+  test_e03_no_larger_mean_decrement_cannot_become_smaller (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_e03_no_larger_mean_decrement_cannot_become_smaller) (text='It would be incorrect to conclude that the label reported a smaller average cognitive decrement.') ... ERROR
+
+======================================================================
+ERROR: test_e03_no_larger_mean_decrement_cannot_become_smaller (experiment.tests.test_scientific_scope_regressions.ScientificScopeRegressionTests.test_e03_no_larger_mean_decrement_cannot_become_smaller) (text='It would be incorrect to conclude that the label reported a smaller average cognitive decrement.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_scientific_scope_regressions.py", line 395, in test_e03_no_larger_mean_decrement_cannot_become_smaller
+    run_solar_report.validate_claim_boundaries(text)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\run_solar_report.py", line 242, in validate_claim_boundaries
+    raise ValueError('E03 describes no larger mean cognitive decrement, which does not establish a smaller one.')
+ValueError: E03 describes no larger mean cognitive decrement, which does not establish a smaller one.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)
+Exit code: 1

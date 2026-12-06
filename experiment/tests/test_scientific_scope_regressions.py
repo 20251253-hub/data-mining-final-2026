@@ -355,6 +355,85 @@ class ScientificScopeRegressionTests(unittest.TestCase):
         run_solar_report.validate_claim_boundaries(
             'Record counts describe this project\'s stored extracts, not the full databases.')
 
+    def test_table_note_cannot_publish_result_writing_instructions(self):
+        for text in [
+            'Non-significance is not expressed as unchanged or as no difference.',
+            'The included extract has reported means and p-values without CI/SD '
+            'or patient-level data; error bars are not invented.',
+        ]:
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'Writing instructions'):
+                run_solar_report.validate_claim_boundaries(text)
+
+    def test_table_note_may_state_observed_nonsignificance_and_uncertainty_limits(self):
+        for text in [
+            'The reported parent-drug peak concentration difference was not significant. '
+            'This does not establish equal concentrations.',
+            'The abstract provides means and p-values without SDs or confidence intervals.',
+            'Figure 3 omits error bars because the abstract did not report dispersion.',
+            'Within-study mean ratios are shown without error bars.',
+        ]:
+            with self.subTest(text=text):
+                run_solar_report.validate_claim_boundaries(text)
+
+    def test_e03_no_larger_mean_decrement_cannot_become_smaller(self):
+        for text in [
+            'Its label-described study [15] reports no significant PK interaction '
+            'and a descriptively smaller average cognitive decrement.',
+            'A separate label-described study in twelve healthy men reported no significant '
+            'lorazepam PK interaction and a descriptively smaller average cognitive decrement [15].',
+        ]:
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, 'no larger'):
+                run_solar_report.validate_claim_boundaries(text)
+        for text in [
+            'The label-described study reports no larger average cognitive decrement.',
+            'E03 reported no greater mean cognitive decrement with coadministration.',
+            'The label-described study did not report a smaller average cognitive decrement.',
+            'It would be incorrect to conclude that the label reported a smaller average cognitive decrement.',
+            'We hypothesize a smaller average cognitive decrement in a future comparison.',
+        ]:
+            with self.subTest(text=text):
+                run_solar_report.validate_claim_boundaries(text)
+
+    def test_chembl_identity_collection_is_not_all_classroom_anchors(self):
+        with self.assertRaisesRegex(ValueError, 'ChEMBL collection'):
+            run_solar_report.validate_claim_boundaries(
+                'The extract began with classroom INCB identifiers and traced each anchor '
+                'through PubChem to ChEMBL on CID and verified InChIKey.')
+        for text in [
+            'Identity checks traced each anchor through PubChem. Only the two core anchors '
+            'had ChEMBL assay collection.',
+            'We did not trace each anchor through PubChem to ChEMBL.',
+            'Within the ChEMBL subset, we traced each anchor through PubChem to ChEMBL.',
+            'For the two core anchors, we traced each anchor through PubChem to ChEMBL.',
+        ]:
+            with self.subTest(text=text):
+                run_solar_report.validate_claim_boundaries(text)
+
+    def test_final_paragraph_must_identify_author_and_both_offline_commands(self):
+        report = Path(__file__).resolve().parents[2] / 'report/solar_report.json'
+        authorship = 'Solar Pro4 drafted the English narrative.'
+        analysis = 'Run python experiment/run.py'
+        figures = 'and python experiment/visualization_v2/run.py.'
+        repeat_design = ('An untested observational design could examine whether new fluvoxamine prescribing '
+                         'in psychiatric outpatients is associated with greater psychomotor deterioration '
+                         'in existing diazepam users than in existing lorazepam users.')
+        cases = [
+            (repeat_design, 'Solar Pro4 authorship'),
+            (analysis + ' ' + figures, 'Solar Pro4 authorship'),
+            ('Solar Pro4 did not author the report. ' + analysis + ' ' + figures, 'Solar Pro4 authorship'),
+            (authorship + ' ' + analysis + '.', 'python experiment/visualization_v2/run.py'),
+            (authorship + ' ' + figures, 'python experiment/run.py'),
+        ]
+        for text, message in cases:
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, message):
+                doc = json.loads(report.read_bytes())
+                doc['sections'][5]['blocks'][-2]['text'] += f' {authorship} {analysis} {figures}'
+                doc['sections'][5]['blocks'][-1]['text'] = text
+                run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+        doc = json.loads(report.read_bytes())
+        doc['sections'][5]['blocks'][-1]['text'] = f'{authorship} {analysis} {figures}'
+        run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
+
     def test_unreported_order_cannot_be_classified_as_nonrandomized(self):
         with self.assertRaisesRegex(ValueError, 'randomization'):
             run_solar_report.validate_claim_boundaries(
