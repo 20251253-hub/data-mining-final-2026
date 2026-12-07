@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiment import regenerate_report
-from skill import build_report_digest, compose_report, compose_report_v5, compose_report_v6, compose_report_v7, compose_report_v8, run_solar_report
+from skill import build_report_digest, compose_report, compose_report_v5, compose_report_v6, compose_report_v7, compose_report_v8, compose_report_v9, run_solar_report
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,9 +43,10 @@ FORMS = [
 def normalize_legacy_captions(content):
     figures = [figure for section in content['sections'] for figure in section['figures']]
     for number, figure in enumerate(figures, 1):
-        body = compose_report_v8.figure_caption_body(figure['caption'], number)
+        body = compose_report_v9.figure_caption_body(figure['caption'], number)
         if body is not None:
-            figure['caption'] = body
+            # These fixtures exercise older composers, whose first label must be the outer one.
+            figure['caption'] = f'Figure {number}. {body}'
 
 
 class ReportFactsTests(unittest.TestCase):
@@ -53,7 +54,8 @@ class ReportFactsTests(unittest.TestCase):
         report = ROOT / 'report'
         self.content = json.loads((report / 'solar_content.json').read_bytes())
         self.digest = json.loads((report / 'solar_evidence_digest.json').read_bytes())
-        if self.content.get('schema_version') in (7, 8):
+        original_schema = self.content.get('schema_version')
+        if original_schema in (7, 8, 9):
             sections = self.content['sections']
             for number, title in compose_report_v7.TABLE_TITLES.items():
                 sections[number - 1]['table']['caption'] = title
@@ -61,8 +63,11 @@ class ReportFactsTests(unittest.TestCase):
             for row in sections[1]['table']['rows']:
                 row['measures'] = [{'count': count, 'unit': unit} for count, unit in measures[row['source']]]
             sections[5]['paragraphs'].append({'text': 'Fixture reproducibility.', 'citation_ids': []})
-        if self.content.get('schema_version') == 8:
+        if original_schema in (8, 9):
             normalize_legacy_captions(self.content)
+        if original_schema == 9:
+            for row in self.content['sections'][3]['table']['rows']:
+                row['population'] = 'Synthetic population fixture'
         self.digest['report_facts'] = deepcopy(FACTS)
         self.digest['tables']['chembl_form_coverage'] = deepcopy(FORMS)
         self.content.update(schema_version=5, facts=deepcopy(FACTS))
@@ -684,6 +689,7 @@ class ReportFactsTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             for rel in ('experiment/regenerate_report.py', 'skill/generation_provenance.py',
+                        'skill/compose_report_v9.py', 'skill/report_issue_checks.py',
                         'skill/compose_report_v8.py', 'skill/compose_report_v7.py', 'skill/compose_report_v6.py',
                         'skill/compose_report_v5.py', 'skill/compose_report.py'):
                 target = root / rel

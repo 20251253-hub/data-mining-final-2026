@@ -14,13 +14,17 @@ import subprocess
 import sys
 
 if __package__:
-    from .compose_report_v8 import (
+    from . import compose_report_v8
+    from .compose_report_v9 import (
         COMPOSER_PATH, COMPOSER_DEPENDENCIES, FRESH_SCHEMA_VERSION, compose, composition_manifest, figure_caption_body,
     )
+    from .report_issue_checks import collect_report_issues
 else:
-    from compose_report_v8 import (
+    import compose_report_v8
+    from compose_report_v9 import (
         COMPOSER_PATH, COMPOSER_DEPENDENCIES, FRESH_SCHEMA_VERSION, compose, composition_manifest, figure_caption_body,
     )
+    from report_issue_checks import collect_report_issues
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = 'upstage/solar-pro4'
@@ -589,13 +593,15 @@ def validate_document(doc, expected_figures=None):
             if '11' not in caption_sources:
                 raise ValueError('Figure 1 ex vivo probe relation requires its source citation [11].')
         numbering = [('Table', table_captions)]
-        if doc.get('schema_version') != 8:
+        if doc.get('schema_version') not in (8, 9):
             numbering.append(('Figure', captions))
         for name, values in numbering:
             if any(not value.startswith(f'{name} {i}.') for i, value in enumerate(values, 1)):
                 raise ValueError(f'{name} captions must be numbered sequentially.')
         for number, caption in enumerate(captions, 1):
             if doc.get('schema_version') == 8:
+                compose_report_v8.figure_caption_body(caption, number, require_label=True)
+            elif doc.get('schema_version') == 9:
                 figure_caption_body(caption, number, require_label=True)
             elif re.match(rf'Figure {number}\.\s*Figure\s+{number}(?=[\s.:]|$)', caption, re.IGNORECASE):
                 raise ValueError(f'Figure {number} caption repeats its leading label.')
@@ -610,7 +616,7 @@ def validate_document(doc, expected_figures=None):
         raise ValueError('Expected exactly three report tables; revise the generation instructions.')
     fields = list(report_claim_text(doc))
     for value in fields:
-        validate_claim_boundaries(value, legacy_harm_scope=doc.get('schema_version') not in (6, 7, 8))
+        validate_claim_boundaries(value, legacy_harm_scope=doc.get('schema_version') not in (6, 7, 8, 9))
     text = ' '.join(fields)
     cited={n for group in re.findall(r'\[([0-9,;\s]+)\]',text) for n in re.findall(r'\d+',group)}
     if cited!={ref['id'] for ref in refs} or len(cited)<8:
@@ -621,7 +627,7 @@ def validate_document(doc, expected_figures=None):
         # Older saved reports preserve their existing prose-based check.
         if doc.get('schema_version', 1) == 1:
             validate_directional_hypothesis(doc['sections'][5])
-        elif doc.get('schema_version') in (3, 4, 5, 6, 7, 8):
+        elif doc.get('schema_version') in (3, 4, 5, 6, 7, 8, 9):
             validate_pgx_prose(doc['sections'][4])
             validate_reproducibility_paragraph(doc['sections'][5]['blocks'][-1])
         validate_primary_measurement_coverage(doc['sections'][3])
@@ -643,15 +649,15 @@ def validate_fresh_response(content, doc):
     validate_document(doc, expected_figures=REPORT_FIGURES)
     validate_fresh_clinical_table_note(content)
     schema = content.get('schema_version')
-    if schema in (7, 8) and any(INTERNAL_PROJECT_FIELD.search(text) for text in report_visible_text(doc)):
+    if schema in (7, 8, 9) and any(INTERNAL_PROJECT_FIELD.search(text) for text in report_visible_text(doc)):
         raise ValueError('The visible manuscript contains an internal project field name.')
     for field in report_claim_text(doc):
         if affirmative_claim(E03_WRONG_LABEL_ASSERTION, field) or (
-            schema in (7, 8) and affirmative_claim(E03_AMBIGUOUS_LABEL_OWNER, field)
+            schema in (7, 8, 9) and affirmative_claim(E03_AMBIGUOUS_LABEL_OWNER, field)
         ):
             raise ValueError('E03 is reported in the fluvoxamine product label [15], section 7.2; '
                              'lorazepam is the comparator drug.')
-        if schema in (5, 6, 7, 8):
+        if schema in (5, 6, 7, 8, 9):
             if affirmative_claim(OT_QUERY_COUNT_AS_RETURNED, field):
                 raise ValueError('The Open Targets query count is not the returned matching ID count.')
             if affirmative_claim(SUMMARY_CHEMBL_SCOPE, field):
@@ -664,20 +670,27 @@ def validate_fresh_response(content, doc):
                 raise ValueError('Remove drafting instructions from the report and state the evidence directly.')
             if affirmative_claim(AC50_ONLY_WHEN_ALLOWED, field, STRICT_AND_AC50_COMPARISON):
                 raise ValueError('Scope the single shared context to the AC50-inclusive profile; the flagged profile has a different context.')
-        if schema in (6, 7, 8) and any(
+        if schema in (6, 7, 8, 9) and any(
             affirmative_claim(pattern, field, MEASUREMENT_UNCERTAINTY_PREFIX)
             for pattern in (NO_MEASURED_HARM_INCIDENCE, NEITHER_STUDY_ESTIMATED_HARM)
         ):
             raise ValueError('The reviewed sources provide no clinical harm incidence estimate or basis for asserting what the studies measured.')
-        if schema in (7, 8) and affirmative_claim(STRICT_SOURCE_SCOPE_CONFLATION, field):
+        if schema in (7, 8, 9) and affirmative_claim(STRICT_SOURCE_SCOPE_CONFLATION, field):
             raise ValueError('Source-group exclusions use all screened activity records, not the strict assay subset.')
-        if schema in (7, 8) and OBSERVED_REPORT_DRAFT_ECHO.search(field):
+        if schema in (7, 8, 9) and OBSERVED_REPORT_DRAFT_ECHO.search(field):
             raise ValueError('Remove drafting instructions from the report and state the evidence directly.')
-        if schema == 8 and affirmative_claim(CPIC_PAIR_ACTIONABILITY, CPIC_UNRESOLVED_QUESTION.sub(' ', field)):
+        if schema in (8, 9) and affirmative_claim(CPIC_PAIR_ACTIONABILITY, CPIC_UNRESOLVED_QUESTION.sub(' ', field)):
             raise ValueError('CPIC pair membership does not establish actionability without guideline evidence.')
 
 
 def validate_generated_content(content, doc, evidence):
+    issues = collect_report_issues(content, evidence)
+    if issues:
+        raise ValueError(' '.join(f'{issue["path"]}: {issue["message"]}' for issue in issues))
+    validate_generated_structure(content, doc, evidence)
+
+
+def validate_generated_structure(content, doc, evidence):
     validate_fresh_response(content, doc)
     registry = {item['id']: item for item in evidence['citation_registry']}
     for ref in doc['references']:
@@ -701,14 +714,16 @@ def draft_diagnostics(raw: bytes, digest_bytes: bytes):
     try:
         content = json.loads(raw)
         phase = 'compose'
+        result['issues'].extend(collect_report_issues(content, evidence))
         doc = compose(content, evidence)
         phase = 'validate'
-        validate_generated_content(content, doc, evidence)
+        validate_generated_structure(content, doc, evidence)
     except (ValueError, TypeError, KeyError, IndexError, StopIteration) as error:
-        result['status'] = 'invalid_json' if phase == 'decode' else 'invalid_report'
         result['issues'].append({
             'phase': phase, 'kind': type(error).__name__, 'message': ' '.join(str(error).split())[:300],
         })
+    if result['issues']:
+        result['status'] = 'invalid_json' if phase == 'decode' else 'invalid_report'
     return result
 
 
@@ -813,7 +828,7 @@ def main():
     fixed_sources = [
         bundle, digest, *(ROOT / path for path in (COMPOSER_PATH, *COMPOSER_DEPENDENCIES)),
         *(ROOT / 'skill' / name for name in ('solar_request.md', 'solar_final_request.md', 'generation_provenance.py',
-                                           'build_report_digest.py', 'SKILL.md', 'report_brief.md',
+                                           'build_report_digest.py', 'report_issue_checks.py', 'SKILL.md', 'report_brief.md',
                                            'visualization_revision_brief.md')), ROOT / 'opencode.json', Path(__file__),
     ]
     workflow = {

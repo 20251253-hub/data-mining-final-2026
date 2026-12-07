@@ -9,14 +9,13 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from experiment.tests import test_report_facts_v5 as fixtures
+from experiment.tests.test_clinical_context_v9 import fixture_digest, synthetic_content
 from skill import compose_report_v7, compose_report_v8, generation_provenance, run_solar_report
 
 
 def legacy_fixture():
-    case = fixtures.ReportFactsTests()
-    case.setUp()
-    content, digest = case.schema_seven_fixture()
+    digest = fixture_digest()
+    content = synthetic_content(7, digest)
     row = next(row for row in content['sections'][1]['table']['rows'] if row['source'] == 'CPIC')
     row['connection'] = 'Recorded drug–gene pairs and linked guideline evidence where available'
     return content, digest
@@ -86,10 +85,11 @@ class TwoPassSolarWriterTests(unittest.TestCase):
                 run_solar_report.validate_fresh_response(content, doc)
 
     def test_draft_diagnostics_bind_verified_inputs_and_leave_raw_untouched(self):
-        content, digest = legacy_fixture()
-        content['schema_version'] = 8
+        digest = fixture_digest()
+        content = synthetic_content(9, digest)
         frozen = run_solar_report.json_bytes(digest)
         for raw, status in ((b'{broken', 'invalid_json'), (b'{}', 'invalid_report'),
+                            (run_solar_report.json_bytes(synthetic_content(8, digest)), 'invalid_report'),
                             (run_solar_report.json_bytes(content), 'pass')):
             with self.subTest(status=status):
                 result = run_solar_report.draft_diagnostics(raw, frozen)

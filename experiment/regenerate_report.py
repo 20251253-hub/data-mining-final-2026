@@ -26,7 +26,8 @@ PUBLIC_CODE = (
     "experiment/export_report_pdf.ps1", "experiment/verify_report.py",
     "skill/SKILL.md", "skill/report_brief.md", "skill/visualization_revision_brief.md",
     "skill/compose_report.py", "skill/compose_report_v5.py", "skill/compose_report_v6.py",
-    "skill/compose_report_v7.py", "skill/compose_report_v8.py", "skill/generation_provenance.py",
+    "skill/compose_report_v7.py", "skill/compose_report_v8.py", "skill/compose_report_v9.py",
+    "skill/generation_provenance.py", "skill/report_issue_checks.py",
     "skill/fresh_review_contract.json",
     "skill/prepare_solar_input.py", "skill/build_report_digest.py",
     "skill/run_solar_report.py", "skill/solar_request.md", "skill/solar_final_request.md",
@@ -185,7 +186,7 @@ def output_gate(project, model_started):
     sys.path.insert(0, str(project / "skill"))
     try:
         sys.dont_write_bytecode = True
-        from compose_report_v8 import FRESH_SCHEMA_VERSION, composition_matches
+        from compose_report_v9 import FRESH_SCHEMA_VERSION, composition_matches
         from generation_provenance import verify_workflow
         if not composition_matches(project, generation):
             raise ValueError("The composition wrapper or its frozen dependency differs from the recorded generation.")

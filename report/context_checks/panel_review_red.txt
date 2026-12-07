@@ -1,0 +1,16 @@
+E
+======================================================================
+ERROR: test_inner_panel_reference_is_not_a_duplicate_whole_figure_label (experiment.tests.test_clinical_context_v9.ClinicalContextV9Tests.test_inner_panel_reference_is_not_a_duplicate_whole_figure_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_clinical_context_v9.py", line 125, in test_inner_panel_reference_is_not_a_duplicate_whole_figure_label
+    self.assertEqual(compose_report_v9.figure_caption_body(target, 1), 'Figure 1A shows the identity mapping.')
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\compose_report_v9.py", line 99, in figure_caption_body
+    raise ValueError(f'Figure {number} caption repeats its leading label.')
+ValueError: Figure 1 caption repeats its leading label.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (errors=1)

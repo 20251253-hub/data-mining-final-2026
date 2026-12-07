@@ -4,6 +4,7 @@ import copy
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -59,8 +60,13 @@ class ReportStructureTests(unittest.TestCase):
             with self.subTest(kind=kind):
                 self.doc = copy.deepcopy(self.reviewed)
                 block = self.blocks(kind)[0]
-                block["caption"] = block["caption"].replace(f"{kind.title()} 1.", f"{kind.title()} 2.", 1)
-                with self.assertRaisesRegex(ValueError, rf"{kind.title()} captions must be numbered sequentially"):
+                self.validate()
+                original = block['caption']
+                block['caption'] = re.sub(rf'^({kind}\s+)1(?=[\s.:])',
+                                          lambda match: match[1] + '2', original,
+                                          count=1, flags=re.IGNORECASE)
+                self.assertNotEqual(original, block['caption'], 'The deliberate number mutation must occur.')
+                with self.assertRaises(ValueError):
                     self.validate()
 
     def test_table_cell_count_must_match_column_count(self):

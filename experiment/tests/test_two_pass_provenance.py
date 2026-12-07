@@ -28,7 +28,10 @@ class TwoPassProvenanceTests(unittest.TestCase):
         from skill.run_solar_report import draft_diagnostics
         diagnostics = draft_diagnostics(b'not valid JSON', b'{}')
         self.put('report/solar_draft_diagnostics.json', encoded(diagnostics))
-        self.put('report/solar_content.json', b'{"schema_version":8}')
+        self.put('report/solar_content.json', b'{"schema_version":9}')
+        source_root = Path(__file__).resolve().parents[2]
+        for filename in ('run_solar_report.py', 'report_issue_checks.py'):
+            self.put('skill/' + filename, (source_root/'skill'/filename).read_bytes())
         self.stages = [self.make_stage(name) for name in ('draft', 'final')]
         final = self.stages[1]
         self.gen = {
@@ -40,6 +43,8 @@ class TwoPassProvenanceTests(unittest.TestCase):
             'private_run_directory': final['private_directory'],
             'private_export_sha256': final['private_export_sha256'],
             'fresh_content_sha256': final['raw_sha256'],
+            'input_hashes': {path: self.hash(path) for path in
+                             ('skill/run_solar_report.py', 'skill/report_issue_checks.py')},
         }
 
     def put(self, name, value):
@@ -94,7 +99,7 @@ class TwoPassProvenanceTests(unittest.TestCase):
         self.assertFalse(result['provider_exports_checked'])
 
     def test_final_raw_must_match_export_not_only_rewritten_hash(self):
-        self.put('report/solar_content.json', b'{"schema_version":8,"altered":true}')
+        self.put('report/solar_content.json', b'{"schema_version":9,"altered":true}')
         self.gen['fresh_content_sha256'] = self.stages[1]['raw_sha256'] = self.hash('report/solar_content.json')
         with self.assertRaises(ValueError):
             self.verify()
@@ -178,24 +183,53 @@ class TwoPassProvenanceTests(unittest.TestCase):
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 self.verify()
 
-    def test_saved_report_entrypoint_cannot_skip_schema8_lineage(self):
+    def test_saved_report_entrypoint_cannot_skip_two_pass_lineage(self):
         from experiment import verify_report
         report = self.root / 'report'
-        self.put('report/solar_report.json', encoded({'schema_version': 8}))
-        stripped = copy.deepcopy(self.gen)
-        stripped.pop('fresh_content_sha256')
-        stripped['output_sha256'] = self.hash('report/solar_report.json')
-        self.put('report/generation_manifest.json', encoded(stripped))
-        self.put('report/render_manifest.json', b'{}')
-        with patch.object(verify_report, 'ROOT', self.root), patch.object(verify_report, 'REPORT', report):
-            with self.assertRaisesRegex(ValueError, 'Schema 8 requires'):
-                verify_report.main()
+        for schema in (8, 9):
+            self.put('report/solar_report.json', encoded({'schema_version': schema}))
+            stripped = copy.deepcopy(self.gen)
+            stripped.pop('fresh_content_sha256')
+            stripped['output_sha256'] = self.hash('report/solar_report.json')
+            self.put('report/generation_manifest.json', encoded(stripped))
+            self.put('report/render_manifest.json', b'{}')
+            with self.subTest(schema=schema), patch.object(verify_report, 'ROOT', self.root), patch.object(verify_report, 'REPORT', report):
+                with self.assertRaisesRegex(ValueError, f'Schema {schema} requires'):
+                    verify_report.main()
 
     def test_absent_interrupted_journal_does_not_claim_zero_calls(self):
         from experiment import regenerate_report
         recorded = regenerate_report.generation_attempts(self.root)
         self.assertFalse(recorded['workflow_manifest_available'])
         self.assertIsNone(recorded['model_attempts_started'])
+
+    def test_diagnostic_algorithm_fingerprints_are_required(self):
+        for path in ('skill/run_solar_report.py', 'skill/report_issue_checks.py'):
+            original = self.gen['input_hashes'][path]
+            for wrong in (None, '0' * 64):
+                with self.subTest(path=path, recorded=wrong):
+                    if wrong is None:
+                        self.gen['input_hashes'].pop(path)
+                    else:
+                        self.gen['input_hashes'][path] = wrong
+                    for exports in (True, False):
+                        with self.assertRaises(ValueError):
+                            self.verify(exports)
+            self.gen['input_hashes'][path] = original
+
+    def test_valid_draft_still_requires_diagnostic_algorithm_identity(self):
+        # Absence of claim issues must not waive algorithm identity. The separate
+        # writer tests exercise actual valid schema9 evidence/diagnostics.
+        from skill import run_solar_report
+        diagnostics = json.loads((self.root/'report/solar_draft_diagnostics.json').read_bytes())
+        diagnostics.update(status='pass', issues=[])
+        self.put('report/solar_draft_diagnostics.json', encoded(diagnostics))
+        self.stages[1]['input_hashes']['report/solar_draft_diagnostics.json'] = self.hash('report/solar_draft_diagnostics.json')
+        with patch.object(run_solar_report, 'draft_diagnostics', return_value=diagnostics):
+            self.assertTrue(self.verify(False)['pass'])
+            self.gen['input_hashes'].pop('skill/report_issue_checks.py')
+            with self.assertRaises(ValueError):
+                self.verify(False)
 
     def test_failed_database_inspection_does_not_claim_zero_credentials(self):
         from experiment import regenerate_report

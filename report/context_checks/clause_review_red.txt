@@ -1,0 +1,46 @@
+FF
+======================================================================
+FAIL: test_source_dependence_is_a_distinct_clause_with_its_own_measure (experiment.tests.test_clinical_context_v9.ClinicalContextV9Tests.test_source_dependence_is_a_distinct_clause_with_its_own_measure) (sentence='Record counts measure screening coverage and source dependence is assessed using shared target IDs.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_clinical_context_v9.py", line 186, in test_source_dependence_is_a_distinct_clause_with_its_own_measure
+    self.assertEqual(report_issue_checks.collect_report_issues(candidate, evidence), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'phase': 'claim', 'kind': 'ValueError', [191 chars]e.'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'phase': 'claim', 'kind': 'ValueError', 'path': 'sections[2].figures[0].caption', 'message': 'The source-exclusion outcome counts shared screened target IDs per drug pair. Activity record counts describe the filter or input coverage.'}
+
++ []
+- [{'kind': 'ValueError',
+-   'message': 'The source-exclusion outcome counts shared screened target IDs '
+-              'per drug pair. Activity record counts describe the filter or '
+-              'input coverage.',
+-   'path': 'sections[2].figures[0].caption',
+-   'phase': 'claim'}]
+
+======================================================================
+FAIL: test_prior_negation_does_not_waive_a_new_affirmative_clause (experiment.tests.test_clinical_context_v9.ClinicalContextV9Tests.test_prior_negation_does_not_waive_a_new_affirmative_clause)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_clinical_context_v9.py", line 195, in test_prior_negation_does_not_waive_a_new_affirmative_clause
+    self.assertEqual([item['path'] for item in report_issue_checks.collect_report_issues(candidate, evidence)], [
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'sections[2].figures[0].caption', 'sections[3].table.rows[0].observed_finding',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ])
+    ^^
+AssertionError: Lists differ: [] != ['sections[2].figures[0].caption', 'sections[3].table.rows[0].observed_finding']
+
+Second list contains 2 additional elements.
+First extra element 0:
+'sections[2].figures[0].caption'
+
+- []
++ ['sections[2].figures[0].caption', 'sections[3].table.rows[0].observed_finding']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.024s
+
+FAILED (failures=2)

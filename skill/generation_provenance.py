@@ -17,11 +17,11 @@ STAGE_INPUTS = {
 }
 STAGE_INSTRUCTIONS = {
     'draft': ('Read both attached files completely. Author a new English research manuscript using '
-              'schema_version 8 and the complete content contract. Return only the complete content JSON. '
+              'schema_version 9 and the complete content contract. Return only the complete content JSON. '
               'Use no tools except reading the supplied local files.'),
     'final': ('Read all five attached files completely. Independently check the same-trial draft against '
               'the frozen evidence and both writing instructions, including the deterministic diagnostics. '
-              'Write the complete final English manuscript as schema_version 8 content JSON. Do not return '
+              'Write the complete final English manuscript as schema_version 9 content JSON. Do not return '
               'a review, patch or partial response. Use no tools except reading the supplied local files.'),
 }
 RAW_PATHS = {'draft': 'report/solar_draft.txt', 'final': 'report/solar_content.json'}
@@ -225,6 +225,12 @@ def verify_workflow(project, generation, *, require_exports):
         require(generation.get(field) == final.get(key), 'Top-level generation aliases must identify the final stage.')
     require(not any(generation.get(k) for k in ('revision_sha256', 'visualization_revision_sha256', 'correction_sha256')),
             'Historical manuscript revision is not a fresh two-pass run.')
+    if read(project / RAW_PATHS['final']).get('schema_version') == 9:
+        algorithm_hashes = generation.get('input_hashes')
+        require(isinstance(algorithm_hashes, dict), 'Missing diagnostic algorithm identity.')
+        for relative in ('skill/run_solar_report.py', 'skill/report_issue_checks.py'):
+            require(algorithm_hashes.get(relative) == sha(local_path(project, relative)),
+                    f'Missing or changed diagnostic algorithm fingerprint: {relative}.')
     if __package__:
         from .run_solar_report import draft_diagnostics
     else:

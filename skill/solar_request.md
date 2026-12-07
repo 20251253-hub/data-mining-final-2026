@@ -108,7 +108,7 @@ E03 [15]의 출처 제품은 fluvoxamine maleate tablets이고, 해당 위치는
 
 임상 위해 발생률이나 상승독성 추정의 가용성을 말할 때 주어는 E01 초록, E03 라벨 기술 또는 이번에 수집한 근거로 한정한다. 두 연구 전체를 주어로 삼아 그 지표를 측정·평가·추정하지 않았다고 단정하지 않는다. 수집한 발췌본으로는 시행 여부를 알 수 없다.
 
-이 절의 결과 제시는 표 3과 그림 3이 담당한다. 본문 한 문단은 약 60–80단어로, 별도 연구의 PK 차이로 두 요법의 임상 위해 차이나 상승작용을 추정할 수 없는 이유와 유전형·정신운동 자료의 참여자가 다르다는 점을 해석한다. 연구 소개와 정량값은 표에서 확인할 수 있다. 표 3은 study/source, population and observed comparison, observed finding, interpretation limit의 네 열로 표시된다. 입력은 각 연구당 객체 한 행(E01, E03, E17, E16)이다. `evidence_id`, `citation_id`, `review_scope`, `source_locator`는 아래 JSON의 고정된 원천 값이다. 독자에게 표시되는 모집단과 연구 비교, 관찰, 해석 한계의 세 문자열은 Solar가 아래 사실로 직접 작성한다. 네 근거의 인용은 각각의 출처 셀에 표시된다.
+이 절의 결과 제시는 표 3과 그림 3이 담당한다. 본문 한 문단은 약 60–80단어로, 별도 연구의 PK 차이로 두 요법의 임상 위해 차이나 상승작용을 추정할 수 없는 이유와 유전형·정신운동 자료의 참여자가 다르다는 점을 해석한다. 연구 소개와 정량값은 표에서 확인할 수 있다. 표 3은 study/source, population and observed comparison, observed finding, interpretation limit의 네 열로 표시된다. 입력은 각 연구당 객체 한 행(E01, E03, E17, E16)이다. `evidence_id`, `citation_id`, `review_scope`, `source_locator`는 아래 JSON의 고정된 원천 값이다. 각 연구의 모집단과 비교 설계는 코드에서 검증해 표시한다. Solar는 관찰 및 해석 한계를 직접 작성하고 측정 필드의 값을 제공한다. 네 근거의 인용은 각각의 출처 셀에 표시된다.
 
 표 3의 `note`는 빈 문자열이다. 초록 검토(E01·E16·E17)와 라벨 검토(E03 §7.2)는 각 행에 표시한다. E03의 원논문을 확인하지 못했다는 점은 그 행의 해석 한계에 쓴다. E01의 불확실성과 E03의 정성 비교 범위는 해당 행 또는 그림 3 캡션에서 설명한다. E02와 E01의 재인용 관계는 그림 1에 둔다.
 
@@ -121,7 +121,7 @@ E03 [15]의 출처 제품은 fluvoxamine maleate tablets이고, 해당 위치는
 | E17 [2] | 60 healthy men, 20 per group | fluvoxamine alone; alprazolam alone; coadministration | three parallel groups; genotype stratification not reported |
 | E16 [5] | 23 Japanese psychiatric outpatients | alprazolam monotherapy; alprazolam with fluvoxamine | within-patient observations; random ordering not reported in the available abstract |
 
-배정 순서가 미보고인 경우 표에서 순서의 분류를 생략하거나 미보고로 표시한다. E01을 diazepam 단독군과 fluvoxamine 단독군의 비교로 바꾸지 않는다.
+본문과 캡션은 아래 연구 비교를 해석하며, 배정 순서와 방법은 출처가 확인한 범위에서 설명한다. E01은 동일 참여자의 diazepam 단독 시기와 fluvoxamine 병용 시기를 비교한다.
 
 E01의 정량 결과 두 건은 `measurements`의 객체로만 입력한다. `measure_id`, `endpoint`, `before`, `after`, `unit`, `p`를 아래 값으로 채운다. 조판 코드가 평가변수별로 단독·병용 값, 단위와 p값을 함께 검증하여 관찰 열에 표시한다. E01의 `observed_finding`은 활성 대사체 노출과 모약물 최고 농도 관찰만 서술한다. E03, E17, E16의 `measurements`는 빈 배열이다. 각 행의 `observed_finding`에 해당 연구의 관찰 결과를 설명한다.
 
@@ -165,12 +165,12 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 
 ## NEW CONTENT JSON 형식
 
-최상위 `facts` 객체에는 근거 요약의 `report_facts` 값을 같은 키와 JSON 타입으로 옮긴다. 표 제목, 표 2 추출 건수, 검증된 근거 범위와 기술 문단은 코드가 표시한다. 직접 작성하는 문장에는 독자가 이해할 과학적 연결과 해석을 적고 JSON 키나 내부 자료 변수명이 표시되지 않게 한다.
+최상위 `facts` 객체에는 근거 요약의 `report_facts` 값을 같은 키와 JSON 타입으로 옮긴다. 표 제목, 표 2 추출 건수, 표 3의 표본과 실제 비교 설계, 검증된 근거 범위와 기술 문단은 코드가 표시한다. 표 3의 행은 아래 필드만 작성한다. E01에서 두 평가변수의 수치 쌍은 측정 필드에 담고, 관찰 문장에는 활성 대사체와 모약물 최고농도처럼 별도로 보고된 결과를 기술한다. 직접 작성하는 문장에는 독자가 이해할 과학적 연결과 해석을 적는다.
 
-스키마 키와 필드 구조를 유지하고 표시할 값은 줄바꿈·Markdown·HTML 없이 영문으로 새로 작성한다. 제목과 그림 캡션에 번호를 넣지 않는다. 표 1은 문자열 배열 행, 표 2와 표 3은 아래처럼 객체 행이다. 3·5·6절의 `table`은 null이다. 그림 캡션 수는 [0,1,1,1,2,0], 본문 문단 수는 [2,1,1,1,2,1]이다. 6절은 `design`과 `design_notes`를 추가한다. 150–180단어 안팎의 초록에 질문·연결 방법·비교 가능성과 출처 의존성·근거가 허용하는 결론을 담는다.
+스키마 키와 필드 구조를 유지하고 표시할 값은 줄바꿈·Markdown·HTML 없이 영문으로 새로 작성한다. 표 1은 문자열 배열 행, 표 2와 표 3은 아래처럼 객체 행이다. 3·5·6절의 `table`은 null이다. 그림 캡션 수는 [0,1,1,1,2,0], 본문 문단 수는 [2,1,1,1,2,1]이다. 6절은 `design`과 `design_notes`를 추가한다. 150–180단어 안팎의 초록에 질문·연결 방법·비교 가능성과 출처 의존성·근거가 허용하는 결론을 담는다.
 
 {
- "schema_version":8, "title":"", "abstract_heading":"Abstract", "abstract":"",
+ "schema_version":9, "title":"", "abstract_heading":"Abstract", "abstract":"",
  "facts":{
   "ot_ids":{"queried":12,"matched":11,"no_return":1},
   "strict_filter":{"endpoints":["Ki","Kd","IC50","EC50"],"relation":"=","unit":"nM","positive_only":true,"allowed_validity":["","Manually validated"],"exclude_potential_duplicates":true},
@@ -193,10 +193,10 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
   ], "note":"", "citation_ids":["23","24","16","17","18","19","20","21","22","25","15"]}, "figures":[{"caption":"", "citation_ids":["4","11","6","1","15","16","17","18","19","23"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17"]}], "table":null, "figures":[{"caption":"", "citation_ids":["17"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]}], "table":{"columns":["Study/source","Population and observed comparison","Observed finding","Interpretation limit"], "rows":[
-   {"evidence_id":"E01","citation_id":"1","review_scope":"abstract_checked","source_locator":"Abstract: control versus concurrent fluvoxamine","population":"","observed_finding":"","interpretation_limit":"","measurements":[{"measure_id":"M01","endpoint":"apparent oral clearance","before":"0.40","after":"0.14","unit":"mL/min/kg","p":"p<0.01"},{"measure_id":"M02","endpoint":"elimination half-life","before":"51","after":"118","unit":"hours","p":"p<0.01"}]},
-   {"evidence_id":"E03","citation_id":"15","review_scope":"full_label_section_checked","source_locator":"SPL section 7.2 / Lorazepam","population":"","observed_finding":"","interpretation_limit":"","measurements":[]},
-   {"evidence_id":"E17","citation_id":"2","review_scope":"abstract_checked","source_locator":"Abstract: three parallel groups, repeated administration","population":"","observed_finding":"","interpretation_limit":"","measurements":[]},
-   {"evidence_id":"E16","citation_id":"5","review_scope":"abstract_checked","source_locator":"Abstract: within-patient monotherapy and coadministration observations","population":"","observed_finding":"","interpretation_limit":"","measurements":[]}
+   {"evidence_id":"E01","citation_id":"1","review_scope":"abstract_checked","source_locator":"Abstract: control versus concurrent fluvoxamine","observed_finding":"","interpretation_limit":"","measurements":[{"measure_id":"M01","endpoint":"apparent oral clearance","before":"0.40","after":"0.14","unit":"mL/min/kg","p":"p<0.01"},{"measure_id":"M02","endpoint":"elimination half-life","before":"51","after":"118","unit":"hours","p":"p<0.01"}]},
+   {"evidence_id":"E03","citation_id":"15","review_scope":"full_label_section_checked","source_locator":"SPL section 7.2 / Lorazepam","observed_finding":"","interpretation_limit":"","measurements":[]},
+   {"evidence_id":"E17","citation_id":"2","review_scope":"abstract_checked","source_locator":"Abstract: three parallel groups, repeated administration","observed_finding":"","interpretation_limit":"","measurements":[]},
+   {"evidence_id":"E16","citation_id":"5","review_scope":"abstract_checked","source_locator":"Abstract: within-patient monotherapy and coadministration observations","observed_finding":"","interpretation_limit":"","measurements":[]}
   ], "note":"", "citation_ids":[]}, "figures":[{"caption":"", "citation_ids":["1","15"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["15","20"]},{"text":"", "citation_ids":["4","6","10","5","2"]}], "table":null, "figures":[{"caption":"", "citation_ids":["20"]},{"caption":"", "citation_ids":["1","15","4","6","10","5","2"]}]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["17","1","15","4","6","11"]}], "design":{"status":"untested observational design","population":"psychiatric outpatients","index_event":"new clinically recorded fluvoxamine prescription","group_a":"existing diazepam users","group_b":"existing lorazepam users","outcome":"standardized psychomotor performance","window_days":14,"greater_deterioration_in":"group_a"}, "design_notes":{"data_status":"","adjustment":"","interpretation":""}, "table":null, "figures":[]}
@@ -204,4 +204,4 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
  "references_heading":"References"
 }
 
-반환 전 확인할 값은 schema_version=8, 여섯 절, 그림 캡션 다섯 개, 표 2의 출처별 연결 역할과 인용, 6절 종합 문단 하나와 관찰 설계다. 표 1 주석의 조회일·목록별 행 수·외부 fluvoxamine CID, E01 평가변수별 값·단위·p값, 각 임상 연구의 출처 범위와 인용을 대조한다. 새 JSON만 반환한다.
+반환 전 확인할 값은 schema_version=9, 여섯 절, 그림 캡션 다섯 개, 표 2의 출처별 연결 역할과 인용, 6절 종합 문단 하나와 관찰 설계다. 표 1 주석의 조회일·목록별 행 수·외부 fluvoxamine CID, E01 평가변수별 값·단위·p값, 각 임상 연구의 출처 범위와 인용을 대조한다. 새 JSON만 반환한다.

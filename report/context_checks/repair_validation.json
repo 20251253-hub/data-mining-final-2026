@@ -1,0 +1,100 @@
+{
+  "pass": true,
+  "checked_at_utc": "2026-12-07T11:53:48.819905+00:00",
+  "analysis_checks": 147,
+  "figure_checks": 20,
+  "unchanged_scientific_outputs": {
+    "analysis_csv": {
+      "count": 24,
+      "mismatches": []
+    },
+    "visualization_csv": {
+      "count": 4,
+      "mismatches": []
+    },
+    "individual_plots": {
+      "count": 16,
+      "mismatches": []
+    }
+  },
+  "unchanged_composer_sha256": {
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v7.py": "24feacf99bad0d4fd2e4d6f1c3f9eaa8b35499fd92ddb90ed950cbe1f918f5d2",
+    "skill/compose_report_v8.py": "c529e124eda34f2d592b70ef66c33429fa151e9e4e5df122473a3256a03e2e32"
+  },
+  "unchanged_prior_manuscript_sha256": {
+    "solar_content.json": "eeb15a75436ca273314063cedc4e93d50bdec315828cb0000fd614a39184ca87",
+    "solar_report.json": "b0c48597594f286383b09d15dd29cf7ab4fe1e56df8599597c0ca8a5d84f9a42",
+    "final_report.pdf": "6ba7d210a90e36731f30ecdd1a3fbaae18829d358b2b711bf167f8532f2754dd",
+    "final_report.docx": "95f6d7addd19a5a8f82b6bd19577c64d50091570a9a60fb778956fc20505574e"
+  },
+  "digest_sha256": "67561cee8361ddeeb87201de26d993b5ce600da24874587b9341f0254226bdc8",
+  "limitation": "These are code/data checks, not a new model-generation trial.",
+  "fresh_schema_version": 9,
+  "review_contract_version": 20,
+  "full_regression_tests": 197,
+  "workflow": "solar_two_pass_v1",
+  "source_hashes": {
+    "experiment/regenerate_report.py": "adf55a9339e04836b4dc4ef733df1599d6efe791350641bd9be6e1cbe8050bdc",
+    "experiment/tests/test_clinical_context_v9.py": "175700640dc7a704141bdbc2d8a727937def4be21ed3cc88173f6172e5b5c5b7",
+    "experiment/tests/test_digest_evidence_projection.py": "c905bc95b9b0225215f97242c9dffa5409da9cfe9a18ec6a04584157d423c5e9",
+    "experiment/tests/test_fresh_generation.py": "471fc596983e903ec4d414fe44c70b7d65493c7b8ca0c5ec58bd625a0b680efd",
+    "experiment/tests/test_identifier_linkage.py": "57e2eba35448e6f015309e1ed4c6203f8ab1cac357d86f199f4a74ac3e42f156",
+    "experiment/tests/test_model_environment.py": "5b180dfc0307d4e8c0ec74bf3f1f59865c1c0cff7d25a42da1275b18b6a5866f",
+    "experiment/tests/test_raw_normalization.py": "77b1e9a2c504413b54e3ea04f98e9a79a54b64321f58b544dc0718111b74879e",
+    "experiment/tests/test_report_facts_v5.py": "5266801754fbd06b4d8267e2955dfb9023560bd6ec97220c5a9e44d2a7a7bb2a",
+    "experiment/tests/test_scientific_scope_regressions.py": "d117835602427367785a06ed5433b715efbfadf859facdd2b6a21b0f6ccf582b",
+    "experiment/tests/test_structured_generation.py": "2e62883ad23d19701db1eca33a41b65dc2fb8fd6548f4b8b97442dc20cff4a71",
+    "experiment/tests/test_two_pass_provenance.py": "f04ecf4e61358d8410fbb59600e506fda0e98ea9b4c9d74066c29461e6832fef",
+    "experiment/tests/test_two_pass_solar_writer.py": "66a2cada26be888ee715ab6fc760af9e3be27ac57e441875b42ea0812b659ec6",
+    "experiment/verify_report.py": "f8dfff0a91be11d7e1b1763d9c75d0357c4c948ce3185ea47c1c0f907a2991cc",
+    "skill/SKILL.md": "aa1cd96fa940691b10009e20fdbb37626705c86ef8e210a0b0226c124bdeb42e",
+    "skill/build_report_digest.py": "db0ed72ca9d0769e8f288874108e04a2cce33ee8750e48c4901adcb8a8f3ae2e",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v7.py": "24feacf99bad0d4fd2e4d6f1c3f9eaa8b35499fd92ddb90ed950cbe1f918f5d2",
+    "skill/compose_report_v8.py": "c529e124eda34f2d592b70ef66c33429fa151e9e4e5df122473a3256a03e2e32",
+    "skill/compose_report_v9.py": "812323a249297195223440942e5f7d23e06750d8e1b37e422d6e508278df398f",
+    "skill/correct_solar_report.py": "7ffe5d5b640922e2e179465edecbe86c0ba37656d9efad6fb21eca52fd32a2aa",
+    "skill/finalize_visualization_text.py": "a366f4e88816d82bd7c6185a53666d4860d9f6cc23fd05e3dc70a2ed7eb9e72d",
+    "skill/fresh_review_contract.json": "5f691f341bdd913cb405f23d283f74e7f985c0f85bc98c0ae311fff06ef5f70c",
+    "skill/generation_provenance.py": "e61b543f4ea206a5c9e11512f7cfab43c7db143ec7fef0189f2f76ae6c9efacd",
+    "skill/prepare_solar_input.py": "58f3a19a02855c7f0f4100af66682c1005e965749ef38b7a1583f426a200dbb7",
+    "skill/report_brief.md": "b2c2db803b2396f0c0262f8e5e8d8f74a4868620336a07088b9423014bce2d79",
+    "skill/report_issue_checks.py": "2aab6ed01048bac20dbc2654a06b0bfebbc1839d03a36c59aaaeb4e742e10f63",
+    "skill/revise_solar_report.py": "b39cdbb74d4212906ba40fffbf63228cacdbbbcdf8f070cd1e28c501c7d78587",
+    "skill/revise_visualizations.py": "f97321292354c3e856f2b850f609925ab1fa0d427cebe457e1595deca25b3048",
+    "skill/run_solar_report.py": "7e6c8a2121370689ec442322805f1aeb5e3dc7b183d2f6d9431456d901b42e1a",
+    "skill/solar_correction_request.md": "a0ab45cb2e8f051dcc7c4b0dbb3a6d93e20c388653b0e835e573deefdd26f086",
+    "skill/solar_final_request.md": "8e382ab8e00542b84f07e848cd3fc85efd7c1a1d0836d78a4b6fa9408ca642e8",
+    "skill/solar_request.md": "a3d3c3d61668b103c787a539d2554b3ca0d985e2a9e0f8469986dface3c4b867",
+    "skill/solar_revision_request.md": "7bfa5e1328708b9709045dc99f550af61de28ea53777304bc246fdec9cc9966e",
+    "skill/solar_visualization_final_request.md": "f13dab71fd584c340fb14a7030a95dbaa67d4c2df56eb8dc481f7ce19acfb1ff",
+    "skill/solar_visualization_repair_request.md": "c8a2296f99a104ee2678fd3287c6eca7d152238659f25c2f982bfb5c55e11cd7",
+    "skill/solar_visualization_request.md": "33ecb3885637c71daee6f09a0b2cdd28cd72821923d3b2e9042018432ee3df61",
+    "skill/visualization_revision_brief.md": "507ef510b9e5cbd73d438e41c0da921c635905f68d68aee5a4e504000a27c525"
+  },
+  "new_model_calls_during_source_checks": 0,
+  "independent_review": {
+    "provenance": {
+      "agent": "/root/fresh_failure_design",
+      "verdict": "CLEAR",
+      "independent_tests": 30,
+      "additional_parser_probes": 5,
+      "evidence_origin": "Native agent completion after independent test execution and file inspection.",
+      "scope": "Mandatory diagnostic algorithm fingerprints on online and offline paths, true and false caption boundary cases, unchanged historical composers."
+    },
+    "scientific_authoring": {
+      "agent": "/root/grader_zero_science",
+      "verdict": "PASS",
+      "independent_clause_probes": 7,
+      "focused_tests": 8,
+      "evidence_origin": "Native agent completion after independent source comparison, probes and tests.",
+      "scope": "Exact four clinical contexts with citation identity and uncertainty; original AB/AC/AD errors still detected; independent clauses and negation boundaries."
+    }
+  },
+  "limitations": "Source/unit checks and independent source reviews precede prospective model trials. They do not establish manuscript-level scientific acceptance."
+}

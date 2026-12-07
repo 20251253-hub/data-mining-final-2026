@@ -1,0 +1,23 @@
+{
+  "purpose": "Prospective test of source-bound clinical study context and bounded multi-issue draft diagnostics after AB/AC/AD failed qualification.",
+  "previous_accepted_release": "b3de4695f530a2e7757366520618556eabe948fb",
+  "preceding_round": "report/two_pass_checks/summary.json",
+  "schema_version": 9,
+  "review_contract_version": 20,
+  "workflow": "solar_two_pass_v1",
+  "planned_trials": [
+    {"trial": "AE", "runtime": "Independent live GitHub archive, empty staged report, two separate new Solar sessions and state directories; verified I Python and OpenCode runtime reused."},
+    {"trial": "AF", "runtime": "Independent live GitHub archive, empty staged report, two separate new Solar sessions and state directories; verified I Python and OpenCode runtime reused."},
+    {"trial": "AG", "runtime": "Independent live GitHub archive, empty staged report, two separate new Solar sessions and state directories; verified I Python and OpenCode runtime reused."}
+  ],
+  "model_calls_per_trial": 2,
+  "stage_contract": "Draft: one new Solar session receives frozen data-derived evidence and the authoring skill. Final: a distinct new Solar session receives those same files, the fixed final-review skill, only this trial's authentic draft and deterministic diagnostics. It returns the complete final manuscript. No earlier report, human-edited research prose, hidden third sample, fallback manuscript or patch merging is allowed. Each stage has one user prompt; provider continuation within that session is retained.",
+  "failure_contract": "Failed authentication, provenance, export or incomplete model response stops the workflow. A completed authentic draft with invalid JSON or report validation errors proceeds once with its unedited response and deterministic diagnostics. Final failure ends that trial. Preserve started invocations, private exports, both raw responses when available, first-pass status and final workflow outcome. A two-pass success is not a first-pass success.",
+  "scope": "Preserve empirical inputs, calculations, figures and all historical composers. Schema 9 binds Table 3 sample size, population and comparison design to the existing curated CSV and citation registry. A shared bounded collector reports known screened-denominator, duplicated-E01-measurement and source-exclusion-unit errors to the draft reviewer and final gate. Caption parsing preserves authored labels and legitimate figure or panel cross-references.",
+  "authorship": "Solar authors the research prose, clinical findings and limitations, and all five figure captions. Code supplies verified source counts, clinical population/comparison cells, quantitative measurements, neutral table titles, citations, layout and the technical provenance footer. Fixed factual context is not represented as new model-authored prose. Same-model second-pass checking is part of generation, not independent scientific review.",
+  "acceptance": "All three complete workflows must pass unchanged GitHub and staged-input checks, both-stage export and session provenance, the full uploaded regression suite against each new manuscript, independent statement-level scientific/editorial review and direct visual inspection of every PDF page. Mechanical validation cannot override scientific contradiction or missing required evidence. All declared failures remain visible.",
+  "selection": "Only if AE, AF and AG all qualify, choose fewer PDF pages, then fewer approximate words, then alphabetical label. Otherwise adopt none, preserve main and close the batch before addressing demonstrated defects in another prospectively identified revision.",
+  "stop": "Exactly this registered three-trial series from one frozen source. Publish a new main release only after all-three acceptance, selected-report offline replay and final live GitHub download verification.",
+  "limitations": "Same physical Windows computer and reused verified runtime, not three fresh operating systems or dependency installations. Earlier I installation evidence is separate. The provider alias is not pinned. The diagnostic collector covers specific demonstrated error patterns, not arbitrary scientific language. Finite accepted trials demonstrate the tested conditions; they cannot establish an error-free guarantee for all future model responses or environments.",
+  "published_before_trial_outputs": true
+}

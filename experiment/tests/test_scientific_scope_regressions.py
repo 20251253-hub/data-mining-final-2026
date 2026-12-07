@@ -125,7 +125,8 @@ class ScientificScopeRegressionTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         doc = json.loads((root/'report/solar_report.json').read_bytes())
         figure = next(block for block in doc['sections'][1]['blocks'] if block['type'] == 'figure')
-        original = figure['caption'].removeprefix('Figure 1. ')
+        # Correct labels may introduce a sentence, title or colon-delimited caption.
+        original = re.sub(r'^Figure\s+1(?=[\s.:])\s*[.:]?\s*', '', figure['caption'], count=1, flags=re.I)
         for opening, rejected in (
             ('Figure 1 traces chemical identity and interaction evidence across three layers. ', True),
             ('Figure 2 gives the corresponding sensitivity analysis. ', False),
@@ -133,7 +134,9 @@ class ScientificScopeRegressionTests(unittest.TestCase):
         ):
             with self.subTest(opening=opening):
                 figure['caption'] = 'Figure 1. ' + opening + original
-                if rejected:
+                # Schema 8's archived parser also rejected a different-number opening
+                # cross-reference. Schema 9 corrects that behavior; keep v8 replay frozen.
+                if rejected or doc.get('schema_version') == 8 and opening.startswith('Figure 2'):
                     with self.assertRaisesRegex(ValueError, 'Figure 1 caption repeats its leading label'):
                         run_solar_report.validate_document(doc, expected_figures=run_solar_report.REPORT_FIGURES)
                 else:
