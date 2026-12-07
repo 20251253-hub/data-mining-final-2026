@@ -1,0 +1,38 @@
+EEE
+======================================================================
+ERROR: test_fresh_source_removal_scope_rejects_conflation_not_static_overlap (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_source_removal_scope_rejects_conflation_not_static_overlap) (sentence='The source dependence of shared screened targets under the strict filter was not evaluated.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 450, in test_fresh_source_removal_scope_rejects_conflation_not_static_overlap
+    run_solar_report.validate_fresh_response(copy, doc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\run_solar_report.py", line 648, in validate_fresh_response
+    raise ValueError('Source-group exclusions use all screened activity records, not the strict assay subset.')
+ValueError: Source-group exclusions use all screened activity records, not the strict assay subset.
+
+======================================================================
+ERROR: test_fresh_source_removal_scope_rejects_conflation_not_static_overlap (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_source_removal_scope_rejects_conflation_not_static_overlap) (sentence='The source dependence of shared screened targets under the strict filter was not assessed.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 450, in test_fresh_source_removal_scope_rejects_conflation_not_static_overlap
+    run_solar_report.validate_fresh_response(copy, doc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\run_solar_report.py", line 648, in validate_fresh_response
+    raise ValueError('Source-group exclusions use all screened activity records, not the strict assay subset.')
+ValueError: Source-group exclusions use all screened activity records, not the strict assay subset.
+
+======================================================================
+ERROR: test_fresh_source_removal_scope_rejects_conflation_not_static_overlap (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_source_removal_scope_rejects_conflation_not_static_overlap) (sentence='Source dependence of shared screened targets under the strict filter was not tested.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 450, in test_fresh_source_removal_scope_rejects_conflation_not_static_overlap
+    run_solar_report.validate_fresh_response(copy, doc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\run_solar_report.py", line 648, in validate_fresh_response
+    raise ValueError('Source-group exclusions use all screened activity records, not the strict assay subset.')
+ValueError: Source-group exclusions use all screened activity records, not the strict assay subset.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.927s
+
+FAILED (errors=3)

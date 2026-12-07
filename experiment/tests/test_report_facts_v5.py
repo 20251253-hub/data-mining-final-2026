@@ -288,9 +288,9 @@ class ReportFactsTests(unittest.TestCase):
         self.assertIn('skill/compose_report.py', regenerate_report.PUBLIC_CODE)
 
     def test_schema_seven_rejects_internal_project_keys_in_visible_fields(self):
-        doc = compose_report_v5.compose(self.content, self.digest)
-        content = dict(self.content, schema_version=7)
-        doc['schema_version'] = 7
+        content, digest = self.schema_seven_fixture()
+        doc = compose_report_v7.compose(content, digest)
+        run_solar_report.validate_fresh_response(content, doc)
         for place in ('title', 'heading', 'column', 'row', 'caption', 'note'):
             with self.subTest(place=place):
                 bad = deepcopy(doc)
@@ -317,6 +317,9 @@ class ReportFactsTests(unittest.TestCase):
             sections[index]['table'].pop('caption')
         for row in sections[1]['table']['rows']:
             row.pop('measures')
+        # Adapt the previous saved manuscript only in this synthetic fixture.
+        linkage = sections[1]['paragraphs'][0]
+        linkage['text'] = linkage['text'].replace('protein_disease_identifier_links', 'identifier-link results')
         return content, digest
 
     def test_schema_seven_renders_verified_metadata_without_mutating_research(self):
@@ -393,6 +396,100 @@ class ReportFactsTests(unittest.TestCase):
                     candidate['sections'][5]['paragraphs'][0]['note'] = 'Substantive model-authored footnote'
                 with self.assertRaisesRegex(ValueError, message):
                     compose_report_v7.compose(candidate, digest)
+
+    def test_scope_facts_distinguish_strict_contexts_and_full_screen_coverage(self):
+        scope = build_report_digest.build_digest()['analysis_scope_facts']
+        assay = scope['strict_assay_eligibility']['input_population']
+        coverage = scope['screened_target_coverage']['input_population']
+        self.assertEqual(assay, {'human_target_activity_records': 820, 'strict_eligible_records': 50,
+                                  'aligned_individual_assay_contexts': 0})
+        self.assertEqual(coverage, {'human_target_activity_records': 820, 'inactive_records_included': True,
+                                     'source_exclusions': 127})
+
+    def test_scope_facts_reject_inconsistent_source_population(self):
+        digest = build_report_digest.build_digest()
+        tables = digest['tables']
+        profile_counts = {r['profile']: r['matched_contexts'] for r in tables['profile_context_counts']}
+        exclusions = compose_report.read_rows('experiment/results/tables/leave_one_source_group_out.csv')
+        summary = digest['analysis_summary']
+        audit = tables['activity_filter_audit']
+        profiles = tables['quantitative_filter_sensitivity']
+        bad_exclusions = deepcopy(exclusions)
+        bad_exclusions[0]['scope'] = 'quantitative_eligible'
+        with self.assertRaisesRegex(ValueError, 'all screened activity records'):
+            build_report_digest.analysis_scope_facts(summary, audit, profiles, profile_counts, bad_exclusions)
+        with self.assertRaisesRegex(ValueError, 'audit populations disagree'):
+            build_report_digest.analysis_scope_facts(summary, audit, profiles,
+                                                     dict(profile_counts, strict_primary='1'), exclusions)
+
+    def test_fresh_source_removal_scope_rejects_conflation_not_static_overlap(self):
+        content, digest = self.schema_seven_fixture()
+        cases = (
+            ('The source dependence of shared screened targets under the strict filter guided follow-up feasibility.', False),
+            ('Under the strict filter, removing PMID 37468498 reduced shared screened targets.', False),
+            ('Shared screened-target overlap under the strict filter depended on source-group removal.', False),
+            ('Under the strict filter, static shared target overlap can be summarized without a source-removal analysis.', True),
+            ('Source dependence of shared screened targets was not evaluated under the strict filter.', True),
+            ('The source dependence of shared screened targets under the strict filter was not evaluated.', True),
+            ('The source dependence of shared screened targets under the strict filter was not assessed.', True),
+            ('Source dependence of shared screened targets under the strict filter was not tested.', True),
+            ('The source dependence of shared screened targets under the strict filter was established; '
+             'the clinical effect was not evaluated.', False),
+            ('The source dependence of shared screened targets under the strict filter was not assessed; '
+             'source dependence of shared screened targets under the strict filter was established.', False),
+            ('It would be incorrect to conclude that source dependence of shared screened targets under the strict filter guided follow-up.', True),
+            ('Strict filtering retained 50 records. Source removal in all 820 records changed shared screened targets.', True),
+            ('Under the strict filter there were zero contexts, whereas source removal across all records changed target coverage.', True),
+        )
+        for sentence, accepted in cases:
+            with self.subTest(sentence=sentence):
+                copy = deepcopy(content)
+                copy['sections'][5]['paragraphs'][0]['text'] += ' ' + sentence
+                doc = compose_report_v7.compose(copy, digest)
+                if accepted:
+                    run_solar_report.validate_fresh_response(copy, doc)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'all screened activity records'):
+                        run_solar_report.validate_fresh_response(copy, doc)
+
+    def test_fresh_scope_rejects_actual_writing_instruction_echoes(self):
+        content, digest = self.schema_seven_fixture()
+        cases = (
+            (3, 'figure', 'The source-reviewed scope and availability of incidence estimates are shown as verified-range statements.'),
+            (4, 'paragraph', 'These are two different relation types and should not be presented as a single pharmacogenetic finding.'),
+            (2, 'paragraph', 'Clinical values and the next design belong to Sections 4 and 6.'),
+        )
+        for section, kind, sentence in cases:
+            with self.subTest(sentence=sentence):
+                copy = deepcopy(content)
+                item = copy['sections'][section]['figures' if kind == 'figure' else 'paragraphs'][-1]
+                item['caption' if kind == 'figure' else 'text'] += ' ' + sentence
+                with self.assertRaisesRegex(ValueError, 'drafting instructions'):
+                    run_solar_report.validate_fresh_response(copy, compose_report_v7.compose(copy, digest))
+        content['sections'][3]['figures'][0]['caption'] += (
+            ' The reported means are shown on the left. The label describes a separate comparison.')
+        content['sections'][4]['paragraphs'][-1]['text'] += (
+            ' CYP2C19 genotyping and pharmacological CYP3A4 inhibition represent distinct types of evidence.')
+        run_solar_report.validate_fresh_response(content, compose_report_v7.compose(content, digest))
+
+    def test_fresh_rejects_ambiguous_label_owner_and_internal_link_table_name(self):
+        content, digest = self.schema_seven_fixture()
+        for sentence, expected in (
+            ('The lorazepam label description [15] reported no significant PK interaction.', 'fluvoxamine product label'),
+            ('A separate lorazepam label study reported no significant PK interaction.', 'fluvoxamine product label'),
+            ('The protein-disease linkage uses the table protein_disease_identifier_links [18,20].', 'internal project field'),
+            ('The lorazepam study described in the fluvoxamine label [15] reported no significant PK interaction.', None),
+            ('The separate Lorazepam label-described comparator study reported no significant PK interaction.', None),
+        ):
+            with self.subTest(sentence=sentence):
+                copy = deepcopy(content)
+                copy['sections'][3]['paragraphs'][0]['text'] += ' ' + sentence
+                doc = compose_report_v7.compose(copy, digest)
+                if expected:
+                    with self.assertRaisesRegex(ValueError, expected):
+                        run_solar_report.validate_fresh_response(copy, doc)
+                else:
+                    run_solar_report.validate_fresh_response(copy, doc)
 
     def schema_six_fixture(self):
         content = deepcopy(self.content)

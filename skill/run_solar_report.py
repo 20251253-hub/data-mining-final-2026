@@ -468,7 +468,35 @@ def report_claim_text(doc):
 
 
 INTERNAL_PROJECT_FIELD = re.compile(
-    r'\b(?:chembl_form_coverage|figure3_source_scope|report_facts|design_notes)\b', re.IGNORECASE,
+    r'\b(?:chembl_form_coverage|figure3_source_scope|report_facts|design_notes|protein_disease_identifier_links)\b',
+    re.IGNORECASE,
+)
+ASSAY_STRICT_SCOPE = (
+    r'(?:under|within|among|using|in)\s+(?:the\s+)?(?:strict(?:\s+quantitative)?[- ](?:filter|profile|subset)|'
+    r'(?:50\s+)?strict[- ]eligible\s+(?:activity\s+)?records)\b'
+)
+SCREENED_TARGETS = r'shared\s+(?:screened[- ]+)?targets?(?:[- ]+overlap)?\b'
+SOURCE_REMOVAL = r'source[- ](?:group[- ])?(?:dependence|removal|exclusion)'
+STRICT_SOURCE_SCOPE_CONFLATION = re.compile(
+    rf'\b{SOURCE_REMOVAL}\s+(?:of|for)\s+{SCREENED_TARGETS}\s+{ASSAY_STRICT_SCOPE}'
+    r'(?!\s+(?:was|were)\s+not\s+(?:evaluated|assessed|tested)\b)|'
+    rf'\b{ASSAY_STRICT_SCOPE},?\s+(?:removing|excluding)\s+'
+    rf'(?:PMID\s*:?\s*\d+|(?:the\s+|a\s+)?source\s+group)\s+'
+    rf'(?:lowered|reduced|changed)\s+{SCREENED_TARGETS}|'
+    rf'\b{SCREENED_TARGETS}\s+{ASSAY_STRICT_SCOPE}\s+'
+    rf'(?:depends? on|depended on|was sensitive to)\s+(?:the\s+)?{SOURCE_REMOVAL}\b',
+    re.IGNORECASE,
+)
+E03_AMBIGUOUS_LABEL_OWNER = re.compile(
+    r'\b(?:(?:the|a)\s+)?lorazepam(?:[’\']s)?\s+(?:product\s+)?label\s+'
+    r'(?:description|study|summary)\b', re.IGNORECASE,
+)
+OBSERVED_REPORT_DRAFT_ECHO = re.compile(
+    r'\b(?:shown|displayed)\s+as\s+verified[- ‐‑]range statements\b|'
+    r'\b(?:should|must)\s+not\s+be\s+(?:presented|combined)\s+as\s+a\s+single\s+pharmacogenetic\s+finding\b|'
+    r'\bclinical\s+values\s+and\s+(?:the\s+)?(?:next|follow[- ]up)\s+design\s+'
+    r'(?:belong|are\s+placed)\s+(?:to|in)\s+sections?\s+4\s+and\s+6\b',
+    re.IGNORECASE,
 )
 
 
@@ -594,7 +622,9 @@ def validate_fresh_response(content, doc):
     if schema == 7 and any(INTERNAL_PROJECT_FIELD.search(text) for text in report_visible_text(doc)):
         raise ValueError('The visible manuscript contains an internal project field name.')
     for field in report_claim_text(doc):
-        if affirmative_claim(E03_WRONG_LABEL_ASSERTION, field):
+        if affirmative_claim(E03_WRONG_LABEL_ASSERTION, field) or (
+            schema == 7 and affirmative_claim(E03_AMBIGUOUS_LABEL_OWNER, field)
+        ):
             raise ValueError('E03 is reported in the fluvoxamine product label [15], section 7.2; '
                              'lorazepam is the comparator drug.')
         if schema in (5, 6, 7):
@@ -615,6 +645,10 @@ def validate_fresh_response(content, doc):
             for pattern in (NO_MEASURED_HARM_INCIDENCE, NEITHER_STUDY_ESTIMATED_HARM)
         ):
             raise ValueError('The reviewed sources provide no clinical harm incidence estimate or basis for asserting what the studies measured.')
+        if schema == 7 and affirmative_claim(STRICT_SOURCE_SCOPE_CONFLATION, field):
+            raise ValueError('Source-group exclusions use all screened activity records, not the strict assay subset.')
+        if schema == 7 and OBSERVED_REPORT_DRAFT_ECHO.search(field):
+            raise ValueError('Remove drafting instructions from the report and state the evidence directly.')
 
 
 def main():

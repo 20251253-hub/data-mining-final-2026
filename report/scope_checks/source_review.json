@@ -1,0 +1,69 @@
+{
+  "reviewer": "fresh_failure_design",
+  "source_review_version": 18,
+  "response_schema": 7,
+  "method": "I runtime, independent full-validator probes with synthetic in-memory variants of V. Its one now-disallowed Section 4/6 signpost was replaced only in test memory. No model call or release-artifact edits.",
+  "initial_failure": {
+    "runner_sha256": "011f9c8d278f59c81d7a7c5572ccd627c41ede5a514fe0f444bf8c1918027169",
+    "text": "The source dependence of shared screened targets under the strict filter was not evaluated.",
+    "expected": "accept",
+    "observed": "reject",
+    "final_observed": "accept"
+  },
+  "wording_probes": 17,
+  "expected_and_observed_reject": [
+    "W_scope",
+    "X_label_with_citation",
+    "W_figure3_draft_echo",
+    "W_E05_draft_echo",
+    "W_section_placement",
+    "false_scope_then_unrelated_negation",
+    "reversed_scope_conflation",
+    "internal_linkage_table_key"
+  ],
+  "expected_and_observed_accept": [
+    "static_strict_target_overlap",
+    "separate_populations",
+    "prefix_negation",
+    "suffix_negation",
+    "correct_source_label",
+    "label_described_comparator",
+    "correct_lorazepam_study_attribution",
+    "source_exclusion_not_run_in_strict_subset",
+    "legitimate_domain_identifiers"
+  ],
+  "data_mutations_rejected": [
+    "one_wrong_exclusion_scope",
+    "strict_context_count_drift",
+    "duplicate_strict_drug",
+    "wrong_screened_total",
+    "empty_exclusions"
+  ],
+  "population_check": {
+    "strict": {
+      "input_records": 820,
+      "eligible": 50,
+      "contexts": 0
+    },
+    "source_removal": {
+      "input_records": 820,
+      "inactive_included": true,
+      "pair_specific_exclusions": 127
+    }
+  },
+  "hashes": {
+    "skill/build_report_digest.py": "78d210dbd5531fbd007592b365572bde5186543b5b21f061ce0a2870f771b666",
+    "skill/run_solar_report.py": "653b738bea30bff86df56080a1429500edf469f867182b207ac6c22fb0bebc11",
+    "skill/solar_request.md": "1b63a1541b6d12153e455a53544d12397d086fa2cb496f2a3167d8d62ca00263",
+    "skill/fresh_review_contract.json": "d79fc2531e48a01902360dfe9c15fc9ad7b3e1833dcbcb9084305d8de881cf7a",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v7.py": "24feacf99bad0d4fd2e4d6f1c3f9eaa8b35499fd92ddb90ed950cbe1f918f5d2"
+  },
+  "remaining_material_findings": [],
+  "limit": "Historical V remains accepted under protocol 17; the stricter prospective protocol flags its signposting. The complete factual Table 1 note is supplied as skill metadata. Independent scientific/editorial review is still required for fresh reports.",
+  "verdict": "CLEAR",
+  "pass": true,
+  "record_persisted_by": "root from the independent reviewer's returned record; pass reflects its CLEAR verdict"
+}

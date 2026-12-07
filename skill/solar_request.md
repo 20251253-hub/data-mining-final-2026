@@ -32,7 +32,7 @@ The core claim-source map is:
 - Diazepam/fluvoxamine human PK E01 -> [1]. E02 label retells E01 -> [15]; one underlying study.
 - 병용 비교 연구 E03 → [15], DailyMed의 fluvoxamine maleate tablets 제품 라벨 §7.2. 연구의 비교 약물은 lorazepam이다.
 - Alprazolam/fluvoxamine healthy volunteers E17 -> [2]; psychiatric-outpatient genotype/PK E16 -> [5].
-- Diazepam/diltiazem study E05 -> [4]: CYP2C19 was genotyped; CYP3A4 was an enzyme pharmacologically inhibited by diltiazem. E05 supplies CYP2C19 genotype evidence and CYP3A4 inhibition evidence, two different relation types. 두 유전자를 슬래시로 묶어 동일한 pharmacogenetic 근거로 서술하지 않는다. Lorazepam UGT2B15 with valproate/rifampin E04 -> [6]. These are DIFFERENT-PARTNER studies.
+- Diazepam/diltiazem study E05 [4] genotyped CYP2C19 and tested pharmacological CYP3A4 inhibition by diltiazem. E04 [6] examined lorazepam UGT2B15 genotype and clearance with valproate or rifampin.
 - Fluvoxamine CYP2D6 CPIC synthesis E06 -> [10]; ex vivo CYP2C19 probe E07 -> [11]. Neither is a ChEMBL assay-comparison paper.
 - Methadone confounded case E09 -> [3]; methadone CYP2B6 guideline E10 -> [12]. Codeine candidate's broader opioid cohort E08 -> [14]; methylphenidate/SSRI cohort E11 -> [13], separate methylphenidate CES1 study E12 -> [7]. Fluvoxamine CPIC guidance -> [10]. 이 목록은 주장과 출처의 대응표다. 실제로 설명한 주장에 해당 출처만 배정하며, CPIC 지침을 제품 라벨 [15]만으로 인용하지 않는다.
 - Identity/assay/protein/pathway database records -> [16]/[17]/[18]/[19]; OCD associations -> [20]; ClinPGx -> [21]; CPIC pair records -> [22]; supplied Green/Yellow lists -> [23]/[24]. OCD indication -> [15].
@@ -55,7 +55,7 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 | codeine | E08 four-opioid cohort, reduced-metabolism phenotype integrating CYP2D6 genotype and inhibitor information, pain-related emergency visits [14]. | 방향이 다른 대조 사례로 유지. 보고된 결과는 여러 opioid의 통증 관련 응급방문이며 codeine만의 CNS 독성이나 활성화의 직접 측정값은 아님. |
 | methylphenidate | E11 psychiatric claims cohort with SSRI coadministration [13], no significant overall adverse-event increase; E12 CES1 study [7], separate healthy participants. | Scope comparison; class-level cohort and disjoint genotype sample. |
 
-표 1 출력 필드: 5열 (substance, IDS, schedule, original PDF page, CID), 3행 (diazepam PD 006/IV/10/3016; lorazepam PL 004/IV/11/3958; alprazolam PA 004/IV/10/2118), citation_ids=["16","23"]. 주석 필드의 사실: identity lookup 2026-11-30 UTC; six purposively selected INCB anchors from 373 list rows (197 Yellow, 176 Green), rows not unique compounds; external fluvoxamine CID 5324346, no classroom INCB row, crosswalk matching not applicable; full-key checks apply to INCB anchors; salts/free forms distinct.
+표 1 출력 필드: 5열 (substance, IDS, schedule, original PDF page, CID), 3행 (diazepam PD 006/IV/10/3016; lorazepam PL 004/IV/11/3958; alprazolam PA 004/IV/10/2118), citation_ids=["16","23","24"]. 주석에는 조회일 2026-11-30 UTC, Yellow List: 197 rows, Green List: 176 rows, 총 373개 목록 행 중 선정한 6개 목록 물질을 적는다. 외부 파트너 fluvoxamine의 PubChem CID는 5324346이며 수업 대조표에 대응하는 INCB 행이 없다. 목록 행 수와 고유 화합물 수, 염과 유리형을 각각 구분한다.
 
 ## Section 2: what was extracted and how it was linked
 
@@ -80,7 +80,7 @@ Alprazolam 확장은 INCB/PubChem과 문헌 근거를 사용한다. 그림 1A는
 
 본문은 다음 구체적인 연결 예와 그 의미에 집중하고 출처별 개수는 표 2에서 제시한다. Classroom PD 006 -> PubChem CID 3016 -> CHEMBL12; separately LITERATURE-CURATED C01/E05 -> CYP2C19/P33261 -> Reactome R-HSA-211981 [4,16,17,18,19,23]. PubChem 신원 확인은 INCB 후보를 대상으로 했다. ChEMBL을 이용한 분자·assay 연결은 그중 diazepam과 lorazepam, 그리고 별도 파트너 fluvoxamine에 한정한다. Alprazolam과 다른 INCB 후보까지 ChEMBL에 연결한 것으로 서술하지 않는다. ChEMBL did NOT establish C01/C02's CYP metabolism relations. E05 used diltiazem; exact fluvoxamine PK is E01 [1]. Reactome supplied documented pathway membership; this project did not measure pathway activity. InChIKeys belong to the classroom crosswalk/PubChem, not the official INCB PDF.
 
-단백질–질환 연결은 새 결과표 `protein_disease_identifier_links`의 행과 상태를 근거로 설명한다 [18,20]. 실제 예는 CYP2C19 / UniProt P33261 → Ensembl ENSG00000165841 → Open Targets MONDO_0008114다. 유전자명 유사성으로 붙인 것이 아니라, 원래 UniProt 교차참조를 보존하고 ENSG 식별자의 끝 버전 접미사만 제거해 안정 ID를 대조했다. 단백질 수, 교차참조 ID 수, 반환된 연관 ID 수를 구분하고 일치·미반환·모호한 대응을 표의 실제 상태대로 보고한다. 특히 CYP2D6의 복수 Ensembl 교차참조 때문에 단백질 11개의 연결 여부와 ID 12개의 반환 여부는 같은 분모가 아니다. 미반환 추가 ID를 숨기거나 전체 ID가 모두 일치했다고 쓰지 않는다. ID 일치는 기록의 신원 연결이며 질환 인과관계나 부작용 위험의 확인이 아니다. 정확한 연결 예와 일치 범위는 이 절에서 설명하고 5절은 점수의 해석에 집중한다.
+단백질–질환 연결은 안정 ID로 대조한 실제 사례와 반환 상태를 설명한다 [18,20]. CYP2C19 / UniProt P33261 → Ensembl ENSG00000165841 → Open Targets MONDO_0008114가 한 예다. 원래 UniProt 교차참조를 보존하고 ENSG 식별자의 끝 버전 접미사만 제거해 안정 ID를 대조했다. CYP2D6의 복수 교차참조를 포함해 단백질 11개에서 안정 ID 12개를 조회했고, 11개가 일치하고 1개에는 연관이 반환되지 않았다. ID 일치는 기록의 신원 연결을 보여준다.
 
 그림 1의 패널별 사실: A는 신원 연결. B는 정확히 다섯 화학물질–유전자 행: C01 diazepam→CYP2C19 대사 [4], C02 diazepam→CYP3A4 대사 [4], C03 fluvoxamine→CYP2C19 ex vivo probe 억제 [11], C04 fluvoxamine→CYP3A4 라벨 억제 주석 [15], C05 lorazepam→UGT2B15 유전자형·청소율 연관 [6]. C01/C02 partner=diltiazem, C05 partner=valproate/rifampin. B에는 별도의 CYP2C19 Reactome 소속 관계가 있다. C는 연구 출처 관계: E02가 E01 재인용 [1,15], E03은 별도 연구. 캡션 필드: 60–100단어, 패널 기능·핵심 근거 유형; citation_ids=["4","11","6","1","15"] 및 설명한 신원·경로의 출처.
 
@@ -96,9 +96,9 @@ Alprazolam 확장은 INCB/PubChem과 문헌 근거를 사용한다. 그림 1A는
 
 두 대안을 함께 요약할 때는 각각의 `study_key`를 구분한다. AC50 맥락과 공유 표적 겹침 감소의 공통 출처는 PMID 37468498이다. 품질 표지 대안의 맥락은 별도 연구인 PMID 8978853에서 왔다.
 - This analysis groups records of compounds tested individually by assay, target, endpoint, unit and source. Its zero-context result measures the availability of aligned individual-compound measurements under the strict filter. Combination-trial evidence comes from the separate literature and label review in Section 4.
-- Removing PMID37468498 lowers shared screened targets 61->14 and 59->12 for the two fluvoxamine pairs. It is also the only AC50 comparable source: two views of one source, not independent confirmations. Coverage includes inactive records. Exclusion ranges are not confidence intervals or risk estimates.
+- Source-group removal is a separate analysis of all 820 screened activity records, including inactive records. For each drug pair it counts shared screened target identifiers before and after a source-group exclusion. Removing PMID 37468498 lowers coverage from 61 to 14 and from 59 to 12 for the two fluvoxamine pairs. This reference also supplies the AC50-profile context. These two analyses have different input populations and units.
 
-문단의 마지막은 데이터 분석과 후보 판단 사이의 연결을 설명한다. 공유 스크리닝 표적의 개수보다는 정량 비교 가능성, 출처 의존성, 역할이 구분된 대사 기전과 직접 사람 병용 관찰을 근거로 후속 검증 가능성을 평가한다. 임상 수치와 후속 설계는 각각 4절과 6절에 둔다.
+정량 비교 가능성, 전체 스크리닝 집합의 출처 의존성, 대사 기전과 직접 사람 병용 관찰이 각각 후보 판단에 어떤 정보를 제공하는지 설명한다.
 
 Figure 2 has TOP panel A and BOTTOM panel B. A shows per-drug counts and separate PROFILE-level context counts. B displays all 127 pair-specific source-group removals, with selected minima. Diazepam/lorazepam is only a coverage reference. 해당 절·캡션의 citation_ids에는 "17"을 사용한다. 캡션은 패널 읽는 법과 커버리지·위험의 구분에 집중하고 본문에 이미 쓴 필터별 결과 숫자를 반복하지 않는다.
 
@@ -136,7 +136,7 @@ E03: fluvoxamine 제품 라벨 §7.2 [15]가 기술한 별도 건강한 남성 1
 
 E17: 건강한 남성 60명, 20명씩 독립된 세 군에서 alprazolam PK와 정신운동 수행 변화 관찰, 초록에 유전형 층화 결과 미보고. E16: 일본인 정신과 외래환자 23명에서 CYP2C19 대립유전자군과 두 약물 농도 측정. 유전형군별로 달랐던 변동성은 alprazolam의 농도 변화에 해당한다. 평균의 유전형–치료 상호작용 계수와 유전형별 임상 위해는 이 결과와 구별한다. E16과 E17의 참여자 집단은 서로 다르다.
 
-그림 3 왼쪽은 E01의 보고 평균에서 계산한 diazepam 비율이고 오른쪽은 별도 E03의 정성 결과다 [1,15]. 캡션은 두 패널과 별도 연구의 비교 범위를 설명한다. E01 초록에 CI·SD가 없어 정밀도를 확인할 수 없다. 제공된 p값은 두 결과에 대한 유의확률이며 평균이나 비율의 정밀도를 제공하지 않는다. 검토한 출처와 발생률 추정치의 가용성은 검증된 범위 문구로 자동 표시된다.
+그림 3 왼쪽은 E01의 보고 평균에서 계산한 diazepam 비율이고 오른쪽은 fluvoxamine 제품 라벨 §7.2에서 기술한 별도 lorazepam 비교 결과다 [1,15]. 두 패널은 서로 다른 연구의 결과다. E01 초록의 p값은 두 결과의 통계적 유의성에 관한 값이며 평균이나 비율의 정밀도는 CI·SD가 없어 확인할 수 없다.
 
 ## Section 5: psychiatric and individual-difference interpretation
 
@@ -149,7 +149,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 둘째 문단의 근거 관계:
 - E05 [4]: diazepam + diltiazem. CYP2C19는 유전형을 분석했고, CYP3A4는 diltiazem의 약리학적 억제 대상이었다.
 - E04 [6]: lorazepam의 UGT2B15 유전형–청소율 연관, fluvoxamine과 다른 연구 상대약(valproate/rifampin).
-- E06 [10]: fluvoxamine–CYP2D6의 CPIC 가이드라인 종합 근거. 별도 E07을 설명한다면 사람 간 microsome에서 관찰한 CYP2C19 탐침 대사 억제이며 이 주장에 [11]을 붙인다.
+- E06 [10]: fluvoxamine–CYP2D6의 CPIC 가이드라인 종합 근거. E07 [11]은 별도 사람 간 microsome에서 관찰한 CYP2C19 탐침 대사 억제 연구다. 둘째 문단에서 E07 결과를 설명하는 문장에는 [11]을 함께 표기한다.
 - E16 [5]과 E17 [2]는 모두 alprazolam–fluvoxamine을 다룬다. E16은 CYP2C19 유전형을 분석한 정신과 외래환자의 농도 변화 변동성이다. 두 약물 농도를 측정했으나 유전형군별 변동성 결과는 alprazolam 농도 변화에 한정되며 유전형별 임상 위해는 초록에 보고되지 않았다. E17은 별도 건강인 표본의 PK·정신운동 결과이며 유전형 층화는 초록에 보고되지 않았다.
 - 핵심 두 조합에서 유전형별 임상 위해는 이번 추출의 근거로 확립되지 않았다. 다른 상대약 연구와 단일 약물 PGx는 해당 조합의 개인별 위해를 추정하는 자료가 아니다.
 
@@ -159,7 +159,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 
 종합 판단 한 문단, 하나의 design 객체, 하나의 design_notes 객체를 작성한다. 종합은 약 100단어, 설계 참고 문장 세 개는 합계 약 60단어(최대 85단어)다. 절 제목에 결론이라는 기능이 드러나게 한다. 종합 문단은 최대 다섯 문장으로 연구 질문에 대한 답, 두 출처 제거의 의미와 일반화 한계를 결합한다. 저자성과 실행 명령을 담는 기술 문단은 뒤에 자동 표시된다.
 
-1. 종합 결론과 한계: 첫 문단은 후속 기전 가설에서 시작한다. Diazepam의 CYP2C19/CYP3A4 관련 **oxidative metabolism**과 lorazepam의 UGT2B15 관련 **glucuronidation**을 이름으로 밝히고, fluvoxamine의 산화효소 억제 근거와 별도 사람 PK 관찰이 어떤 검증 질문을 뒷받침하는지 설명한다 [1,4,6,11,15]. 개별 약물 시험의 비교 가능성과 스크리닝 공유 표적의 출처 의존성이 이 해석에 미치는 의미를 간단히 설명한다. 신원 대조 범위는 `facts.identity_scope`에서 결론 앞에 표시되므로 서술 문단에서 식별자 연결을 반복하지 않는다. E01과 재인용 E02를 제외하면 diazepam PK 추정의 포함 근거가 사라진다. 라벨을 제외하면 lorazepam PK·인지 관찰의 포함 근거는 사라지고 E01은 남는다. 이는 근거의 가용성 분석이다 [1,15]. 비체계적 검색, 초록·라벨 검토와 별도 연구의 작은 표본이 일반화를 제한한다.
+1. 종합 결론과 한계: 첫 문단은 후속 기전 가설에서 시작한다. Diazepam의 CYP2C19/CYP3A4 관련 **oxidative metabolism**과 lorazepam의 UGT2B15 관련 **glucuronidation**을 이름으로 밝히고, fluvoxamine의 산화효소 억제 근거와 별도 사람 PK 관찰이 어떤 검증 질문을 뒷받침하는지 설명한다 [1,4,6,11,15]. 개별 약물 assay의 엄격 기준에서 정량 적격 기록 50개가 남았고 정렬된 공유 맥락은 0개였다. 별도의 출처 제외 분석은 비활성 기록도 포함한 전체 스크리닝 기록 820개에서 약물 쌍별 공유 표적 ID의 변화를 검사했다. 두 결과의 해석은 각 분석의 입력과 집계 단위에 맞춰 서술한다. E01과 재인용 E02를 제외하면 diazepam PK 추정의 포함 근거가 사라진다. 라벨을 제외하면 lorazepam PK·인지 관찰의 포함 근거는 사라지고 E01은 남는다. 이는 근거의 가용성 분석이다 [1,15]. 비체계적 검색, 초록·라벨 검토와 별도 연구의 작은 표본이 일반화를 제한한다.
 2. 미검증 관찰 가설: 아래 design 객체의 짧은 사실 필드를 채운다. status="untested observational design", population="psychiatric outpatients", index_event="new clinically recorded fluvoxamine prescription", group_a="existing diazepam users", group_b="existing lorazepam users", outcome="standardized psychomotor performance", window_days=14, greater_deterioration_in="group_a". index_event는 두 군 모두에 적용되는 공통 시작 시점이다. 예측은 A군의 악화가 B군보다 크다는 방향이며 아직 검증하지 않았다.
    design_notes는 각 키마다 정확히 한 문장을 새로 작성한다: data_status는 기존 진료 기록을 사용할 계획이나 이 프로젝트에서 아직 수집하지 않았음을, adjustment는 baseline performance, age, indication, other sedatives, exposure duration 및 가능하면 PK/genotype을, interpretation은 정밀한 near-null 또는 반대 방향 추정이 가설을 약화하고 넓은 구간은 불확실한 결과임을 설명한다. 이 세 문장에 모집단·두 비교군·새 처방·결과 지표·14일·방향을 다시 나열하지 않는다. design에 이미 표시된 정보는 그대로 두고 새로운 해석에만 분량을 사용한다. 설계가 지시문이나 과제 안내에서 비롯되었다는 설명은 출판할 문장이 아니다.
 
@@ -178,7 +178,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
   "identity_scope":{"incb_pubchem":["alprazolam","codeine","diazepam","lorazepam","methadone","methylphenidate"],"chembl":["diazepam","fluvoxamine","lorazepam"],"external_partner":"fluvoxamine"}
  },
  "sections":[
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"columns":[], "rows":[], "note":"Identity lookup 2026-11-30 UTC. Yellow List: 197 rows. Green List: 176 rows.", "citation_ids":["16","23","24"]}, "figures":[]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"columns":[], "rows":[], "note":"Identity lookup 2026-11-30 UTC. Yellow List: 197 rows. Green List: 176 rows. Six INCB anchors were selected from 373 list rows. List rows can refer to the same compound. External fluvoxamine (PubChem CID 5324346) has no classroom INCB row. Full InChIKeys match for the selected INCB anchors. Free and salt forms have separate identifiers.", "citation_ids":["16","23","24"]}, "figures":[]},
   {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","20","23","1"]}], "table":{"columns":["Source","Extracted information","Connection/use"], "rows":[
    {"source":"Classroom crosswalk","connection":"","citation_ids":["23","24"]},
    {"source":"PubChem","connection":"","citation_ids":["16"]},
@@ -204,4 +204,4 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
  "references_heading":"References"
 }
 
-반환 전 확인할 값은 schema_version=7, 여섯 절, 그림 캡션 다섯 개, 표 2의 열에 들어갈 출처별 연결 역할과 인용, 6절 종합 문단 하나와 관찰 설계다. 표 1의 조회일과 목록별 행 수, E01 평가변수별 값·단위·p값, 각 임상 연구의 출처 범위와 인용을 대조한다. 새 JSON만 반환한다.
+반환 전 확인할 값은 schema_version=7, 여섯 절, 그림 캡션 다섯 개, 표 2의 출처별 연결 역할과 인용, 6절 종합 문단 하나와 관찰 설계다. 표 1 주석의 조회일·목록별 행 수·외부 fluvoxamine CID, E01 평가변수별 값·단위·p값, 각 임상 연구의 출처 범위와 인용을 대조한다. 새 JSON만 반환한다.

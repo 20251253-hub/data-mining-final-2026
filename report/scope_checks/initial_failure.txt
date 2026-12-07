@@ -1,0 +1,95 @@
+EFFFFFFFFF
+======================================================================
+ERROR: test_scope_facts_distinguish_strict_contexts_and_full_screen_coverage (experiment.tests.test_report_facts_v5.ReportFactsTests.test_scope_facts_distinguish_strict_contexts_and_full_screen_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 399, in test_scope_facts_distinguish_strict_contexts_and_full_screen_coverage
+    assay = scope['strict_assay_eligibility']['input_population']
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'input_population'
+
+======================================================================
+FAIL: test_fresh_source_removal_scope_rejects_conflation_not_static_overlap (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_source_removal_scope_rejects_conflation_not_static_overlap) (sentence='The source dependence of shared screened targets under the strict filter guided follow-up feasibility.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 426, in test_fresh_source_removal_scope_rejects_conflation_not_static_overlap
+    with self.assertRaisesRegex(ValueError, 'all screened activity records'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_source_removal_scope_rejects_conflation_not_static_overlap (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_source_removal_scope_rejects_conflation_not_static_overlap) (sentence='Under the strict filter, removing PMID 37468498 reduced shared screened targets.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 426, in test_fresh_source_removal_scope_rejects_conflation_not_static_overlap
+    with self.assertRaisesRegex(ValueError, 'all screened activity records'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_source_removal_scope_rejects_conflation_not_static_overlap (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_source_removal_scope_rejects_conflation_not_static_overlap) (sentence='Shared screened-target overlap under the strict filter depended on source-group removal.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 426, in test_fresh_source_removal_scope_rejects_conflation_not_static_overlap
+    with self.assertRaisesRegex(ValueError, 'all screened activity records'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_scope_rejects_actual_writing_instruction_echoes (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_scope_rejects_actual_writing_instruction_echoes) (sentence='The source-reviewed scope and availability of incidence estimates are shown as verified-range statements.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 441, in test_fresh_scope_rejects_actual_writing_instruction_echoes
+    with self.assertRaisesRegex(ValueError, 'drafting instructions'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_scope_rejects_actual_writing_instruction_echoes (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_scope_rejects_actual_writing_instruction_echoes) (sentence='These are two different relation types and should not be presented as a single pharmacogenetic finding.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 441, in test_fresh_scope_rejects_actual_writing_instruction_echoes
+    with self.assertRaisesRegex(ValueError, 'drafting instructions'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_scope_rejects_actual_writing_instruction_echoes (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_scope_rejects_actual_writing_instruction_echoes) (sentence='Clinical values and the next design belong to Sections 4 and 6.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 441, in test_fresh_scope_rejects_actual_writing_instruction_echoes
+    with self.assertRaisesRegex(ValueError, 'drafting instructions'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_rejects_ambiguous_label_owner_and_internal_link_table_name (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_rejects_ambiguous_label_owner_and_internal_link_table_name) (sentence='The lorazepam label description [15] reported no significant PK interaction.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 463, in test_fresh_rejects_ambiguous_label_owner_and_internal_link_table_name
+    with self.assertRaisesRegex(ValueError, expected):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_rejects_ambiguous_label_owner_and_internal_link_table_name (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_rejects_ambiguous_label_owner_and_internal_link_table_name) (sentence='A separate lorazepam label study reported no significant PK interaction.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 463, in test_fresh_rejects_ambiguous_label_owner_and_internal_link_table_name
+    with self.assertRaisesRegex(ValueError, expected):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_fresh_rejects_ambiguous_label_owner_and_internal_link_table_name (experiment.tests.test_report_facts_v5.ReportFactsTests.test_fresh_rejects_ambiguous_label_owner_and_internal_link_table_name) (sentence='The protein-disease linkage uses the table protein_disease_identifier_links [18,20].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 463, in test_fresh_rejects_ambiguous_label_owner_and_internal_link_table_name
+    with self.assertRaisesRegex(ValueError, expected):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.555s
+
+FAILED (failures=9, errors=1)

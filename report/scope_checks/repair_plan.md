@@ -1,0 +1,1 @@
+Freeze schema and composers. Separate the source-removal population from the strict assay comparability profile in the verified digest and prompt. Protect the concrete W/X mistakes with narrow checks while preserving contrast and correct product attribution. Remove procedural prose seeds and validate all existing regressions without generation.

@@ -27,8 +27,8 @@ ANALYSIS_SCOPE_FACTS = {
     },
     'screened_target_coverage': {
         'unit': 'shared screened target IDs for each drug pair',
-        'check': 'coverage before and after exclusion of one source group',
-        'scope_limit': 'screening-coverage dependence only, including inactive records',
+        'check': 'coverage before and after exclusion of one source group from the full screening extract',
+        'scope_limit': 'all screened activity records, including inactive records; separate from the strict-eligible subset',
         'source_tables': ['experiment/results/tables/leave_one_source_group_out.csv'],
     },
     'clinical_claim_support': {
@@ -165,6 +165,35 @@ def figure3_source_scope(clinical):
             'whole_study_measurement': 'unknown',
         }
     return result
+
+
+def analysis_scope_facts(summary, audit, profiles, profile_counts, leaveout):
+    """Audit the input populations of strict matching and full-screen exclusions."""
+    counts = summary['counts']
+    screened = sum(int(row['all_human_target_BF_records']) for row in audit)
+    audit_strict = {row['drug']: int(row['quantitative_eligible']) for row in audit}
+    strict = [row for row in profiles if row['profile'] == 'strict_primary']
+    profile_strict = {row['drug']: int(row['records']) for row in strict}
+    retained = sum(profile_strict.values())
+    contexts = int(profile_counts['strict_primary'])
+    if (len(audit_strict) != len(audit) or len(profile_strict) != len(strict) or profile_strict != audit_strict
+            or (screened, retained, contexts) != (counts['human_target_BF_activities'],
+                counts['quantitative_eligible_records'], counts['matched_multi_drug_assay_contexts'])):
+        raise ValueError('Strict context and activity audit populations disagree.')
+    if {row['scope'] for row in leaveout} != {'all_screened_targets_including_inactive'}:
+        raise ValueError('Source-group exclusions must use all screened activity records, including inactive records.')
+    scope = {name: dict(facts) for name, facts in ANALYSIS_SCOPE_FACTS.items()}
+    scope['strict_assay_eligibility']['input_population'] = {
+        'human_target_activity_records': screened,
+        'strict_eligible_records': retained,
+        'aligned_individual_assay_contexts': contexts,
+    }
+    scope['screened_target_coverage']['input_population'] = {
+        'human_target_activity_records': screened,
+        'inactive_records_included': True,
+        'source_exclusions': len(leaveout),
+    }
+    return scope
 
 
 def build_digest():
@@ -321,7 +350,7 @@ def build_digest():
          'report_figure_paths':REPORT_FIGURES,'additional_figures':extra_figures,
          'citation_registry':registry,'clinical_evidence':clinical,'tables':tables,'figures':manifest['figures'],
          'analysis_summary':summary,
-         'analysis_scope_facts':ANALYSIS_SCOPE_FACTS,
+         'analysis_scope_facts':analysis_scope_facts(summary, tables['activity_filter_audit'], profiles, counts, loo),
          'figure3_source_scope':figure3_source_scope(clinical),
          'report_facts':report_facts(summary, identity, tables['activity_filter_audit'], clinical),
          'source_cautions':{'INCB':'373 classroom list rows: Yellow 197 + Green 176. Six selected INCB anchors plus one external partner; seven selected entities are not seven INCB-listed substances.',

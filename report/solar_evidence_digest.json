@@ -2616,15 +2616,25 @@
       "source_tables": [
         "experiment/results/tables/quantitative_filter_sensitivity.csv",
         "experiment/results/tables/sensitivity_matched_contexts.csv"
-      ]
+      ],
+      "input_population": {
+        "human_target_activity_records": 820,
+        "strict_eligible_records": 50,
+        "aligned_individual_assay_contexts": 0
+      }
     },
     "screened_target_coverage": {
       "unit": "shared screened target IDs for each drug pair",
-      "check": "coverage before and after exclusion of one source group",
-      "scope_limit": "screening-coverage dependence only, including inactive records",
+      "check": "coverage before and after exclusion of one source group from the full screening extract",
+      "scope_limit": "all screened activity records, including inactive records; separate from the strict-eligible subset",
       "source_tables": [
         "experiment/results/tables/leave_one_source_group_out.csv"
-      ]
+      ],
+      "input_population": {
+        "human_target_activity_records": 820,
+        "inactive_records_included": true,
+        "source_exclusions": 127
+      }
     },
     "clinical_claim_support": {
       "unit": "included evidence records supporting each clinical claim",
