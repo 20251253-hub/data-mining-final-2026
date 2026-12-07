@@ -43,6 +43,46 @@ def stable_ensembl_gene_id(raw_id):
     return match[1] if match else ''
 
 
+def alprazolam_endpoint_ownership(clinical):
+    """Bind the named Figure 5 endpoints to the two independently curated cohorts."""
+    expected = {
+        'E16': ('12698310', 23, 'Japanese psychiatric outpatients',
+                'plasma alprazolam concentration; variability by genotype', 'human_genotype_interaction_PK', 'yes'),
+        'E17': ('8005185', 60, 'healthy men; three parallel groups of 20',
+                'drug concentration; half-life; psychomotor performance', 'human_interaction_PK_PD', 'not_reported'),
+    }
+    selected = [row for row in clinical if row['evidence_id'] in expected]
+    by_id = {row['evidence_id']: row for row in selected}
+    if len(selected) != len(expected) or by_id.keys() != expected.keys():
+        raise ValueError('Figure 5 requires one E16 and one E17 clinical source.')
+    studies = {}
+    for evidence_id, (pmid, n, population, endpoint, evidence_type, genotype_status) in expected.items():
+        row = by_id[evidence_id]
+        url = f'https://pubmed.ncbi.nlm.nih.gov/{pmid}/'
+        scope = {'drug_a': 'alprazolam', 'drug_b': 'fluvoxamine', 'pmid': pmid,
+                 'n': str(n), 'population': population, 'endpoint': endpoint, 'evidence_type': evidence_type,
+                 'genotype_measured': genotype_status, 'independence_group': f'PMID:{pmid}',
+                 'source_url': url, 'review_scope': 'abstract_checked'}
+        if any(str(row.get(key)) != value for key, value in scope.items()):
+            raise ValueError(f'Figure 5 cohort, endpoint or citation source changed for {evidence_id}.')
+        studies[evidence_id] = {'study_id': row['independence_group'], 'pmid': pmid, 'n': n,
+                               'source_url': url, 'endpoint': endpoint, 'review_scope': row['review_scope']}
+    return {'endpoints': {'pair_pk': ['E16', 'E17'], 'psychomotor': ['E17'], 'genotype_pk_variability': ['E16']},
+            'studies': studies}
+
+
+def alprazolam_matrix_row(ownership):
+    endpoints = ownership['endpoints']
+    pk = '_and_'.join(endpoints['pair_pk'])
+    psychomotor, = endpoints['psychomotor']
+    variability, = endpoints['genotype_pk_variability']
+    return dict(drug='alprazolam', direct_pair_PK=f'observed_change_{pk}',
+                direct_pair_cognition=f'psychomotor_change_{psychomotor}',
+                drug_specific_PGx=f'pair_PK_genotype_measured_{variability}',
+                exact_pair_genotype_outcome=f'PK_variability_only_{variability}',
+                evidence_ids=';'.join(ownership['studies']))
+
+
 def protein_disease_identifier_links(proteins, associations, queried_ids, query):
     """Audit each cross-reference separately, joining only on the stable gene ID."""
     crossrefs = []
@@ -289,14 +329,14 @@ def integrate(out):
           remaining_evidence_ids='',status='not_established',interpretation='E04/E05/E06 are separate drug/partner studies or synthesis; alprazolam extension cannot fill this exact-pair gap'))
     save('clinical_claim_sensitivity',claim_sensitivity)
     # Keep absence of exact-pair genotype outcomes explicit; never code as zero risk.
+    alprazolam = alprazolam_endpoint_ownership(clinical.to_dict('records'))
     matrix=[dict(drug='diazepam',direct_pair_PK='observed_change',direct_pair_cognition='not_established',
                  drug_specific_PGx='available',exact_pair_genotype_outcome='not_established',evidence_ids='E01;E05'),
             dict(drug='lorazepam',direct_pair_PK='no_significant_change_reported',direct_pair_cognition='no_larger_mean_decrement_described',
                  drug_specific_PGx='available',exact_pair_genotype_outcome='not_established',evidence_ids='E03;E04'),
             dict(drug='fluvoxamine',direct_pair_PK='depends_on_partner',direct_pair_cognition='depends_on_study',
                  drug_specific_PGx='available',exact_pair_genotype_outcome='not_established',evidence_ids='E01;E03;E06'),
-            dict(drug='alprazolam',direct_pair_PK='observed_change',direct_pair_cognition='psychomotor_change_separate_study',
-                 drug_specific_PGx='pair_PK_genotype_measured',exact_pair_genotype_outcome='PK_variability_only_not_clinical_harm',evidence_ids='E16;E17')]
+            alprazolam_matrix_row(alprazolam)]
     save('clinical_evidence_matrix',matrix)
     measurements=read('clinical_measurements.csv',True)
     measurements['ratio_of_reported_means']=measurements.coadministration/measurements.baseline
@@ -332,6 +372,7 @@ def integrate(out):
                        'ocd_ensembl_ids_without_returned_association':int(missing_links.ensembl_gene_id_stable.nunique()),
                        'ocd_matched_uniprot_accessions':int(matched_links.uniprot_accession.nunique())},
              'strict_activity_filter':STRICT_ACTIVITY_FILTER,
+             'alprazolam_endpoint_ownership':alprazolam,
              'claims':[
                  {'id':'K01','claim':'Diazepam clearance decreased in a small within-subject fluvoxamine interaction study.','evidence_ids':['E01'],'boundary':'This PK estimate does not establish clinical harm incidence or synergy.'},
                  {'id':'K02','claim':'Section 7.2 of the fluvoxamine product label reports no significant PK interaction and descriptively no larger average cognitive decrement in a separate small lorazepam study.','evidence_ids':['E03'],'boundary':'Cognitive comparison is descriptive; not equivalence, universal safety or direct comparative efficacy.'},
@@ -445,8 +486,11 @@ def figures(out,tables):
         cell.set_edgecolor('white');cell.set_facecolor('#24465b' if r==0 else ('#e7eef2' if r%2 else '#f6f8fa'))
         if r==0:cell.get_text().set_color('white')
     ax.set_title('Individual-difference evidence: what is actually established',pad=18)
-    fig.text(.02,.01,'For the diazepam/lorazepam–fluvoxamine cases, drug-only PGx evidence is not a measured joint genotype–interaction outcome.',fontsize=8)
-    done(fig,'06_pgx_gap','Pharmacogenetic evidence and exact-pair gap','clinical_evidence_matrix','Core-pair PGx evidence comes from separate settings. The alprazolam study reports genotype-group variability in alprazolam concentration changes during coadministration. Its abstract does not report genotype-stratified clinical harm. No numerical individual risk is inferred.')
+    fig.text(.02,.015,'E17 reports alprazolam PK and psychomotor outcomes in one study. E16 reports PK and genotype-group variability in a separate sample.\n'
+             'Core-pair PGx comes from other settings. The E16 abstract does not report genotype-stratified clinical harm.',fontsize=8)
+    done(fig,'06_pgx_gap','Pharmacogenetic evidence and exact-pair gap','clinical_evidence_matrix',
+         'E17 reports alprazolam PK and psychomotor outcomes in one sample. E16 reports PK and genotype-group variability in a different sample. '
+         'Core-pair PGx evidence comes from separate settings. The E16 abstract does not report genotype-stratified clinical harm.')
     (out/'figure_manifest.json').write_text(json.dumps({'figures':manifest},indent=2)+'\n',encoding='utf-8')
 
 

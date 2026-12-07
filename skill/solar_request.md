@@ -6,7 +6,7 @@ Solar Pro4가 매 단계에서 영문 원고 전체를 작성한다. 첨부한 �
 
 작성 지시와 출판할 본문을 구분한다. 이 요청의 편집·배치·인용 지시를 본문, 표 셀·주석, 그림 캡션으로 번역하거나 설명하지 않는다. 결과의 표현 방식이나 수치를 꾸며내지 않았다는 설명 대신, 실제 관찰 결과와 원천에서 제공한 범위를 직접 서술한다. 보고서에는 연구 내용과 실제 재현 방법을 담는다.
 
-그림 캡션은 그림의 분석적 메시지로 시작한다. 번호 없이 작성하면 코드가 맞는 번호를 붙인다. 정확한 `Figure N`으로 시작하는 완전한 문장이나 제목도 허용하며, 이때 코드가 번호를 한 번만 표시하고 문장과 구두점을 그대로 보존한다. 표 제목과 번호는 코드가 표시한다.
+그림 캡션은 그림의 분석적 메시지로 시작한다. 그림 3과 5의 결과별 출처는 digest의 `figure_endpoint_ownership`에서 실제 그림 경로에 연결된 항목을 확인한다. 같은 그림에 두 연구가 포함된다는 사실과 하나의 결과가 두 연구에서 산출됐다는 주장은 구분한다. 번호 없이 작성하면 코드가 맞는 번호를 붙인다. 정확한 `Figure N`으로 시작하는 완전한 문장이나 제목도 허용하며, 이때 코드가 번호를 한 번만 표시하고 문장과 구두점을 그대로 보존한다. 표 제목과 번호는 코드가 표시한다.
 
 자료에서 not reported, not established, 빈칸으로 표시된 항목은 보고 여부의 한계다. 이를 실제로 측정하지 않음, 시행하지 않음, 없었음으로 바꾸지 않는다. 연구 설계·배정 순서·유전형·임상 결과에도 같은 원칙을 적용한다.
 
@@ -16,7 +16,7 @@ Solar Pro4가 매 단계에서 영문 원고 전체를 작성한다. 첨부한 �
 
 초록에서 반드시 연결할 두 분석 결과는 AC50을 허용한 대안에서 생긴 개별 약물 공유 assay 맥락 한 개와 두 fluvoxamine 조합의 스크리닝 표적 겹침 감소가 **같은 원출처**에 의존한다는 점이다. 개수의 범위는 AC50 대안이다. 품질 표지를 허용한 별도 대안에도 다른 진단용 맥락 한 개가 있다. 두 대안을 모두 쓰면 겹침 감소의 출처를 AC50 연구(PMID 37468498)로 명시한다. 방금 언급한 품질 표지 연구를 가리킬 수 있는 대명사나 모호한 지시어를 피한다. 초록에서는 보조 alprazolam 연구 둘을 소개하는 대신 이 핵심 분석 연결과 제한된 결론을 담는다.
 
-아래 절별 근거 설명은 정확성을 확인하는 기준이며 그대로 옮길 완성 문안이 아니다. 초록은 약 150–180단어로 연구 질문 → 실제 자료 연결·필터·출처 제외 방법 → 이 프로젝트가 계산한 핵심 결과 → 근거가 허용하는 결론 순서로 구성한다. 핵심 결과는 820개 ChEMBL 기록에서 엄격한 기준의 50개가 남았으나 조건이 맞는 개별 약물의 공유 assay 맥락은 0개이고, AC50 대안의 유일한 비교 맥락과 표적 겹침이 같은 출처에 의존한다는 발견이다. 0개를 병용시험 부재나 생물학적 상호작용 부재로 바꾸지 않는다. 이어서 직접 사람 PK 관찰과 별도 비교 연구가 대사 경로에 따른 후속 검증을 뒷받침하지만, 두 조합의 임상 위해 차이나 상승독성은 입증하지 못했다는 결론을 간결하게 제시한다. 기존 논문에서 이미 알려진 PK 결과를 새로 발견한 것처럼 쓰지 않는다. 초록의 계산 결과는 이 프로젝트의 분석으로, 기존 임상 결과는 해당 연구 [1,15]로 구별한다. ChEMBL 수집 출처는 [17]이다. 미검증 임상 가설은 한 구절로 요약하고 자세한 14일 설계는 6절에 둔다. 전체 후보·유전자 목록, 모든 대안 필터 수치와 임상 연구별 인원·측정값은 초록에서 나열하지 않는다.
+아래 절별 근거 설명은 정확성을 확인하는 기준이며 그대로 옮길 완성 문안이 아니다. 초록은 약 150–180단어로 연구 질문 → 실제 자료 연결·필터·출처 제외 방법 → 이 프로젝트가 계산한 핵심 결과 → 근거가 허용하는 결론 순서로 구성한다. 핵심 결과는 820개 ChEMBL 기록에서 엄격한 기준의 50개가 남았으나 조건이 맞는 개별 약물의 공유 assay 맥락은 0개이고, AC50 대안의 유일한 비교 맥락과 표적 겹침이 같은 출처에 의존한다는 발견이다. 0개를 병용시험 부재나 생물학적 상호작용 부재로 바꾸지 않는다. 이어서 직접 사람 PK 관찰과 별도 비교 연구가 대사 경로에 따른 후속 검증을 뒷받침하지만, 두 조합의 임상 위해 차이나 상승독성은 입증하지 못했다는 결론을 간결하게 제시한다. 초록의 필터·출처 제외 계산은 이 프로젝트의 결과로 서술하고, 사람 PK 관찰은 해당 연구 [1,15]가 보고한 결과로 인용한다. 이 근거 구분을 실제 연구 결과 문장으로 드러낸다. ChEMBL 수집 출처는 [17]이다. 미검증 임상 가설은 한 구절로 요약하고 자세한 14일 설계는 6절에 둔다. 전체 후보·유전자 목록, 모든 대안 필터 수치와 임상 연구별 인원·측정값은 초록에서 나열하지 않는다.
 
 초록의 방법은 실제 식별자 연결, 엄격한 assay 적격성 검사, 출처별 제외 분석을 짧게 설명한다. 개별 필터 조건은 검증된 `facts.strict_filter`에서 그림 2에 표시하므로 초록에 나열하지 않는다. 초록은 50/820·공유 맥락 0개와 AC50 맥락의 출처 의존성을 독립적으로 이해할 수 있게 쓴다. 결론은 계산으로 확인한 내용이 후보 선정·후속 검증에 어떤 의미인지 답한다. CYP3A4의 수집 근거는 약리학적 억제다.
 
@@ -33,7 +33,7 @@ The core claim-source map is:
 - 병용 비교 연구 E03 → [15], DailyMed의 fluvoxamine maleate tablets 제품 라벨 §7.2. 연구의 비교 약물은 lorazepam이다.
 - Alprazolam/fluvoxamine healthy volunteers E17 -> [2]; psychiatric-outpatient genotype/PK E16 -> [5].
 - Diazepam/diltiazem study E05 [4] genotyped CYP2C19 and tested pharmacological CYP3A4 inhibition by diltiazem. E04 [6] examined lorazepam UGT2B15 genotype and clearance with valproate or rifampin.
-- Fluvoxamine CYP2D6 CPIC synthesis E06 -> [10]; ex vivo CYP2C19 probe E07 -> [11]. Neither is a ChEMBL assay-comparison paper.
+- Fluvoxamine CYP2D6 CPIC synthesis E06 -> [10]; ex vivo CYP2C19 probe E07 -> [11]. Their endpoints are drug metabolism and guideline-supported pharmacogenetic interpretation.
 - Methadone confounded case E09 -> [3]; methadone CYP2B6 guideline E10 -> [12]. Codeine candidate's broader opioid cohort E08 -> [14]; methylphenidate/SSRI cohort E11 -> [13], separate methylphenidate CES1 study E12 -> [7]. Fluvoxamine CPIC guidance -> [10]. 이 목록은 주장과 출처의 대응표다. 실제로 설명한 주장에 해당 출처만 배정하며, CPIC 지침을 제품 라벨 [15]만으로 인용하지 않는다.
 - Identity/assay/protein/pathway database records -> [16]/[17]/[18]/[19]; OCD associations -> [20]; ClinPGx -> [21]; CPIC pair records -> [22]; supplied Green/Yellow lists -> [23]/[24]. OCD indication -> [15].
 - PubMed metadata were retrieved by PMID through NCBI EFetch -> [25]. This documents the retrieval method, not the project's selected corpus size. Individual clinical claims still cite their own publications.
@@ -153,7 +153,9 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 - E16 [5]과 E17 [2]는 모두 alprazolam–fluvoxamine을 다룬다. E16은 CYP2C19 유전형을 분석한 정신과 외래환자의 농도 변화 변동성이다. 두 약물 농도를 측정했으나 유전형군별 변동성 결과는 alprazolam 농도 변화에 한정되며 유전형별 임상 위해는 초록에 보고되지 않았다. E17은 별도 건강인 표본의 PK·정신운동 결과이며 유전형 층화는 초록에 보고되지 않았다.
 - 핵심 두 조합에서 유전형별 임상 위해는 이번 추출의 근거로 확립되지 않았다. 다른 상대약 연구와 단일 약물 PGx는 해당 조합의 개인별 위해를 추정하는 자료가 아니다.
 
-그림 5 캡션의 사실: clinical_evidence_matrix의 약물 행은 diazepam, lorazepam, fluvoxamine, alprazolam이다. 열은 pair PK, pair cognition, drug-specific PGx, pair-by-genotype outcome이다. 셀은 근거 유형을 표시한다. E03의 lorazepam PK와 인지 결과는 같은 연구에서 라벨에 보고됐다 [15]. E17의 alprazolam PK와 정신운동 결과 역시 한 연구의 결과다 [2]. Diazepam E01과 lorazepam E03은 서로 다른 약물 조합의 별도 연구이며, alprazolam E16 유전형 표본은 E17 표본과 별개다 [1,15,5,2]. 캡션에는 그림 읽는 법과 이 근거의 범위를 설명한다.
+그림 3 왼쪽의 두 비율(M01/M02)은 모두 E01의 보고 평균에서 계산했다. E03은 오른쪽의 정성적 비교 관찰이며 수치 비율의 원천이 아니다. 두 패널은 서로 다른 연구를 다루지만 두 계산 비율의 연구 원천은 하나다. E01의 p값은 조건 간 차이에 관한 것이며 비율의 정밀도 지표가 아니다. 그림 3의 캡션은 이 출처와 표시 단위를 유지한다.
+
+그림 5 캡션의 사실: clinical_evidence_matrix의 약물 행은 diazepam, lorazepam, fluvoxamine, alprazolam이다. 열은 pair PK, pair cognition, drug-specific PGx, pair-by-genotype outcome이다. 셀은 근거 유형을 표시한다. E03의 lorazepam PK와 인지 결과는 같은 연구에서 라벨에 보고됐다 [15]. Alprazolam PK 관찰은 E16과 E17에 모두 있고, 정신운동 결과는 E17, 유전형별 농도 변화 변동성은 E16에 속한다 [5,2]. E17의 PK와 정신운동 결과는 같은 연구·표본에서 나왔다 [2]. E16의 PK와 유전형 측정은 별도의 정신과 외래환자 표본에서 나왔다 [5]. Diazepam E01과 lorazepam E03은 서로 다른 약물 조합의 별도 연구이며, alprazolam E16 유전형 표본은 E17 표본과 별개다 [1,15,5,2]. 캡션에는 그림 읽는 법과 이 근거의 범위를 설명한다.
 
 ## Section 6: conclusions and testable next question
 

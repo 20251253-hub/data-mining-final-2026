@@ -1,9 +1,11 @@
 """Select verified evidence facts and a fixed citation registry for Solar."""
 import csv
 from collections import Counter
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 from pathlib import Path
+import re
 if __package__:
     from .run_solar_report import REPORT_FIGURES
 else:
@@ -165,6 +167,88 @@ def figure3_source_scope(clinical):
             'whole_study_measurement': 'unknown',
         }
     return result
+
+
+def figure_endpoint_ownership(clinical, measurements, ratios, registry, alprazolam, matrix):
+    """Join displayed endpoint types to their checked measurement and study sources."""
+    ids = {'E01', 'E03', 'E16', 'E17'}
+    clinical_rows = [row for row in clinical if row['evidence_id'] in ids]
+    studies = {row['evidence_id']: row for row in clinical_rows}
+    citations = {item['id']: item for item in registry}
+    if len(clinical_rows) != len(ids) or studies.keys() != ids or len(citations) != len(registry):
+        raise ValueError('Figure endpoint ownership needs unique clinical evidence and citation IDs.')
+
+    def study(evidence_id):
+        row = studies[evidence_id]
+        cited = citations.get(row['citation_id'], {})
+        if cited.get('url') != row['source_url'] or cited.get('pmid', '') != row['pmid']:
+            raise ValueError(f'Figure source citation differs for {evidence_id}.')
+        if row['pmid'] and row['independence_group'] != f"PMID:{row['pmid']}":
+            raise ValueError(f'Figure source study identity differs for {evidence_id}.')
+        return {'study_id': row['independence_group'], 'pmid': row['pmid'], 'n': int(row['n']),
+                'source_url': row['source_url'], 'endpoint': row['endpoint'], 'review_scope': row['review_scope'],
+                'citation_id': row['citation_id']}
+
+    primary, comparator = (study(e) for e in ('E01', 'E03'))
+    if (primary['study_id'] != 'PMID:7955810' or primary['n'] != 8
+            or comparator['pmid'] or comparator['study_id'] != 'DailyMed:lorazepam_N12' or comparator['n'] != 12):
+        raise ValueError('Figure 3 requires the E01 numerical study and a separate label-described E03 group.')
+    measure_ids = {'M01', 'M02'}
+    original_measures = {row['measure_id']: row for row in measurements}
+    plotted_measures = {row['measure_id']: row for row in ratios}
+    if (len(original_measures) != len(measurements) or len(plotted_measures) != len(ratios)
+            or original_measures.keys() != measure_ids or plotted_measures.keys() != measure_ids):
+        raise ValueError('Figure 3 requires unique plotted and curated M01 and M02 measurements.')
+    expected_endpoints = {'M01': 'apparent oral clearance', 'M02': 'elimination half-life'}
+    numeric_points = []
+    for measure_id, endpoint in expected_endpoints.items():
+        original, plotted = original_measures[measure_id], plotted_measures[measure_id]
+        fields = ('evidence_id', 'study_id', 'drug', 'endpoint', 'baseline', 'coadministration', 'units',
+                  'summary_statistic', 'n', 'published_p')
+        if (any(original[key] != plotted[key] for key in fields)
+                or (original['evidence_id'], original['study_id'], original['endpoint'], int(original['n']))
+                != ('E01', primary['study_id'], endpoint, primary['n'])
+                or plotted['summary_statistic'] != 'reported mean'
+                or plotted['is_individual_patient_data'].casefold() != 'false'):
+            raise ValueError(f'Figure 3 {measure_id} is not the checked E01 reported-mean measurement.')
+        try:
+            baseline = Decimal(original['baseline'])
+            coadministration = Decimal(original['coadministration'])
+            actual_ratio = Decimal(plotted['ratio_of_reported_means'])
+            if (not all(x.is_finite() and x > 0 for x in (baseline, coadministration, actual_ratio))
+                    or actual_ratio != Decimal(format(coadministration / baseline, '.10g'))):
+                raise ValueError(f'Figure 3 calculated mean ratio differs for {measure_id}.')
+        except InvalidOperation as error:
+            raise ValueError(f'Figure 3 input values are invalid for {measure_id}.') from error
+        numeric_points.append({'measure_id': measure_id, 'endpoint': endpoint, 'evidence_id': 'E01',
+                               'study_id': primary['study_id'], 'ratio_of_reported_means': plotted['ratio_of_reported_means']})
+
+    endpoint_ids = {'pair_pk': ['E16', 'E17'], 'psychomotor': ['E17'], 'genotype_pk_variability': ['E16']}
+    projected_studies = {evidence_id: study(evidence_id) for evidence_id in ('E16', 'E17')}
+    comparable = {evidence_id: {key: value for key, value in context.items() if key != 'citation_id'}
+                  for evidence_id, context in projected_studies.items()}
+    if alprazolam != {'endpoints': endpoint_ids, 'studies': comparable}:
+        raise ValueError('Figure 5 endpoint ownership differs from the two verified study sources.')
+    plotted_rows = [row for row in matrix if row['drug'] == 'alprazolam']
+    if len(plotted_rows) != 1 or plotted_rows[0]['evidence_ids'].split(';') != list(projected_studies):
+        raise ValueError('Figure 5 matrix requires one jointly attributed alprazolam row.')
+    plot_keys = {'direct_pair_PK': ('pair_pk', r'observed_change_(E\d+)_and_(E\d+)'),
+                 'direct_pair_cognition': ('psychomotor', r'psychomotor_change_(E\d+)'),
+                 'drug_specific_PGx': ('genotype_pk_variability', r'pair_PK_genotype_measured_(E\d+)'),
+                 'exact_pair_genotype_outcome': ('genotype_pk_variability', r'PK_variability_only_(E\d+)')}
+    for column, (key, pattern) in plot_keys.items():
+        match = re.fullmatch(pattern, plotted_rows[0][column])
+        if match is None or list(match.groups()) != endpoint_ids[key]:
+            raise ValueError(f'Figure 5 displayed source ownership differs in {column}.')
+    return {
+        REPORT_FIGURES[2]: {'ratio_endpoints': numeric_points,
+                            'qualitative_comparator': {'evidence_id': 'E03', 'study_id': comparator['study_id'],
+                                                       'citation_id': comparator['citation_id'],
+                                                       'review_scope': comparator['review_scope'],
+                                                       'underlying_publication_identified': False},
+                            'studies': {'E01': primary, 'E03': comparator}},
+        REPORT_FIGURES[4]: {'endpoints': alprazolam['endpoints'], 'studies': projected_studies},
+    }
 
 
 def analysis_scope_facts(summary, audit, profiles, profile_counts, leaveout):
@@ -349,7 +433,15 @@ def build_digest():
     for name in ['source_exclusion_summary','lineage_sources']:
         with (figure_dir/(name+'.csv')).open(encoding='utf-8-sig',newline='') as source:
             tables[name]=list(csv.DictReader(source))
-    manifest=json.loads((ROOT/'experiment/results/figure_manifest.json').read_text(encoding='utf-8'))
+    manifest=json.loads(bind_verified_source('experiment/results/figure_manifest.json').read_text(encoding='utf-8'))
+    for path, table in ((REPORT_FIGURES[2], 'clinical_measurement_ratios'), (REPORT_FIGURES[4], 'clinical_evidence_matrix')):
+        matching = [figure for figure in manifest['figures'] if figure['path'] == path]
+        if len(matching) != 1 or matching[0]['source_table'] != f'experiment/results/tables/{table}.csv':
+            raise ValueError(f'Unexpected plotted source table for {path}.')
+    endpoint_ownership = figure_endpoint_ownership(
+        clinical, tables['clinical_measurements'], tables['clinical_measurement_ratios'], registry,
+        summary['alprazolam_endpoint_ownership'], tables['clinical_evidence_matrix'],
+    )
     return {'status':'REPORT_READY','selection_method':'Verified rows and columns selected; profile counts deduplicated, matching context members grouped, and selected presentation directions projected as factual source scope. No empirical estimates changed.',
          'source_hashes':used,'instructions':[(ROOT/'skill/SKILL.md').read_text(encoding='utf-8'),(ROOT/'skill/report_brief.md').read_text(encoding='utf-8'),(ROOT/'skill/visualization_revision_brief.md').read_text(encoding='utf-8')],
          'report_figure_paths':REPORT_FIGURES,'additional_figures':extra_figures,
@@ -357,6 +449,7 @@ def build_digest():
          'analysis_summary':summary,
          'analysis_scope_facts':analysis_scope_facts(summary, tables['activity_filter_audit'], profiles, counts, loo),
          'figure3_source_scope':figure3_source_scope(clinical),
+         'figure_endpoint_ownership':endpoint_ownership,
          'report_facts':report_facts(summary, identity, tables['activity_filter_audit'], clinical),
          'source_cautions':{'INCB':'373 classroom list rows: Yellow 197 + Green 176. Six selected INCB anchors plus one external partner; seven selected entities are not seven INCB-listed substances.',
             'PubChem':'Eight identity records include the additional fluvoxamine maleate form (CID 9560989).',

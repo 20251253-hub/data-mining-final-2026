@@ -25,6 +25,36 @@ NUMERIC_PAIR = re.compile(
     r'(?P<after>\d+(?:\.\d+)?|\.\d+)(?![\d.])', re.IGNORECASE,
 )
 MEASURES = {'M01': r'\bclearance\b', 'M02': r'\bhalf[- –]life\b'}
+FIGURE3_PATH = 'experiment/figures/02_clinical_context.png'
+FIGURE5_PATH = 'experiment/figures/06_pgx_gap.png'
+RATIOS_FROM_MULTIPLE_STUDIES = re.compile(
+    r'\bratios?\s+(?:(?:are|were)\s+)?'
+    r'(?:(?:calculated|derived|obtained|reported|came|come)\s+)?from\s+'
+    r'(?:(?:two|2|multiple|different|separate)\s+){1,2}studies\b|'
+    r'\b(?:one|a)\s+ratio\s+(?:(?:was|came|comes|is)\s+)?from\s+each\s+study\b', re.IGNORECASE,
+)
+QUALITATIVE_SOURCE_GIVEN_RATIOS = re.compile(
+    r'\bE03\s+(?:suppl(?:y|ies|ied)|provid(?:es?|ed)|reports?|reported|yields?|yielded)\s+'
+    r'(?:(?:the|a|an|one)\s+)?(?:(?:plotted|numerical|numeric|mean|calculated)\s+)*ratios?\b', re.IGNORECASE,
+)
+ALPRAZOLAM_ENDPOINTS_SEPARATED = re.compile(
+    r'\balprazolam\s+(?:shows?\s+)?(?:observed\s+)?(?:PK|pharmacokinetic)\s+'
+    r'(?:changes?\s+)?and\s+(?:observed\s+)?psychomotor\s+'
+    r'(?:(?:performance|changes?|results?|outcomes?)\s+)?'
+    r'(?:(?:come|came|are|were)\s+)?from\s+(?:different|separate)\s+studies\b', re.IGNORECASE,
+)
+GENOTYPE_SOURCE_GIVEN_PSYCHOMOTOR = re.compile(
+    r'\bE16\s+(?:suppl(?:y|ies|ied)|provid(?:es?|ed)|reports?|reported|measures?|measured)\s+'
+    r'(?:(?:the|a|an)\s+)?psychomotor\s+(?:findings?|results?|outcomes?|performance)\b', re.IGNORECASE,
+)
+DENIED_RATIO_COMPARISON = re.compile(
+    r'\bno\s+$|\bcannot\s+(?:compare|pool|combine)\s+$|'
+    r'\b(?:does|do|did)\s+not\s+(?:compare|pool|combine)\s+$', re.IGNORECASE,
+)
+ABSTRACT_PRESENTATION_LEAK = re.compile(
+    r'\b(?:existing|published|reported)\s+(?:pharmacokinetic|PK)\s+findings\s+'
+    r'are\s+not\s+presented\s+as\s+new\s+discoveries\b', re.IGNORECASE,
+)
 
 
 def affirmative_matches(pattern, value):
@@ -78,11 +108,58 @@ def duplicated_endpoints(text, digest):
             yield measure['endpoint']
 
 
+def authored_caption(content, section_index, figure_index):
+    sections = content.get('sections')
+    if not isinstance(sections, list) or len(sections) <= section_index:
+        return None
+    section = sections[section_index]
+    figures = section.get('figures') if isinstance(section, dict) else None
+    if not isinstance(figures, list) or len(figures) <= figure_index:
+        return None
+    item = figures[figure_index]
+    value = item.get('caption') if isinstance(item, dict) else None
+    return value if isinstance(value, str) else None
+
+
+def figure_source_issues(content, digest):
+    """Match demonstrated contradictions only where the verified source map supports the correction."""
+    ownership = digest.get('figure_endpoint_ownership', {})
+    numeric = ownership.get(FIGURE3_PATH, {})
+    ratios = numeric.get('ratio_endpoints', [])
+    caption = authored_caption(content, 3, 0)
+    if (caption and len(ratios) == 2
+            and {item.get('evidence_id') for item in ratios} == {'E01'}
+            and len({item.get('study_id') for item in ratios}) == 1
+            and numeric.get('qualitative_comparator', {}).get('evidence_id') == 'E03'
+            and any(any(not DENIED_RATIO_COMPARISON.search(clause[:match.start()])
+                        for clause, match in affirmative_matches(pattern, caption)) for pattern in
+                    (RATIOS_FROM_MULTIPLE_STUDIES, QUALITATIVE_SOURCE_GIVEN_RATIOS))):
+        yield record_issue('sections[3].figures[0].caption',
+                           'Both plotted ratios are calculated from E01 reported means in one study. '
+                           'E03 supplies the separate qualitative panel, not a plotted ratio.')
+    endpoints = ownership.get(FIGURE5_PATH, {}).get('endpoints', {})
+    caption = authored_caption(content, 4, 1)
+    if (caption and endpoints.get('psychomotor') == ['E17']
+            and 'E17' in endpoints.get('pair_pk', [])
+            and endpoints.get('genotype_pk_variability') == ['E16']
+            and any(any(affirmative_matches(pattern, caption)) for pattern in
+                    (ALPRAZOLAM_ENDPOINTS_SEPARATED, GENOTYPE_SOURCE_GIVEN_PSYCHOMOTOR))):
+        yield record_issue('sections[4].figures[1].caption',
+                           'E17 reports PK and psychomotor findings in the same study. '
+                           'E16 separately reports PK and genotype-related concentration variability; '
+                           'both E16 and E17 contribute PK evidence.')
+
+
 def collect_report_issues(content, digest):
     """Report each recognized issue at its authored field without altering the response."""
     if not isinstance(content, dict) or content.get('schema_version') != 9:
         return []
     issues = []
+    abstract = content.get('abstract')
+    if isinstance(abstract, str) and ABSTRACT_PRESENTATION_LEAK.search(abstract):
+        issues.append(record_issue('abstract', 'State the published observation and the project result '
+                                   'directly; this sentence describes how the manuscript presents findings.'))
+    issues.extend(figure_source_issues(content, digest))
     denominator = denominator_pattern(digest)
     if denominator:
         pattern, eligible, screened = denominator
