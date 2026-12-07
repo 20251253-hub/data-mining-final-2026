@@ -1,0 +1,108 @@
+{
+  "trial": "AH",
+  "reviewer": "grader_zero_science",
+  "source_commit": "65526c8fe9d0f419d3c9f011b5f39492441261c9",
+  "review_contract_version": 21,
+  "pdf_sha256": "db1848e1720a38efbe7afde62b51a56a00159ae276741976e5e8e29546245053",
+  "verdict": "ACCEPT",
+  "pass": true,
+  "pages": 10,
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "method": "Rendered the actual PDF with the downloaded render_pdf_pages.ps1, inspected each page raster with view_image using lossless 900-pixel-wide overviews generated from the full PNGs, and checked the PDF text separately. Both full-size and overview hashes are recorded. The visual verdict concerns legibility, page order and placement.",
+  "page_observations": [
+    {
+      "page": 1,
+      "image": "pdf_pages/page-01.png",
+      "sha256": "4ec46c5bf7fce8d5e55af98371a2ef111c5cf4c4dcec3aba0ab32d44429019e4",
+      "viewed_file": "pdf_pages/preview-page-01.png",
+      "viewed_sha256": "5963f6e3e7a726302df73cdac09af129919ce084d8d01d72549102327ddecbf4",
+      "observation": "Three-line title, abstract and §1 share the first page. The repeated opening sentences are visible in both paragraphs. Table 1 header plus diazepam and lorazepam rows appear before the footer."
+    },
+    {
+      "page": 2,
+      "image": "pdf_pages/page-02.png",
+      "sha256": "fd1f3b7a4cbda3877e2f8d42c92669d4e1b0b37b1b54e1c6386508e53cf6de6b",
+      "viewed_file": "pdf_pages/preview-page-02.png",
+      "viewed_sha256": "1b259e10837d9f73d7726395eb7bf9aa37012f9105b8aa755ada8693cd63984b",
+      "observation": "Table 1 repeats its column headers, completes the alprazolam row and identity note. §2 and Table 2 follow with the nine rows through PubMed visible. Text stays inside the cells."
+    },
+    {
+      "page": 3,
+      "image": "pdf_pages/page-03.png",
+      "sha256": "f9457c7d8f6b348a521fe79cece501aefe448f843379a9ff6d2c6dbf2cdc6400",
+      "viewed_file": "pdf_pages/preview-page-03.png",
+      "viewed_sha256": "19ed469ed2cdf558387a19c6254a6abd55f9d68834e2bc33a969bb34db035561",
+      "observation": "Table 2 repeats its headers and ends with DailyMed. Figure 1 identity, relation and provenance panels are readable with the complete caption. §3 continues onto p4 after the hyphen in “inequality/range-”."
+    },
+    {
+      "page": 4,
+      "image": "pdf_pages/page-04.png",
+      "sha256": "a0d597b889bec5843351c7672a2a7defb653f6209ecf03f8757becdc2fbf2a9b",
+      "viewed_file": "pdf_pages/preview-page-04.png",
+      "viewed_sha256": "e29428bb9d8bc01deaa50ba9f9a9b08c1e9af2f7f2246bf5c23898e4624d1d02",
+      "observation": "The §3 continuation finishes above Figure 2. The graph clearly distinguishes record counts and aligned contexts in panel A and shared screened targets in panel B. Axes, minima, limits, strict filter and footer all fit."
+    },
+    {
+      "page": 5,
+      "image": "pdf_pages/page-05.png",
+      "sha256": "da3523b3be0aff2f15c900a131641f0446de1d490f88c5e1d6b5ac276ffd46cf",
+      "viewed_file": "pdf_pages/preview-page-05.png",
+      "viewed_sha256": "91343549a8a144ffc6aac04065b4f23d5ce912fe8d6fa67119814cb5e00ba9fa",
+      "observation": "§4 and all four Table 3 study rows fit on one page. E01’s direction, units and p-values, the E03 cognitive comparison, and distinct E17 and E16 designs remain visible. The erroneous nonmeasurement claim is legible above the table."
+    },
+    {
+      "page": 6,
+      "image": "pdf_pages/page-06.png",
+      "sha256": "111db41769018021b696d1193cac95428049bae4e33f4ca0c76e06e99dc93b41",
+      "viewed_file": "pdf_pages/preview-page-06.png",
+      "viewed_sha256": "cc38657f5337dae867f51aec486ee32f3edf842f956cd9efce3409f323ee5d36",
+      "observation": "Figure 3 shows both numerical E01 ratios at left (2.31 and 0.35) and the qualitative E03 comparator at right. The entire caption and both §5 paragraphs fit, including the editorial self-reference in the first one."
+    },
+    {
+      "page": 7,
+      "image": "pdf_pages/page-07.png",
+      "sha256": "d0b921e072015f0e2a81451bd0a3d0f3774e01ebbfb5e0d57f2677c99e2ca2c7",
+      "viewed_file": "pdf_pages/preview-page-07.png",
+      "viewed_sha256": "8dd1e529d56db26216f2081693e7eb2dd3af660c3c1f202b50b7ec8ce519703c",
+      "observation": "The full Figure 4 heatmap, source columns, cells, color scale, missing-data legend and caption are readable. Considerable white space follows the caption above footer 7."
+    },
+    {
+      "page": 8,
+      "image": "pdf_pages/page-08.png",
+      "sha256": "0b781770bac895726385ae6e601d83dea84cdf7722d492e79ca20702f81fa69f",
+      "viewed_file": "pdf_pages/preview-page-08.png",
+      "viewed_sha256": "9bbe5e0778f5360d0dd436432520a6e5cb1b91dcf8afdf5b415ff834babf256a",
+      "observation": "Figure 5 matrix fits. The alprazolam row marks PK E16/E17, psychomotor E17 and genotype variability E16; the figure note and caption are readable. §6, follow-up design and reproduction footer fit below."
+    },
+    {
+      "page": 9,
+      "image": "pdf_pages/page-09.png",
+      "sha256": "71b49af19f2b16918cb8e04dd85c7200eae2d79e600feaef6c8c188ed9e186d7",
+      "viewed_file": "pdf_pages/preview-page-09.png",
+      "viewed_sha256": "5a2bb8107ae1b1eda59d3b326ac9e67d4b7e14ac2a63c4020e882eda180ed972",
+      "observation": "References [1] through [23] appear in a single column with the registry-numbering gaps preserved. Complete links wrap inside the margins and the final entry clears the page number."
+    },
+    {
+      "page": 10,
+      "image": "pdf_pages/page-10.png",
+      "sha256": "1c922cedcece4101b5ac0c04781110a4542c415df92aadf010ba70f469dfb739",
+      "viewed_file": "pdf_pages/preview-page-10.png",
+      "viewed_sha256": "9aa5411a46a16c2d826593d8bdcfce6212e88196f4f8e5a17046bf45a9ab73d9",
+      "observation": "References [24] and [25] are both complete near the top, followed by a large area of white space. Footer 10 is visible."
+    }
+  ],
+  "qualifications": [
+    "Tables 1 and 2 continue across pages, each with repeated column headers. Pages 7 and 10 have substantial white space. No clipping or unreadable figure labels found. The scientific and editorial verdicts are separate."
+  ]
+}
