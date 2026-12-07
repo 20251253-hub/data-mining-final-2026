@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='Parent-drug peak concentration did not differ significantly, so it remained unchanged.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 86, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='Parent peak was not significant and was unchanged.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 86, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+----------------------------------------------------------------------
+Ran 1 test in 0.175s
+
+FAILED (failures=2)

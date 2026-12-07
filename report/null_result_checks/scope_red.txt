@@ -1,0 +1,135 @@
+FFFFFFFFFFFFFF
+======================================================================
+FAIL: test_actual_full_ap_and_an_paragraphs_have_precise_independent_diagnostics (experiment.tests.test_null_result_scope.NullResultScopeTests.test_actual_full_ap_and_an_paragraphs_have_precise_independent_diagnostics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 53, in test_actual_full_ap_and_an_paragraphs_have_precise_independent_diagnostics
+    self.assertEqual(paths, {'sections[0].paragraphs[0].text', 'sections[3].paragraphs[0].text'})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'sections[3].paragraphs[0].text'
+'sections[0].paragraphs[0].text'
+
+======================================================================
+FAIL: test_crosswalk_controls_preserve_both_sources_without_conflation (experiment.tests.test_null_result_scope.NullResultScopeTests.test_crosswalk_controls_preserve_both_sources_without_conflation) (statement='Fluvoxamine was selected from the classroom crosswalk.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 109, in test_crosswalk_controls_preserve_both_sources_without_conflation
+    self.assertEqual(bool(self.issues('The classroom crosswalk')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_crosswalk_controls_preserve_both_sources_without_conflation (experiment.tests.test_null_result_scope.NullResultScopeTests.test_crosswalk_controls_preserve_both_sources_without_conflation) (statement='The classroom crosswalk listed all seven selected compounds.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 109, in test_crosswalk_controls_preserve_both_sources_without_conflation
+    self.assertEqual(bool(self.issues('The classroom crosswalk')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_crosswalk_controls_preserve_both_sources_without_conflation (experiment.tests.test_null_result_scope.NullResultScopeTests.test_crosswalk_controls_preserve_both_sources_without_conflation) (statement='Some PubChem records were not used, but the classroom crosswalk supplied the external partner fluvoxamine.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 109, in test_crosswalk_controls_preserve_both_sources_without_conflation
+    self.assertEqual(bool(self.issues('The classroom crosswalk')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_external_partner_provenance_rejects_a_fabricated_classroom_locator (experiment.tests.test_null_result_scope.NullResultScopeTests.test_external_partner_provenance_rejects_a_fabricated_classroom_locator) (key='incb_schedule')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 123, in test_external_partner_provenance_rejects_a_fabricated_classroom_locator
+    with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'external partner'):
+                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_external_partner_provenance_rejects_a_fabricated_classroom_locator (experiment.tests.test_null_result_scope.NullResultScopeTests.test_external_partner_provenance_rejects_a_fabricated_classroom_locator) (key='source_sheet')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 123, in test_external_partner_provenance_rejects_a_fabricated_classroom_locator
+    with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'external partner'):
+                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_external_partner_provenance_rejects_a_fabricated_classroom_locator (experiment.tests.test_null_result_scope.NullResultScopeTests.test_external_partner_provenance_rejects_a_fabricated_classroom_locator) (key='source_row')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 123, in test_external_partner_provenance_rejects_a_fabricated_classroom_locator
+    with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'external partner'):
+                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_external_partner_provenance_rejects_a_fabricated_classroom_locator (experiment.tests.test_null_result_scope.NullResultScopeTests.test_external_partner_provenance_rejects_a_fabricated_classroom_locator) (key='source_pdf_page')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 123, in test_external_partner_provenance_rejects_a_fabricated_classroom_locator
+    with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'external partner'):
+                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_external_partner_provenance_rejects_a_fabricated_classroom_locator (experiment.tests.test_null_result_scope.NullResultScopeTests.test_external_partner_provenance_rejects_a_fabricated_classroom_locator) (key='source_file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 123, in test_external_partner_provenance_rejects_a_fabricated_classroom_locator
+    with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'external partner'):
+                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='E01 reported that the parent-drug peak concentration did not change [1].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 83, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='There was no difference in diazepam peak concentration during E01 [1].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 83, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='The peak did not differ significantly, so parent-drug peak concentration was unchanged.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 83, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='A significant difference was not found, but parent-drug Cmax was equivalent in E01 [1].')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 83, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 87, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertIn(f'sections[{section}].{key}[0].{block}',
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  {issue['path'] for issue in report_issue_checks.collect_report_issues(value, self.digest)})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sections[3].paragraphs[0].text' not found in set()
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.228s
+
+FAILED (failures=14)

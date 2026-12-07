@@ -259,7 +259,7 @@ CANDIDATE_SOURCE_IDS = {'3', '7', '12', '13', '14'}
 OFFLINE_REPORT_COMMANDS = ('python experiment/run.py', 'python experiment/visualization_v2/run.py')
 
 
-def validate_claim_boundaries(text, *, legacy_harm_scope=True):
+def validate_claim_boundaries(text, *, legacy_harm_scope=True, legacy_peak_scope=True):
     """Reject known generation regressions. Source-based review remains necessary."""
     if EDITORIAL_LEAK.search(text):
         raise ValueError('Writing instructions leaked into the report narrative.')
@@ -282,7 +282,7 @@ def validate_claim_boundaries(text, *, legacy_harm_scope=True):
         raise ValueError('E02 retells E01 in Panel C; the five Panel B chemical-gene rows are C01 through C05.')
     if UNQUALIFIED_UNIQUE_ALPRAZOLAM_STUDY.search(text):
         raise ValueError('E16 and E17 both studied the exact alprazolam-fluvoxamine pair; E16 is the genotyped study.')
-    if UNCHANGED_PARENT_PEAK.search(text):
+    if legacy_peak_scope and UNCHANGED_PARENT_PEAK.search(text):
         raise ValueError('E01 parent peak difference was nonsignificant, which does not establish unchanged concentration.')
     if UNREPORTED_ORDER_AS_NONRANDOMIZED.search(text):
         raise ValueError('E16 randomization was not reported; its order cannot be classified as nonrandomized.')
@@ -616,7 +616,8 @@ def validate_document(doc, expected_figures=None):
         raise ValueError('Expected exactly three report tables; revise the generation instructions.')
     fields = list(report_claim_text(doc))
     for value in fields:
-        validate_claim_boundaries(value, legacy_harm_scope=doc.get('schema_version') not in (6, 7, 8, 9))
+        validate_claim_boundaries(value, legacy_harm_scope=doc.get('schema_version') not in (6, 7, 8, 9),
+                                  legacy_peak_scope=doc.get('schema_version') != 9)
     text = ' '.join(fields)
     cited={n for group in re.findall(r'\[([0-9,;\s]+)\]',text) for n in re.findall(r'\d+',group)}
     if cited!={ref['id'] for ref in refs} or len(cited)<8:

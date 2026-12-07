@@ -12,6 +12,48 @@ DENIAL = re.compile(
     r'\b(?:unclear|unknown|unresolved|cannot (?:establish|determine))\s+(?:whether|if)\b[^;:]{0,75}$',
     re.IGNORECASE,
 )
+ASSERTION_TRANSITION = re.compile(r'(?:,\s*|\s+)\b(?:so|therefore|hence|consequently)\s+', re.I)
+QUOTED_SINGLE_TEXT = re.compile(r"(?<!\w)'[^'\r\n]+'(?!\w)")
+LOCAL_ASSERTION_DENIAL = re.compile(
+    r"(?:\b(?:not|never|cannot|can't|incorrect|misleading|would be wrong|insufficient)\s+"
+    r"(?:(?:be|sufficient\s+to|possible\s+to|appropriate\s+to|to)\s+)?"
+    r'(?:show|establish|demonstrate|prove|report|state|say|claim|conclude|infer|mean|imply|assume|support)\b|'
+    r'\bno\s+evidence\s+that\b)'
+    r'(?:(?!\band\b)[^,:]){0,55}$', re.I,
+)
+PENDING_ASSERTION = re.compile(r'\bwhether\s+[^,:]{0,60}$', re.I)
+UNCERTAIN_PREFIX = re.compile(r'\b(?:unknown|unclear|uncertain|unestablished)\s+whether\s+(?:the\s+)?$', re.I)
+UNCERTAIN_PREDICATE = re.compile(r'^\s+(?:is|was|remains?)\s+(?:unknown|unclear|uncertain|unestablished)\b', re.I)
+PARENT_PEAK = (r'\b(?:parent(?:[-– ]drug)?|diazepam)\s+(?:geometric[- ]mean\s+)?'
+               r'(?:peak(?:\s+(?:plasma\s+)?concentration)?|C\s*max)\b')
+PEAK_EQUALITY = re.compile(
+    rf'{PARENT_PEAK}\s+(?:(?:was|were|is|remained|stayed)\s+)?'
+    r'(?:unchanged|identical|equivalent|the\s+same|did\s+not\s+change|did\s+not\s+differ)\b'
+    r'(?!\s+(?:significantly|statistically|detectably|by\s+a\s+statistically|at\s+a\s+statistically)\b)'
+    rf'|\bno\s+(?:change|difference)\s+in\s+(?:the\s+)?{PARENT_PEAK}'
+    rf'|{PARENT_PEAK}(?:\s+difference)?\s+(?:did\s+not\s+differ\s+(?:statistically\s+)?significantly|'
+    r'(?:was|were)\s+(?:statistically\s+)?(?:non[-– ]?significant|not\s+(?:statistically\s+)?significant))'
+    r',?\s+(?:and(?:\s+(?:therefore|thus|hence))?|so|therefore|hence|consequently)\s+'
+    r'(?:it\s+)?(?:was|were|remained|is)\s+'
+    r'(?:unchanged|identical|equivalent|the\s+same)\b', re.I,
+)
+SIGNIFICANCE_QUALIFIER = re.compile(r'^\s+that\s+(?:reached|met|attained)\s+statistical\s+significance\b', re.I)
+CLASSROOM_CROSSWALK = r'\b(?:the\s+)?(?:classroom\s+)?(?:INCB(?:[-– ]PubChem)?\s+)?crosswalk\b'
+EXTERNAL_PARTNER = r'(?:(?:external\s+)?fluvoxamine|(?:(?:one|an?|the)\s+)?external\s+(?:partner|drug))\b'
+CROSSWALK_SUPPLIES_PARTNER = re.compile(
+    rf'{CLASSROOM_CROSSWALK}\s+(?:(?:directly|also|itself)\s+)?'
+    r'(?:supplied|provided|listed|contributed|included|contained|yielded|selected|identified|'
+    r'supplies|provides|lists|contains|includes)\s+'
+    rf'(?:(?:the\s+)?(?:six|6)\s+(?:(?:selected|INCB|classroom)\s+){{0,2}}'
+    r'(?:anchors|substances|compounds)\s+(?:plus|and|along\s+with)\s+)?'
+    rf'(?:{EXTERNAL_PARTNER}|(?:all\s+(?:seven|7)\b|(?:seven|7)\s+selected\s+(?:entities|compounds|substances|anchors)\b))'
+    rf'|\bfluvoxamine\s+(?:was|is)\s+(?:selected|sourced|included|listed|identified)\s+(?:from|in|by)\s+{CLASSROOM_CROSSWALK}',
+    re.I,
+)
+SEPARATE_PUBCHEM_PREDICATE = re.compile(
+    r'^\s+(?:(?:was|were|is|are)\s+(?:identified|selected|retrieved|sourced|provided|verified)\s+'
+    r'(?:separately\s+)?(?:in|from|by|through)|(?:came|comes)\s+(?:separately\s+)?from)\s+PubChem\b', re.I,
+)
 INVALID_COMPOUND_OUTCOME = re.compile(
     r'\b(?:activity[- ]?)?record\s+counts?\s+(?:both\s+)?'
     r'(?:measures?|quantif(?:y|ies)|captures?|represents?)\s+(?:the\s+)?'
@@ -219,6 +261,18 @@ def affirmative_matches(pattern, value):
                 yield clause, match
 
 
+def scoped_assertions(pattern, value):
+    """Match an asserted result without borrowing a denial from another predicate."""
+    unquoted = QUOTED_SINGLE_TEXT.sub(' ', QUOTED_TEXT.sub(' ', value))
+    for clause in CLAUSE_BREAK.split(unquoted):
+        for match in pattern.finditer(clause):
+            before = ASSERTION_TRANSITION.split(clause[:match.start()])[-1]
+            after = clause[match.end():]
+            if not (LOCAL_ASSERTION_DENIAL.search(before) or UNCERTAIN_PREFIX.search(before)) and not (
+                    PENDING_ASSERTION.search(before) and UNCERTAIN_PREDICATE.match(after)):
+                yield clause, match
+
+
 def manuscript_fields(value, path=''):
     if isinstance(value, str):
         yield path, value
@@ -317,7 +371,25 @@ def cross_section_source_issues(content, digest):
                         and forms.get('incb_anchor_count') == 6 and forms.get('pubchem_records') == 8
                         and forms.get('external_partner') == 'fluvoxamine'
                         and forms.get('external_partner_forms') == {'free_form': '5324346', 'maleate_salt': '9560989'})
+    known_parent_peak = any(row.get('evidence_id') == 'E01' and row.get('citation_id') == '1'
+                            and row.get('review_scope') == 'abstract_checked'
+                            and 'peak concentration did not differ significantly' in row.get('finding', '').casefold()
+                            for row in digest.get('clinical_evidence', []))
+    separate_partner = known_form_scope and any(
+        row.get('entity_key') == 'fluvoxamine' and row.get('cid') == '5324346'
+        and row.get('source_key_matches_live') == 'not_applicable_external_partner' and not row.get('source_row')
+        for row in digest.get('tables', {}).get('identity', [])
+    )
     for path, value in manuscript_fields(content):
+        if known_parent_peak and any(
+                not (match[0].casefold().startswith('no ') and SIGNIFICANCE_QUALIFIER.match(clause[match.end():]))
+                for clause, match in scoped_assertions(PEAK_EQUALITY, value)):
+            yield record_issue(path, 'E01 parent-drug peak concentration did not differ significantly in '
+                               'the reviewed abstract. That result does not establish equality or an unchanged concentration.')
+        if separate_partner and any(not SEPARATE_PUBCHEM_PREDICATE.match(clause[match.end():])
+                                    for clause, match in scoped_assertions(CROSSWALK_SUPPLIES_PARTNER, value)):
+            yield record_issue(path, 'The classroom crosswalk supplied the six INCB anchors. PubChem separately '
+                               'supplied the identity of external fluvoxamine (CID 5324346).')
         if joint_genotype_pk and any(affirmative_matches(GENOTYPE_PK_SEPARATED, value)):
             yield record_issue(path, 'E16 jointly measured alprazolam PK and genotype in the same outpatient '
                                'sample. E17 adds PK and psychomotor observations in a different sample. '

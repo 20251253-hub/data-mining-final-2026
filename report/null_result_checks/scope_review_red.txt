@@ -1,0 +1,86 @@
+.FFF.FFFFFF
+======================================================================
+FAIL: test_crosswalk_controls_preserve_both_sources_without_conflation (experiment.tests.test_null_result_scope.NullResultScopeTests.test_crosswalk_controls_preserve_both_sources_without_conflation) (statement='The classroom crosswalk provided six INCB anchors and external fluvoxamine.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 121, in test_crosswalk_controls_preserve_both_sources_without_conflation
+    self.assertEqual(bool(self.issues('The classroom crosswalk')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_crosswalk_controls_preserve_both_sources_without_conflation (experiment.tests.test_null_result_scope.NullResultScopeTests.test_crosswalk_controls_preserve_both_sources_without_conflation) (statement='The classroom crosswalk supplied six INCB anchors and the external partner was identified separately in PubChem.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 121, in test_crosswalk_controls_preserve_both_sources_without_conflation
+    self.assertEqual(bool(self.issues('The classroom crosswalk')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_crosswalk_controls_preserve_both_sources_without_conflation (experiment.tests.test_null_result_scope.NullResultScopeTests.test_crosswalk_controls_preserve_both_sources_without_conflation) (statement='The classroom crosswalk supplied six INCB anchors and fluvoxamine came separately from PubChem.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 121, in test_crosswalk_controls_preserve_both_sources_without_conflation
+    self.assertEqual(bool(self.issues('The classroom crosswalk')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='E01 reported that parent-drug peak concentration did not differ significantly and therefore was unchanged.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 92, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='It remains unknown whether the parent-drug peak concentration was unchanged.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 92, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='It is unclear whether parent-drug peak concentration was unchanged.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 92, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='The E01 abstract provides no evidence that the parent-drug peak concentration was unchanged.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 92, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='The finding was insufficient to conclude that parent-drug peak concentration was unchanged.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 92, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_peak_controls_resolve_local_negation_and_independent_inference (experiment.tests.test_null_result_scope.NullResultScopeTests.test_peak_controls_resolve_local_negation_and_independent_inference) (statement='The E01 abstract reported no change in parent-drug peak concentration that reached statistical significance.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_null_result_scope.py", line 92, in test_peak_controls_resolve_local_negation_and_independent_inference
+    self.assertEqual(bool(self.issues('E01 parent-drug peak')), expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.833s
+
+FAILED (failures=9)

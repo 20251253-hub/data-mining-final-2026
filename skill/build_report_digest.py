@@ -131,8 +131,10 @@ def pubchem_form_scope(pubchem, identity):
                                 or row['source_key_matches_live'] != 'yes' or row['source_inchikey'] != row['inchikey']):
             raise ValueError(f'The selected {name} anchor needs a verified classroom crosswalk identity.')
     partner = audited['fluvoxamine']
+    classroom_fields = ('incb_ids_code', 'incb_schedule', 'source_sheet', 'source_row', 'source_pdf_page')
     if (partner['cid'] != '5324346' or partner['inchikey'] != 'CJOFXWAVKWHTFT-XSFVSMFZSA-N'
-            or partner['role'] != 'psychiatric_drug_partner' or partner['incb_ids_code']
+            or partner['role'] != 'psychiatric_drug_partner' or any(partner[key] for key in classroom_fields)
+            or partner['source_file'] != 'https://pubchem.ncbi.nlm.nih.gov/compound/5324346'
             or partner['source_key_matches_live'] != 'not_applicable_external_partner'):
         raise ValueError('The fluvoxamine free form must be the separate external partner.')
     salt_cid = '9560989'
@@ -526,7 +528,8 @@ def build_digest():
          'figure_endpoint_ownership':endpoint_ownership,
          'pubchem_form_scope':pubchem_forms,
          'report_facts':report_facts(summary, identity, tables['activity_filter_audit'], clinical),
-         'source_cautions':{'INCB':'373 classroom list rows: Yellow 197 + Green 176. Six selected INCB anchors plus one external partner; seven selected entities are not seven INCB-listed substances.',
+         'source_cautions':{'INCB':'373 classroom list rows: Yellow 197 + Green 176. The classroom crosswalk supplied the six INCB anchors. '
+                                  'PubChem separately supplied the identity of external fluvoxamine (CID 5324346).',
             'PubChem':'The extract contains one captured record per selected INCB anchor. The external fluvoxamine partner appears as free form and maleate.',
             'ChEMBL':'Fluvoxamine free form CHEMBL814 (93 activities) and maleate CHEMBL1409 (54) remain distinguishable; maleate maps to parent CHEMBL814.',
             'Reactome':'19 protein-pathway membership rows are not necessarily 19 distinct pathways; membership is not activation.',

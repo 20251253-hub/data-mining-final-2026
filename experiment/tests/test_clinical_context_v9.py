@@ -205,7 +205,7 @@ class ClinicalContextV9Tests(unittest.TestCase):
         candidate['sections'][2]['figures'][0]['caption'] = (
             'The input was not the strict subset, but record counts measure screening coverage and source dependence.')
         candidate['sections'][3]['table']['rows'][0]['observed_finding'] = (
-            'Parent peak did not change, but clearance decreased from 0.40 to 0.14 mL/min/kg.')
+            'Parent peak did not differ significantly, but clearance decreased from 0.40 to 0.14 mL/min/kg.')
         self.assertEqual([item['path'] for item in report_issue_checks.collect_report_issues(candidate, evidence)], [
             'sections[2].figures[0].caption', 'sections[3].table.rows[0].observed_finding',
         ])
