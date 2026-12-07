@@ -1,0 +1,270 @@
+{
+  "schema_version": 9,
+  "title": "Fluvoxamine Drug Interaction Evidence: Metabolic Pathway Contrast, Assay Coverage, and Pharmacogenetic Gaps",
+  "abstract_heading": "Abstract",
+  "abstract": "This project examined whether publicly available chemical, assay, and clinical evidence could support differential adverse-event risk assessment for fluvoxamine coadministration with benzodiazepines. We linked INCB list identifiers to PubChem compounds, connected ChEMBL molecules to assays and targets, and cross-referenced UniProt accessions to Ensembl stable IDs and Open Targets disease associations for OCD (MONDO_0008114). From 820 human-target ChEMBL activity records, a strict filter retained 50 records but yielded zero aligned shared assay contexts for individually tested drugs. Allowing AC50 values produced one shared context (CHEMBL5291853, PMID 37468498) for diazepam and fluvoxamine only. A separate source-group exclusion analysis of all 820 screened records showed that removing PMID 37468498 reduced shared target overlap from 61 to 14 and from 59 to 12 for the two fluvoxamine pairs, linking both the AC50 context and the coverage sensitivity to the same source. Direct human PK observations (diazepam-fluvoxamine [1]; lorazepam-fluvoxamine label summary [15]) and separate comparator studies support a metabolic-pathway hypothesis but do not establish clinical harm differences or synergistic toxicity between the two core pairs. Alprazolam-fluvoxamine extension evidence (E16 [5], E17 [2]) comes from separate participant groups and does not provide genotype-stratified clinical adverse-event data for the exact pairs. Candidate-focused, non-systematic evidence retrieval and abstract/label-level review limit generalization.",
+  "facts": {
+    "ot_ids": {
+      "queried": 12,
+      "matched": 11,
+      "no_return": 1
+    },
+    "strict_filter": {
+      "endpoints": ["Ki", "Kd", "IC50", "EC50"],
+      "relation": "=",
+      "unit": "nM",
+      "positive_only": true,
+      "allowed_validity": ["", "Manually validated"],
+      "exclude_potential_duplicates": true
+    },
+    "e01_design": {
+      "evidence_id": "E01",
+      "comparison_design": "Within-person control versus single diazepam administration during repeated fluvoxamine treatment."
+    },
+    "identity_scope": {
+      "incb_pubchem": ["alprazolam", "codeine", "diazepam", "lorazepam", "methadone", "methylphenidate"],
+      "chembl": ["diazepam", "fluvoxamine", "lorazepam"],
+      "external_partner": "fluvoxamine"
+    }
+  },
+  "sections": [
+    {
+      "heading": "1. Question, Selection, and Identity",
+      "paragraphs": [
+        {
+          "text": "Selection prioritized INCB/PubChem identifier correspondence, direct human coadministration observations, available comparator or counterevidence, relevance to psychiatric context and individual differences, and traceable cross-source linkage within a small extract. The three core cases use diazepam-fluvoxamine [1], lorazepam-fluvoxamine [15], and alprazolam-fluvoxamine [5,2]. Diazepam-fluvoxamine provides direct human PK from a within-subject study of eight healthy volunteers. Lorazepam-fluvoxamine offers a separate label-described comparison in twelve healthy men, with glucuronidation-based metabolism contrasting diazepam's oxidative route. Alprazolam-fluvoxamine adds psychiatric-outpatient genotype and PK observations (23 patients, CYP2C19 alleles [5]) alongside a separate healthy-volunteer PK and psychomotor study (60 men, three parallel groups [2]). These distinct evidence roles—direct PK, metabolic comparator, and genotype/patient extension—define what the extract can and cannot compare. The included diazepam-fluvoxamine and lorazepam-fluvoxamine observations come from separate studies; their within-study comparisons are retained, but they provide no head-to-head estimate comparing the diazepam-fluvoxamine regimen against the lorazepam-fluvoxamine regimen. Diazepam oxidative metabolism differs from lorazepam glucuronidation, and fluvoxamine inhibition evidence together with this metabolic difference motivate a clinical-outcome hypothesis.",
+          "citation_ids": ["1", "15", "2", "5"]
+        },
+        {
+          "text": "Three additional candidates were evaluated but not adopted as core cases. Methadone-fluvoxamine [3,12] was deferred because the reported case added fluvoxamine to stable methadone and diazepam, with both background therapies changed after admission, producing confounded two-drug attribution and limited CYP2B6 guideline actionability. Codeine with CYP2D6 inhibitor antidepressants [14] was retained as a directional counterexample: the cohort integrated CYP2D6 genotype and inhibitor information across four opioids and reported pain-related emergency visits, not codeine-specific CNS toxicity or direct measurement of activation loss. Methylphenidate with SSRIs [13,7] serves as a scope comparison—a large psychiatric claims cohort found no significant overall adverse-event increase, but the pairing is class-level and the separate CES1 genotype study used different healthy participants. These decisions leave the metabolic contrast and alprazolam extension as the bounded evidence base for the core question.",
+          "citation_ids": ["3", "12", "14", "13", "7"]
+        }
+      ],
+      "table": {
+        "columns": ["Substance", "IDS", "Schedule", "Original PDF page", "CID"],
+        "rows": [
+          ["diazepam", "PD 006", "IV", "10", "3016"],
+          ["lorazepam", "PL 004", "IV", "11", "3958"],
+          ["alprazolam", "PA 004", "IV", "10", "2118"]
+        ],
+        "note": "Identity lookup 2026-11-30 UTC. Yellow List: 197 rows. Green List: 176 rows. Six INCB anchors were selected from 373 list rows. List rows can refer to the same compound. External fluvoxamine (PubChem CID 5324346) has no classroom INCB row. Full InChIKeys match for the selected INCB anchors. Free and salt forms have separate identifiers.",
+        "citation_ids": ["16", "23", "24"]
+      },
+      "figures": []
+    },
+    {
+      "heading": "2. What Was Extracted and How It Was Linked",
+      "paragraphs": [
+        {
+          "text": "Two concrete linkages illustrate the extraction and cross-source connection. The classroom crosswalk row PD 006 traces to PubChem CID 3016, which matches ChEMBL molecule CHEMBL12; separately, the literature-curated edge C01 (diazepam metabolized by CYP2C19) links to evidence E05 [4], protein accession P33261, and Reactome pathway R-HSA-211981 [16,17,18,19,23]. PubChem identity confirmation targeted INCB candidates; ChEMBL molecule-to-assay linkage was limited to diazepam, lorazepam, and the external partner fluvoxamine. ChEMBL did not establish C01/C02's CYP metabolism relations—E05 used diltiazem as the partner, and the exact fluvoxamine PK observation is E01 [1]. Reactome supplied documented pathway membership; this project did not measure pathway activity. InChIKeys belong to the classroom crosswalk and PubChem, not the official INCB PDF. A protein-disease linkage example connects CYP2C19 (UniProt P33261) through Ensembl stable ID ENSG00000165841 to Open Targets MONDO_0008114 [18,20]. Including CYP2D6's multiple cross-references, 11 proteins yielded 12 stable IDs queried, with 11 matching and one returning no association. Identifier agreement demonstrates record correspondence, not disease causation.",
+          "citation_ids": ["4", "16", "17", "18", "19", "20", "23", "1"]
+        }
+      ],
+      "table": {
+        "columns": ["Source", "Extracted information", "Connection/use"],
+        "rows": [
+          {
+            "source": "Classroom crosswalk",
+            "connection": "IDS, schedule, and PDF page trace the starting list rows",
+            "citation_ids": ["23", "24"]
+          },
+          {
+            "source": "PubChem",
+            "connection": "CID and InChIKey verify substance identity and distinguish chemical forms",
+            "citation_ids": ["16"]
+          },
+          {
+            "source": "ChEMBL",
+            "connection": "Molecule and parent IDs link to assays, targets, and documents for eligibility and source-dependence analysis",
+            "citation_ids": ["17"]
+          },
+          {
+            "source": "UniProt",
+            "connection": "Accession and Ensembl stable IDs connect protein and gene records",
+            "citation_ids": ["18"]
+          },
+          {
+            "source": "Reactome",
+            "connection": "UniProt accession confirms documented pathway membership",
+            "citation_ids": ["19"]
+          },
+          {
+            "source": "Open Targets",
+            "connection": "Ensembl stable ID and MONDO disease ID connect evidence and separately retrieved scores",
+            "citation_ids": ["20"]
+          },
+          {
+            "source": "ClinPGx",
+            "connection": "Drug-gene annotations and evidence levels define the individual-difference data scope",
+            "citation_ids": ["21"]
+          },
+          {
+            "source": "CPIC",
+            "connection": "Recorded drug-gene pairs, evidence levels, and linked guidelines when present",
+            "citation_ids": ["22"]
+          },
+          {
+            "source": "PubMed",
+            "connection": "PMID and EFetch trace original publications and guidelines, including duplicate-source detection",
+            "citation_ids": ["25"]
+          },
+          {
+            "source": "DailyMed",
+            "connection": "Product label interaction sections distinguish separate comparator observations from original study retellings",
+            "citation_ids": ["15"]
+          }
+        ],
+        "note": "",
+        "citation_ids": ["23", "24", "16", "17", "18", "19", "20", "21", "22", "25", "15"]
+      },
+      "figures": [
+        {
+          "caption": "Tracing chemical identity and interaction evidence. Panel A shows INCB-to-PubChem-to-ChEMBL identity linkage for diazepam and lorazepam. Panel B displays five typed chemical-gene relations: C01 diazepam metabolized by CYP2C19 (literature, diltiazem partner) [4], C02 diazepam metabolized by CYP3A4 (literature, diltiazem partner) [4], C03 fluvoxamine inhibiting CYP2C19 probe metabolism (ex vivo human liver microsomes) [11], C04 fluvoxamine CYP3A4 inhibition annotation (regulatory label) [15], and C05 lorazepam UGT2B15 genotype-metabolism association (human PGx, valproate/rifampin partners) [6]. A separate CYP2C19 Reactome pathway membership is shown. Panel C distinguishes study-source relationships: E02 retells E01 [1,15], while E03 comes from a separate study. Identifier agreement verifies record correspondence within this selection; mechanism records have different contexts; the Reactome link establishes pathway membership, not measured activity; human studies have different participants and protocols with no direct effect-size comparison.",
+          "citation_ids": ["4", "11", "6", "1", "15", "16", "17", "18", "19", "23"]
+        }
+      ]
+    },
+    {
+      "heading": "3. Assay Eligibility and Source Dependence",
+      "paragraphs": [
+        {
+          "text": "The strict activity filter—Ki, Kd, IC50, or EC50 with relation exactly '=', positive values in nM, blank or 'Manually validated' validity status, and potential duplicates excluded—retained 50 of 820 human-target binding/functional records. Despite eligible records for diazepam and fluvoxamine, no individually tested shared assay context aligned under these strict criteria; the zero result measures the availability of aligned individual-compound measurements, not the absence of biological interaction or combination-trial evidence. Lorazepam's complete absence of eligible records in this extract is a separate data gap from diazepam and fluvoxamine having eligible records but no fully aligned shared context. Adding AC50 values as a sensitivity alternative yielded one shared context (CHEMBL5291853, PMID 37468498) whose members are only diazepam and fluvoxamine; lorazepam's single AC50-eligible record is not part of that context. Allowing quality-flagged quantitative values diagnostically produced one different context (CHEMBL650074, PMID 8978853) with diazepam and lorazepam as members. These three filter profiles are alternatives, not sequential screening stages. A separate source-group exclusion analysis of all 820 screened activity records, including inactive records, examined shared screened target identifiers before and after removing one source group per drug pair. Removing PMID 37468498 lowered shared target coverage for both fluvoxamine pairs, and this same source supplies the AC50-profile context, so both the single shared assay context and the coverage sensitivity depend on PMID 37468498. The source-group removal analysis and the strict context matching start from the same 820 records but use different subsets: strict matching uses the 50 eligible records, while source-group removal uses all 820 and counts shared target identifiers. Diazepam-lorazepam serves only as a coverage reference pair. These results shift interpretation toward source-dependent coverage and individual-compound assay availability rather than direct combination evidence.",
+          "citation_ids": ["17"]
+        }
+      ],
+      "table": null,
+      "figures": [
+        {
+          "caption": "Data selection sensitivity and source dependence. Panel A shows per-drug strict-eligible record counts (diazepam 43, lorazepam 0, fluvoxamine 7) and separate profile-level matched context counts (strict 0, AC50-inclusive 1, quality-flagged 1). Panel B displays all 127 pair-specific source-group exclusions, with selected minima labeled. Diazepam-lorazepam serves as a coverage reference. The three filter profiles are alternatives, not sequential screening stages. Matched contexts use separately tested drugs, not mixture experiments. Minima are explicitly selected across tested source-group exclusions, not confidence bounds. Source dependence measures coverage, not effect size, activity, toxicity, or causation.",
+          "citation_ids": ["17"]
+        }
+      ]
+    },
+    {
+      "heading": "4. Direct Human Observations",
+      "paragraphs": [
+        {
+          "text": "E01 [1] and E03 [15] report PK observations from separate studies with different participants. These within-study comparisons are retained, but they provide no head-to-head estimate comparing the two regimens, and the available abstracts and label sections do not report clinical harm incidence for either pair. The alprazolam-fluvoxamine extension uses different participant groups: E16 [5] sampled 23 Japanese psychiatric outpatients with CYP2C19 genotyping, while E17 [2] studied 60 healthy men in three parallel groups without reported genotype stratification. These separate samples prevent combining the genotype-PK variability from E16 with the PK/psychomotor findings from E17 into a joint genotype-stratified clinical estimate for the exact pair.",
+          "citation_ids": ["1", "15", "2", "5"]
+        }
+      ],
+      "table": {
+        "columns": ["Study/source", "Population and observed comparison", "Observed finding", "Interpretation limit"],
+        "rows": [
+          {
+            "evidence_id": "E01",
+            "citation_id": "1",
+            "review_scope": "abstract_checked",
+            "source_locator": "Abstract: control versus concurrent fluvoxamine",
+            "observed_finding": "Within-subject diazepam clearance decreased; half-life increased; active metabolite exposure increased; parent-drug peak concentration difference was not statistically significant",
+            "interpretation_limit": "Small healthy-volunteer study; abstract reports neither clinical harm incidence nor genotype-specific effects; confidence intervals and standard deviations not reported",
+            "measurements": [
+              {
+                "measure_id": "M01",
+                "endpoint": "apparent oral clearance",
+                "before": "0.40",
+                "after": "0.14",
+                "unit": "mL/min/kg",
+                "p": "p<0.01"
+              },
+              {
+                "measure_id": "M02",
+                "endpoint": "elimination half-life",
+                "before": "51",
+                "after": "118",
+                "unit": "hours",
+                "p": "p<0.01"
+              }
+            ]
+          },
+          {
+            "evidence_id": "E03",
+            "citation_id": "15",
+            "review_scope": "full_label_section_checked",
+            "source_locator": "SPL section 7.2 / Lorazepam",
+            "observed_finding": "No significant PK interaction reported; average cognitive decrements were not larger with coadministration than with lorazepam alone; lorazepam alone impaired cognition",
+            "interpretation_limit": "Original publication not identified; null result is not equivalence or general safety; not head-to-head with E01; descriptive comparison only",
+            "measurements": []
+          },
+          {
+            "evidence_id": "E17",
+            "citation_id": "2",
+            "review_scope": "abstract_checked",
+            "source_locator": "Abstract: three parallel groups, repeated administration",
+            "observed_finding": "Combination increased alprazolam exposure and produced greater psychomotor performance reductions on the final assessment day",
+            "interpretation_limit": "Healthy volunteers and short follow-up; abstract does not report clinical outcomes by genotype; separate from E16 sample",
+            "measurements": []
+          },
+          {
+            "evidence_id": "E16",
+            "citation_id": "5",
+            "review_scope": "abstract_checked",
+            "source_locator": "Abstract: within-patient monotherapy and coadministration observations",
+            "observed_finding": "Mean plasma alprazolam concentrations increased during coadministration; variability of concentration changes differed across groups with zero, one, or two CYP2C19 mutated alleles",
+            "interpretation_limit": "No randomized order established; group counts, CI, and confounder control unavailable in abstract; variance difference is not a genotype-by-treatment mean interaction coefficient; genotype-stratified clinical harm not reported",
+            "measurements": []
+          }
+        ],
+        "note": "",
+        "citation_ids": []
+      },
+      "figures": [
+        {
+          "caption": "Observed PK and comparator limitations. The left panel shows diazepam apparent oral clearance (ratio 0.35) and elimination half-life (ratio approximately 2.31) calculated from E01 [1] reported means in eight healthy volunteers. The right panel shows the qualitative comparator from the fluvoxamine product label section 7.2 [15], describing a separate lorazepam study in twelve healthy men with no significant PK interaction and no larger average cognitive decrement. The two panels come from different studies and cannot be treated as head-to-head. E01 abstract p-values address condition differences, not ratio precision; confidence intervals and standard deviations were not reported.",
+          "citation_ids": ["1", "15"]
+        }
+      ]
+    },
+    {
+      "heading": "5. Psychiatric and Individual-Difference Interpretation",
+      "paragraphs": [
+        {
+          "text": "The OCD indication comes from the fluvoxamine product label [15]. For MONDO_0008114, Open Targets association scores and individual evidence records were retrieved through separate API queries [20]; the project retained 302 evidence records and used the separately retrieved scores as supplied, without calculating those scores from the 302 records or establishing that these records are their complete scoring inputs. Scores summarize database associations; evidence-row counts describe the retrieved subset. Neither provides causal probabilities or adverse-event risks, and missing scores remain missing. Clinical-precedence evidence can reuse drug-target or indication information and is not independent disease-causal evidence. One channel contrast illustrates the interpretive range: CYP2C19, CYP2D6, CYP3A4, and UGT2B15 scores appear only in the Europe PMC literature channel in this extract, while six GABA genes show clinical-precedence channel scores of approximately 0.5573, with some also having low or absent Europe PMC scores. SLC6A4's multiple channels and the metabolic genes' literature-only presence show the distribution of database evidence. Low scores or missing values alone do not determine causation, susceptibility locus status, or individual adverse-event risk.",
+          "citation_ids": ["15", "20"]
+        },
+        {
+          "text": "The pharmacogenetic evidence comes from studies with different drugs, partners, and endpoints. E05 [4] examined diazepam with diltiazem, genotyping CYP2C19 and testing pharmacological CYP3A4 inhibition by diltiazem—not fluvoxamine. E04 [6] examined lorazepam's UGT2B15 genotype-clearance association with valproate or rifampin, again not fluvoxamine. E06 [10] provides CPIC guideline synthesis for fluvoxamine-CYP2D6, and E07 [11] reports a separate ex vivo human liver microsome study of CYP2C19 probe metabolism inhibition by fluvoxamine. These drug-specific PGx results and separate-partner studies do not establish genotype-stratified clinical adverse effects for the exact fluvoxamine-benzodiazepine pairs. The alprazolam-fluvoxamine extension adds relevant observations: E16 [5] measured alprazolam concentrations and CYP2C19 allele groups in 23 psychiatric outpatients, finding that concentration-change variability differed across genotype groups, but this variability finding is specific to alprazolam concentration changes and does not constitute a quantified mean genotype-by-treatment interaction coefficient or genotype-stratified clinical harm, which the abstract did not report. E17 [2] studied 60 healthy men in three parallel groups, reporting alprazolam PK and psychomotor performance changes without genotype stratification. E16 and E17 are separate studies with different participants, so they do not yield a joint genotype-stratified clinical estimate.",
+          "citation_ids": ["4", "6", "10", "5", "2"]
+        }
+      ],
+      "table": null,
+      "figures": [
+        {
+          "caption": "OCD evidence classes for MONDO_0008114. The figure displays Open Targets association scores by gene and datasource channel: clinical_precedence, europepmc, eva, and impc. Gray masked cells denote absent returned scores, distinct from numerical zero. SLC6A4 shows multiple channel scores; metabolic genes (CYP2C19, CYP2D6, CYP3A4, UGT2B15) appear only in the europepmc literature channel; six GABA genes show clinical_precedence scores of approximately 0.5573 with varying europepmc returns. Scores summarize database associations and do not establish causal probability or drug-induced disease. Missing scores remain missing. Clinical-precedence evidence can reuse drug-target or indication information.",
+          "citation_ids": ["20"]
+        },
+        {
+          "caption": "Pharmacogenetic evidence and exact-pair gap. Drug rows are diazepam, lorazepam, fluvoxamine, and alprazolam. Columns are pair PK, pair cognition, drug-specific PGx, and pair-by-genotype outcome. Cells indicate evidence type, not a numerical confidence level. Diazepam E01 and lorazepam E03 are separate studies of different drug combinations [1,15]. Alprazolam PK observations appear in both E16 and E17; psychomotor results belong to E17; genotype-group concentration-change variability belongs to E16 [5,2]. E17's PK and psychomotor outcomes come from the same study and sample [2]; E16's PK and genotype measurements come from a separate psychiatric outpatient sample [5]. The E16 abstract does not report genotype-stratified clinical harm. Core-pair genotype-stratified clinical outcomes remain unestablished.",
+          "citation_ids": ["1", "15", "4", "6", "10", "5", "2"]
+        }
+      ]
+    },
+    {
+      "heading": "6. Conclusions and Testable Next Question",
+      "paragraphs": [
+        {
+          "text": "The analysis supports a mechanistic hypothesis grounded in metabolic pathway contrast. Diazepam undergoes CYP2C19- and CYP3A4-related oxidative metabolism, while lorazepam undergoes UGT2B15-related glucuronidation; fluvoxamine's oxidative enzyme inhibition evidence [1,4,6,11,15] and separate human PK observations motivate a testable question about differential clinical outcomes. From 820 human-target ChEMBL records, the strict filter retained 50 quantitatively eligible records but yielded zero aligned shared assay contexts for individually tested drugs. A separate source-group exclusion analysis of all 820 screened records examined shared target identifier changes per drug pair. Removing PMID 37468498 reduced shared target overlap for both fluvoxamine pairs, and this same source supplies the AC50-profile context—linking both the single shared assay context and the coverage sensitivity to one source. Excluding E01 and its label retelling E02 removes the diazepam PK estimate's supporting evidence; excluding the DailyMed label removes the lorazepam observation's supporting evidence while leaving E01. These are evidence-availability analyses, not effect estimates [1,15]. Candidate-focused, non-systematic retrieval, abstract and label-level review, and small separate-study samples limit generalization.",
+          "citation_ids": ["17", "1", "15", "4", "6", "11"]
+        }
+      ],
+      "design": {
+        "status": "untested observational design",
+        "population": "psychiatric outpatients",
+        "index_event": "new clinically recorded fluvoxamine prescription",
+        "group_a": "existing diazepam users",
+        "group_b": "existing lorazepam users",
+        "outcome": "standardized psychomotor performance",
+        "window_days": 14,
+        "greater_deterioration_in": "group_a"
+      },
+      "design_notes": {
+        "data_status": "Existing clinical records would be used, but this project has not yet collected them.",
+        "adjustment": "Baseline performance, age, indication, other sedatives, exposure duration, and where possible PK or genotype would be adjusted.",
+        "interpretation": "A precise near-null or opposite-direction estimate would weaken the hypothesis, while a wide interval would indicate an uncertain result."
+      },
+      "table": null,
+      "figures": []
+    }
+  ],
+  "references_heading": "References"
+}
