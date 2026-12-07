@@ -1,8 +1,18 @@
 # 새 원고 생성 검증
 
-최종 독립 실행 G와 H는 사전에 고정한 작성 지침과 원천 검토 기준으로 모두 과학적 검토와 제출용 원고 검토를 통과했다. 같은 쪽수일 경우 참고문헌을 포함한 단어 수가 적은 원고를 채택한다는 기준에 따라 H를 제출본으로 선택했다. [최종 독립 실행](reliability_checks/summary.json) · [최종 검수](release_review.json)
+## 12월 7일: 최신 생성과 원천 대조
 
-## 최종 독립 실행 G와 H
+GitHub 파일에서 독립 실행 Q·R을 수행했고, 1개 원고가 과학·편집·전 페이지 검수를 통과했다. 사전에 정한 기준으로 Q를 채택했다. 제출본은 PDF 11쪽, 참고문헌 포함 약 3,214단어이며 그림 5개와 표 3개를 담았다. 원고의 영문 서술은 실제 Solar Pro4가 새로 작성했다. 원응답을 사람이 수정하지 않았고, 원자료와 대조한 필수 사실만 코드가 기존 표·캡션 등에 표시했다.
+
+검증 소스 `980bb84`에서 입력 80개만 새 프로젝트에 전달했다. 채택본은 회귀 테스트 151개, 원천 기반 과학·편집 검토, PDF 전 페이지 검수와 저장 원고의 별도 재조판을 통과했다. Q·R의 환경 재사용과 I의 실제 신규 설치는 구분해 기록한다. [최신 판정](metadata_checks/summary.json) · [I/J 실패 기록](quality_checks/closed_results.json) · [K/L 실패 기록](structure_checks/closed_results.json) · [M/N 실패 기록](followon_checks/closed_results.json) · [O/P 실패 기록](predicate_checks/closed_results.json)
+
+새 생성의 성공을 모든 미래 원고의 정확성 보증으로 해석하지 않는다. 원천 검토에서 탈락한 후보는 자동 실행에 성공했더라도 제출본으로 채택하지 않았다.
+
+## 이전 검증 기록
+
+당시 독립 실행 G와 H는 사전에 고정한 작성 지침과 원천 검토 기준으로 모두 과학적 검토와 제출용 원고 검토를 통과했다. 같은 쪽수일 경우 참고문헌을 포함한 단어 수가 적은 원고를 채택한다는 기준에 따라 H를 당시 제출본으로 선택했다. [당시 독립 실행](reliability_checks/summary.json) · [당시 검수](metadata_checks/historical_release_review.json)
+
+## 이전 독립 실행 G와 H
 
 두 실행은 소스 커밋 `16525c8`의 비공개 GitHub ZIP을 각각 내려받아 파일 361개를 확인했다. 실행마다 허용된 입력 파일 79개로 새 프로젝트를 만들고, 상태가 격리된 새 Solar Pro4 세션에서 원고를 한 번 생성했다. 같은 Windows x64 컴퓨터에서 확인된 Python 가상환경과 OpenCode 2.1.0 실행 파일을 두 번 모두 재사용했다. [검증 소스](https://github.com/20251253-hub/data-mining-final-2026/tree/16525c8235ab71c540e3356666bc2ee66a060b65) · [설치 조건을 별도로 확인한 이전 시험](grader_checks/summary.json)
 
@@ -83,7 +93,7 @@ UniProt의 원래 교차참조에서 버전 접미사를 제거한 Ensembl 안�
 
 비공개 GitHub에서 검증 커밋 `d504c37`의 ZIP을 내려받아 파일 237개를 대조했다. 새 가상환경에 고정 패키지 23개를 설치하고 OpenCode 2.1.0의 새 Solar Pro4 세션에서 11쪽 PDF와 DOCX를 만들었다. 원천과 대조하고 PDF 전 페이지를 검수했다. [검증한 커밋](https://github.com/20251253-hub/data-mining-final-2026/tree/d504c372e5977f486ddfe22ae2669d5d5d92a690) · [전체 실행 기록](github_full_generation_validation.json)
 
-다른 검증 실행은 고정 패키지 23개를 설치해 검증했던 가상환경을 재사용하고 빈 프로젝트와 새 Solar Pro4 세션을 만들었다. 입력 79개와 분석 CSV 24개, 그림 파일 16개, 검증 기록과 모델 입력 파일 6개의 해시가 일치했다. 두 원고의 핵심 결론을 각각 원천과 대조했다. [독립 생성 집계](fresh_generation_validation.json)
+다른 검증 실행은 고정 패키지 23개를 설치해 검증했던 가상환경을 재사용하고 빈 프로젝트와 새 Solar Pro4 세션을 만들었다. 입력 79개와 분석 CSV 24개, 그림 파일 16개, 검증 기록과 모델 입력 파일 6개의 해시가 일치했다. 두 원고의 핵심 결론을 각각 원천과 대조했다. [독립 생성 집계](regeneration/selected/generation_input_comparison.json)
 
 | 생성본 | Python 환경 | 분량과 보고서 검사 | 증거 |
 |---|---|---|---|

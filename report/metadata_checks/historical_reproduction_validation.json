@@ -1,0 +1,113 @@
+{
+  "pass": true,
+  "replay_directory": ".omx/tmp/report_reproduction_ns55owfs",
+  "steps": [
+    {
+      "name": "network_guard",
+      "exit_code": 0,
+      "seconds": 0.3,
+      "stdout": ".replay_logs/network_guard.stdout.txt",
+      "stderr": ".replay_logs/network_guard.stderr.txt"
+    },
+    {
+      "name": "verify_saved_without_bundle",
+      "exit_code": 0,
+      "seconds": 4.7,
+      "stdout": ".replay_logs/verify_saved_without_bundle.stdout.txt",
+      "stderr": ".replay_logs/verify_saved_without_bundle.stderr.txt"
+    },
+    {
+      "name": "analysis",
+      "exit_code": 0,
+      "seconds": 26.6,
+      "stdout": ".replay_logs/analysis.stdout.txt",
+      "stderr": ".replay_logs/analysis.stderr.txt"
+    },
+    {
+      "name": "figures_v2",
+      "exit_code": 0,
+      "seconds": 14.7,
+      "stdout": ".replay_logs/figures_v2.stdout.txt",
+      "stderr": ".replay_logs/figures_v2.stderr.txt"
+    },
+    {
+      "name": "render",
+      "exit_code": 0,
+      "seconds": 2.3,
+      "stdout": ".replay_logs/render.stdout.txt",
+      "stderr": ".replay_logs/render.stderr.txt"
+    },
+    {
+      "name": "export_pdf",
+      "exit_code": 0,
+      "seconds": 24.5,
+      "stdout": ".replay_logs/export_pdf.stdout.txt",
+      "stderr": ".replay_logs/export_pdf.stderr.txt"
+    },
+    {
+      "name": "verify_rebuilt_without_bundle",
+      "exit_code": 0,
+      "seconds": 1.9,
+      "stdout": ".replay_logs/verify_rebuilt_without_bundle.stdout.txt",
+      "stderr": ".replay_logs/verify_rebuilt_without_bundle.stderr.txt"
+    }
+  ],
+  "limits": [
+    "Verified in this installed Windows, Python and Chromium environment.",
+    "Generated PDF page text and count are compared. Browser PDF bytes may differ.",
+    "The replay does not call a report model. Python INET connections are blocked."
+  ],
+  "public_files_copied": 401,
+  "analysis_checks_passed": 147,
+  "analysis_csv_sha256_matches": {
+    "experiment/results/tables/activities_with_context.csv": "0f9cbd08dd9d5fd1238dd45b11569d5bb4aa6af411bff6395aa8a5a9abfb87d2",
+    "experiment/results/tables/activity_filter_audit.csv": "f498f11862a9de7c0a8d6b52a2639d5ab8344ca27e366801749d5d9b59284502",
+    "experiment/results/tables/activity_status_counts.csv": "2e1489c27777ddc97ae1b324c035a98e037ab490b508280badc7563da0f673e3",
+    "experiment/results/tables/chemical_gene_pathway_links.csv": "a64b6b83e4dbcf0e9affd1a9fca2765d4904eee18356666cc00f0a83cd820850",
+    "experiment/results/tables/clinical_claim_sensitivity.csv": "4e2dd40432e71c26a0da09e82ef29f918c6c639479e6b004a2f5dd21eb29ed45",
+    "experiment/results/tables/clinical_evidence_matrix.csv": "4730252bd26e813e06713b51d9791e00afeafd969fede110a8ab8a431dda25cc",
+    "experiment/results/tables/clinical_measurement_ratios.csv": "c49919189da4dec180aa4ffc1bd8d7e6620aeb3342dad71eca759afa83e11b51",
+    "experiment/results/tables/clinical_source_independence.csv": "0d66381deafac3d4445595959c86fb158412683e75bff351436e3d401346fd8b",
+    "experiment/results/tables/drug_target_mechanisms.csv": "71b9a0882f54abfc4ca19c80b17ba140b973618875baf5026fc82473cdb2694a",
+    "experiment/results/tables/identity_audit.csv": "e486be5eea8fbcc14d51a125b2011ab86024c122f2e4d6238937bc60563e70e3",
+    "experiment/results/tables/leave_one_source_group_out.csv": "fdab342fb4928ba308de757260c48dbfe7c6d773556c88737b396ca2ba567096",
+    "experiment/results/tables/matched_assay_contexts.csv": "38016d907919a7b8de1dedbc0d23d398bd9098c9a28981bfbc01d86603bcd06f",
+    "experiment/results/tables/matched_screening_contexts.csv": "dd6e294f594b7d0160bd5aa1901653b8a0f468582bee2cb2b59076dfe2d3fed2",
+    "experiment/results/tables/metabolic_gene_edges.csv": "6315a2421928ddf8665bc4380307e9f8425586a1388d0ccf9fd07e349dd83a64",
+    "experiment/results/tables/pgx_evidence_map.csv": "c64acbeddb45cdcd88215d66c4705c90c8064ba2aae00ee68dedb279b5556a5d",
+    "experiment/results/tables/protein_disease_identifier_links.csv": "f991affa4b90e5e532c51ec6eccb020355ab44d3ec662eda223aeebd530cceab",
+    "experiment/results/tables/psychiatric_association_scores.csv": "7240ff81cc6aca784ef10e047c882d40ef6d39343bcf77d163753a9c6d12e8e1",
+    "experiment/results/tables/psychiatric_evidence_sources.csv": "0e18673225f9647e7b13c7513a6503d4abcef464dfc9abdeb8711f335328d96f",
+    "experiment/results/tables/quantitative_filter_sensitivity.csv": "da4bf66df15670b2fbb07b310b41948912040b88d199eab39d840ab73403dc8d",
+    "experiment/results/tables/sensitivity_matched_contexts.csv": "5b438f000f69cf6f729024cfd7e2283a948acb37411cea88f48108966fc2895d",
+    "experiment/results/tables/source_coverage.csv": "c82142ba1a2d8be7e9394da442c825981bf243c7477a7850cc43178d22c6a2c3",
+    "experiment/results/tables/source_form_coverage.csv": "a814c2333878b9a1fdab273897856f60138779b09fdf02facb5898a4d0f99de1",
+    "experiment/results/tables/target_gene_map.csv": "5093077e5e12e68b0bb9170c065aebdfec6133a23f2791c7b48046803d16669e",
+    "experiment/results/tables/target_overlap.csv": "87785429475eb64b538bae65d42670df84a36e1e622663ee976538b78e63f14c"
+  },
+  "analysis_summary_sha256_match": "6c78c91948be50509c1e124d442684c760a97fbad7c2ebdcf1355a3613b281cb",
+  "plot_sha256_matches": {
+    "experiment/figures/01_assay_coverage.pdf": "a3910c02e6e259b206cad1279416ce37ec4e622cf2f285ba2e5ee5b06cfef93b",
+    "experiment/figures/01_assay_coverage.png": "c0d2352c6af8dc1233c94bd74a40b9dd5bbe3a0a179a242b34683b5c81734b13",
+    "experiment/figures/02_clinical_context.pdf": "9faaf6eb8e0ddc7567611672b108c91c6c3637307fbf3736ba4bfebd6fe995ce",
+    "experiment/figures/02_clinical_context.png": "2dcfd33da22b4485bc013b7592803204376c289cde18b8e6eb5da387dac8cd80",
+    "experiment/figures/03_metabolic_connections.pdf": "c6e33e7e651c31f39a2084b741e8a56329b210c296d3324d644aa4c66895ede7",
+    "experiment/figures/03_metabolic_connections.png": "deacf6a842a827e7dcb035cd44d62cd531a694b91557ae1d0ff436c3176e2c14",
+    "experiment/figures/04_psychiatric_evidence.pdf": "39c9d88dadd5ece901b0a9e31ecde194ba895e3f5dbeef699f7c2e78cce00253",
+    "experiment/figures/04_psychiatric_evidence.png": "1bd9608d57d624acd08fba955502076a275a8bcd195e55910e2fb52ebaa786be",
+    "experiment/figures/05_source_sensitivity.pdf": "83432ad6af6b835a036c175e9db291a2aac6d27c6ecdab7a38eb4d838ddf4e3b",
+    "experiment/figures/05_source_sensitivity.png": "d53d3b993b647e8b76ef90d335caac3c01a8e4e09d6bd63888fd081ee6280bd5",
+    "experiment/figures/06_pgx_gap.pdf": "97fcb9ff14f804c31a361bc63fbc60911ca16519f2b9973362038574421c68ad",
+    "experiment/figures/06_pgx_gap.png": "bbf15be8ccfaedba96e0a9c98d657e7bf136b62ca861561ef692d99b96965a0b",
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.pdf": "66402ae2ee7a768a56cc4deda016d6880b8ad1afa30be4b7efb4fb1bdf78e2be",
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.png": "3f92a2f90b4ab0e68d2d551ab08e2f5770c21ebb29819bffb74e0e50cf13be61",
+    "experiment/visualization_v2/output/08_evidence_lineage.pdf": "94dfcc91c9fc7c939d8c130d9150b70441d45a1a8efb58599006ea274a878dfc",
+    "experiment/visualization_v2/output/08_evidence_lineage.png": "de9020309d6bf9a1a54ae6d916487bd983a59a8fc685524528af5410bf428b97"
+  },
+  "report_checks_passed": 84,
+  "solar_source_sha256": "f7e4a1091211da0edc13863146afcb5f0fa3493d42515a5533ca90648db63adf",
+  "docx_sha256_match": "3456956843ae5457c17cefff44b416f23ee93c1a17fec7b8161428af38144cf8",
+  "pdf_pages_match": 11,
+  "pdf_page_text_sha256_match": "267af1f5061431a3fd9d8aa5fef4d15dc505d3e6b94431c0e12985daad37074b",
+  "bundle_absent_for_both_report_verifications": true
+}

@@ -1,0 +1,80 @@
+{
+  "status": "reviewed_private_github_release_after_reliability_trials",
+  "reviewed_at_utc": "2026-12-06T04:25:38.389306+00:00",
+  "selected_run": "incb_fresh_solar_x1w0lgos",
+  "tested_content_commit": "16525c8235ab71c540e3356666bc2ee66a060b65",
+  "scientific_review": "ACCEPT within frozen-source scope; no material findings; minor findings retained.",
+  "scientific_reviews": [
+    "report/reliability_checks/prospective_G/scientific_review.json",
+    "report/reliability_checks/prospective_H/scientific_review.json"
+  ],
+  "fresh_generation_evidence": "report/reliability_checks/prospective_H/fresh_generation_validation.json",
+  "layout_evidence": "report/reliability_checks/prospective_H/root_visual_review.json",
+  "analysis_checks_passed": 147,
+  "figure_checks_passed": 20,
+  "report_checks_passed": 84,
+  "regression_tests_passed": 125,
+  "pdf_pages": 11,
+  "report_figures": 5,
+  "report_tables": 3,
+  "approximate_words": 3340,
+  "artifact_sha256": {
+    "solar_content.json": "5507f89c09124866507ef0233f16c4631f9ccd273ea0d5a2e41bb0d804ee86a6",
+    "solar_report.json": "f7e4a1091211da0edc13863146afcb5f0fa3493d42515a5533ca90648db63adf",
+    "final_report.pdf": "48d41387d67f92655f48a8409080e631ef376f7f374bdbf32d65e478dd5b107e",
+    "solar_evidence_digest.json": "03d6d991f889b3d3985883e12cdc7d96b008cdba49e5c9c7c5f0a276e203f40b",
+    "final_report.docx": "3456956843ae5457c17cefff44b416f23ee93c1a17fec7b8161428af38144cf8"
+  },
+  "material_findings": [],
+  "selected_minor_reservations": [
+    {
+      "location": "Section 4 paragraph",
+      "exact": "the lorazepam label describes a separate small study",
+      "severity": "MINOR_SOURCE_LABEL",
+      "basis": "The product label is fluvoxamine, not lorazepam. The adjoining [15] unambiguously resolves to the fluvoxamine label and Table 3 names its section 7.2 correctly; Figure 3 and study-provenance context preserve the same separate E03. Local product-name mislabel without a source substitution or inference error."
+    },
+    {
+      "location": "Section 3",
+      "exact": "positive nanomolar units",
+      "severity": "MINOR",
+      "basis": "Positive numerical values expressed in nM. Other exact criteria and counts disambiguate the intended meaning."
+    },
+    {
+      "location": "Section 6",
+      "exact": "each produced one shared context from a single source",
+      "severity": "MINOR",
+      "basis": "The distinct studies are explicit in the abstract and Section 3. No erroneous source group or reproduced result is asserted."
+    },
+    {
+      "location": "Length and limited accurate restatement",
+      "exact": "11 pages and approximately 3340 words",
+      "severity": "MINOR",
+      "basis": "Above the soft editorial targets and below the assignment ceiling, without missing evidence or drafting leakage."
+    }
+  ],
+  "layout_minor_reservations": [
+    "Some figure-preserving page breaks leave substantial whitespace.",
+    "Only two reference entries occupy page 11; this remains within the 20-page limit.",
+    "Text-heavy results/conclusion and bibliography pages are denser than figure pages."
+  ],
+  "material_limitations": [
+    "The two prospective trials reused the same verified Python environment and OpenCode executable on the same physical Windows computer; this was not a fresh operating-system test.",
+    "Each used a separate actual GitHub download, 79 fresh staged inputs, new OpenCode config/cache/data/state and one new Solar user prompt. Previous reports were not model inputs.",
+    "The prior grader audit documents a successful fresh dependency installation separately; initial installation/preflight failures in this repeat cycle are retained.",
+    "Two accepted prospective outputs cannot guarantee future Solar wording, scientific correctness, layout or binary identity. They are not a statistical failure-rate estimate.",
+    "Frozen public extracts are sufficient for the documented analysis; full source re-extraction and different OS/runtime combinations were not tested here.",
+    "Scientific review is evidence-bounded and fallible. Minor language/layout reservations remain and are recorded; neither report was manually rewritten.",
+    "GitHub read permission and the runner's own Upstage credential are required. The repository is private; instructor access and assignment submission have not been verified.",
+    "Local OpenCode metadata and export-byte agreement corroborate Solar attribution; no provider-signed attestation or pinned future model snapshot is available."
+  ],
+  "manuscript_edits_after_generation": false,
+  "assignment_submitted": false,
+  "reliability_trial_summary": "report/reliability_checks/summary.json",
+  "saved_manuscript_replay": {
+    "pass": true,
+    "model_called": false,
+    "evidence": "report/reproduction_validation.json",
+    "sha256": "efe9a8f2a5056048a03353f8f28e75142cce23bb3915da57fabd4dd279bc16d9"
+  },
+  "historical_release": "report/reliability_checks/historical_release_review.json"
+}

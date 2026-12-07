@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\grader_exams\grade_20261207_8gj_bkxj\runs\incb_fresh_solar_3bq4x_9m\project\skill\run_solar_report.py", line 683, in <module>
+    main()
+    ~~~~^^
+  File "D:\grader_exams\grade_20261207_8gj_bkxj\runs\incb_fresh_solar_3bq4x_9m\project\skill\run_solar_report.py", line 653, in main
+    validate_fresh_response(content, doc)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261207_8gj_bkxj\runs\incb_fresh_solar_3bq4x_9m\project\skill\run_solar_report.py", line 563, in validate_fresh_response
+    validate_document(doc, expected_figures=REPORT_FIGURES)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261207_8gj_bkxj\runs\incb_fresh_solar_3bq4x_9m\project\skill\run_solar_report.py", line 546, in validate_document
+    validate_reproducibility_paragraph(doc['sections'][5]['blocks'][-1])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261207_8gj_bkxj\runs\incb_fresh_solar_3bq4x_9m\project\skill\run_solar_report.py", line 438, in validate_reproducibility_paragraph
+    raise ValueError(f'The final reproducibility paragraph must include {command}.')
+ValueError: The final reproducibility paragraph must include python experiment/visualization_v2/run.py.

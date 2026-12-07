@@ -1,80 +1,80 @@
 {
-  "status": "reviewed_private_github_release_after_reliability_trials",
-  "reviewed_at_utc": "2026-12-06T04:25:38.389306+00:00",
-  "selected_run": "incb_fresh_solar_x1w0lgos",
-  "tested_content_commit": "16525c8235ab71c540e3356666bc2ee66a060b65",
-  "scientific_review": "ACCEPT within frozen-source scope; no material findings; minor findings retained.",
+  "status": "reviewed_private_github_release_after_metadata_trials",
+  "reviewed_at_utc": "2026-12-07T08:12:34.957997+00:00",
+  "selected_run": "incb_fresh_solar_dm8dpz_r",
+  "selected_trial": "Q",
+  "tested_content_commit": "980bb84aea3a2ec678cd9a856807cec15a02b95e",
+  "scientific_review": "ACCEPT",
+  "editorial_submission_review": "ACCEPT",
   "scientific_reviews": [
-    "report/reliability_checks/prospective_G/scientific_review.json",
-    "report/reliability_checks/prospective_H/scientific_review.json"
+    "report/metadata_checks/trial_Q/scientific_review.json",
+    "report/metadata_checks/trial_R/scientific_review.json"
   ],
-  "fresh_generation_evidence": "report/reliability_checks/prospective_H/fresh_generation_validation.json",
-  "layout_evidence": "report/reliability_checks/prospective_H/root_visual_review.json",
+  "fresh_generation_evidence": "report/metadata_checks/trial_Q/fresh_generation_validation.json",
+  "layout_evidence": "report/metadata_checks/trial_Q/root_visual_review.json",
   "analysis_checks_passed": 147,
   "figure_checks_passed": 20,
-  "report_checks_passed": 84,
-  "regression_tests_passed": 125,
+  "report_checks_passed": 87,
+  "regression_tests_passed": 151,
   "pdf_pages": 11,
   "report_figures": 5,
   "report_tables": 3,
-  "approximate_words": 3340,
+  "approximate_words": 3214,
   "artifact_sha256": {
-    "solar_content.json": "5507f89c09124866507ef0233f16c4631f9ccd273ea0d5a2e41bb0d804ee86a6",
-    "solar_report.json": "f7e4a1091211da0edc13863146afcb5f0fa3493d42515a5533ca90648db63adf",
-    "final_report.pdf": "48d41387d67f92655f48a8409080e631ef376f7f374bdbf32d65e478dd5b107e",
-    "solar_evidence_digest.json": "03d6d991f889b3d3985883e12cdc7d96b008cdba49e5c9c7c5f0a276e203f40b",
-    "final_report.docx": "3456956843ae5457c17cefff44b416f23ee93c1a17fec7b8161428af38144cf8"
+    "solar_content.json": "eeb15a75436ca273314063cedc4e93d50bdec315828cb0000fd614a39184ca87",
+    "solar_report.json": "b0c48597594f286383b09d15dd29cf7ab4fe1e56df8599597c0ca8a5d84f9a42",
+    "final_report.pdf": "6ba7d210a90e36731f30ecdd1a3fbaae18829d358b2b711bf167f8532f2754dd",
+    "final_report.docx": "95f6d7addd19a5a8f82b6bd19577c64d50091570a9a60fb778956fc20505574e",
+    "solar_evidence_digest.json": "732c6344e5bb0d28ceb11c5f681aaec6670b3723343a9a9101e37f838e6b0455"
   },
-  "material_findings": [],
   "selected_minor_reservations": [
     {
-      "location": "Section 4 paragraph",
-      "exact": "the lorazepam label describes a separate small study",
-      "severity": "MINOR_SOURCE_LABEL",
-      "basis": "The product label is fluvoxamine, not lorazepam. The adjoining [15] unambiguously resolves to the fluvoxamine label and Table 3 names its section 7.2 correctly; Figure 3 and study-provenance context preserve the same separate E03. Local product-name mislabel without a source substitution or inference error."
+      "id": "Q-1",
+      "classification": "minor_scope_wording",
+      "location": "S1.2.text#2",
+      "exact": "Methadone [3,12] was deferred because the available case report added fluvoxamine to stable methadone and diazepam with both background therapies changed after admission, and the CYP2B6 guideline offers limited actionability; no independent two-drug effect or incidence estimate exists.",
+      "evidence": [
+        "ALT"
+      ],
+      "reason": "The 'available case report' expressly sets the source scope and its confounding is accurate. Neither that single three-drug case nor the guideline gives an independent two-drug effect estimate or incidence. The final 'exists' clause, if separated from that context, sounds universal. The submission offers neither an exhaustive literature search nor proof of absence of a biological effect."
     },
     {
-      "location": "Section 3",
-      "exact": "positive nanomolar units",
-      "severity": "MINOR",
-      "basis": "Positive numerical values expressed in nM. Other exact criteria and counts disambiguate the intended meaning."
+      "id": "Q-2",
+      "classification": "minor_editorial_signposting",
+      "location": "S4.1.text#3",
+      "exact": "Table 3 and Figure 3 present the study designs, observed findings, and limits; the text here interprets why cross-study PK differences cannot be converted into comparative clinical conclusions.",
+      "reason": "Correct navigation and a valid cross-study interpretation. 'The text here interprets' narrates the writing and is dispensable; it does not change the clinical inference or instruct the author."
     },
     {
-      "location": "Section 6",
-      "exact": "each produced one shared context from a single source",
-      "severity": "MINOR",
-      "basis": "The distinct studies are explicit in the abstract and Section 3. No erroneous source group or reproduced result is asserted."
-    },
-    {
-      "location": "Length and limited accurate restatement",
-      "exact": "11 pages and approximately 3340 words",
-      "severity": "MINOR",
-      "basis": "Above the soft editorial targets and below the assignment ceiling, without missing evidence or drafting leakage."
+      "id": "Q-3",
+      "classification": "minor_table_repetition",
+      "location": "Table 2 ChEMBL, Open Targets, PubMed and DailyMed role cells",
+      "exact": "Molecule and parent IDs link to assays, targets, and documents for eligibility and source-dependence analysis; diazepam CHEMBL12 (397 records), lorazepam CHEMBL580 (276), fluvoxamine free form CHEMBL814 (93) plus maleate CHEMBL1409 (54) under parent CHEMBL814, total 147 [17]",
+      "reason": "The authored roles re-state some counts already displayed in the extracted-information column. The ChEMBL role adds source molecule IDs and the parent relation. The redundancy consumes space without introducing alternative totals or incorrect operations."
     }
   ],
   "layout_minor_reservations": [
-    "Some figure-preserving page breaks leave substantial whitespace.",
-    "Only two reference entries occupy page 11; this remains within the 20-page limit.",
-    "Text-heavy results/conclusion and bibliography pages are denser than figure pages."
+    "Tables 1 and 2 continue across page boundaries with repeated headers.",
+    "Pages 4 and 7 have substantial whitespace because following figures are kept intact. Page 11 contains only two references.",
+    "Some source-table counts repeat between extracted-information and connection columns; all remain readable."
   ],
   "material_limitations": [
-    "The two prospective trials reused the same verified Python environment and OpenCode executable on the same physical Windows computer; this was not a fresh operating-system test.",
-    "Each used a separate actual GitHub download, 79 fresh staged inputs, new OpenCode config/cache/data/state and one new Solar user prompt. Previous reports were not model inputs.",
-    "The prior grader audit documents a successful fresh dependency installation separately; initial installation/preflight failures in this repeat cycle are retained.",
-    "Two accepted prospective outputs cannot guarantee future Solar wording, scientific correctness, layout or binary identity. They are not a statistical failure-rate estimate.",
-    "Frozen public extracts are sufficient for the documented analysis; full source re-extraction and different OS/runtime combinations were not tested here.",
-    "Scientific review is evidence-bounded and fallible. Minor language/layout reservations remain and are recorded; neither report was manually rewritten.",
-    "GitHub read permission and the runner's own Upstage credential are required. The repository is private; instructor access and assignment submission have not been verified.",
-    "Local OpenCode metadata and export-byte agreement corroborate Solar attribution; no provider-signed attestation or pinned future model snapshot is available."
+    "Q/R reuse the same verified I Python environment and OpenCode executable on the same physical Windows computer. I separately completed a fresh npm and pinned Python installation.",
+    "Each trial uses a separate live GitHub download, 80 staged inputs and isolated model state. Prior reports were excluded. The outcome ledger records actual completed Solar responses and earlier failures.",
+    "Two prospective trials are a bounded reproducibility check. Future wording, correctness, page count and binary fingerprints can vary.",
+    "Schema 5 displays source-validated facts mechanically. The Solar interpretation and original response bytes are preserved. Independent scientific review remains required.",
+    "Frozen extracts suffice for analysis. Full live re-extraction and other operating systems or runtimes were outside the trial.",
+    "The repository is private. Instructor access and actual assignment submission remain unverified. Each runner needs an Upstage credential.",
+    "OpenCode metadata and raw-export byte equality support Solar attribution. The model is an unpinned provider alias."
   ],
   "manuscript_edits_after_generation": false,
   "assignment_submitted": false,
-  "reliability_trial_summary": "report/reliability_checks/summary.json",
+  "metadata_trial_summary": "report/metadata_checks/summary.json",
   "saved_manuscript_replay": {
     "pass": true,
     "model_called": false,
     "evidence": "report/reproduction_validation.json",
-    "sha256": "efe9a8f2a5056048a03353f8f28e75142cce23bb3915da57fabd4dd279bc16d9"
+    "sha256": "8cb8f87cd9c51cf67b3ead4744286c52de39af5bfba0b7f975aeb114610b0ebd"
   },
-  "historical_release": "report/reliability_checks/historical_release_review.json"
+  "historical_release": "report/metadata_checks/historical_release_review.json"
 }

@@ -1,0 +1,150 @@
+{
+  "pass": true,
+  "status": "prospective_metadata_trials_reviewed_and_accepted_report_adopted",
+  "reviewed_at_utc": "2026-12-07T08:12:34.957997+00:00",
+  "tested_source_commit": "980bb84aea3a2ec678cd9a856807cec15a02b95e",
+  "github_repository": "https://github.com/20251253-hub/data-mining-final-2026",
+  "repository_visibility": "private",
+  "assignment_submitted": false,
+  "grader_account_access_verified": false,
+  "review_contract_version": 15,
+  "fresh_schema_version": 5,
+  "outcomes": [
+    {
+      "trial": "Q",
+      "accepted": true,
+      "adopted": true,
+      "operational_pass": true,
+      "model_attempted": true,
+      "model_response_completed": true,
+      "scientific_verdict": "ACCEPT",
+      "editorial_submission_verdict": "ACCEPT",
+      "evidence": "report/metadata_checks/trial_Q/review_status.json"
+    },
+    {
+      "trial": "R",
+      "accepted": false,
+      "adopted": false,
+      "operational_pass": false,
+      "model_attempted": true,
+      "model_response_completed": true,
+      "scientific_verdict": "REJECT",
+      "editorial_submission_verdict": "REJECT",
+      "evidence": "report/metadata_checks/trial_R/review_status.json"
+    }
+  ],
+  "prospective_trial_count": 2,
+  "prospective_accepted_count": 1,
+  "selected_trial": "Q",
+  "selection_rule": "Among fully accepted Q/R, fewer PDF pages, then fewer approximate words, then Q. Preserve both outcomes. If neither qualifies, preserve the previous main and report the unresolved reliability limit.",
+  "selection_comparison": [
+    {
+      "trial": "Q",
+      "pages": 11,
+      "words": 3214
+    }
+  ],
+  "preceding_rejected_trials": "report/predicate_checks/closed_results.json",
+  "preceding_accepted_release": "report/reliability_checks/summary.json",
+  "repair_evidence": "report/metadata_checks/repair_validation.json",
+  "fresh_inputs": {
+    "downloaded_files_per_trial": 585,
+    "staged_files_per_trial": 80,
+    "new_model_sessions": 2,
+    "completed_model_trials": [
+      "Q",
+      "R"
+    ],
+    "old_report_input": false,
+    "runtime_reused": true,
+    "fresh_runtime_install_in_these_trials": false
+  },
+  "checks": {
+    "Q": {
+      "operational_pass": true,
+      "all_page_visual_review": true,
+      "independent_reproduction_checks": 13,
+      "regression_tests": 151,
+      "analysis_checks": 147,
+      "figure_checks": 20,
+      "report_checks": 87,
+      "pdf_pages": 11,
+      "approximate_words": 3214
+    },
+    "R": {
+      "operational_pass": false,
+      "all_page_visual_review": false
+    }
+  },
+  "model": {
+    "name": "upstage/solar-pro4",
+    "selected_session": "ses_db24b6a1cffe5Uo4PvchZ6XstD",
+    "finish": "stop",
+    "export_bytes_match": true,
+    "prose_edited_after_generation": false
+  },
+  "deterministic_results_per_completed_workflow": {
+    "analysis_csv_byte_matches": 24,
+    "visualization_csv_byte_matches": 4,
+    "individual_plot_file_byte_matches": 16
+  },
+  "adopted_report": {
+    "pdf_pages": 11,
+    "approximate_words": 3214,
+    "figures": 5,
+    "tables": 3,
+    "artifact_sha256": {
+      "solar_content.json": "eeb15a75436ca273314063cedc4e93d50bdec315828cb0000fd614a39184ca87",
+      "solar_report.json": "b0c48597594f286383b09d15dd29cf7ab4fe1e56df8599597c0ca8a5d84f9a42",
+      "final_report.pdf": "6ba7d210a90e36731f30ecdd1a3fbaae18829d358b2b711bf167f8532f2754dd",
+      "final_report.docx": "95f6d7addd19a5a8f82b6bd19577c64d50091570a9a60fb778956fc20505574e",
+      "solar_evidence_digest.json": "732c6344e5bb0d28ceb11c5f681aaec6670b3723343a9a9101e37f838e6b0455"
+    }
+  },
+  "selected_minor_findings": [
+    {
+      "id": "Q-1",
+      "classification": "minor_scope_wording",
+      "location": "S1.2.text#2",
+      "exact": "Methadone [3,12] was deferred because the available case report added fluvoxamine to stable methadone and diazepam with both background therapies changed after admission, and the CYP2B6 guideline offers limited actionability; no independent two-drug effect or incidence estimate exists.",
+      "evidence": [
+        "ALT"
+      ],
+      "reason": "The 'available case report' expressly sets the source scope and its confounding is accurate. Neither that single three-drug case nor the guideline gives an independent two-drug effect estimate or incidence. The final 'exists' clause, if separated from that context, sounds universal. The submission offers neither an exhaustive literature search nor proof of absence of a biological effect."
+    },
+    {
+      "id": "Q-2",
+      "classification": "minor_editorial_signposting",
+      "location": "S4.1.text#3",
+      "exact": "Table 3 and Figure 3 present the study designs, observed findings, and limits; the text here interprets why cross-study PK differences cannot be converted into comparative clinical conclusions.",
+      "reason": "Correct navigation and a valid cross-study interpretation. 'The text here interprets' narrates the writing and is dispensable; it does not change the clinical inference or instruct the author."
+    },
+    {
+      "id": "Q-3",
+      "classification": "minor_table_repetition",
+      "location": "Table 2 ChEMBL, Open Targets, PubMed and DailyMed role cells",
+      "exact": "Molecule and parent IDs link to assays, targets, and documents for eligibility and source-dependence analysis; diazepam CHEMBL12 (397 records), lorazepam CHEMBL580 (276), fluvoxamine free form CHEMBL814 (93) plus maleate CHEMBL1409 (54) under parent CHEMBL814, total 147 [17]",
+      "reason": "The authored roles re-state some counts already displayed in the extracted-information column. The ChEMBL role adds source molecule IDs and the parent relation. The redundancy consumes space without introducing alternative totals or incorrect operations."
+    }
+  ],
+  "layout_minor_reservations": [
+    "Tables 1 and 2 continue across page boundaries with repeated headers.",
+    "Pages 4 and 7 have substantial whitespace because following figures are kept intact. Page 11 contains only two references.",
+    "Some source-table counts repeat between extracted-information and connection columns; all remain readable."
+  ],
+  "saved_manuscript_replay": {
+    "pass": true,
+    "model_called": false,
+    "evidence": "report/reproduction_validation.json",
+    "sha256": "8cb8f87cd9c51cf67b3ead4744286c52de39af5bfba0b7f975aeb114610b0ebd"
+  },
+  "limitations": [
+    "Q/R reuse the same verified I Python environment and OpenCode executable on the same physical Windows computer. I separately completed a fresh npm and pinned Python installation.",
+    "Each trial uses a separate live GitHub download, 80 staged inputs and isolated model state. Prior reports were excluded. The outcome ledger records actual completed Solar responses and earlier failures.",
+    "Two prospective trials are a bounded reproducibility check. Future wording, correctness, page count and binary fingerprints can vary.",
+    "Schema 5 displays source-validated facts mechanically. The Solar interpretation and original response bytes are preserved. Independent scientific review remains required.",
+    "Frozen extracts suffice for analysis. Full live re-extraction and other operating systems or runtimes were outside the trial.",
+    "The repository is private. Instructor access and actual assignment submission remain unverified. Each runner needs an Upstage credential.",
+    "OpenCode metadata and raw-export byte equality support Solar attribution. The model is an unpinned provider alias."
+  ]
+}
