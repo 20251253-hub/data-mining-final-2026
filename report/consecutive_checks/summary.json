@@ -1,0 +1,46 @@
+{
+  "status": "closed_without_adoption",
+  "closed_at_utc": "2026-12-07T09:26:57.087202+00:00",
+  "source_commit": "d8229ff946cde2fcb17e671ef33a530f857c66fd",
+  "model_calls": 3,
+  "downloaded_files_per_trial": 635,
+  "staged_inputs_per_trial": 81,
+  "all_three_required": true,
+  "accepted_for_submission": 0,
+  "selected_trial": null,
+  "outcomes": [
+    {
+      "trial": "S",
+      "operational_pass": true,
+      "scientific_verdict": "ACCEPT",
+      "editorial_submission_verdict": "REJECT",
+      "adopted": false,
+      "raw_sha256": "179f12333c6b8ebfbb55a267a42b9549f5fa22279d825f1acf7e4d4c06a413a5",
+      "review_sha256": "3685b96917ea1983593997a73bbe591e99dd21edfd72617b5e49b6a0976a01f1",
+      "evidence": "trial_S/review_status.json"
+    },
+    {
+      "trial": "T",
+      "operational_pass": false,
+      "scientific_verdict": "ACCEPT",
+      "editorial_submission_verdict": "REJECT",
+      "adopted": false,
+      "raw_sha256": "bfa8a1cd5a9f7c3226319c935548827f584f514560b05a533bfad509578f0e7c",
+      "review_sha256": "e8b75b773d19be2cb98949c418036d17f944849a0b28d3c7fb62a4abf7c45a52",
+      "evidence": "trial_T/review_status.json"
+    },
+    {
+      "trial": "U",
+      "operational_pass": false,
+      "scientific_verdict": "ACCEPT",
+      "editorial_submission_verdict": "REJECT",
+      "adopted": false,
+      "raw_sha256": "9f0f3ec76f634d5291476c072ff903875023f33226de9d6f8db770b538cec221",
+      "review_sha256": "8d720a4a80834f9a9a7998d8169ef6bd978c72553cff7f895233ef6dc39370ff",
+      "evidence": "trial_U/review_status.json"
+    }
+  ],
+  "previous_main_retained": "b3de4695f530a2e7757366520618556eabe948fb",
+  "next_repair_basis": "S/T/U expose duplicated ownership of technical prose and fixed table metadata. S leaked a project key and instructions, T added correct subtotals to a strict count field, U left the three fixed table titles blank. All three original responses and outcomes are retained; no unchanged-source resampling or manual manuscript correction.",
+  "limitations": "One physical Windows computer and verified I runtime reused. Operational, scientific and editorial outcomes remain distinct."
+}

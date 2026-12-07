@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "started_at_utc": "20261207T091247827779Z",
+  "requested_model": "upstage/solar-pro4",
+  "official_model_documentation": "https://console.upstage.ai/docs/models/solar-pro-4",
+  "cli_documentation": "https://opencode.ai/docs/cli/commands/",
+  "opencode_version": "opencode v2.1.0",
+  "input_hashes": {
+    "report/solar_input_bundle.json": "d55faa4dc6ccc35e2b218afd4bd70d479ee5d9f88d48ba106c39d666240ff7ae",
+    "report/solar_evidence_digest.json": "f23e06676e3fc698c8e1ef6ff68822df6222ee7858dbb28f32cd1ce21715c6d8",
+    "skill/solar_request.md": "96fa26c7160aa1511b0bfe380784149b33129710df93ca0f6ff3850c9b538dfd",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/build_report_digest.py": "15828b7544556cd07e5558b14ce63c907d2600275953d687b0f5c3d8e77dbc22",
+    "skill/SKILL.md": "b499fe1d693a5ebddd87e862550ec88ca67ac28a91be7a61cbeb97b9973f079c",
+    "skill/report_brief.md": "7c459757da447c28fc407bf7a31c54a634a4dfaee99d99fe55253458a18b1603",
+    "skill/visualization_revision_brief.md": "507ef510b9e5cbd73d438e41c0da921c635905f68d68aee5a4e504000a27c525",
+    "opencode.json": "96ba7c05c7eec500762924552f266385a5fee0e795f097835bf908af81e26a3b",
+    "skill/run_solar_report.py": "8c368186ac84c0ec9690c6f6e609bd6535cbcc2e9545960fa602f315e80d99e6"
+  },
+  "report_figure_paths": [
+    "experiment/visualization_v2/output/08_evidence_lineage.png",
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.png",
+    "experiment/figures/02_clinical_context.png",
+    "experiment/figures/04_psychiatric_evidence.png",
+    "experiment/figures/06_pgx_gap.png"
+  ],
+  "private_run_directory": "report/private/20261207T091247827779Z",
+  "model_version_pinned": false,
+  "authorship_scope": "Solar supplies the title, headings, narrative interpretation, base captions, table text and structured values. Code validates and displays source-bound metadata, including the Figure 3 reviewed-source boundary, and supplies the two verified Section 6 offline commands. Verified ChEMBL form counts supply Table 2 metadata and a matching compact Table 1 list-count annotation may be reformatted. Code supplies layout, numbering, citation brackets and registry metadata. No previous report is an input.",
+  "exit_code": 0,
+  "session_id": "ses_db038ff60ffemCLRD7Eq40APrj",
+  "error_type": "ValueError",
+  "error_summary": "Table 2 ChEMBL counts or units differ from the frozen extract."
+}
