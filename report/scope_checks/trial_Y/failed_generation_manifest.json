@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "started_at_utc": "20261207T101606260785Z",
+  "requested_model": "upstage/solar-pro4",
+  "official_model_documentation": "https://console.upstage.ai/docs/models/solar-pro-4",
+  "cli_documentation": "https://opencode.ai/docs/cli/commands/",
+  "opencode_version": "opencode v2.1.0",
+  "input_hashes": {
+    "report/solar_input_bundle.json": "b68dc30041d1e2259938deb530d9eb1dc5eed3a21cdbfaa01db57b3d9cc981aa",
+    "report/solar_evidence_digest.json": "20deb53a4073fba8c8a4cb04789fe6fb959573ecfbdd3b9110aacff62acfaa51",
+    "skill/solar_request.md": "1b63a1541b6d12153e455a53544d12397d086fa2cb496f2a3167d8d62ca00263",
+    "skill/compose_report_v7.py": "24feacf99bad0d4fd2e4d6f1c3f9eaa8b35499fd92ddb90ed950cbe1f918f5d2",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/build_report_digest.py": "78d210dbd5531fbd007592b365572bde5186543b5b21f061ce0a2870f771b666",
+    "skill/SKILL.md": "ad37a8b3aa529cc778d835f7d7409fa9296fcd9c58afe879af8d85065b36314e",
+    "skill/report_brief.md": "ac58dcf3618f7bde772714edaf9aee3927deb54e1cfb9434a2714b77ccb33d8a",
+    "skill/visualization_revision_brief.md": "507ef510b9e5cbd73d438e41c0da921c635905f68d68aee5a4e504000a27c525",
+    "opencode.json": "96ba7c05c7eec500762924552f266385a5fee0e795f097835bf908af81e26a3b",
+    "skill/run_solar_report.py": "653b738bea30bff86df56080a1429500edf469f867182b207ac6c22fb0bebc11"
+  },
+  "report_figure_paths": [
+    "experiment/visualization_v2/output/08_evidence_lineage.png",
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.png",
+    "experiment/figures/02_clinical_context.png",
+    "experiment/figures/04_psychiatric_evidence.png",
+    "experiment/figures/06_pgx_gap.png"
+  ],
+  "private_run_directory": "report/private/20261207T101606260785Z",
+  "model_version_pinned": false,
+  "authorship_scope": "Solar supplies the report title and headings, research prose, all five figure captions, source linkage roles, clinical and identity table content, and follow-up design. Code supplies generic table titles, Table 2 verified counts, source-scope metadata, the final technical provenance footer and its two checked offline commands. Code supplies layout, numbering and citation formatting. No previous report is an input.",
+  "exit_code": 0,
+  "session_id": "ses_dafff097affeH7MsugsBRG0bGh",
+  "error_type": "ValueError",
+  "error_summary": "Figure 1 caption repeats its leading label."
+}

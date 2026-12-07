@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\grader_exams\grade_20261207_zy3v48nt\runs\incb_fresh_solar_j3y0lxug\project\skill\run_solar_report.py", line 753, in <module>
+    main()
+    ~~~~^^
+  File "D:\grader_exams\grade_20261207_zy3v48nt\runs\incb_fresh_solar_j3y0lxug\project\skill\run_solar_report.py", line 723, in main
+    validate_fresh_response(content, doc)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261207_zy3v48nt\runs\incb_fresh_solar_j3y0lxug\project\skill\run_solar_report.py", line 619, in validate_fresh_response
+    validate_document(doc, expected_figures=REPORT_FIGURES)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261207_zy3v48nt\runs\incb_fresh_solar_j3y0lxug\project\skill\run_solar_report.py", line 577, in validate_document
+    raise ValueError(f'Figure {number} caption repeats its leading label.')
+ValueError: Figure 1 caption repeats its leading label.

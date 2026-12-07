@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\grader_exams\grade_20261207_zffgdtqm\runs\incb_fresh_solar_nw2yfgm1\project\skill\run_solar_report.py", line 753, in <module>
+    main()
+    ~~~~^^
+  File "D:\grader_exams\grade_20261207_zffgdtqm\runs\incb_fresh_solar_nw2yfgm1\project\skill\run_solar_report.py", line 723, in main
+    validate_fresh_response(content, doc)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261207_zffgdtqm\runs\incb_fresh_solar_nw2yfgm1\project\skill\run_solar_report.py", line 619, in validate_fresh_response
+    validate_document(doc, expected_figures=REPORT_FIGURES)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261207_zffgdtqm\runs\incb_fresh_solar_nw2yfgm1\project\skill\run_solar_report.py", line 601, in validate_document
+    validate_pgx_prose(doc['sections'][4])
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261207_zffgdtqm\runs\incb_fresh_solar_nw2yfgm1\project\skill\run_solar_report.py", line 428, in validate_pgx_prose
+    raise ValueError(f'Section 5 prose must explain {evidence}: {description} [{citation}].')
+ValueError: Section 5 prose must explain E05: diazepam/diltiazem, CYP2C19 genotype, and CYP3A4 inhibition [4].
