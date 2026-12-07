@@ -1,0 +1,137 @@
+{
+  "pass": true,
+  "checked_at_utc": "2026-12-07T13:16:52.202014+00:00",
+  "analysis_checks": 147,
+  "figure_checks": 20,
+  "unchanged_scientific_outputs": {
+    "csv_files": 28,
+    "plot_files": 16
+  },
+  "unchanged_composer_sha256": {
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v7.py": "24feacf99bad0d4fd2e4d6f1c3f9eaa8b35499fd92ddb90ed950cbe1f918f5d2",
+    "skill/compose_report_v8.py": "c529e124eda34f2d592b70ef66c33429fa151e9e4e5df122473a3256a03e2e32",
+    "skill/compose_report_v9.py": "812323a249297195223440942e5f7d23e06750d8e1b37e422d6e508278df398f"
+  },
+  "unchanged_prior_manuscript_sha256": {
+    "solar_content.json": "eeb15a75436ca273314063cedc4e93d50bdec315828cb0000fd614a39184ca87",
+    "solar_report.json": "b0c48597594f286383b09d15dd29cf7ab4fe1e56df8599597c0ca8a5d84f9a42",
+    "final_report.pdf": "6ba7d210a90e36731f30ecdd1a3fbaae18829d358b2b711bf167f8532f2754dd",
+    "final_report.docx": "95f6d7addd19a5a8f82b6bd19577c64d50091570a9a60fb778956fc20505574e"
+  },
+  "digest_sha256": "51277413a692a5538817bb7df0d571531f7ae03bfb22a195b095cfc08ba176b4",
+  "digest_bound_source_count": 45,
+  "new_projection": "genotype_reporting_scope; original rows/statuses, figure maps and numeric results preserved",
+  "limitations": "Source tests are not new-model-generation evidence or manuscript acceptance.",
+  "fresh_schema_version": 9,
+  "review_contract_version": 22,
+  "full_regression_tests": 224,
+  "draft_diagnostics_schema_version": 2,
+  "workflow": "solar_two_pass_v1",
+  "source_hashes": {
+    "experiment/analyze.py": "daad2ab22e33cbcfed0b5d7611c18ed83edd411cdb801293ff6c60277d6ee3b5",
+    "experiment/regenerate_report.py": "adf55a9339e04836b4dc4ef733df1599d6efe791350641bd9be6e1cbe8050bdc",
+    "experiment/tests/test_caption_source_ownership.py": "7804bf921a5c1fadbbd262c594186c3a11c0fa65ac263384876a8477803823a7",
+    "experiment/tests/test_clinical_context_v9.py": "175700640dc7a704141bdbc2d8a727937def4be21ed3cc88173f6172e5b5c5b7",
+    "experiment/tests/test_digest_evidence_projection.py": "c905bc95b9b0225215f97242c9dffa5409da9cfe9a18ec6a04584157d423c5e9",
+    "experiment/tests/test_draft_word_statistics.py": "35a625a2369c69324e4ce853e4f4d19ef000506cf1f2eca1fbeea5798eba46c6",
+    "experiment/tests/test_figure_endpoint_ownership.py": "c6b1b6896a6b5a98b023f40872c866b18045d7d0fad9ce31e8a71c0e77813eed",
+    "experiment/tests/test_fresh_generation.py": "471fc596983e903ec4d414fe44c70b7d65493c7b8ca0c5ec58bd625a0b680efd",
+    "experiment/tests/test_genotype_reporting_scope.py": "e1aaf5a14d4080bf26856c3ec4804130e78d30ef9ceef50ace48a57c1377c0f8",
+    "experiment/tests/test_identifier_linkage.py": "57e2eba35448e6f015309e1ed4c6203f8ab1cac357d86f199f4a74ac3e42f156",
+    "experiment/tests/test_model_environment.py": "5b180dfc0307d4e8c0ec74bf3f1f59865c1c0cff7d25a42da1275b18b6a5866f",
+    "experiment/tests/test_raw_normalization.py": "77b1e9a2c504413b54e3ea04f98e9a79a54b64321f58b544dc0718111b74879e",
+    "experiment/tests/test_report_facts_v5.py": "5266801754fbd06b4d8267e2955dfb9023560bd6ec97220c5a9e44d2a7a7bb2a",
+    "experiment/tests/test_reporting_scope_claims.py": "0f79f1aace7326611120f2e8a37e14582318069989eeeb4ffb2c1a373ab9076e",
+    "experiment/tests/test_scientific_scope_regressions.py": "d117835602427367785a06ed5433b715efbfadf859facdd2b6a21b0f6ccf582b",
+    "experiment/tests/test_structured_generation.py": "2e62883ad23d19701db1eca33a41b65dc2fb8fd6548f4b8b97442dc20cff4a71",
+    "experiment/tests/test_two_pass_provenance.py": "f04ecf4e61358d8410fbb59600e506fda0e98ea9b4c9d74066c29461e6832fef",
+    "experiment/tests/test_two_pass_solar_writer.py": "66a2cada26be888ee715ab6fc760af9e3be27ac57e441875b42ea0812b659ec6",
+    "experiment/verify_report.py": "f8dfff0a91be11d7e1b1763d9c75d0357c4c948ce3185ea47c1c0f907a2991cc",
+    "skill/SKILL.md": "b7d51761cb8310307fe34f1751ff41c697d0bde7c5e098745f4848cc78c82201",
+    "skill/build_report_digest.py": "1785d171c4f88793f9fd373735725174cc4053bc95daec2bec96be321e5a9b27",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v7.py": "24feacf99bad0d4fd2e4d6f1c3f9eaa8b35499fd92ddb90ed950cbe1f918f5d2",
+    "skill/compose_report_v8.py": "c529e124eda34f2d592b70ef66c33429fa151e9e4e5df122473a3256a03e2e32",
+    "skill/compose_report_v9.py": "812323a249297195223440942e5f7d23e06750d8e1b37e422d6e508278df398f",
+    "skill/correct_solar_report.py": "7ffe5d5b640922e2e179465edecbe86c0ba37656d9efad6fb21eca52fd32a2aa",
+    "skill/finalize_visualization_text.py": "a366f4e88816d82bd7c6185a53666d4860d9f6cc23fd05e3dc70a2ed7eb9e72d",
+    "skill/fresh_review_contract.json": "a4c7730623ea00a25254fbb6116279349ef4fb12ea9fcd1da26ba985ee04a8c6",
+    "skill/generation_provenance.py": "e61b543f4ea206a5c9e11512f7cfab43c7db143ec7fef0189f2f76ae6c9efacd",
+    "skill/prepare_solar_input.py": "58f3a19a02855c7f0f4100af66682c1005e965749ef38b7a1583f426a200dbb7",
+    "skill/report_brief.md": "2d03b4909f011ccdccf8be09f827a8b70bae7ef383ecda24eb40834774a49613",
+    "skill/report_issue_checks.py": "b188e6292a8b6a9988deaf55fe46877f74c5b86c31afebc4cfe815eafe535ee4",
+    "skill/revise_solar_report.py": "b39cdbb74d4212906ba40fffbf63228cacdbbbcdf8f070cd1e28c501c7d78587",
+    "skill/revise_visualizations.py": "f97321292354c3e856f2b850f609925ab1fa0d427cebe457e1595deca25b3048",
+    "skill/run_solar_report.py": "c934be39995b9dae75aa636c31a6c24522fe9dfea292afa7014e5aaa406328aa",
+    "skill/solar_correction_request.md": "a0ab45cb2e8f051dcc7c4b0dbb3a6d93e20c388653b0e835e573deefdd26f086",
+    "skill/solar_final_request.md": "aebd3420f37ede4600f597795bea7a5aa4b1491598b5bb058469c7d31cf85892",
+    "skill/solar_request.md": "570a1fdd3f14b82c1f369e9d893f297adf5f95f3d10d2fe7a7da29e9b2e71537",
+    "skill/solar_revision_request.md": "7bfa5e1328708b9709045dc99f550af61de28ea53777304bc246fdec9cc9966e",
+    "skill/solar_visualization_final_request.md": "f13dab71fd584c340fb14a7030a95dbaa67d4c2df56eb8dc481f7ce19acfb1ff",
+    "skill/solar_visualization_repair_request.md": "c8a2296f99a104ee2678fd3287c6eca7d152238659f25c2f982bfb5c55e11cd7",
+    "skill/solar_visualization_request.md": "33ecb3885637c71daee6f09a0b2cdd28cd72821923d3b2e9042018432ee3df61",
+    "skill/visualization_revision_brief.md": "507ef510b9e5cbd73d438e41c0da921c635905f68d68aee5a4e504000a27c525"
+  },
+  "new_model_calls_during_source_checks": 0,
+  "independent_review": {
+    "architecture_provenance": {
+      "agent": "/root/fresh_failure_design",
+      "verdict": "CLEAR",
+      "independent_tests": 30,
+      "additional_probes": 8,
+      "evidence_origin": "Native independent completion after source inspection, focused tests and direct counterexamples.",
+      "scope": "Scoped source predicates and clinical citations, unchanged accepted AE/AG/AJ controls, all actual AH defects, advisory AI word counts, diagnostic/source binding. No new manuscript acceptance claimed."
+    },
+    "scientific_authoring": {
+      "agent": "/root/grader_zero_science",
+      "verdict": "PASS",
+      "independent_tests": 17,
+      "independent_probes": 8,
+      "evidence_origin": "Native independent completion after original clinical CSV and citation-registry comparison, focused tests and exact statement controls.",
+      "scope": "E01/E03/E17 unknown measurement versus E16 observed; cohort/source-specific citations, secondary-analysis ownership, actual AH four issues and AJ none. All original scientific rows and figures unchanged. No live-generation or clinical-efficacy claim."
+    }
+  },
+  "advisory_count_oracle": {
+    "solar_draft.txt": {
+      "abstract_words": 193,
+      "section_paragraph_words": [
+        360,
+        178,
+        339,
+        230,
+        464,
+        221
+      ],
+      "paragraphs_words": 1792,
+      "design_notes_words": 63,
+      "combined_words": 1855,
+      "target_words": {
+        "min": 1200,
+        "max": 1350
+      }
+    },
+    "solar_content.json": {
+      "abstract_words": 193,
+      "section_paragraph_words": [
+        360,
+        178,
+        339,
+        230,
+        464,
+        225
+      ],
+      "paragraphs_words": 1796,
+      "design_notes_words": 63,
+      "combined_words": 1859,
+      "target_words": {
+        "min": 1200,
+        "max": 1350
+      }
+    }
+  }
+}

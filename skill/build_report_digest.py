@@ -169,6 +169,46 @@ def figure3_source_scope(clinical):
     return result
 
 
+def genotype_reporting_scope(clinical, registry):
+    """Separate reporting in the reviewed extract from study-wide knowledge."""
+    expected = {
+        'E01': ('not_reported', '7955810', 8, '1', 'abstract_checked',
+                'Abstract: control versus concurrent fluvoxamine'),
+        'E03': ('not_reported', '', 12, '15', 'full_label_section_checked', 'SPL section 7.2 / Lorazepam'),
+        'E16': ('yes', '12698310', 23, '5', 'abstract_checked',
+                'Abstract: within-patient monotherapy and coadministration observations'),
+        'E17': ('not_reported', '8005185', 60, '2', 'abstract_checked',
+                'Abstract: three parallel groups, repeated administration'),
+    }
+    selected = [row for row in clinical if row['evidence_id'] in expected]
+    by_id = {row['evidence_id']: row for row in selected}
+    if len(selected) != len(expected) or by_id.keys() != expected.keys():
+        raise ValueError('Genotype reporting scope requires four unique clinical rows: E01, E03, E16 and E17.')
+    citations = {item['id']: item for item in registry}
+    if len(citations) != len(registry):
+        raise ValueError('Genotype reporting scope requires unique registry citation IDs.')
+    result = {}
+    for evidence_id, (status, pmid, n, citation_id, scope, locator) in expected.items():
+        row = by_id[evidence_id]
+        if pmid:
+            study_id, url = f'PMID:{pmid}', f'https://pubmed.ncbi.nlm.nih.gov/{pmid}/'
+        else:
+            # This key identifies the label-described group. Its original publication is unknown.
+            study_id = 'DailyMed:lorazepam_N12'
+            url = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=35b377d9-5b7a-4d8e-b6c1-4291d02f5dae'
+        source = {'genotype_measured': status, 'pmid': pmid, 'n': str(n), 'citation_id': citation_id,
+                  'review_scope': scope, 'source_locator': locator, 'source_url': url, 'independence_group': study_id}
+        if any(row.get(key) != value for key, value in source.items()):
+            raise ValueError(f'{evidence_id} genotype reporting or reviewed source metadata differs from the curated scope.')
+        cited = citations.get(citation_id, {})
+        if cited.get('url') != url or cited.get('pmid', '') != pmid:
+            raise ValueError(f'{evidence_id} citation differs from the reviewed genotype source.')
+        del source['independence_group']
+        result[evidence_id] = {**source, 'study_id': study_id, 'n': n,
+                               'whole_study_genotype_measurement': 'observed' if status == 'yes' else 'unknown'}
+    return result
+
+
 def figure_endpoint_ownership(clinical, measurements, ratios, registry, alprazolam, matrix):
     """Join displayed endpoint types to their checked measurement and study sources."""
     ids = {'E01', 'E03', 'E16', 'E17'}
@@ -449,6 +489,7 @@ def build_digest():
          'analysis_summary':summary,
          'analysis_scope_facts':analysis_scope_facts(summary, tables['activity_filter_audit'], profiles, counts, loo),
          'figure3_source_scope':figure3_source_scope(clinical),
+         'genotype_reporting_scope':genotype_reporting_scope(clinical, registry),
          'figure_endpoint_ownership':endpoint_ownership,
          'report_facts':report_facts(summary, identity, tables['activity_filter_audit'], clinical),
          'source_cautions':{'INCB':'373 classroom list rows: Yellow 197 + Green 176. Six selected INCB anchors plus one external partner; seven selected entities are not seven INCB-listed substances.',

@@ -1,0 +1,32 @@
+FEF
+======================================================================
+ERROR: test_large_word_count_with_no_other_issues_still_passes (experiment.tests.test_draft_word_statistics.DraftWordStatisticsTests.test_large_word_count_with_no_other_issues_still_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_draft_word_statistics.py", line 59, in test_large_word_count_with_no_other_issues_still_passes
+    count = result['narrative_word_counts']
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'narrative_word_counts'
+
+======================================================================
+FAIL: test_diagnostic_counts_only_authored_prose_and_counts_notes_once (experiment.tests.test_draft_word_statistics.DraftWordStatisticsTests.test_diagnostic_counts_only_authored_prose_and_counts_notes_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_draft_word_statistics.py", line 31, in test_diagnostic_counts_only_authored_prose_and_counts_notes_once
+    self.assertEqual(result['schema_version'], 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_unparseable_or_incomplete_counts_are_unavailable (experiment.tests.test_draft_word_statistics.DraftWordStatisticsTests.test_unparseable_or_incomplete_counts_are_unavailable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_draft_word_statistics.py", line 40, in test_unparseable_or_incomplete_counts_are_unavailable
+    self.assertIsNone(malformed.get('narrative_word_counts', 'missing'))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'missing' is not None
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.179s
+
+FAILED (failures=2, errors=1)

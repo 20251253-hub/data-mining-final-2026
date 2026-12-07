@@ -703,16 +703,48 @@ def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
+def narrative_word_counts(content):
+    """Measure authored prose without treating the writing target as a gate."""
+    if not isinstance(content, dict) or type(content.get('schema_version')) is not int \
+            or content['schema_version'] != FRESH_SCHEMA_VERSION:
+        return None
+    abstract, sections = content.get('abstract'), content.get('sections')
+    if not isinstance(abstract, str) or not abstract.strip() or not isinstance(sections, list) or len(sections) != 6:
+        return None
+    by_section = []
+    for section in sections:
+        paragraphs = section.get('paragraphs') if isinstance(section, dict) else None
+        if not isinstance(paragraphs, list) or not paragraphs:
+            return None
+        texts = [paragraph.get('text') if isinstance(paragraph, dict) else None for paragraph in paragraphs]
+        if any(not isinstance(text, str) or not text.strip() for text in texts):
+            return None
+        by_section.append(sum(len(text.split()) for text in texts))
+    notes = sections[5].get('design_notes')
+    if not isinstance(notes, dict) or notes.keys() != {'data_status', 'adjustment', 'interpretation'} or any(
+            not isinstance(text, str) or not text.strip() for text in notes.values()):
+        return None
+    notes_words = sum(len(text.split()) for text in notes.values())
+    paragraphs_words = sum(by_section)
+    return {
+        'abstract_words': len(abstract.split()), 'section_paragraph_words': by_section,
+        'paragraphs_words': paragraphs_words, 'design_notes_words': notes_words,
+        'combined_words': paragraphs_words + notes_words, 'target_words': {'min': 1200, 'max': 1350},
+    }
+
+
 def draft_diagnostics(raw: bytes, digest_bytes: bytes):
     """Diagnose an authenticated draft without repairing or replacing its text."""
     evidence = json.loads(digest_bytes)
     result = {
-        'schema_version': 1, 'draft_sha256': hashlib.sha256(raw).hexdigest(),
+        'schema_version': 2, 'draft_sha256': hashlib.sha256(raw).hexdigest(),
         'digest_sha256': hashlib.sha256(digest_bytes).hexdigest(), 'status': 'pass', 'issues': [],
+        'narrative_word_counts': None,
     }
     phase = 'decode'
     try:
         content = json.loads(raw)
+        result['narrative_word_counts'] = narrative_word_counts(content)
         phase = 'compose'
         result['issues'].extend(collect_report_issues(content, evidence))
         doc = compose(content, evidence)

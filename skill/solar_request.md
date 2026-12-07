@@ -20,6 +20,10 @@ Solar Pro4가 매 단계에서 영문 원고 전체를 작성한다. 첨부한 �
 
 초록의 방법은 실제 식별자 연결, 엄격한 assay 적격성 검사, 출처별 제외 분석을 짧게 설명한다. 개별 필터 조건은 검증된 `facts.strict_filter`에서 그림 2에 표시하므로 초록에 나열하지 않는다. 초록은 50/820·공유 맥락 0개와 AC50 맥락의 출처 의존성을 독립적으로 이해할 수 있게 쓴다. 결론은 계산으로 확인한 내용이 후보 선정·후속 검증에 어떤 의미인지 답한다. CYP3A4의 수집 근거는 약리학적 억제다.
 
+유전형 보고 범위는 `genotype_reporting_scope`에서 확인한다. E01·E03·E17의 `not_reported`와 `whole_study_genotype_measurement=unknown`은 검토한 초록·라벨의 보고 한계다. 실제 연구에서 유전형을 측정하지 않았다는 사실이 아니다. E16은 유전형 측정이 확인된 별도 연구다.
+
+초록은 질문·방법·결과·의미를 요약하고 1절은 후보 선정의 이유를 전개한다. 초록의 연속 문장을 1절 첫 문단에 복사하지 않는다. 동일한 식별자·핵심 사실을 필요한 곳에 재사용할 수 있지만, 본문은 해당 절에 필요한 새로운 연결과 해석을 제공한다.
+
 ## Source and citation discipline
 
 문단·표·캡션의 `citation_ids`에는 `citation_registry`의 문자열 ID를 최소 8종 사용한다. 코드가 번호와 원본 서지정보를 처리한다. 연구별 표 셀에 해당 ID를 넣을 수 있다. 본문에 없는 관련 논문을 덧붙이거나 PMID에서 인용 번호를 유추하지 않는다. 각 인용은 인접한 주장을 직접 지지해야 한다.
@@ -40,6 +44,8 @@ The core claim-source map is:
 - 3절·그림 2의 분석 출처: ChEMBL [17]. PMID 37468498과 8978853은 원연구 식별자이며 독립 registry 항목은 없다.
 
 ## Section 1: question, selection, identity
+
+1절에서 임상 근거를 선정 이유로 설명하는 문단에는 그 근거의 인용을 붙인다. Diazepam/fluvoxamine 직접 사람 PK는 E01 [1], lorazepam/fluvoxamine 임상 비교는 E03 [15], alprazolam/fluvoxamine 유전형·외래환자 PK는 E16 [5], 건강인 정신운동 관찰은 E17 [2]다. E16만 설명한 문단에 E17 인용을 추가할 필요는 없다. 식별자 출처 [16,23,24]는 물질 신원을 뒷받침하며 임상 관찰의 출처를 대신하지 않는다.
 
 이 절은 두 문단, 약 220–280단어로 작성한다. 선정 기준과 세 사례의 연구 역할을 설명하고, 아래 세 추가 후보의 근거를 비교한다. 선정 기준은 INCB/PubChem 목록·구조 신원, 직접 사람 병용 관찰, 비교·반대 근거, 정신과·개인차 관련성, 출처 간 연결과 작은 추출본의 재현 가능성이다. ChEMBL 수집 대상은 diazepam, lorazepam, 외부 파트너 fluvoxamine이다. Diazepam/fluvoxamine [1]은 직접 사람 PK, lorazepam/fluvoxamine [15]은 별도 연구에서 기술한 같은 파트너 비교, alprazolam/fluvoxamine [5,2]은 유전형과 환자 PK 근거 및 별도의 건강인 관찰을 제공한다. 이 세 역할이 왜 후속 연구에 적합한지 근거 자체를 설명한다. 전체 목록 범위·ID·조회일은 표 1과 주석에 둔다.
 
@@ -108,7 +114,7 @@ E03 [15]의 출처 제품은 fluvoxamine maleate tablets이고, 해당 위치는
 
 임상 위해 발생률이나 상승독성 추정의 가용성을 말할 때 주어는 E01 초록, E03 라벨 기술 또는 이번에 수집한 근거로 한정한다. 두 연구 전체를 주어로 삼아 그 지표를 측정·평가·추정하지 않았다고 단정하지 않는다. 수집한 발췌본으로는 시행 여부를 알 수 없다.
 
-이 절의 결과 제시는 표 3과 그림 3이 담당한다. 본문 한 문단은 약 60–80단어로, 별도 연구의 PK 차이로 두 요법의 임상 위해 차이나 상승작용을 추정할 수 없는 이유와 유전형·정신운동 자료의 참여자가 다르다는 점을 해석한다. 연구 소개와 정량값은 표에서 확인할 수 있다. 표 3은 study/source, population and observed comparison, observed finding, interpretation limit의 네 열로 표시된다. 입력은 각 연구당 객체 한 행(E01, E03, E17, E16)이다. `evidence_id`, `citation_id`, `review_scope`, `source_locator`는 아래 JSON의 고정된 원천 값이다. 각 연구의 모집단과 비교 설계는 코드에서 검증해 표시한다. Solar는 관찰 및 해석 한계를 직접 작성하고 측정 필드의 값을 제공한다. 네 근거의 인용은 각각의 출처 셀에 표시된다.
+이 절의 결과 제시는 표 3과 그림 3이 담당한다. 본문 한 문단은 약 60–80단어로, 별도 연구 E01·E03의 PK 관찰로 두 요법의 임상 위해 차이나 상승작용을 추정할 수 없는 이유를 해석한다. Alprazolam 확장의 유전형·PK 자료 E16(정신과 외래환자 23명)과 PK·정신운동 자료 E17(건강한 남성 60명)의 참여자는 서로 다르다. 이 서로 다른 표본이라는 설명을 핵심 두 조합의 측정 부재 주장으로 바꾸지 않는다. 연구 소개와 정량값은 표에서 확인할 수 있다. 표 3은 study/source, population and observed comparison, observed finding, interpretation limit의 네 열로 표시된다. 입력은 각 연구당 객체 한 행(E01, E03, E17, E16)이다. `evidence_id`, `citation_id`, `review_scope`, `source_locator`는 아래 JSON의 고정된 원천 값이다. 각 연구의 모집단과 비교 설계는 코드에서 검증해 표시한다. Solar는 관찰 및 해석 한계를 직접 작성하고 측정 필드의 값을 제공한다. 네 근거의 인용은 각각의 출처 셀에 표시된다.
 
 표 3의 `note`는 빈 문자열이다. 초록 검토(E01·E16·E17)와 라벨 검토(E03 §7.2)는 각 행에 표시한다. E03의 원논문을 확인하지 못했다는 점은 그 행의 해석 한계에 쓴다. E01의 불확실성과 E03의 정성 비교 범위는 해당 행 또는 그림 3 캡션에서 설명한다. E02와 E01의 재인용 관계는 그림 1에 둔다.
 
@@ -144,7 +150,7 @@ E17: 건강한 남성 60명, 20명씩 독립된 세 군에서 alprazolam PK와 �
 
 The OCD indication comes from [15]. For MONDO_0008114, Open Targets association datasourceScores and individual evidence records were retrieved through separate API queries [20]. The project retained 302 evidence records; it used the separately retrieved scores as supplied by Open Targets. The project did not calculate those scores from the 302 records or establish that these records are their complete scoring inputs. Scores summarize database associations; evidence-row counts describe the retrieved subset. Neither gives causal probabilities or adverse-event risks. Missing scores remain missing. Clinical precedent can reuse indication/target evidence. Figure 4 has four source columns: clinical_precedence, europepmc, eva and impc.
 
-유전자별 해석은 반환된 채널과 점수의 관찰 범위에 한정한다. CYP2C19, CYP2D6, CYP3A4, UGT2B15의 점수는 이번 추출에서 Europe PMC 채널에만 있다. GABRG2/GABRA1/GABRA2는 낮은 Europe PMC 점수가 있고, GABRB2/GABRA3/GABRA5는 Europe PMC 채널의 반환 점수가 없다. 이 여섯 GABA 유전자 모두 clinical_precedence 채널의 점수는 약 0.5573이다. 채널별로 낮은 값과 결측을 구별한다. SLC6A4의 여러 채널과 대사 유전자의 문헌 채널 차이는 데이터베이스 근거의 분포를 보여준다. 본문은 실제 관찰된 분포와 연관성·위험의 구분에 집중한다. 점수가 낮거나 미반환인 이유, 감수성 좌위의 존재·부재·확립 여부에 관한 새로운 설명은 이 자료가 다루는 질문에 포함되지 않는다.
+유전자별 해석은 반환된 채널과 점수의 관찰 범위에 한정한다. CYP2C19, CYP2D6, CYP3A4, UGT2B15의 점수는 이번 추출에서 Europe PMC 채널에만 있다. GABRG2/GABRA1/GABRA2는 낮은 Europe PMC 점수가 있고, GABRB2/GABRA3/GABRA5는 Europe PMC 채널의 반환 점수가 없다. 이 여섯 GABA 유전자 모두 clinical_precedence 채널의 점수는 약 0.5573이다. 채널별로 낮은 값과 결측을 구별한다. SLC6A4의 여러 채널과 대사 유전자의 문헌 채널 차이는 데이터베이스 근거의 분포를 보여준다. 반환된 채널의 차이는 이 추출에서 확보한 근거 분포의 차이다. 낮은 점수나 미반환 값만으로 그 원인, 감수성 좌위의 지위, 개인별 부작용 위험을 판단할 수 없다. 본문은 한 가지 채널 대비와 그 해석을 담고, 그림에 있는 유전자별 값 전체는 다시 나열하지 않는다.
 
 둘째 문단의 근거 관계:
 - E05 [4]: diazepam + diltiazem. CYP2C19는 유전형을 분석했고, CYP3A4는 diltiazem의 약리학적 억제 대상이었다.

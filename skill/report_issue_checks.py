@@ -55,6 +55,140 @@ ABSTRACT_PRESENTATION_LEAK = re.compile(
     r'\b(?:existing|published|reported)\s+(?:pharmacokinetic|PK)\s+findings\s+'
     r'are\s+not\s+presented\s+as\s+new\s+discoveries\b', re.IGNORECASE,
 )
+MANUSCRIPT_FOCUS = re.compile(
+    r'\b(?:the|this)\s+(?:text|manuscript|paragraph|section)\s+'
+    r'(?:focuses?|concentrates?)\s+on\b', re.IGNORECASE,
+)
+UNSUPPORTED_GENOTYPE_ABSENCE = re.compile(
+    r'\bgenotyp\w+\b[^.;!?]{0,100}?\b(?:was|were|is|are)\s+(?:not|never)\s+'
+    r'(?:co[- ]?)?(?:measured|tested|assessed)\b|'
+    r'\b(?:E01|E03|E17|(?:the\s+)?(?:diazepam|lorazepam)[- /]fluvoxamine\s+study)\b'
+    r'[^.;!?]{0,35}?\b(?:did\s+not|never)\s+(?:measure|test|assess|tested)\s+genotyp\w*\b|'
+    r'\bNeither\s+E01\s+nor\s+E03\s+(?:measured|tested|assessed)\s+genotyp\w*\b',
+    re.IGNORECASE,
+)
+
+
+def complete_sentences(value):
+    # Split only terminal punctuation; decimal points and p-values remain intact.
+    return [re.sub(r'\s+', ' ', part).strip().casefold()
+            for part in re.split(r'(?<=[.!?])\s+(?=[A-Za-z])', value.strip())
+            if part.rstrip().endswith(('.', '!', '?'))]
+
+
+def reporting_scope_issues(content, digest):
+    scopes = digest.get('genotype_reporting_scope', {})
+    unknown = {key for key, row in scopes.items() if row.get('genotype_measured') == 'not_reported'
+               and row.get('whole_study_genotype_measurement') == 'unknown'}
+    if not {'E01', 'E03'}.issubset(unknown):
+        return
+    for path, value in manuscript_fields(content):
+        # Keep a coordinated report-limit predicate from lending its study ID to a different subject.
+        local_predicates = re.split(r',\s*(?:and|but)\s+|\band\s+(?=(?:the\s+)?E\d\d\b)', value, flags=re.I)
+        matches = (pair for predicate in local_predicates
+                   for pair in affirmative_matches(UNSUPPORTED_GENOTYPE_ABSENCE, predicate))
+        for clause, match in matches:
+            before, after = clause[:match.start()], clause[match.end():]
+            project_subject = re.search(
+                r'\b(?:this|our|the current)\s+secondary\s+analysis\s+of\s*$', before, re.I)
+            project_predicate = re.match(
+                r'\s+(?:in|by|for)\s+(?:this|our|the current)\s+secondary\s+analysis\b', after, re.I)
+            if project_subject or project_predicate:
+                continue
+            explicit = any(re.search(rf'\b{key}\b', clause) for key in unknown)
+            core = re.search(r'\b(?:either|both|two)\s+core\s+(?:combinations?|pairs?)\b|'
+                             r'\b(?:diazepam|lorazepam)[- /]fluvoxamine\b', clause, re.I)
+            if explicit or core:
+                yield record_issue(path, 'The reviewed sources mark genotype measurement as not reported; '
+                                   'this does not establish whole-study nonmeasurement. State the included '
+                                   'abstract/label reporting limit or unknown status. E16 and E17 have distinct cohorts.')
+                break
+
+
+def repeated_opening_issues(content):
+    abstract = content.get('abstract')
+    sections = content.get('sections')
+    if not isinstance(abstract, str) or not isinstance(sections, list) or not sections:
+        return
+    paragraphs = sections[0].get('paragraphs') if isinstance(sections[0], dict) else None
+    if not isinstance(paragraphs, list) or not paragraphs or not isinstance(paragraphs[0], dict):
+        return
+    opening = paragraphs[0].get('text')
+    if not isinstance(opening, str):
+        return
+    left, right = complete_sentences(abstract), complete_sentences(opening)
+    for index in range(len(right) - 2):
+        triplet = right[index:index + 3]
+        if len(' '.join(triplet).split()) >= 35 and any(
+                left[j:j + 3] == triplet for j in range(len(left) - 2)):
+            yield record_issue('sections[0].paragraphs[0].text',
+                               'Three consecutive complete sentences repeat the abstract verbatim. '
+                               'Use the introduction for selection rationale and preserve the scientific facts and citations.')
+            return
+
+
+def clinical_role_citation_issues(content, digest):
+    scopes = digest.get('genotype_reporting_scope', {})
+    if not all(isinstance(scopes.get(key, {}).get('citation_id'), str)
+               for key in ('E01', 'E03', 'E16', 'E17')):
+        return
+    sections = content.get('sections')
+    if not isinstance(sections, list) or not sections or not isinstance(sections[0], dict):
+        return
+    paragraphs = sections[0].get('paragraphs')
+    if not isinstance(paragraphs, list):
+        return
+    for index, paragraph in enumerate(paragraphs):
+        if not isinstance(paragraph, dict) or not isinstance(paragraph.get('text'), str):
+            continue
+        value = paragraph['text']
+        ids = set(paragraph.get('citation_ids', [])) if isinstance(paragraph.get('citation_ids'), list) else set()
+        for group in re.findall(r'\[([\d,\s]+)\]', value):
+            ids.update(re.findall(r'\d+', group))
+        missing = set()
+        # Examine each named case locally; a later drug's phenotype must not be assigned to the preceding case.
+        for sentence in re.split(r'[;!?]|\.(?=\s|$)', value):
+            anchors = list(re.finditer(r'\b(diazepam|lorazepam|alprazolam)\b', sentence, re.I))
+            for position, anchor in enumerate(anchors):
+                end = anchors[position + 1].start() if position + 1 < len(anchors) else len(sentence)
+                case = sentence[anchor.start():end]
+                prefix = sentence[max(0, anchor.start() - 35):anchor.start()]
+                exact_pair = re.search(r'\bfluvoxamine\b', case[:65] + ' ' + prefix, re.I)
+                if not exact_pair:
+                    continue
+                if position == 0:
+                    case = sentence[:anchor.start()] + case
+                drug = anchor[1].lower()
+                evidence = re.search(r'\b(?:PK|pharmacokinetic|genotyp\w*|psychomotor|human|patient|'
+                                     r'healthy[- ]volunteer\w*|healthy\s+men|outpatients?|same[- ]partner|clinical)\b', case, re.I)
+                if not evidence:
+                    continue
+                required = []
+                if drug == 'diazepam' and re.search(r'\b(?:PK|pharmacokinetic|human)\b', case, re.I):
+                    required.append(('E01',))
+                elif drug == 'lorazepam' and re.search(r'\b(?:PK|pharmacokinetic|comparison|comparator|cognit\w*)\b', case, re.I):
+                    required.append(('E03',))
+                elif drug == 'alprazolam':
+                    positive_genotype = any(
+                        not re.search(r'\b(?:without|no|not\s+report)\s*$', case[:m.start()], re.I)
+                        and not re.match(r'(?:[- ]stratified\s+(?:outcomes?|results?)|\s+stratification)?\s*'
+                                         r'(?:(?:was|were|is|are)\s+)?(?:not|never)\s+(?:reported|measured|available)',
+                                         case[m.end():], re.I)
+                        for m in re.finditer(r'\bgenotyp\w*\b', case, re.I))
+                    if positive_genotype or re.search(r'\boutpatients?\b', case, re.I):
+                        required.append(('E16',))
+                    if re.search(r'\b(?:healthy[- ]volunteer\w*|healthy\s+men|psychomotor)\b', case, re.I):
+                        required.append(('E17',))
+                    if not required and re.search(r'\b(?:PK|pharmacokinetic)\b', case, re.I):
+                        required.append(('E16', 'E17'))
+                for alternatives in required:
+                    citations = {scopes[key]['citation_id'] for key in alternatives}
+                    if not citations.intersection(ids):
+                        missing.add(' or '.join('[' + c + ']' for c in sorted(citations)))
+        if missing:
+            yield record_issue(f'sections[0].paragraphs[{index}].citation_ids',
+                               'Clinical case-selection assertions need their supporting study in this paragraph: '
+                               + ', '.join(sorted(missing)) + '. Identity citations do not establish clinical observations.')
 
 
 def affirmative_matches(pattern, value):
@@ -160,6 +294,13 @@ def collect_report_issues(content, digest):
         issues.append(record_issue('abstract', 'State the published observation and the project result '
                                    'directly; this sentence describes how the manuscript presents findings.'))
     issues.extend(figure_source_issues(content, digest))
+    issues.extend(reporting_scope_issues(content, digest))
+    issues.extend(repeated_opening_issues(content))
+    issues.extend(clinical_role_citation_issues(content, digest))
+    for path, value in manuscript_fields(content):
+        if any(affirmative_matches(MANUSCRIPT_FOCUS, value)):
+            issues.append(record_issue(path, 'This sentence describes the manuscript focus. State the observed '
+                                       'source-channel distribution and its scientific interpretation directly.'))
     denominator = denominator_pattern(digest)
     if denominator:
         pattern, eligible, screened = denominator
