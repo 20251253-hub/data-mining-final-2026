@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "generated_pending_scientific_and_layout_review",
+  "started_at_utc": "20261207T145025521216Z",
+  "requested_model": "upstage/solar-pro4",
+  "official_model_documentation": "https://console.upstage.ai/docs/models/solar-pro-4",
+  "cli_documentation": "https://opencode.ai/docs/cli/commands/",
+  "opencode_version": "opencode v2.1.0",
+  "input_hashes": {
+    "report/solar_input_bundle.json": "255a3ee80a2d650a2bb1f1fa0fa47a1e8fba2dd115455149fc8547a65661d302",
+    "report/solar_evidence_digest.json": "5234cae58c9f1764854eaa2fedfd4a3a8e1680e52700f562a34949b991e562eb",
+    "skill/compose_report_v9.py": "812323a249297195223440942e5f7d23e06750d8e1b37e422d6e508278df398f",
+    "skill/compose_report_v7.py": "24feacf99bad0d4fd2e4d6f1c3f9eaa8b35499fd92ddb90ed950cbe1f918f5d2",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/solar_request.md": "1f0cfc3c068e0ecf8461e188abdd2775557c007fc7d4d139ef412272e360b814",
+    "skill/solar_final_request.md": "1f1febf4aa084f004984777977e90f2f1ed6450664be7d05228335637cb476e5",
+    "skill/generation_provenance.py": "e61b543f4ea206a5c9e11512f7cfab43c7db143ec7fef0189f2f76ae6c9efacd",
+    "skill/build_report_digest.py": "30bd937765080a514d746317c6753148ddcfdab9298f67669bf04dbfbe10e0f3",
+    "skill/report_issue_checks.py": "f70aab7373207bf4aa671bb499c4c0b8f65a9b28ee96b4f79e236547c04ada64",
+    "skill/SKILL.md": "04e0e277c94f6af3cdae718a896ec67fafd255ed339c4ae5552411ed94cae955",
+    "skill/report_brief.md": "617332068076d9fedd1c67476b81d7e81e6673facd589828bde6f4c077a9c8a9",
+    "skill/visualization_revision_brief.md": "507ef510b9e5cbd73d438e41c0da921c635905f68d68aee5a4e504000a27c525",
+    "opencode.json": "96ba7c05c7eec500762924552f266385a5fee0e795f097835bf908af81e26a3b",
+    "skill/run_solar_report.py": "020ad441dfbda1a70f6c33c69cdceeead4e795820057922015d2d88b84460745"
+  },
+  "report_figure_paths": [
+    "experiment/visualization_v2/output/08_evidence_lineage.png",
+    "experiment/visualization_v2/output/07_data_selection_sensitivity.png",
+    "experiment/figures/02_clinical_context.png",
+    "experiment/figures/04_psychiatric_evidence.png",
+    "experiment/figures/06_pgx_gap.png"
+  ],
+  "model_version_pinned": false,
+  "workflow": {
+    "name": "solar_two_pass_v1",
+    "planned_stages": [
+      "draft",
+      "final"
+    ],
+    "model_attempts_started": 2,
+    "stages": [
+      {
+        "name": "draft",
+        "status": "verified",
+        "private_directory": "report/private/20261207T145025521216Z/draft",
+        "raw_path": "report/solar_draft.txt",
+        "input_hashes": {
+          "report/solar_evidence_digest.json": "5234cae58c9f1764854eaa2fedfd4a3a8e1680e52700f562a34949b991e562eb",
+          "skill/solar_request.md": "1f0cfc3c068e0ecf8461e188abdd2775557c007fc7d4d139ef412272e360b814"
+        },
+        "session_id": "ses_daf03cd4dffeBpF8NgX1egxml3",
+        "private_export_sha256": "382257ea37b429179d0b8a3d166fbf49463520fa51509d0f0f5dbb6d0498a4b6",
+        "raw_sha256": "3713df66bbbc3a8c2755e1224948df3434689e4663f42c2a1742c8c655c4a4d5",
+        "finish": "stop",
+        "response_models": [
+          {
+            "id": "solar-pro4",
+            "providerID": "upstage",
+            "variant": "default"
+          }
+        ]
+      },
+      {
+        "name": "final",
+        "status": "verified",
+        "private_directory": "report/private/20261207T145025521216Z/final",
+        "raw_path": "report/solar_content.json",
+        "input_hashes": {
+          "report/solar_evidence_digest.json": "5234cae58c9f1764854eaa2fedfd4a3a8e1680e52700f562a34949b991e562eb",
+          "skill/solar_request.md": "1f0cfc3c068e0ecf8461e188abdd2775557c007fc7d4d139ef412272e360b814",
+          "skill/solar_final_request.md": "1f1febf4aa084f004984777977e90f2f1ed6450664be7d05228335637cb476e5",
+          "report/solar_draft.txt": "3713df66bbbc3a8c2755e1224948df3434689e4663f42c2a1742c8c655c4a4d5",
+          "report/solar_draft_diagnostics.json": "a19b0422b7855188a0d2c384367805c521ab9333af35ee966f793e198f35e04c"
+        },
+        "session_id": "ses_daf02b3a9ffesUAXmPbVZeenn7",
+        "private_export_sha256": "32a6f20f924792733385ebfe55a5e1389e22d381a2d0142448af89512b91ee34",
+        "raw_sha256": "5bfd890f08bdacf4fd2df92bbe3f211bca0381feb65830141e07d466ed86da94",
+        "finish": "stop",
+        "response_models": [
+          {
+            "id": "solar-pro4",
+            "providerID": "upstage",
+            "variant": "default"
+          }
+        ]
+      }
+    ]
+  },
+  "authorship_scope": "Both stages use Solar Pro4. The final fresh Solar session authors the complete English research manuscript after reviewing its same-trial draft against the frozen evidence. Code supplies verified display metadata, source counts, neutral table titles, the technical reproducibility footer, and citation and layout formatting. No prior trial is an input.",
+  "session_id": "ses_daf02b3a9ffesUAXmPbVZeenn7",
+  "response_models": [
+    {
+      "id": "solar-pro4",
+      "providerID": "upstage",
+      "variant": "default"
+    }
+  ],
+  "finish": "stop",
+  "private_run_directory": "report/private/20261207T145025521216Z/final",
+  "private_export_sha256": "32a6f20f924792733385ebfe55a5e1389e22d381a2d0142448af89512b91ee34",
+  "fresh_content_sha256": "5bfd890f08bdacf4fd2df92bbe3f211bca0381feb65830141e07d466ed86da94",
+  "tokens": {
+    "input": 60714,
+    "output": 5325,
+    "reasoning": 19635,
+    "cache": {
+      "read": 0,
+      "write": 0
+    }
+  },
+  "reported_cost_usd": 0.0481662,
+  "fresh_composition_script_sha256": "812323a249297195223440942e5f7d23e06750d8e1b37e422d6e508278df398f",
+  "fresh_composition_dependency_sha256": {
+    "skill/compose_report_v7.py": "24feacf99bad0d4fd2e4d6f1c3f9eaa8b35499fd92ddb90ed950cbe1f918f5d2",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882"
+  },
+  "output_path": "report/solar_report.json",
+  "output_sha256": "c2b842f537cb1e5ff892d55cad682410cea9001a26ea72c5e15d02f3dc4a8b10",
+  "sections": 6,
+  "references": 23
+}

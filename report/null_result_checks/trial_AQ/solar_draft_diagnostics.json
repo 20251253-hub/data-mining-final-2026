@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "draft_sha256": "b07e268c73223911edd495049cd7d31c794249c88a61f84b6e10d1a749d72adf",
+  "digest_sha256": "5234cae58c9f1764854eaa2fedfd4a3a8e1680e52700f562a34949b991e562eb",
+  "status": "invalid_report",
+  "issues": [
+    {
+      "phase": "claim",
+      "kind": "ValueError",
+      "path": "sections[2].figures[0].caption",
+      "message": "The source-exclusion outcome counts shared screened target IDs per drug pair. Activity record counts describe the filter or input coverage."
+    },
+    {
+      "phase": "claim",
+      "kind": "ValueError",
+      "path": "sections[3].table.rows[0].observed_finding",
+      "message": "The verified measurement fields already give the numerical pairs for apparent oral clearance and elimination half-life. Preserve distinct observations in this cell."
+    }
+  ],
+  "narrative_word_counts": {
+    "abstract_words": 194,
+    "section_paragraph_words": [
+      267,
+      215,
+      316,
+      199,
+      359,
+      173
+    ],
+    "paragraphs_words": 1529,
+    "design_notes_words": 61,
+    "combined_words": 1590,
+    "target_words": {
+      "min": 1200,
+      "max": 1350
+    }
+  }
+}

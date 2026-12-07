@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\grader_exams\grade_20261207_c9y_ygn8\runs\incb_fresh_solar_r66nkvsa\project\skill\run_solar_report.py", line 924, in <module>
+    main()
+    ~~~~^^
+  File "D:\grader_exams\grade_20261207_c9y_ygn8\runs\incb_fresh_solar_r66nkvsa\project\skill\run_solar_report.py", line 898, in main
+    validate_generated_content(content, doc, evidence)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\grader_exams\grade_20261207_c9y_ygn8\runs\incb_fresh_solar_r66nkvsa\project\skill\run_solar_report.py", line 690, in validate_generated_content
+    raise ValueError(' '.join(f'{issue["path"]}: {issue["message"]}' for issue in issues))
+ValueError: sections[2].figures[0].caption: The source-exclusion outcome counts shared screened target IDs per drug pair. Activity record counts describe the filter or input coverage.
