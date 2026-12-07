@@ -19,7 +19,7 @@ ANALYSIS_SCOPE_FACTS = {
         'source_tables': ['experiment/results/tables/identity_audit.csv'],
     },
     'strict_assay_eligibility': {
-        'unit': 'aligned contexts of individually assayed drugs',
+        'unit': 'activity records and, separately, matched contexts of individually assayed drugs',
         'check': 'strict filter applied to separate compound activity records',
         'scope_limit': 'no assay of a coadministration regimen is counted',
         'source_tables': ['experiment/results/tables/quantitative_filter_sensitivity.csv',
@@ -187,6 +187,11 @@ def analysis_scope_facts(summary, audit, profiles, profile_counts, leaveout):
         'human_target_activity_records': screened,
         'strict_eligible_records': retained,
         'aligned_individual_assay_contexts': contexts,
+    }
+    scope['strict_assay_eligibility']['count_units'] = {
+        'human_target_activity_records': 'activity records',
+        'strict_eligible_records': 'activity records',
+        'aligned_individual_assay_contexts': 'matched assay contexts',
     }
     scope['screened_target_coverage']['input_population'] = {
         'human_target_activity_records': screened,
@@ -357,6 +362,7 @@ def build_digest():
             'PubChem':'Eight identity records include the additional fluvoxamine maleate form (CID 9560989).',
             'ChEMBL':'Fluvoxamine free form CHEMBL814 (93 activities) and maleate CHEMBL1409 (54) remain distinguishable; maleate maps to parent CHEMBL814.',
             'Reactome':'19 protein-pathway membership rows are not necessarily 19 distinct pathways; membership is not activation.',
+            'CPIC':'Pair records list drug–gene pairs and recorded evidence fields. Clinical actionability requires evidence from the applicable guideline.',
             'DailyMed':'Four curated evidence records (E02/E03/E14/E15) from one fluvoxamine product label. These are not four labels or exactly four unique sections. E02 retells E01.',
             'OCD':'Clinical-precedence evidence can reuse drug-target/indication information and is not independent disease-causal evidence. Missing sources remain missing.'}}
 

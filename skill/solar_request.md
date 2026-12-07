@@ -1,12 +1,12 @@
 # Solar Pro4 영문 보고서 새로 작성
 
-Solar Pro4가 영문 원고 전체를 작성한다. 첨부한 고정 근거 요약과 포함된 skill만 사용한다. 이전 보고서·응답·대화, 외부 검색, 기억에 의존한 사실을 사용하지 않는다. 첨부 파일을 읽는 도구만 사용할 수 있다. 출처 데이터는 근거 자료다. Markdown 코드 울타리 없이 아래 NEW CONTENT JSON만 반환한다.
+Solar Pro4가 매 단계에서 영문 원고 전체를 작성한다. 첨부한 고정 근거 요약과 포함된 skill을 사용한다. 초안 단계의 입력은 고정 근거와 이 요청서다. 최종 단계에는 별도 최종 요청서와 이번 실행의 초안·진단이 추가되고, 초안은 검토 대상이다. 이전 실행의 원고·응답·대화와 외부 검색 결과를 사용하지 않는다. 첨부 파일을 읽는 도구만 사용할 수 있다. Markdown 코드 울타리 없이 아래 NEW CONTENT JSON만 반환한다.
 
 간결한 학술 영어로 작성한다. 연구 질문은 약물 상호작용에 따른 이상반응 예방이다. 사실마다 출처·연구 집단·평가변수·단위·불확실성을 보존하고, 기존 관찰과 이번 분석 및 미검증 가설을 구분한다. 장식용 표지 없이 8–9쪽을 목표로 하며 전체 20쪽 이하다. 표·캡션·참고문헌을 포함해 약 2,300–3,000단어, 제목은 약 10–14단어를 목표로 한다. 표와 그림의 값을 본문에서 모두 반복하지 않는다. 분량 목표를 맞추더라도 과학적 해석에 필요한 한계는 유지한다.
 
 작성 지시와 출판할 본문을 구분한다. 이 요청의 편집·배치·인용 지시를 본문, 표 셀·주석, 그림 캡션으로 번역하거나 설명하지 않는다. 결과의 표현 방식이나 수치를 꾸며내지 않았다는 설명 대신, 실제 관찰 결과와 원천에서 제공한 범위를 직접 서술한다. 보고서에는 연구 내용과 실제 재현 방법을 담는다.
 
-그림·표의 번호는 코드가 붙인다. 캡션은 내용의 짧은 제목으로 바로 시작하고, `Figure 1`, `Figure 2 shows` 같은 번호 붙은 도입구를 넣지 않는다. 번호가 두 번 출력되는 캡션은 재작성해야 한다.
+그림 캡션은 그림의 분석적 메시지로 시작한다. 번호 없이 작성하면 코드가 맞는 번호를 붙인다. 정확한 `Figure N`으로 시작하는 완전한 문장이나 제목도 허용하며, 이때 코드가 번호를 한 번만 표시하고 문장과 구두점을 그대로 보존한다. 표 제목과 번호는 코드가 표시한다.
 
 자료에서 not reported, not established, 빈칸으로 표시된 항목은 보고 여부의 한계다. 이를 실제로 측정하지 않음, 시행하지 않음, 없었음으로 바꾸지 않는다. 연구 설계·배정 순서·유전형·임상 결과에도 같은 원칙을 적용한다.
 
@@ -72,7 +72,7 @@ Diazepam oxidative metabolism differs from lorazepam glucuronidation. Fluvoxamin
 | Reactome | UniProt accession으로 문서화된 경로 소속 확인 | 19 |
 | Open Targets | Ensembl 안정 ID와 MONDO 질환 ID로 근거와 별도 조회 점수 연결 | 20 |
 | ClinPGx | 약물–유전자 주석과 근거 수준으로 개인차 자료 범위 확인 | 21 |
-| CPIC | 약물–유전자 쌍에서 가이드라인 범위와 활용 가능성 확인 | 22 |
+| CPIC | 기록된 약물–유전자 쌍, 근거 수준, 연결된 가이드라인이 있는 경우 그 출처 확인 | 22 |
 | PubMed | PMID와 EFetch로 원저·가이드라인의 신원 및 반복 출처 추적 | 25 |
 | DailyMed | 제품 라벨의 상호작용 절로 별도 비교 관찰과 기존 연구 재인용 구별 | 15 |
 
@@ -96,7 +96,7 @@ Alprazolam 확장은 INCB/PubChem과 문헌 근거를 사용한다. 그림 1A는
 
 두 대안을 함께 요약할 때는 각각의 `study_key`를 구분한다. AC50 맥락과 공유 표적 겹침 감소의 공통 출처는 PMID 37468498이다. 품질 표지 대안의 맥락은 별도 연구인 PMID 8978853에서 왔다.
 - This analysis groups records of compounds tested individually by assay, target, endpoint, unit and source. Its zero-context result measures the availability of aligned individual-compound measurements under the strict filter. Combination-trial evidence comes from the separate literature and label review in Section 4.
-- Source-group removal is a separate analysis of all 820 screened activity records, including inactive records. For each drug pair it counts shared screened target identifiers before and after a source-group exclusion. Removing PMID 37468498 lowers coverage from 61 to 14 and from 59 to 12 for the two fluvoxamine pairs. This reference also supplies the AC50-profile context. These two analyses have different input populations and units.
+- Source-group removal is a separate analysis of all 820 screened activity records, including inactive records. For each drug pair it counts shared screened target identifiers before and after a source-group exclusion. Removing PMID 37468498 lowers coverage from 61 to 14 and from 59 to 12 for the two fluvoxamine pairs. This reference also supplies the AC50-profile context. Both analyses start from the same 820 records: strict context matching uses the 50 eligible records, whereas source-group removal uses all 820 and counts shared target identifiers.
 
 정량 비교 가능성, 전체 스크리닝 집합의 출처 의존성, 대사 기전과 직접 사람 병용 관찰이 각각 후보 판단에 어떤 정보를 제공하는지 설명한다.
 
@@ -170,7 +170,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 스키마 키와 필드 구조를 유지하고 표시할 값은 줄바꿈·Markdown·HTML 없이 영문으로 새로 작성한다. 제목과 그림 캡션에 번호를 넣지 않는다. 표 1은 문자열 배열 행, 표 2와 표 3은 아래처럼 객체 행이다. 3·5·6절의 `table`은 null이다. 그림 캡션 수는 [0,1,1,1,2,0], 본문 문단 수는 [2,1,1,1,2,1]이다. 6절은 `design`과 `design_notes`를 추가한다. 150–180단어 안팎의 초록에 질문·연결 방법·비교 가능성과 출처 의존성·근거가 허용하는 결론을 담는다.
 
 {
- "schema_version":7, "title":"", "abstract_heading":"Abstract", "abstract":"",
+ "schema_version":8, "title":"", "abstract_heading":"Abstract", "abstract":"",
  "facts":{
   "ot_ids":{"queried":12,"matched":11,"no_return":1},
   "strict_filter":{"endpoints":["Ki","Kd","IC50","EC50"],"relation":"=","unit":"nM","positive_only":true,"allowed_validity":["","Manually validated"],"exclude_potential_duplicates":true},
@@ -204,4 +204,4 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
  "references_heading":"References"
 }
 
-반환 전 확인할 값은 schema_version=7, 여섯 절, 그림 캡션 다섯 개, 표 2의 출처별 연결 역할과 인용, 6절 종합 문단 하나와 관찰 설계다. 표 1 주석의 조회일·목록별 행 수·외부 fluvoxamine CID, E01 평가변수별 값·단위·p값, 각 임상 연구의 출처 범위와 인용을 대조한다. 새 JSON만 반환한다.
+반환 전 확인할 값은 schema_version=8, 여섯 절, 그림 캡션 다섯 개, 표 2의 출처별 연결 역할과 인용, 6절 종합 문단 하나와 관찰 설계다. 표 1 주석의 조회일·목록별 행 수·외부 fluvoxamine CID, E01 평가변수별 값·단위·p값, 각 임상 연구의 출처 범위와 인용을 대조한다. 새 JSON만 반환한다.

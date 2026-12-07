@@ -13,7 +13,6 @@ import subprocess
 import sys
 import tempfile
 import time
-from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,10 +26,10 @@ PUBLIC_CODE = (
     "experiment/export_report_pdf.ps1", "experiment/verify_report.py",
     "skill/SKILL.md", "skill/report_brief.md", "skill/visualization_revision_brief.md",
     "skill/compose_report.py", "skill/compose_report_v5.py", "skill/compose_report_v6.py",
-    "skill/compose_report_v7.py",
+    "skill/compose_report_v7.py", "skill/compose_report_v8.py", "skill/generation_provenance.py",
     "skill/fresh_review_contract.json",
     "skill/prepare_solar_input.py", "skill/build_report_digest.py",
-    "skill/run_solar_report.py", "skill/solar_request.md",
+    "skill/run_solar_report.py", "skill/solar_request.md", "skill/solar_final_request.md",
 )
 PUBLIC_DATA = (
     ("data/curated", ("*.csv",)),
@@ -128,154 +127,84 @@ def safe_output_parent(source, candidate):
     return candidate
 
 
-def recorded_path(project, value):
-    if not value or not isinstance(value, str) or value.startswith("data:"):
-        return None
-    if value.startswith("file:"):
-        value = unquote(urlsplit(value).path)
-        if os.name == "nt" and re.match(r"^/[a-zA-Z]:/", value):
-            value = value[1:]
-    path = Path(value)
-    if not path.is_absolute():
-        path = project / path
-    path = path.resolve()
-    if not path.is_relative_to(project):
-        raise ValueError("OpenCode attachment or read path is outside the clean project.")
-    return path.relative_to(project).as_posix()
+def generation_attempts(project):
+    manifests = list((project / "report/private").glob("*/generation_manifest.json"))
+    if not manifests:
+        return {"model_attempts_started": None, "logical_standalone_invocations": None,
+                "workflow_manifest_available": False,
+                "invocation_count_status": "unknown after invoking runner without a saved journal"}
+    if len(manifests) != 1:
+        raise ValueError("Expected one new workflow manifest.")
+    flow = read_json(manifests[0]).get("workflow", {})
+    count = flow.get("model_attempts_started")
+    if type(count) is not int or not 0 <= count <= 2:
+        raise ValueError("Invalid actual model invocation count.")
+    return {"model_attempts_started": count, "logical_standalone_invocations": count,
+            "workflow_manifest_available": True,
+            "completed_stages": [s.get("name") for s in flow.get("stages", []) if s.get("finish") == "stop"]}
 
 
 def run_state(work):
-    path = work / "opencode_data/opencode/opencode.db"
-    if not path.is_file():
-        return {"database_created": False, "pass": False}
-    if path.resolve() != path or not path.is_relative_to(work):
-        raise ValueError("OpenCode database is outside the fresh work directory.")
-    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
-        credentials = db.execute("SELECT COUNT(*) FROM credential").fetchone()[0]
-        sessions = db.execute("SELECT COUNT(*) FROM session_v2").fetchone()[0]
-    return {
-        "database_created": True, "database_in_fresh_work_directory": path.relative_to(work).as_posix(),
-        "read_only_counts": True, "credential_rows": credentials, "session_rows": sessions,
-        "pass": credentials == 0 and sessions == 1,
-    }
+    project = work / "project"
+    manifests = list((project / "report/private").glob("*/generation_manifest.json"))
+    if len(manifests) != 1:
+        return {"pass": False, "reason": "Expected one workflow manifest", "stages": []}
+    generation = read_json(manifests[0])
+    stage_rows = generation.get("workflow", {}).get("stages", [])
+    saved_bytecode = sys.dont_write_bytecode
+    sys.path.insert(0, str(project / "skill"))
+    try:
+        sys.dont_write_bytecode = True
+        from generation_provenance import stage_database
+        states = []
+        for stage in stage_rows:
+            try:
+                states.append(stage_database(project, stage))
+            except (ValueError, OSError, sqlite3.Error) as exc:
+                states.append({"pass": False, "name": stage.get("name"), "reason": str(exc)})
+    finally:
+        sys.dont_write_bytecode = saved_bytecode
+        sys.path.pop(0)
+    return {"pass": len(states) == 2 and all(s["pass"] for s in states),
+            "separate_stage_databases": True, "stages": states,
+            "credential_rows": (sum(s["credential_rows"] for s in states)
+                                if states and all("credential_rows" in s for s in states) else None),
+            "session_rows": (sum(s["session_rows"] for s in states)
+                             if states and all("session_rows" in s for s in states) else None)}
 
 
 def output_gate(project, model_started):
     generation = read_json(project / "report/generation_manifest.json")
-    private_export = (project / generation["private_run_directory"] / "session_export.json").resolve()
-    if not private_export.is_relative_to(project / "report/private"):
-        raise ValueError("OpenCode session export is outside the new run's report directory.")
-    if sha(private_export) != generation.get("private_export_sha256"):
-        raise ValueError("OpenCode session export differs from the recorded generation.")
-    session = read_json(private_export)
-    messages = session["messages"]
-    callers = [item for item in messages if (item.get("type") or item.get("role")) == "user"]
-    if len(callers) != 1:
-        raise ValueError("Expected exactly one user message in the new standalone session.")
     actual_model = generation.get("response_models") or []
     if (generation.get("finish") != "stop" or not actual_model
             or any(m.get("providerID") != "upstage" or m.get("id") != "solar-pro4" for m in actual_model)):
         raise ValueError("A finished Solar Pro4 report is required.")
     if sha(project / "report/solar_report.json") != generation.get("output_sha256"):
         raise ValueError("Composed report bytes differ from the recorded output.")
-    for key in ("revision_sha256", "visualization_revision_sha256", "correction_sha256"):
-        if generation.get(key):
-            raise ValueError("An earlier manuscript is recorded in this fresh generation.")
-    assistants = [msg for msg in messages if (msg.get("type") or msg.get("role")) == "assistant"]
-    if not assistants or assistants[-1].get("finish") != "stop":
-        raise ValueError("The exported standalone session has no complete assistant response.")
-    if [msg.get("model") for msg in assistants] != actual_model:
-        raise ValueError("Recorded model attribution differs from the exported session.")
-    response = "".join(part["text"] for part in assistants[-1].get("content", [])
-                       if part.get("type") == "text").encode("utf-8")
-    raw_source = project / "report/solar_content.json"
-    if (not response or raw_source.read_bytes() != response
-            or sha(raw_source) != generation.get("fresh_content_sha256")
-            or (private_export.parent / "solar_response.txt").read_bytes() != response):
-        raise ValueError("Saved Solar content is not byte-identical to the exported assistant response.")
-    sys.path.insert(0, str(ROOT / "skill"))
     original_bytecode_setting = sys.dont_write_bytecode
+    sys.path.insert(0, str(project / "skill"))
     try:
         sys.dont_write_bytecode = True
-        from compose_report_v7 import FRESH_SCHEMA_VERSION, composition_matches
+        from compose_report_v8 import FRESH_SCHEMA_VERSION, composition_matches
+        from generation_provenance import verify_workflow
+        if not composition_matches(project, generation):
+            raise ValueError("The composition wrapper or its frozen dependency differs from the recorded generation.")
+        if read_json(project / "report/solar_content.json").get("schema_version") != FRESH_SCHEMA_VERSION:
+            raise ValueError("The response does not use the current fresh schema.")
+        workflow = verify_workflow(project, generation, require_exports=True)
+        created = [stage['created_at_unix'] for stage in workflow['stages']]
+        if not model_started - 2 <= created[0] <= created[1] <= time.time() + 2:
+            raise ValueError("Stage creation times do not belong to this fresh invocation in order.")
     finally:
         sys.dont_write_bytecode = original_bytecode_setting
         sys.path.pop(0)
-    if read_json(raw_source).get("schema_version") != FRESH_SCHEMA_VERSION:
-        raise ValueError("The report response does not use the current fresh composition schema.")
-    if not composition_matches(project, generation):
-        raise ValueError("The composition wrapper or its frozen dependency differs from the recorded generation.")
-    step_finishes = []
-    for line in (private_export.parent / "events.jsonl").read_text(encoding="utf-8-sig").splitlines():
-        try:
-            event = json.loads(line)
-        except ValueError:
-            continue
-        if event.get("type") == "step_finish":
-            part = event.get("part", {})
-            step_finishes.append({"disposition": part.get("reason"), "tokens": part.get("tokens")})
-    # Keep only attachment identities and tool names in the public-facing summary.
-    user_parts = callers[0].get("content", []) + callers[0].get("files", [])
-    expected_paths = ["report/solar_evidence_digest.json", "skill/solar_request.md"]
-    attachment_paths = []
-    inline_paths = []
-    user_text = callers[0].get("text", "")
-    inline_names = re.findall(r'^<file name="([^"]+)">\r?\n', user_text, re.MULTILINE)
-    if any(name not in {Path(p).name for p in expected_paths} for name in inline_names):
-        raise ValueError("OpenCode inlined an unexpected attachment.")
-    for path in expected_paths:
-        name = Path(path).name
-        if name not in inline_names:
-            continue
-        contents = (private_export.parent / "inputs" / path).read_bytes().decode("utf-8")
-        wrapped = f'<file name="{name}">\n{contents}\n</file>'
-        if inline_names.count(name) != 1 or user_text.count(wrapped) != 1:
-            raise ValueError(f"Inlined attachment differs from the generation input: {path}.")
-        inline_paths.append(path)
-    for item in user_parts:
-        if item.get("type") != "file":
-            continue
-        pos = item.get("path") or item.get("filePath") or item.get("url")
-        path = recorded_path(project, pos)
-        if not path:
-            # A data URI may carry the filename separately from its payload.
-            name = item.get("filename") or item.get("name")
-            path = next((p for p in expected_paths if Path(p).name == name), None)
-        if path not in expected_paths:
-            raise ValueError("OpenCode attached a file outside the supplied digest and request.")
-        attachment_paths.append(path)
-    tool_calls = [
-        part
-        for message in messages if (message.get("type") or message.get("role")) == "assistant"
-        for part in message.get("content", []) if part.get("type") in ("tool-call", "tool_use", "tool")
-    ]
-    reads = []
-    for call in tool_calls:
-        if (call.get("toolName") or call.get("name") or call.get("tool")) != "read":
-            raise ValueError("Unexpected tool name in the new generation session.")
-        tool_input = call.get("input") or call.get("state", {}).get("input", {})
-        value = (tool_input.get("filePath") or tool_input.get("path")) if isinstance(tool_input, dict) else None
-        read_path = recorded_path(project, value)
-        if read_path not in expected_paths:
-            raise ValueError("OpenCode read a file outside the supplied digest and request.")
-        reads.append(read_path)
-    if inline_paths != expected_paths:
-        raise ValueError("OpenCode export must contain both exact inline input bodies.")
-    for name in expected_paths:
-        snapshot = private_export.parent / "inputs" / name
-        current = project / name
-        if sha(snapshot) != sha(current):
-            raise ValueError(f"Generation input snapshot mismatch for {name}.")
     return {
         "finished_model": "upstage/solar-pro4", "finish": generation["finish"],
         "opencode_version": generation["opencode_version"],
-        "provider_session_id": generation.get("session_id"),
-        "exported_assistant_finishes": [msg.get("finish") for msg in assistants],
-        "exported_synthetic_messages": sum(msg.get("type") == "synthetic" for msg in messages),
-        "observed_provider_step_finish_events": step_finishes,
-        "single_user_turn": True, "recorded_attachment_paths": attachment_paths,
-        "exact_inline_attachment_paths": inline_paths, "recorded_read_paths": reads,
-        "generation_input_sha256": {name: sha(project / name) for name in expected_paths},
+        "provider_session_id": generation["session_id"],
+        "provider_session_ids": workflow["stage_session_ids"],
+        "two_pass_provenance": workflow,
+        "single_user_turn_per_stage": True,
         "solar_content_sha256": generation["fresh_content_sha256"],
         "solar_content_matches_export_bytes": True,
         "composed_report_sha256": generation["output_sha256"],
@@ -294,9 +223,9 @@ def main():
     parser.add_argument("--venv-from", type=Path, metavar="EARLIER_RUN",
                         help="Reuse only the tested Python venv from an earlier harness run.")
     parser.add_argument("--generate", action="store_true",
-                        help="Start one fresh OpenCode session for Solar Pro4, then render and verify.")
+                        help="Run the fixed two-pass Solar Pro4 workflow, then render and verify.")
     parser.add_argument("--model-timeout", type=positive_timeout, default=1500,
-                        help="Maximum seconds for the standalone generation session (default: 1500).")
+                        help="Maximum seconds per standalone stage (default: 1500; two stages).")
     args = parser.parse_args()
     source = args.source.resolve()
     try:
@@ -313,12 +242,12 @@ def main():
     validation = {
         "pass": False, "status": "started", "steps": [], "model_attempts_started": 0,
         "logical_standalone_invocations": 0,
-        "method": "Clean public inputs, isolated Python venv, and one optional fresh OpenCode session.",
+        "method": "Clean public inputs, isolated Python venv, and a fixed two-pass Solar Pro4 workflow.",
         "limits": [
             "Same machine and installed Windows, Python, OpenCode, PowerShell and Chrome/Edge.",
             "Standalone OpenCode uses a fresh config/data/cache/state directory. Only the provider key is passed in memory.",
             "Direct Python dependencies are pinned. The installed full package set is recorded.",
-            "OpenCode can automatically continue within the fresh session. Each run uses one new user prompt.",
+            "OpenCode can continue within each stage. Exactly two fresh sessions are planned, one prompt each, with separate state directories.",
             "The run measures operational regeneration. Scientific reproducibility requires an independent review.",
         ],
     }
@@ -448,16 +377,15 @@ def main():
             validation["standalone_fresh_request"] = True
             validation["isolated_opencode_config_data_cache_and_state"] = True
             validation["provider_authentication"] = "UPSTAGE_API_KEY in the child process environment only."
-            validation["model_attempts_started"] = 1
-            validation["logical_standalone_invocations"] = 1
             model_started = time.time()
             try:
                 run("solar_generation", interpreter, "skill/run_solar_report.py", "--timeout", str(args.model_timeout),
-                    env=model_env, timeout=args.model_timeout + 135)
+                    env=model_env, timeout=2 * (args.model_timeout + 120) + 60)
             finally:
+                validation.update(generation_attempts(project))
                 validation["opencode_state_verification"] = run_state(work)
             if not validation["opencode_state_verification"]["pass"]:
-                raise ValueError("The fresh OpenCode database must contain one session and no credential rows.")
+                raise ValueError("Both isolated stage databases must each contain one session and zero credentials.")
             validation.update(output_gate(project, model_started))
             run("render", interpreter, "experiment/render_report.py", "--html-output", "report/final_report_print.html")
             run("export_pdf", *exporter)

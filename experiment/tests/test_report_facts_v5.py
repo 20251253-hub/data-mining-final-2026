@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiment import regenerate_report
-from skill import build_report_digest, compose_report, compose_report_v5, compose_report_v6, compose_report_v7, run_solar_report
+from skill import build_report_digest, compose_report, compose_report_v5, compose_report_v6, compose_report_v7, compose_report_v8, run_solar_report
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,12 +40,20 @@ FORMS = [
 ]
 
 
+def normalize_legacy_captions(content):
+    figures = [figure for section in content['sections'] for figure in section['figures']]
+    for number, figure in enumerate(figures, 1):
+        body = compose_report_v8.figure_caption_body(figure['caption'], number)
+        if body is not None:
+            figure['caption'] = body
+
+
 class ReportFactsTests(unittest.TestCase):
     def setUp(self):
         report = ROOT / 'report'
         self.content = json.loads((report / 'solar_content.json').read_bytes())
         self.digest = json.loads((report / 'solar_evidence_digest.json').read_bytes())
-        if self.content.get('schema_version') == 7:
+        if self.content.get('schema_version') in (7, 8):
             sections = self.content['sections']
             for number, title in compose_report_v7.TABLE_TITLES.items():
                 sections[number - 1]['table']['caption'] = title
@@ -53,6 +61,8 @@ class ReportFactsTests(unittest.TestCase):
             for row in sections[1]['table']['rows']:
                 row['measures'] = [{'count': count, 'unit': unit} for count, unit in measures[row['source']]]
             sections[5]['paragraphs'].append({'text': 'Fixture reproducibility.', 'citation_ids': []})
+        if self.content.get('schema_version') == 8:
+            normalize_legacy_captions(self.content)
         self.digest['report_facts'] = deepcopy(FACTS)
         self.digest['tables']['chembl_form_coverage'] = deepcopy(FORMS)
         self.content.update(schema_version=5, facts=deepcopy(FACTS))
@@ -673,7 +683,8 @@ class ReportFactsTests(unittest.TestCase):
         # Exercise the real import in fresh isolated Python using synthetic run metadata.
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for rel in ('experiment/regenerate_report.py', 'skill/compose_report_v7.py', 'skill/compose_report_v6.py',
+            for rel in ('experiment/regenerate_report.py', 'skill/generation_provenance.py',
+                        'skill/compose_report_v8.py', 'skill/compose_report_v7.py', 'skill/compose_report_v6.py',
                         'skill/compose_report_v5.py', 'skill/compose_report.py'):
                 target = root / rel
                 target.parent.mkdir(exist_ok=True)

@@ -46,13 +46,24 @@ def main():
     current_gen=gen
     provenance_doc=doc
     historical_composer_sha = None
+    if doc.get('schema_version') == 8 and not gen.get('fresh_content_sha256'):
+        raise ValueError('Schema 8 requires its raw content hash and two-pass lineage.')
     if gen.get('fresh_content_sha256'):
         sys.path.insert(0,str(ROOT/'skill'))
         from compose_report import compose as compose_fresh
         content=json.loads((REPORT/'solar_content.json').read_text(encoding='utf-8'))
+        if doc.get('schema_version') == 8 and content.get('schema_version') != 8:
+            raise ValueError('Schema 8 report and raw response schemas disagree.')
         fresh_evidence=json.loads((REPORT/'solar_evidence_digest.json').read_text(encoding='utf-8'))
         check('fresh_Solar_content_hash',sha(REPORT/'solar_content.json')==gen['fresh_content_sha256'])
-        if content.get('schema_version') == 7:
+        if content.get('schema_version') == 8:
+            from compose_report_v8 import compose, composition_matches
+            from generation_provenance import verify_workflow
+            check('fresh_composition_code_and_dependency_hashes',composition_matches(ROOT,gen))
+            recomposed=compose(content,fresh_evidence)
+            lineage=verify_workflow(ROOT,gen,require_exports=False)
+            check('two_pass_recorded_lineage',lineage['pass'],lineage)
+        elif content.get('schema_version') == 7:
             from compose_report_v7 import compose, composition_matches
             check('fresh_composition_code_and_dependency_hashes',composition_matches(ROOT,gen))
             recomposed=compose(content,fresh_evidence)
@@ -210,7 +221,13 @@ def main():
         check('five_supplied_figures_in_order',figure_paths==expected_figures==REPORT_FIGURES and all((ROOT/p).is_file() for p in figure_paths))
         check('figure_contract_matches_model_input',evidence.get('report_figure_paths')==expected_figures)
         captions=[b['caption'] for s in doc['sections'] for b in s['blocks'] if b['type']=='figure']
-        check('five_sequential_figure_captions',all(c.startswith(f'Figure {i}.') for i,c in enumerate(captions,1)))
+        if doc.get('schema_version') == 8:
+            from compose_report_v8 import figure_caption_body
+            sequential=all(figure_caption_body(c,i,require_label=True) is not None
+                           for i,c in enumerate(captions,1))
+        else:
+            sequential=all(c.startswith(f'Figure {i}.') for i,c in enumerate(captions,1))
+        check('five_sequential_figure_captions',sequential)
         validate_document(doc,expected_figures=REPORT_FIGURES)
     else:
         check('four_supplied_figures',len(figure_paths)==4 and len(set(figure_paths))==4 and all((ROOT/p).is_file() for p in figure_paths))

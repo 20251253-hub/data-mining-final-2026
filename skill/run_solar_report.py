@@ -13,6 +13,15 @@ import shutil
 import subprocess
 import sys
 
+if __package__:
+    from .compose_report_v8 import (
+        COMPOSER_PATH, COMPOSER_DEPENDENCIES, FRESH_SCHEMA_VERSION, compose, composition_manifest, figure_caption_body,
+    )
+else:
+    from compose_report_v8 import (
+        COMPOSER_PATH, COMPOSER_DEPENDENCIES, FRESH_SCHEMA_VERSION, compose, composition_manifest, figure_caption_body,
+    )
+
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = 'upstage/solar-pro4'
 FIGURES = ['03_metabolic_connections.png', '02_clinical_context.png',
@@ -498,6 +507,16 @@ OBSERVED_REPORT_DRAFT_ECHO = re.compile(
     r'(?:belong|are\s+placed)\s+(?:to|in)\s+sections?\s+4\s+and\s+6\b',
     re.IGNORECASE,
 )
+CPIC_PAIR_ACTIONABILITY = re.compile(
+    r'\b(?:CPIC\s+(?:drug[-– ]gene\s+)?(?:pairs?|pair\s+(?:records|entries|listings))|'
+    r'drug[-– ]gene\s+pairs?(?:\s+records)?)\s+'
+    r'(?:confirm|establish|guarantee|demonstrate)(?:s)?\s+'
+    r'(?:guideline\s+scope\s+and\s+)?(?:clinical\s+)?actionability\b', re.IGNORECASE,
+)
+CPIC_UNRESOLVED_QUESTION = re.compile(
+    r'\bwhether\s+' + CPIC_PAIR_ACTIONABILITY.pattern +
+    r'\s+(?:is|remains)\s+(?:unresolved|unknown|uncertain|not\s+established)\b', re.IGNORECASE,
+)
 
 
 def report_visible_text(doc):
@@ -569,11 +588,16 @@ def validate_document(doc, expected_figures=None):
                                for n in re.findall(r'\d+', group)}
             if '11' not in caption_sources:
                 raise ValueError('Figure 1 ex vivo probe relation requires its source citation [11].')
-        for name, values in [('Figure', captions), ('Table', table_captions)]:
+        numbering = [('Table', table_captions)]
+        if doc.get('schema_version') != 8:
+            numbering.append(('Figure', captions))
+        for name, values in numbering:
             if any(not value.startswith(f'{name} {i}.') for i, value in enumerate(values, 1)):
                 raise ValueError(f'{name} captions must be numbered sequentially.')
         for number, caption in enumerate(captions, 1):
-            if re.match(rf'Figure {number}\.\s*Figure\s+{number}(?=[\s.:]|$)', caption, re.IGNORECASE):
+            if doc.get('schema_version') == 8:
+                figure_caption_body(caption, number, require_label=True)
+            elif re.match(rf'Figure {number}\.\s*Figure\s+{number}(?=[\s.:]|$)', caption, re.IGNORECASE):
                 raise ValueError(f'Figure {number} caption repeats its leading label.')
     refs=doc.get('references', [])
     if not refs or len({ref.get('id') for ref in refs}) != len(refs):
@@ -586,7 +610,7 @@ def validate_document(doc, expected_figures=None):
         raise ValueError('Expected exactly three report tables; revise the generation instructions.')
     fields = list(report_claim_text(doc))
     for value in fields:
-        validate_claim_boundaries(value, legacy_harm_scope=doc.get('schema_version') not in (6, 7))
+        validate_claim_boundaries(value, legacy_harm_scope=doc.get('schema_version') not in (6, 7, 8))
     text = ' '.join(fields)
     cited={n for group in re.findall(r'\[([0-9,;\s]+)\]',text) for n in re.findall(r'\d+',group)}
     if cited!={ref['id'] for ref in refs} or len(cited)<8:
@@ -597,7 +621,7 @@ def validate_document(doc, expected_figures=None):
         # Older saved reports preserve their existing prose-based check.
         if doc.get('schema_version', 1) == 1:
             validate_directional_hypothesis(doc['sections'][5])
-        elif doc.get('schema_version') in (3, 4, 5, 6, 7):
+        elif doc.get('schema_version') in (3, 4, 5, 6, 7, 8):
             validate_pgx_prose(doc['sections'][4])
             validate_reproducibility_paragraph(doc['sections'][5]['blocks'][-1])
         validate_primary_measurement_coverage(doc['sections'][3])
@@ -619,15 +643,15 @@ def validate_fresh_response(content, doc):
     validate_document(doc, expected_figures=REPORT_FIGURES)
     validate_fresh_clinical_table_note(content)
     schema = content.get('schema_version')
-    if schema == 7 and any(INTERNAL_PROJECT_FIELD.search(text) for text in report_visible_text(doc)):
+    if schema in (7, 8) and any(INTERNAL_PROJECT_FIELD.search(text) for text in report_visible_text(doc)):
         raise ValueError('The visible manuscript contains an internal project field name.')
     for field in report_claim_text(doc):
         if affirmative_claim(E03_WRONG_LABEL_ASSERTION, field) or (
-            schema == 7 and affirmative_claim(E03_AMBIGUOUS_LABEL_OWNER, field)
+            schema in (7, 8) and affirmative_claim(E03_AMBIGUOUS_LABEL_OWNER, field)
         ):
             raise ValueError('E03 is reported in the fluvoxamine product label [15], section 7.2; '
                              'lorazepam is the comparator drug.')
-        if schema in (5, 6, 7):
+        if schema in (5, 6, 7, 8):
             if affirmative_claim(OT_QUERY_COUNT_AS_RETURNED, field):
                 raise ValueError('The Open Targets query count is not the returned matching ID count.')
             if affirmative_claim(SUMMARY_CHEMBL_SCOPE, field):
@@ -640,113 +664,212 @@ def validate_fresh_response(content, doc):
                 raise ValueError('Remove drafting instructions from the report and state the evidence directly.')
             if affirmative_claim(AC50_ONLY_WHEN_ALLOWED, field, STRICT_AND_AC50_COMPARISON):
                 raise ValueError('Scope the single shared context to the AC50-inclusive profile; the flagged profile has a different context.')
-        if schema in (6, 7) and any(
+        if schema in (6, 7, 8) and any(
             affirmative_claim(pattern, field, MEASUREMENT_UNCERTAINTY_PREFIX)
             for pattern in (NO_MEASURED_HARM_INCIDENCE, NEITHER_STUDY_ESTIMATED_HARM)
         ):
             raise ValueError('The reviewed sources provide no clinical harm incidence estimate or basis for asserting what the studies measured.')
-        if schema == 7 and affirmative_claim(STRICT_SOURCE_SCOPE_CONFLATION, field):
+        if schema in (7, 8) and affirmative_claim(STRICT_SOURCE_SCOPE_CONFLATION, field):
             raise ValueError('Source-group exclusions use all screened activity records, not the strict assay subset.')
-        if schema == 7 and OBSERVED_REPORT_DRAFT_ECHO.search(field):
+        if schema in (7, 8) and OBSERVED_REPORT_DRAFT_ECHO.search(field):
             raise ValueError('Remove drafting instructions from the report and state the evidence directly.')
+        if schema == 8 and affirmative_claim(CPIC_PAIR_ACTIONABILITY, CPIC_UNRESOLVED_QUESTION.sub(' ', field)):
+            raise ValueError('CPIC pair membership does not establish actionability without guideline evidence.')
+
+
+def validate_generated_content(content, doc, evidence):
+    validate_fresh_response(content, doc)
+    registry = {item['id']: item for item in evidence['citation_registry']}
+    for ref in doc['references']:
+        expected = registry.get(ref['id'], {})
+        if any(ref.get(k) != expected.get(k) for k in ('id', 'text', 'url')):
+            raise ValueError('Report reference does not exactly match the evidence registry: ' + ref['id'])
+
+
+def json_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+
+
+def draft_diagnostics(raw: bytes, digest_bytes: bytes):
+    """Diagnose an authenticated draft without repairing or replacing its text."""
+    evidence = json.loads(digest_bytes)
+    result = {
+        'schema_version': 1, 'draft_sha256': hashlib.sha256(raw).hexdigest(),
+        'digest_sha256': hashlib.sha256(digest_bytes).hexdigest(), 'status': 'pass', 'issues': [],
+    }
+    phase = 'decode'
+    try:
+        content = json.loads(raw)
+        phase = 'compose'
+        doc = compose(content, evidence)
+        phase = 'validate'
+        validate_generated_content(content, doc, evidence)
+    except (ValueError, TypeError, KeyError, IndexError, StopIteration) as error:
+        result['status'] = 'invalid_json' if phase == 'decode' else 'invalid_report'
+        result['issues'].append({
+            'phase': phase, 'kind': type(error).__name__, 'message': ' '.join(str(error).split())[:300],
+        })
+    return result
+
+
+STAGE_RAW_PATHS = {'draft': 'report/solar_draft.txt', 'final': 'report/solar_content.json'}
+
+
+def run_solar_stage(cli, run, name, timeout, workflow, save_manifest):
+    if __package__:
+        from .generation_provenance import STAGE_INPUTS, STAGE_INSTRUCTIONS, verify_private_stage
+    else:
+        from generation_provenance import STAGE_INPUTS, STAGE_INSTRUCTIONS, verify_private_stage
+
+    stage_dir = run / name
+    stage_dir.mkdir()
+    inputs = STAGE_INPUTS[name]
+    for relative in inputs:
+        snapshot = stage_dir / 'inputs' / relative
+        snapshot.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / relative, snapshot)
+    receipt = {
+        'name': name, 'status': 'started', 'private_directory': stage_dir.relative_to(ROOT).as_posix(),
+        'raw_path': STAGE_RAW_PATHS[name],
+        'input_hashes': {path: sha(stage_dir / 'inputs' / path) for path in inputs},
+    }
+    workflow['stages'].append(receipt)
+    stage_env = {key: value for key, value in os.environ.items() if not key.upper().startswith('OPENCODE_')}
+    for kind in ('config', 'data', 'cache', 'state'):
+        stage_env['XDG_' + kind.upper() + '_HOME'] = str(stage_dir / ('opencode_' + kind))
+    attachments = [arg for path in inputs for arg in ('--file', str(ROOT / path))]
+    command = [cli, 'run', '--standalone', '--model', MODEL, '--agent', 'solar-report',
+               '--format', 'json', '--title', f'INCB English report {run.name} {name}',
+               *attachments, STAGE_INSTRUCTIONS[name]]
+    print(f'Starting Solar {name} stage; private log: {receipt["private_directory"]}', flush=True)
+    workflow['model_attempts_started'] += 1
+    save_manifest()
+    with (stage_dir / 'events.jsonl').open('wb') as output, (stage_dir / 'stderr.log').open('wb') as errors:
+        result = subprocess.run(command, cwd=ROOT, env=stage_env, stdout=output, stderr=errors, timeout=timeout)
+    events = []
+    for line in (stage_dir / 'events.jsonl').read_text(encoding='utf-8-sig').splitlines():
+        try:
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    ids = {event['sessionID'] for event in events if event.get('sessionID')}
+    if result.returncode or len(ids) != 1 or any(event.get('type') == 'error' for event in events):
+        raise RuntimeError(f'The Solar {name} stage did not return one successful session; see private logs.')
+    session = ids.pop()
+    receipt['session_id'] = session
+    exported = subprocess.run([cli, 'session', 'export', session, '--standalone'],
+                              cwd=ROOT, env=stage_env, capture_output=True, timeout=90)
+    (stage_dir / 'session_export.json').write_bytes(exported.stdout)
+    (stage_dir / 'export.stderr.log').write_bytes(exported.stderr)
+    if exported.returncode:
+        raise RuntimeError(f'Could not export the Solar {name} session for verification.')
+    receipt['private_export_sha256'] = sha(stage_dir / 'session_export.json')
+    record = json.loads(exported.stdout)
+    assistant = [message for message in record['messages'] if message.get('type') == 'assistant']
+    if not assistant:
+        raise ValueError(f'No assistant response in the Solar {name} export.')
+    final = assistant[-1]
+    raw = ''.join(part.get('text', '') for part in final.get('content', []) if part.get('type') == 'text').encode('utf-8')
+    (stage_dir / 'solar_response.txt').write_bytes(raw)
+    receipt.update(raw_sha256=hashlib.sha256(raw).hexdigest(), finish=final.get('finish'),
+                   response_models=[message.get('model') for message in assistant])
+    verify_private_stage(ROOT, receipt)
+    receipt['status'] = 'verified'
+    save_manifest()
+    return raw, record.get('info', {})
+
+
+def draft_then_final(cli, run, timeout, workflow, digest_bytes, save_manifest):
+    draft, _ = run_solar_stage(cli, run, 'draft', timeout, workflow, save_manifest)
+    (ROOT / STAGE_RAW_PATHS['draft']).write_bytes(draft)
+    diagnostics = json_bytes(draft_diagnostics(draft, digest_bytes))
+    (ROOT / 'report/solar_draft_diagnostics.json').write_bytes(diagnostics)
+    return run_solar_stage(cli, run, 'final', timeout, workflow, save_manifest)
 
 
 def main():
-    from compose_report_v7 import COMPOSER_PATH, COMPOSER_DEPENDENCIES, FRESH_SCHEMA_VERSION, compose, composition_manifest
+    if __package__:
+        from .generation_provenance import WORKFLOW_NAME, verify_workflow
+    else:
+        from generation_provenance import WORKFLOW_NAME, verify_workflow
 
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--timeout', type=int, default=900)
-    args=parser.parse_args()
-    bundle=verified_input()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--timeout', type=int, default=900, help='Timeout in seconds for each Solar stage.')
+    args = parser.parse_args()
+    report = ROOT / 'report'
+    prior_outputs = ('solar_draft.txt', 'solar_draft_diagnostics.json', 'solar_content.json',
+                     'solar_report.json', 'generation_manifest.json', 'private')
+    if any((report / name).exists() for name in prior_outputs):
+        raise ValueError('Start Solar authoring in a fresh staged project with no prior manuscript or state.')
+    bundle = verified_input()
     rebuild_digest()
-    digest=ROOT/'report/solar_evidence_digest.json'
-    cli=cli_path()
-    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-    run=ROOT/'report/private'/stamp
+    digest = report / 'solar_evidence_digest.json'
+    digest_bytes = digest.read_bytes()
+    evidence = json.loads(digest_bytes)
+    cli = cli_path()
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    run = report / 'private' / stamp
     run.mkdir(parents=True)
-    prompt=ROOT/'skill/solar_request.md'
-    composition_sources = [ROOT / path for path in (COMPOSER_PATH, *COMPOSER_DEPENDENCIES)]
-    for source in [bundle,digest,prompt,*composition_sources,ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json']:
-        target=run/'inputs'/source.relative_to(ROOT)
-        target.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(source,target)
-    command=[cli,'run','--standalone','--model',MODEL,'--agent','solar-report',
-             '--format','json','--title','INCB English report '+stamp,
-             '--file',str(digest),'--file',str(prompt),
-             f'Read both attached files completely. Use schema_version {FRESH_SCHEMA_VERSION} and the NEW CONTENT output contract: the root facts object, source names and linkage roles in section 2, structured clinical rows in section 4, and one authored conclusion with structured design and design_notes in section 6. Return only the new English content JSON. No tools except reading supplied local evidence.']
-    meta={'schema_version':1,'status':'started','started_at_utc':stamp,'requested_model':MODEL,
-          'official_model_documentation':'https://console.upstage.ai/docs/models/solar-pro-4',
-          'cli_documentation':'https://opencode.ai/docs/cli/commands/',
-          'opencode_version':subprocess.check_output([cli,'--version'],text=True).strip(),
-          'input_hashes':{str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in
-                          [bundle,digest,prompt,*composition_sources,ROOT/'skill/build_report_digest.py',ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json',Path(__file__)]},
-          'report_figure_paths':REPORT_FIGURES,
-          'private_run_directory':run.relative_to(ROOT).as_posix(),
-          'model_version_pinned':False,
-          'authorship_scope':'Solar supplies the report title and headings, research prose, all five figure captions, source linkage roles, clinical and identity table content, and follow-up design. Code supplies generic table titles, Table 2 verified counts, source-scope metadata, the final technical provenance footer and its two checked offline commands. Code supplies layout, numbering and citation formatting. No previous report is an input.'}
-    print('Starting Solar Pro4 report generation; private log: '+run.relative_to(ROOT).as_posix(),flush=True)
+    fixed_sources = [
+        bundle, digest, *(ROOT / path for path in (COMPOSER_PATH, *COMPOSER_DEPENDENCIES)),
+        *(ROOT / 'skill' / name for name in ('solar_request.md', 'solar_final_request.md', 'generation_provenance.py',
+                                           'build_report_digest.py', 'SKILL.md', 'report_brief.md',
+                                           'visualization_revision_brief.md')), ROOT / 'opencode.json', Path(__file__),
+    ]
+    workflow = {
+        'name': WORKFLOW_NAME, 'planned_stages': ['draft', 'final'], 'model_attempts_started': 0, 'stages': [],
+    }
+    meta = {
+        'schema_version': 1, 'status': 'started', 'started_at_utc': stamp, 'requested_model': MODEL,
+        'official_model_documentation': 'https://console.upstage.ai/docs/models/solar-pro-4',
+        'cli_documentation': 'https://opencode.ai/docs/cli/commands/',
+        'opencode_version': subprocess.check_output([cli, '--version'], text=True).strip(),
+        'input_hashes': {path.relative_to(ROOT).as_posix(): sha(path) for path in fixed_sources},
+        'report_figure_paths': REPORT_FIGURES, 'model_version_pinned': False, 'workflow': workflow,
+        'authorship_scope': ('Both stages use Solar Pro4. The final fresh Solar session authors the complete English '
+                            'research manuscript after reviewing its same-trial draft against the frozen evidence. '
+                            'Code supplies verified display metadata, source counts, neutral table titles, the technical '
+                            'reproducibility footer, and citation and layout formatting. No prior trial is an input.'),
+    }
+    def save_manifest():
+        receipt = run / 'generation_manifest.json'
+        temporary = receipt.with_suffix('.tmp')
+        temporary.write_bytes(json_bytes(meta))
+        temporary.replace(receipt)
+
+    save_manifest()
     try:
-        with (run/'events.jsonl').open('wb') as output, (run/'stderr.log').open('wb') as errors:
-            result=subprocess.run(command,cwd=ROOT,stdout=output,stderr=errors,timeout=args.timeout)
-        meta['exit_code']=result.returncode
-        events=[]
-        for line in (run/'events.jsonl').read_text(encoding='utf-8-sig').splitlines():
-            try: events.append(json.loads(line))
-            except json.JSONDecodeError: continue
-        ids={e.get('sessionID') for e in events if e.get('sessionID')}
-        if result.returncode or len(ids)!=1 or any(e.get('type')=='error' for e in events):
-            raise RuntimeError('OpenCode did not return one successful report session; see private logs.')
-        session=ids.pop();meta['session_id']=session
-        export=subprocess.run([cli,'session','export',session,'--standalone'],cwd=ROOT,capture_output=True,timeout=90)
-        (run/'session_export.json').write_bytes(export.stdout)
-        if export.returncode:
-            raise RuntimeError('Could not export the report session for model verification.')
-        record=json.loads(export.stdout)
-        assistant=[m for m in record.get('messages',[]) if m.get('type')=='assistant']
-        if not assistant:
-            raise ValueError('No assistant response in the exported session.')
-        for m in assistant:
-            model=m.get('model',{})
-            if model.get('providerID')!='upstage' or model.get('id')!='solar-pro4':
-                raise ValueError('A report response was not attributed to upstage/solar-pro4.')
-            if any(c.get('type') in ['tool-call','tool_use'] and (c.get('toolName') or c.get('name'))!='read' for c in m.get('content',[])):
-                raise ValueError('Unexpected tool execution in report generation; inspect session before acceptance.')
-        final=assistant[-1]
-        if final.get('finish')!='stop':
-            raise ValueError('Report generation did not complete with finish=stop.')
-        raw=''.join(c.get('text','') for c in final.get('content',[]) if c.get('type')=='text')
-        (run/'solar_response.txt').write_bytes(raw.encode('utf-8'))
-        content=json.loads(raw)
-        evidence=json.loads(digest.read_text(encoding='utf-8'))
-        registry={r['id']:r for r in evidence['citation_registry']}
-        doc=compose(content,evidence)
-        validate_fresh_response(content, doc)
-        for ref in doc['references']:
-            expected=registry.get(ref['id'],{})
-            if any(ref.get(k)!=expected.get(k) for k in ['id','text','url']):
-                raise ValueError('Report reference does not exactly match the evidence registry: '+ref['id'])
-        content_path=ROOT/'report/solar_content.json'
-        content_path.write_bytes(raw.encode('utf-8'))
-        serialized=json.dumps(doc,ensure_ascii=False,indent=2)+'\n'
-        (run/'solar_report.json').write_text(serialized,encoding='utf-8')
-        destination=ROOT/'report/solar_report.json'
-        destination.write_text(serialized,encoding='utf-8')
+        raw, info = draft_then_final(cli, run, args.timeout, workflow, digest_bytes, save_manifest)
+        final = workflow['stages'][-1]
+        meta.update(session_id=final['session_id'], response_models=final['response_models'],
+                    finish=final['finish'], private_run_directory=final['private_directory'],
+                    private_export_sha256=final['private_export_sha256'], fresh_content_sha256=final['raw_sha256'],
+                    tokens=info.get('tokens'), reported_cost_usd=info.get('cost'))
+        content = json.loads(raw)
+        doc = compose(content, evidence)
+        validate_generated_content(content, doc, evidence)
+        if any(sha(ROOT / name) != fingerprint for name, fingerprint in meta['input_hashes'].items()):
+            raise ValueError('A verified generation input changed during Solar authoring.')
+        (ROOT / STAGE_RAW_PATHS['final']).write_bytes(raw)
+        meta.update(**composition_manifest(ROOT))
+        verify_workflow(ROOT, meta, require_exports=True)
+        destination = report / 'solar_report.json'
+        destination.write_bytes(json_bytes(doc))
+        (run / 'final' / 'solar_report.json').write_bytes(destination.read_bytes())
         meta.update(status='generated_pending_scientific_and_layout_review',
-                    response_models=[m.get('model') for m in assistant],
-                    finish=final.get('finish'),tokens=record.get('info',{}).get('tokens'),
-                    reported_cost_usd=record.get('info',{}).get('cost'),
-                    output_path=destination.relative_to(ROOT).as_posix(),output_sha256=sha(destination),
-                    fresh_content_sha256=sha(content_path),**composition_manifest(ROOT),
-                    private_export_sha256=sha(run/'session_export.json'),
-                    sections=len(doc['sections']),references=len(doc['references']))
-        print(json.dumps({k:meta[k] for k in ['status','requested_model','session_id','output_sha256','sections','references','tokens','reported_cost_usd']},ensure_ascii=False),flush=True)
-    except Exception as exc:
-        meta.update(status='failed',error_type=type(exc).__name__,error_summary=str(exc))
+                    output_path=destination.relative_to(ROOT).as_posix(), output_sha256=sha(destination),
+                    sections=len(doc['sections']), references=len(doc['references']))
+        keys = ('status', 'requested_model', 'session_id', 'output_sha256', 'sections', 'references', 'tokens', 'reported_cost_usd')
+        print(json.dumps({key: meta[key] for key in keys}, ensure_ascii=False), flush=True)
+    except Exception as error:
+        if workflow['stages'] and workflow['stages'][-1]['status'] == 'started':
+            workflow['stages'][-1]['status'] = 'failed'
+        meta.update(status='failed', error_type=type(error).__name__, error_summary=str(error))
         raise
     finally:
-        (run/'generation_manifest.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+        save_manifest()
         if meta['status'].startswith('generated'):
-            (ROOT/'report/generation_manifest.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+            (report / 'generation_manifest.json').write_bytes(json_bytes(meta))
 
 
 if __name__=='__main__':
