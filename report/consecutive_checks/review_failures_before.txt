@@ -1,0 +1,52 @@
+FFEFF
+======================================================================
+ERROR: test_schema_six_rejects_actual_unmeasured_harm_claim (experiment.tests.test_report_facts_v5.ReportFactsTests.test_schema_six_rejects_actual_unmeasured_harm_claim) (sentence='The included evidence cannot establish whether no clinical harm incidence was measured.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 384, in test_schema_six_rejects_actual_unmeasured_harm_claim
+    run_solar_report.validate_fresh_response(copy, doc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\notebook\2-2_epdlxjakdlsld\skill\run_solar_report.py", line 588, in validate_fresh_response
+    raise ValueError('The reviewed sources provide no clinical harm incidence estimate or basis for asserting what the studies measured.')
+ValueError: The reviewed sources provide no clinical harm incidence estimate or basis for asserting what the studies measured.
+
+======================================================================
+FAIL: test_schema_six_rejects_actual_unmeasured_harm_claim (experiment.tests.test_report_facts_v5.ReportFactsTests.test_schema_six_rejects_actual_unmeasured_harm_claim) (sentence='Clinical harm incidence was not assessed in either study.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 386, in test_schema_six_rejects_actual_unmeasured_harm_claim
+    with self.assertRaisesRegex(ValueError, 'reviewed sources'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_schema_six_rejects_actual_unmeasured_harm_claim (experiment.tests.test_report_facts_v5.ReportFactsTests.test_schema_six_rejects_actual_unmeasured_harm_claim) (sentence='These studies did not assess harm incidence.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 386, in test_schema_six_rejects_actual_unmeasured_harm_claim
+    with self.assertRaisesRegex(ValueError, 'reviewed sources'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_schema_six_conflicting_or_misplaced_shell_instructions_reject (experiment.tests.test_report_facts_v5.ReportFactsTests.test_schema_six_conflicting_or_misplaced_shell_instructions_reject) (sentence=' Run python experiment/run.py 123.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 333, in test_schema_six_conflicting_or_misplaced_shell_instructions_reject
+    with self.assertRaisesRegex(ValueError, 'canonical offline commands'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_schema_six_conflicting_or_misplaced_shell_instructions_reject (experiment.tests.test_report_facts_v5.ReportFactsTests.test_schema_six_conflicting_or_misplaced_shell_instructions_reject) (sentence=' Offline reproduction does not use python experiment/run.py or python experiment/visualization_v2/run.py.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 333, in test_schema_six_conflicting_or_misplaced_shell_instructions_reject
+    with self.assertRaisesRegex(ValueError, 'canonical offline commands'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.872s
+
+FAILED (failures=4, errors=1)

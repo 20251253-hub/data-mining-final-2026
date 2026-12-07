@@ -140,7 +140,7 @@ E03: fluvoxamine 제품 라벨 §7.2 [15]가 기술한 별도 건강한 남성 1
 
 E17: 건강한 남성 60명, 20명씩 독립된 세 군에서 alprazolam PK와 정신운동 수행 변화 관찰, 초록에 유전형 층화 결과 미보고. E16: 일본인 정신과 외래환자 23명에서 CYP2C19 대립유전자군과 두 약물 농도 측정. 유전형군별로 달랐던 변동성은 alprazolam의 농도 변화에 해당한다. 평균의 유전형–치료 상호작용 계수와 유전형별 임상 위해는 이 결과와 구별한다. E16과 E17의 참여자 집단은 서로 다르다.
 
-그림 3 왼쪽은 E01의 보고 평균에서 계산한 diazepam 비율이고 오른쪽은 별도 E03의 정성 결과다 [1,15]. 추정 정밀도가 필요하면 초록에서 CI·SD를 제공하지 않았다는 출처 범위를 직접 설명한다.
+그림 3 왼쪽은 E01의 보고 평균에서 계산한 diazepam 비율이고 오른쪽은 별도 E03의 정성 결과다 [1,15]. 캡션은 두 패널과 별도 연구의 비교 범위를 설명한다. 정밀도는 E01 초록의 CI·SD 제공 범위로 한정한다. 검토한 E01 초록과 E03 fluvoxamine 라벨 절 및 발생률 추정치의 가용성은 코드가 검증된 `figure3_source_scope`로 표시한다. 자료 범위는 두 연구 전체의 측정 여부나 위해 발생 여부를 확정하지 않는다.
 
 ## Section 5: psychiatric and individual-difference interpretation
 
@@ -166,7 +166,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 1. 종합 결론과 한계: 첫 문단은 후속 기전 가설에서 시작한다. Diazepam의 CYP2C19/CYP3A4 관련 **oxidative metabolism**과 lorazepam의 UGT2B15 관련 **glucuronidation**을 이름으로 밝히고, fluvoxamine의 산화효소 억제 근거와 별도 사람 PK 관찰이 어떤 검증 질문을 뒷받침하는지 설명한다 [1,4,6,11,15]. 개별 약물 시험의 비교 가능성과 스크리닝 공유 표적의 출처 의존성이 이 해석에 미치는 의미를 간단히 설명한다. 신원 대조 범위는 `facts.identity_scope`에서 결론 앞에 표시되므로 서술 문단에서 식별자 연결을 반복하지 않는다. E01과 재인용 E02를 제외하면 diazepam PK 추정의 포함 근거가 사라진다. 라벨을 제외하면 lorazepam PK·인지 관찰의 포함 근거는 사라지고 E01은 남는다. 이는 근거의 가용성 분석이다 [1,15]. 비체계적 검색, 초록·라벨 검토와 별도 연구의 작은 표본이 일반화를 제한한다.
 2. 미검증 관찰 가설: 아래 design 객체의 짧은 사실 필드를 채운다. status="untested observational design", population="psychiatric outpatients", index_event="new clinically recorded fluvoxamine prescription", group_a="existing diazepam users", group_b="existing lorazepam users", outcome="standardized psychomotor performance", window_days=14, greater_deterioration_in="group_a". index_event는 두 군 모두에 적용되는 공통 시작 시점이다. 예측은 A군의 악화가 B군보다 크다는 방향이며 아직 검증하지 않았다.
    design_notes는 각 키마다 정확히 한 문장을 새로 작성한다: data_status는 기존 진료 기록을 사용할 계획이나 이 프로젝트에서 아직 수집하지 않았음을, adjustment는 baseline performance, age, indication, other sedatives, exposure duration 및 가능하면 PK/genotype을, interpretation은 정밀한 near-null 또는 반대 방향 추정이 가설을 약화하고 넓은 구간은 불확실한 결과임을 설명한다. 이 세 문장에 모집단·두 비교군·새 처방·결과 지표·14일·방향을 다시 나열하지 않는다. design에 이미 표시된 정보는 그대로 두고 새로운 해석에만 분량을 사용한다. 설계가 지시문이나 과제 안내에서 비롯되었다는 설명은 출판할 문장이 아니다.
-3. 마지막 서술 문단은 재현 설명이다 (citation_ids=[]). 영문 원고를 작성한 모델이 Solar Pro4라고 명시하고, 오프라인 실행 명령 `python experiment/run.py`와 `python experiment/visualization_v2/run.py`를 둘 다 이 문단에 그대로 적는다. 고정 데이터와 제공 skill로 원고를 작성했고 수치·그림은 Python으로 계산했음을 설명한다. 새 Solar 원고 작성은 계산 재현과 별도 단계다. 앞에 표시된 두 군, 시작 시점, 14일 가설을 마지막 문단에서 다시 서술하지 않는다.
+3. 마지막 서술 문단은 재현 설명이다 (citation_ids=[]). 영문 원고를 작성한 모델이 Solar Pro4라고 명시한다. 고정 데이터와 제공 skill로 원고를 작성했고 수치·그림은 Python으로 계산했으며, 새 Solar 원고 작성은 계산 재현과 별도라는 점을 설명한다. 앞의 구조화된 관찰 설계와 비교군·결과·기간은 여기서 반복하지 않는다. 두 실행 명령은 코드가 프로젝트의 실제 오프라인 진입점에 대조해 이 문단에 표시하므로 원고에는 명령·스크립트 경로를 따로 쓰지 않는다.
 
 ## NEW CONTENT JSON 형식
 
@@ -175,7 +175,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 스키마 키와 필드 구조를 유지하고 표시할 값은 줄바꿈·Markdown·HTML 없이 영문으로 새로 작성한다. 제목과 캡션에 번호를 넣지 않는다. 표 1은 문자열 배열 행, 표 2와 표 3은 아래처럼 객체 행이다. 3·5·6절의 `table`은 null이다. 그림 캡션 수는 [0,1,1,1,2,0], 본문 문단 수는 [2,1,1,1,2,2]다. 6절은 `design`과 `design_notes`를 추가한다. 150–180단어 안팎의 초록에 질문·연결 방법·비교 가능성과 출처 의존성·근거가 허용하는 결론을 담는다.
 
 {
- "schema_version":5, "title":"", "abstract_heading":"Abstract", "abstract":"",
+ "schema_version":6, "title":"", "abstract_heading":"Abstract", "abstract":"",
  "facts":{
   "ot_ids":{"queried":12,"matched":11,"no_return":1},
   "strict_filter":{"endpoints":["Ki","Kd","IC50","EC50"],"relation":"=","unit":"nM","positive_only":true,"allowed_validity":["","Manually validated"],"exclude_potential_duplicates":true},
@@ -209,4 +209,4 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
  "references_heading":"References"
 }
 
-반환 전 내부 점검: schema_version=5, `facts`의 네 항목, 여섯 절·표 세 개·그림 캡션 다섯 개, 표 2와 표 3의 객체 행과 빈 주석, 6절의 설계와 재현 문단을 확인한다. 평가변수별 E01 단위·값·p값, 임상 행의 개별 검토 범위, 외부 인용과 연구 주장을 대조한다. 표 1 주석에 `Yellow List: 197 rows`, `Green List: 176 rows`와 조회일 `2026-11-30 UTC`를 표시한다. 점검 문구는 원고에 넣지 않는다. 새 JSON만 반환한다.
+반환 전 내부 점검: schema_version=6, `facts`의 네 항목, 여섯 절·표 세 개·그림 캡션 다섯 개, 표 2와 표 3의 객체 행과 빈 주석, 6절 설계와 재현 문단의 Solar Pro4 저자 표시를 확인한다. 평가변수별 E01 단위·값·p값, 임상 행의 개별 검토 범위, 외부 인용과 연구 주장을 대조한다. 표 1 주석에 `Yellow List: 197 rows`, `Green List: 176 rows`와 조회일 `2026-11-30 UTC`를 표시한다. 점검 문구는 원고에 넣지 않는다. 새 JSON만 반환한다.

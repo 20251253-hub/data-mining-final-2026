@@ -163,6 +163,18 @@ NEITHER_STUDY_ESTIMATED_HARM = re.compile(
     r'\bneither (?:study|of the (?:two )?studies) '
     r'(?:measured|estimated|assessed|evaluated) clinical harm incidence\b', re.IGNORECASE,
 )
+NO_MEASURED_HARM_INCIDENCE = re.compile(
+    r'\b(?:no (?:clinical )?harm incidence\s+(?:was|were)|'
+    r'(?:clinical )?harm incidence\s+(?:was|were)\s+not)\s+(?:measured|assessed|evaluated|estimated)\b'
+    r'(?!\s+(?:in|by)\s+(?:this|our)\s+(?:public[- ]data\s+)?(?:analysis|project)\b)|'
+    r'\b(?:(?:these|those|the|both|either)\s+)?(?:(?:included|reviewed|two|clinical)\s+)*'
+    r'stud(?:y|ies)\s+(?:did|do|does)\s+not\s+(?:measure|assess|evaluate|estimate)\s+(?:clinical )?harm incidence\b|'
+    r'\bno clinical harm (?:was|were) observed\b|\bclinical harm incidence (?:was|were) (?:zero|0)\b',
+    re.IGNORECASE,
+)
+MEASUREMENT_UNCERTAINTY_PREFIX = re.compile(
+    r'\b(?:cannot|could not|does not|did not)\s+establish\s+whether\s+$', re.IGNORECASE,
+)
 OVERBROAD_AC50_CONTEXT_UNIQUENESS = re.compile(
     r'\b(?:the )?(?:only|sole) comparable (?:shared )?(?:assay )?context '
     r'(?:appeared|arose|occurred|was found|emerged) (?:under|in|with) '
@@ -234,7 +246,7 @@ CANDIDATE_SOURCE_IDS = {'3', '7', '12', '13', '14'}
 OFFLINE_REPORT_COMMANDS = ('python experiment/run.py', 'python experiment/visualization_v2/run.py')
 
 
-def validate_claim_boundaries(text):
+def validate_claim_boundaries(text, *, legacy_harm_scope=True):
     """Reject known generation regressions. Source-based review remains necessary."""
     if EDITORIAL_LEAK.search(text):
         raise ValueError('Writing instructions leaked into the report narrative.')
@@ -263,7 +275,7 @@ def validate_claim_boundaries(text):
         raise ValueError('E16 randomization was not reported; its order cannot be classified as nonrandomized.')
     if WRONG_DIAZEPAM_COMPARATOR.search(text):
         raise ValueError('E01 compared diazepam under control and coadministration conditions, not two separate drugs.')
-    if UNREPORTED_HARM_AS_UNMEASURED.search(text):
+    if legacy_harm_scope and UNREPORTED_HARM_AS_UNMEASURED.search(text):
         raise ValueError('The source extracts do not report clinical harm incidence or establish whether it was measured.')
     for pattern, message in (
         (NEITHER_STUDY_ESTIMATED_HARM,
@@ -273,6 +285,8 @@ def validate_claim_boundaries(text):
         (CROSS_STUDY_MEAN_POOLING,
          'Across-study pooling was not performed. E01 supplies the ratios and E03 is summarized separately.'),
     ):
+        if pattern is NEITHER_STUDY_ESTIMATED_HARM and not legacy_harm_scope:
+            continue
         for match in pattern.finditer(text):
             if not CLAIM_DENIAL_PREFIX.search(text[:match.start()]):
                 raise ValueError(message)
@@ -530,7 +544,7 @@ def validate_document(doc, expected_figures=None):
         raise ValueError('Expected exactly three report tables; revise the generation instructions.')
     fields = list(report_claim_text(doc))
     for value in fields:
-        validate_claim_boundaries(value)
+        validate_claim_boundaries(value, legacy_harm_scope=doc.get('schema_version') != 6)
     text = ' '.join(fields)
     cited={n for group in re.findall(r'\[([0-9,;\s]+)\]',text) for n in re.findall(r'\d+',group)}
     if cited!={ref['id'] for ref in refs} or len(cited)<8:
@@ -541,7 +555,7 @@ def validate_document(doc, expected_figures=None):
         # Older saved reports preserve their existing prose-based check.
         if doc.get('schema_version', 1) == 1:
             validate_directional_hypothesis(doc['sections'][5])
-        elif doc.get('schema_version') in (3, 4, 5):
+        elif doc.get('schema_version') in (3, 4, 5, 6):
             validate_pgx_prose(doc['sections'][4])
             validate_reproducibility_paragraph(doc['sections'][5]['blocks'][-1])
         validate_primary_measurement_coverage(doc['sections'][3])
@@ -566,7 +580,7 @@ def validate_fresh_response(content, doc):
         if affirmative_claim(E03_WRONG_LABEL_ASSERTION, field):
             raise ValueError('E03 is reported in the fluvoxamine product label [15], section 7.2; '
                              'lorazepam is the comparator drug.')
-        if content.get('schema_version') == 5:
+        if content.get('schema_version') in (5, 6):
             if affirmative_claim(OT_QUERY_COUNT_AS_RETURNED, field):
                 raise ValueError('The Open Targets query count is not the returned matching ID count.')
             if affirmative_claim(SUMMARY_CHEMBL_SCOPE, field):
@@ -579,10 +593,15 @@ def validate_fresh_response(content, doc):
                 raise ValueError('Remove drafting instructions from the report and state the evidence directly.')
             if affirmative_claim(AC50_ONLY_WHEN_ALLOWED, field, STRICT_AND_AC50_COMPARISON):
                 raise ValueError('Scope the single shared context to the AC50-inclusive profile; the flagged profile has a different context.')
+        if content.get('schema_version') == 6 and any(
+            affirmative_claim(pattern, field, MEASUREMENT_UNCERTAINTY_PREFIX)
+            for pattern in (NO_MEASURED_HARM_INCIDENCE, NEITHER_STUDY_ESTIMATED_HARM)
+        ):
+            raise ValueError('The reviewed sources provide no clinical harm incidence estimate or basis for asserting what the studies measured.')
 
 
 def main():
-    from compose_report_v5 import COMPOSER_PATH, CORE_PATH, FRESH_SCHEMA_VERSION, compose, composition_manifest
+    from compose_report_v6 import COMPOSER_PATH, COMPOSER_DEPENDENCIES, FRESH_SCHEMA_VERSION, compose, composition_manifest
 
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--timeout', type=int, default=900)
@@ -595,7 +614,7 @@ def main():
     run=ROOT/'report/private'/stamp
     run.mkdir(parents=True)
     prompt=ROOT/'skill/solar_request.md'
-    composition_sources = [ROOT / COMPOSER_PATH, ROOT / CORE_PATH]
+    composition_sources = [ROOT / path for path in (COMPOSER_PATH, *COMPOSER_DEPENDENCIES)]
     for source in [bundle,digest,prompt,*composition_sources,ROOT/'skill/SKILL.md',ROOT/'skill/report_brief.md',ROOT/'skill/visualization_revision_brief.md',ROOT/'opencode.json']:
         target=run/'inputs'/source.relative_to(ROOT)
         target.parent.mkdir(parents=True,exist_ok=True)
@@ -613,7 +632,7 @@ def main():
           'report_figure_paths':REPORT_FIGURES,
           'private_run_directory':run.relative_to(ROOT).as_posix(),
           'model_version_pinned':False,
-          'authorship_scope':'Solar supplies the title, headings, narrative interpretation, base captions, table text and structured values. Code validates source-bound values and displays labeled facts in Table 2, Figure 2, Table 3 and Section 6. Verified ChEMBL form counts supply Table 2 metadata and a matching compact Table 1 list-count annotation may be reformatted. Code supplies layout, numbering, citation brackets and registry metadata. No previous report is an input.'}
+          'authorship_scope':'Solar supplies the title, headings, narrative interpretation, base captions, table text and structured values. Code validates and displays source-bound metadata, including the Figure 3 reviewed-source boundary, and supplies the two verified Section 6 offline commands. Verified ChEMBL form counts supply Table 2 metadata and a matching compact Table 1 list-count annotation may be reformatted. Code supplies layout, numbering, citation brackets and registry metadata. No previous report is an input.'}
     print('Starting Solar Pro4 report generation; private log: '+run.relative_to(ROOT).as_posix(),flush=True)
     try:
         with (run/'events.jsonl').open('wb') as output, (run/'stderr.log').open('wb') as errors:

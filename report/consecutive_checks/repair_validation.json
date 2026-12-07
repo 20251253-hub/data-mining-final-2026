@@ -1,0 +1,68 @@
+{
+  "pass": true,
+  "checked_at_utc": "2026-12-07T09:04:01.436935+00:00",
+  "analysis_checks": 147,
+  "figure_checks": 20,
+  "unchanged_scientific_outputs": {
+    "analysis_csv": {
+      "count": 24,
+      "mismatches": []
+    },
+    "visualization_csv": {
+      "count": 4,
+      "mismatches": []
+    },
+    "individual_plots": {
+      "count": 16,
+      "mismatches": []
+    }
+  },
+  "unchanged_composer_sha256": {
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c"
+  },
+  "unchanged_prior_manuscript_sha256": {
+    "solar_content.json": "eeb15a75436ca273314063cedc4e93d50bdec315828cb0000fd614a39184ca87",
+    "solar_report.json": "b0c48597594f286383b09d15dd29cf7ab4fe1e56df8599597c0ca8a5d84f9a42",
+    "final_report.pdf": "6ba7d210a90e36731f30ecdd1a3fbaae18829d358b2b711bf167f8532f2754dd",
+    "final_report.docx": "95f6d7addd19a5a8f82b6bd19577c64d50091570a9a60fb778956fc20505574e"
+  },
+  "digest_sha256": "f23e06676e3fc698c8e1ef6ff68822df6222ee7858dbb28f32cd1ce21715c6d8",
+  "limitation": "These are code/data checks, not a new model-generation trial.",
+  "validated_at_utc": "2026-12-07T09:05:13.637923+00:00",
+  "schema_version": 6,
+  "review_contract_version": 16,
+  "scope": "Source repair validated; S/T/U have not been run at this frozen checkpoint.",
+  "full_regression_tests": 157,
+  "model_calls_this_round": 0,
+  "manuscript_hand_edited": false,
+  "source_sha256": {
+    "experiment/regenerate_report.py": "d762785d5054b214067d76241e29d7ff553266943fab0e66dae9663b69f2421c",
+    "experiment/verify_report.py": "7fb76feab92e7af46457ebe9f8ea3fe809e41ac09a4378811adeef449cd4e732",
+    "experiment/tests/test_report_facts_v5.py": "0dc37c514871f9c9e49a0ec66bb050986df4344d7e8caa1f9fc1c7c1c688ab7e",
+    "experiment/tests/test_structured_generation.py": "fe41631c43f14b9af5d9acfce54b4b385a41b909c7d40f799d580754933e4ab0",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/build_report_digest.py": "15828b7544556cd07e5558b14ce63c907d2600275953d687b0f5c3d8e77dbc22",
+    "skill/run_solar_report.py": "8c368186ac84c0ec9690c6f6e609bd6535cbcc2e9545960fa602f315e80d99e6",
+    "skill/solar_request.md": "96fa26c7160aa1511b0bfe380784149b33129710df93ca0f6ff3850c9b538dfd",
+    "skill/fresh_review_contract.json": "b7f859e514a6951c7f3dfb1869ab52019d3faaa3e27ef0c8f3cd6d2a0a368357",
+    "report/solar_evidence_digest.json": "f23e06676e3fc698c8e1ef6ff68822df6222ee7858dbb28f32cd1ce21715c6d8",
+    "experiment/results/verification.json": "8aa8d87bdf7d8a5b056ac49f85cb29e8cf157e89849d4b603c4b234ecc3429a6"
+  },
+  "evidence_sha256": {
+    "initial_failure.txt": "861b2b099b1408022e3de5191a51a04024045c2fd80ccce1f28658e68458a87c",
+    "review_failures_before.txt": "3f4fd0a38f67f07490edd4567230eec2b4aeff85757429de2a257db881e4ce56",
+    "source_binding_failure_before.txt": "d9e9e5fa5fc14f96cc8e0c829919ab9ad99cc4c8a7cf6d46579e6e820845704c",
+    "targeted_regression.txt": "6143af490a40fd6c6626fd631f7cabc2aebf546a894535891821fd871eb7c1a5",
+    "full_regression.txt": "0d11491ecdbd90d83e8dc4746cabb95cf7041627c3f5d6ef8a3bac1fe0f2112f",
+    "analysis.log": "f089a1868ff1c2b2acb2e96f140bfed07e5565498a71f6ac34b628c3fcab2a44",
+    "figures.log": "b6baa0b4ec249ce37cda6b04251b4c8fae1a6d462db8cf776f095bfc91892ca8",
+    "digest.log": "8d0c95ce0240443f518101a8422ec21f91c3fd9ed887c7c4d82eb3a0fcd85d2f",
+    "analysis_validation.json": "b29b1d6451abbf5b73fcd1514906435f79ddc3fda5ca7f2d8a44d37567323ec2",
+    "source_review.json": "6809ff83b52bf63c8d5841305d0508c8adae01e50078285878379a84fa7322f2"
+  },
+  "scientific_scope": "Source-verified manual adjudication is bound to the exact included clinical record; it does not infer whole-study nonmeasurement.",
+  "limitations": "Finite tests reject known incorrect claim families. Independent review of each new manuscript remains required."
+}

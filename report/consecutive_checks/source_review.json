@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "tested_at_utc": "2026-12-07T09:04:01.394529+00:00",
+  "reviewer": "fresh_failure_design",
+  "recorded_by": "root from the read-only architect's returned review record",
+  "method": "Full fresh validation on in-memory mutations of Q adapted to v6; no live model call",
+  "hashes": {
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/run_solar_report.py": "8c368186ac84c0ec9690c6f6e609bd6535cbcc2e9545960fa602f315e80d99e6",
+    "skill/build_report_digest.py": "15828b7544556cd07e5558b14ce63c907d2600275953d687b0f5c3d8e77dbc22",
+    "skill/solar_request.md": "96fa26c7160aa1511b0bfe380784149b33129710df93ca0f6ff3850c9b538dfd",
+    "experiment/verify_report.py": "7fb76feab92e7af46457ebe9f8ea3fe809e41ac09a4378811adeef449cd4e732",
+    "experiment/regenerate_report.py": "d762785d5054b214067d76241e29d7ff553266943fab0e66dae9663b69f2421c"
+  },
+  "expected_and_observed_reject": ["R_caption", "passive_not_assessed", "active_not_assessed", "negated_both_paths", "positional_argument", "R_wrong_path", "source_E03_finding", "source_E03_endpoint", "source_E01_source_url"],
+  "expected_and_observed_accept": ["scoped_uncertainty", "not_reported", "uncertainty", "own_analysis"],
+  "renderer_emits_each_command_once": true,
+  "material_findings_remaining": [],
+  "residual": "Bounded coverage for tested failure families. Newly generated scientific prose still requires independent source review.",
+  "verdict": "CLEAR"
+}

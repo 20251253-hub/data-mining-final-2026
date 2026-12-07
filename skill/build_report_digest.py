@@ -66,6 +66,15 @@ SENSITIVITY_TRANSFORMATION_PROJECTIONS = {
     'Show every one-source-group exclusion; select and label the minimum for each pair.':
         'The plot shows every one-source-group exclusion and labels the minimum for each pair.',
 }
+FIGURE3_REVIEWED_SOURCE_FIELDS = (
+    'review_scope', 'source_locator', 'citation_id', 'source_url', 'endpoint', 'finding', 'limitation',
+)
+# Adjudicated E01 abstract and E03 label section 7.2 projections from the
+# frozen clinical evidence. A source change needs renewed review.
+FIGURE3_REVIEWED_SOURCE_HASHES = {
+    'E01': '21d574c496771e0dc11b9d3ea5fbf48f877bf260bbb11e62e49975152a992939',
+    'E03': 'cb6632c10e1de39c68479da62fb5f0111a82dfde5ea359c44c53927cb6245b31',
+}
 
 
 def measurement_facts(rows):
@@ -137,6 +146,24 @@ def chembl_form_coverage(molecules, form_coverage, activity_audit, total):
     if (len(activity_audit) != 3 or set(expected) != {'diazepam', 'lorazepam', 'fluvoxamine'}
             or per_parent != expected or sum(per_parent.values()) != total):
         raise ValueError('ChEMBL activity counts disagree with the parent-drug audit or total.')
+    return result
+
+
+def figure3_source_scope(clinical):
+    """Record the limits of the E01 abstract and E03 label excerpts reviewed."""
+    sources = {row['evidence_id']: row for row in clinical}
+    result = {}
+    for evidence, reviewed_hash in FIGURE3_REVIEWED_SOURCE_HASHES.items():
+        row = sources[evidence]
+        projection = {field: row[field] for field in FIGURE3_REVIEWED_SOURCE_FIELDS}
+        serialized = json.dumps(projection, sort_keys=True, separators=(',', ':')).encode('utf-8')
+        if hashlib.sha256(serialized).hexdigest() != reviewed_hash:
+            raise ValueError(f'Figure 3 review scope or source provenance changed for {evidence}.')
+        result[evidence] = {
+            **{field: projection[field] for field in ('review_scope', 'source_locator', 'citation_id')},
+            'clinical_harm_incidence_estimate_available_in_reviewed_source': False,
+            'whole_study_measurement': 'unknown',
+        }
     return result
 
 
@@ -295,6 +322,7 @@ def build_digest():
          'citation_registry':registry,'clinical_evidence':clinical,'tables':tables,'figures':manifest['figures'],
          'analysis_summary':summary,
          'analysis_scope_facts':ANALYSIS_SCOPE_FACTS,
+         'figure3_source_scope':figure3_source_scope(clinical),
          'report_facts':report_facts(summary, identity, tables['activity_filter_audit'], clinical),
          'source_cautions':{'INCB':'373 classroom list rows: Yellow 197 + Green 176. Six selected INCB anchors plus one external partner; seven selected entities are not seven INCB-listed substances.',
             'PubChem':'Eight identity records include the additional fluvoxamine maleate form (CID 9560989).',

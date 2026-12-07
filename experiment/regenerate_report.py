@@ -26,7 +26,8 @@ PUBLIC_CODE = (
     "experiment/visualization_v2/build_sensitivity.py", "experiment/render_report.py",
     "experiment/export_report_pdf.ps1", "experiment/verify_report.py",
     "skill/SKILL.md", "skill/report_brief.md", "skill/visualization_revision_brief.md",
-    "skill/compose_report.py", "skill/compose_report_v5.py", "skill/fresh_review_contract.json",
+    "skill/compose_report.py", "skill/compose_report_v5.py", "skill/compose_report_v6.py",
+    "skill/fresh_review_contract.json",
     "skill/prepare_solar_input.py", "skill/build_report_digest.py",
     "skill/run_solar_report.py", "skill/solar_request.md",
 )
@@ -195,7 +196,7 @@ def output_gate(project, model_started):
     original_bytecode_setting = sys.dont_write_bytecode
     try:
         sys.dont_write_bytecode = True
-        from compose_report_v5 import FRESH_SCHEMA_VERSION, composition_matches
+        from compose_report_v6 import FRESH_SCHEMA_VERSION, composition_matches
     finally:
         sys.dont_write_bytecode = original_bytecode_setting
         sys.path.pop(0)

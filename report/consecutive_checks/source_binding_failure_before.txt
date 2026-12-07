@@ -1,0 +1,32 @@
+FFF
+======================================================================
+FAIL: test_figure_three_scope_uses_explicit_source_limitations (experiment.tests.test_report_facts_v5.ReportFactsTests.test_figure_three_scope_uses_explicit_source_limitations) (evidence_id='E03', key='finding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 366, in test_figure_three_scope_uses_explicit_source_limitations
+    with self.assertRaisesRegex(ValueError, 'source provenance changed'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_figure_three_scope_uses_explicit_source_limitations (experiment.tests.test_report_facts_v5.ReportFactsTests.test_figure_three_scope_uses_explicit_source_limitations) (evidence_id='E03', key='endpoint')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 366, in test_figure_three_scope_uses_explicit_source_limitations
+    with self.assertRaisesRegex(ValueError, 'source provenance changed'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_figure_three_scope_uses_explicit_source_limitations (experiment.tests.test_report_facts_v5.ReportFactsTests.test_figure_three_scope_uses_explicit_source_limitations) (evidence_id='E03', key='source_url')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_report_facts_v5.py", line 366, in test_figure_three_scope_uses_explicit_source_limitations
+    with self.assertRaisesRegex(ValueError, 'source provenance changed'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.049s
+
+FAILED (failures=3)

@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiment import regenerate_report
-from skill import build_report_digest, compose_report, compose_report_v5, run_solar_report
+from skill import build_report_digest, compose_report, compose_report_v5, compose_report_v6, run_solar_report
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,6 +53,9 @@ class ReportFactsTests(unittest.TestCase):
         ot['measures'] = [{'count': 302, 'unit': 'OCD evidence records'}]
         e01 = next(r for r in self.content['sections'][3]['table']['rows'] if r['evidence_id'] == 'E01')
         e01['population'] = '8 healthy volunteers'
+        self.content['sections'][5]['paragraphs'][-1]['text'] = (
+            'Solar Pro4 authored the English report. Use python experiment/run.py '
+            'and python experiment/visualization_v2/run.py to reproduce the Python analysis.')
         for paragraph in self.content['sections'][3]['paragraphs']:
             paragraph['text'] = paragraph['text'].replace('the lorazepam label', 'the fluvoxamine label')
 
@@ -272,7 +275,118 @@ class ReportFactsTests(unittest.TestCase):
 
     def test_wrapper_and_core_are_both_mandatory_staged_inputs(self):
         self.assertIn('skill/compose_report_v5.py', regenerate_report.PUBLIC_CODE)
+        self.assertIn('skill/compose_report_v6.py', regenerate_report.PUBLIC_CODE)
         self.assertIn('skill/compose_report.py', regenerate_report.PUBLIC_CODE)
+
+    def schema_six_fixture(self):
+        content = deepcopy(self.content)
+        content['schema_version'] = 6
+        content['sections'][5]['paragraphs'][-1]['text'] = (
+            'Solar Pro4 authored the English report from the fixed inputs. Python reproduced analysis and figures separately.')
+        digest = deepcopy(self.digest)
+        digest['figure3_source_scope'] = build_report_digest.figure3_source_scope(digest['clinical_evidence'])
+        return content, digest
+
+    def test_schema_six_adds_verified_entries_without_editing_the_raw_response(self):
+        content, digest = self.schema_six_fixture()
+        snapshot = deepcopy(content)
+        doc = compose_report_v6.compose(content, digest)
+        self.assertEqual(content, snapshot)
+        report_text = doc['sections'][5]['blocks'][-1]['text']
+        self.assertIn(content['sections'][5]['paragraphs'][-1]['text'], report_text)
+        for command in compose_report_v6.OFFLINE_REPORT_COMMANDS:
+            self.assertEqual(report_text.count(command), 1)
+        caption = next(b['caption'] for b in doc['sections'][3]['blocks'] if b['type'] == 'figure')
+        self.assertIn('Neither reviewed extract supplies a clinical harm incidence estimate.', caption)
+        self.assertIn('E01 abstract [1]', caption)
+        self.assertIn('E03 fluvoxamine label section 7.2 [15]', caption)
+        run_solar_report.validate_fresh_response(content, doc)
+
+    def test_schema_six_conflicting_or_misplaced_shell_instructions_reject(self):
+        content, digest = self.schema_six_fixture()
+        for field, sentence in (
+            ('final', ' Run python experiment/run.py.'),
+            ('final', ' (Run python  experiment/run.py.)'),
+            ('final', ' Run python visualization_v2/run.py.'),
+            ('final', ' Run python experiment/run.py and python visualization_v2/run.py.'),
+            ('final', ' Run python experiment/run.py --alternate.'),
+            ('final', ' Run python experiment/run.py 123.'),
+            ('final', ' Offline reproduction does not use python experiment/run.py or python experiment/visualization_v2/run.py.'),
+            ('final', ' Run python experiment/run.py.bak.'),
+            ('final', ' Run python experiment/run.py/sub.'),
+            ('final', ' Run python -m experiment.run.'),
+            ('abstract', ' Run python experiment/visualization_v2/run.py.'),
+            ('abstract', ' See visualization_v2/run.py.'),
+        ):
+            with self.subTest(sentence=sentence):
+                candidate = deepcopy(content)
+                if field == 'final':
+                    candidate['sections'][5]['paragraphs'][-1]['text'] += sentence
+                else:
+                    candidate['abstract'] += sentence
+                with self.assertRaisesRegex(ValueError, 'canonical offline commands'):
+                    compose_report_v6.compose(candidate, digest)
+
+    def test_schema_six_rejects_false_or_incomplete_source_metadata(self):
+        content, digest = self.schema_six_fixture()
+        for key, value in (
+            ('whole_study_measurement', 'not_measured'),
+            ('review_scope', 'full_text_checked'),
+            ('clinical_harm_incidence_estimate_available_in_reviewed_source', True),
+            ('clinical_harm_incidence_estimate_available_in_reviewed_source', 0),
+        ):
+            with self.subTest(key=key, value=value):
+                bad = deepcopy(digest)
+                bad['figure3_source_scope']['E03'][key] = value
+                with self.assertRaisesRegex(ValueError, 'scope disagrees'):
+                    compose_report_v6.compose(content, bad)
+        del digest['figure3_source_scope']['E01']
+        with self.assertRaisesRegex(ValueError, 'requires verified'):
+            compose_report_v6.compose(content, digest)
+
+    def test_figure_three_scope_uses_explicit_source_limitations(self):
+        actual = build_report_digest.build_digest()
+        self.assertEqual(actual['figure3_source_scope']['E01']['review_scope'], 'abstract_checked')
+        self.assertEqual(actual['figure3_source_scope']['E03']['whole_study_measurement'], 'unknown')
+        for evidence_id, key, value in (
+            ('E01', 'limitation', 'Sample size is small.'),
+            ('E03', 'finding', 'A quantitative clinical harm incidence estimate is reported.'),
+            ('E03', 'endpoint', 'Clinical harm incidence'),
+            ('E03', 'source_url', 'https://example.org/other-label'),
+        ):
+            with self.subTest(evidence_id=evidence_id, key=key):
+                clinical = deepcopy(actual['clinical_evidence'])
+                next(r for r in clinical if r['evidence_id'] == evidence_id)[key] = value
+                with self.assertRaisesRegex(ValueError, 'source provenance changed'):
+                    build_report_digest.figure3_source_scope(clinical)
+
+    def test_schema_six_rejects_actual_unmeasured_harm_claim(self):
+        content, digest = self.schema_six_fixture()
+        for sentence, accepted in (
+            ('The two studies are not head-to-head; no clinical harm incidence was measured.', False),
+            ('No clinical harm incidence was assessed.', False),
+            ('Clinical harm incidence was not assessed in either study.', False),
+            ('These studies did not assess harm incidence.', False),
+            ('No clinical harm was observed.', False),
+            ('Clinical harm incidence was zero.', False),
+            ('The included abstract and label report no clinical harm incidence estimate.', True),
+            ('The sources do not establish whether clinical harm incidence was measured.', True),
+            ('The included evidence cannot establish whether no clinical harm incidence was measured.', True),
+            ('It would be incorrect to conclude that no clinical harm incidence was measured.', True),
+            ('The wording "no clinical harm incidence was measured" exceeds the sources.', True),
+            ('Our public-data analysis did not measure clinical harm.', True),
+            ('Clinical harm incidence was not measured in this public-data analysis.', True),
+            ('No significant PK interaction was reported.', True),
+        ):
+            with self.subTest(sentence=sentence):
+                copy = deepcopy(content)
+                copy['sections'][3]['figures'][0]['caption'] += ' ' + sentence
+                doc = compose_report_v6.compose(copy, digest)
+                if accepted:
+                    run_solar_report.validate_fresh_response(copy, doc)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'reviewed sources'):
+                        run_solar_report.validate_fresh_response(copy, doc)
 
     def test_fresh_l_linkage_scope_variant_and_k_endpoint_split_are_rejected(self):
         mistakes = [
@@ -346,7 +460,8 @@ class ReportFactsTests(unittest.TestCase):
         # Exercise the real import in fresh isolated Python using synthetic run metadata.
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for rel in ('experiment/regenerate_report.py', 'skill/compose_report_v5.py', 'skill/compose_report.py'):
+            for rel in ('experiment/regenerate_report.py', 'skill/compose_report_v6.py',
+                        'skill/compose_report_v5.py', 'skill/compose_report.py'):
                 target = root / rel
                 target.parent.mkdir(exist_ok=True)
                 shutil.copyfile(ROOT / rel, target)
@@ -354,7 +469,7 @@ class ReportFactsTests(unittest.TestCase):
             private = project / 'report/private/test'
             private.mkdir(parents=True)
             model = {'providerID': 'upstage', 'id': 'solar-pro4'}
-            raw = '{"schema_version":5}'
+            raw = '{"schema_version":6}'
             (project / 'report/solar_content.json').write_bytes(raw.encode())
             (project / 'report/solar_report.json').write_bytes(b'{}')
             (private / 'solar_response.txt').write_bytes(raw.encode())
@@ -411,3 +526,19 @@ class ReportFactsTests(unittest.TestCase):
                     path.write_bytes(original)
             manifest.pop('fresh_composition_dependency_sha256')
             self.assertFalse(compose_report_v5.composition_matches(root, manifest))
+
+    def test_schema_six_binds_the_adapter_and_both_frozen_composers(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            relatives = ('skill/compose_report_v6.py', 'skill/compose_report_v5.py', 'skill/compose_report.py')
+            (root / 'skill').mkdir()
+            for rel in relatives:
+                (root / rel).write_bytes(rel.encode())
+            manifest = compose_report_v6.composition_manifest(root)
+            self.assertEqual(set(manifest['fresh_composition_dependency_sha256']), set(relatives[1:]))
+            self.assertTrue(compose_report_v6.composition_matches(root, manifest))
+            for rel in relatives:
+                with self.subTest(file=rel):
+                    (root / rel).write_bytes(b'altered')
+                    self.assertFalse(compose_report_v6.composition_matches(root, manifest))
+                    (root / rel).write_bytes(rel.encode())
