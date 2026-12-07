@@ -1,0 +1,150 @@
+{
+  "status": "closed_without_adoption",
+  "closed_at_utc": "2026-12-07T10:05:46.306916+00:00",
+  "source_commit": "b8bbacb00249700acdd1373d4e4ac904675b1644",
+  "source_archive_sha256": "b3f95b55ef7c269f16d9740fd9d6a1fe43dc489ec7c77e2ffcab61f6ee0e6885",
+  "fresh_schema_version": 7,
+  "review_contract_version": 17,
+  "model_calls": 3,
+  "completed_model_sessions": 3,
+  "downloaded_files_per_trial": 692,
+  "staged_inputs_per_trial": 82,
+  "full_regression_tests_required": 162,
+  "all_three_required": true,
+  "accepted_for_submission": 0,
+  "selected_trial": null,
+  "individually_eligible_count": 1,
+  "previous_main_retained": "b3de4695f530a2e7757366520618556eabe948fb",
+  "root_evidence_digest_status": {
+    "published_sha256": "732c6344e5bb0d28ceb11c5f681aaec6670b3723343a9a9101e37f838e6b0455",
+    "worktree_sha256": "74b7c5897b4a154a8ee50134a6c213d31c237cfad54eb5b6af8c2fc6837f6647",
+    "worktree_matches_previous_main": false
+  },
+  "preceding_round": "report/consecutive_checks/summary.json",
+  "outcomes": [
+    {
+      "trial": "V",
+      "operational_pass": true,
+      "scientific_verdict": "ACCEPT",
+      "editorial_submission_verdict": "ACCEPT",
+      "individually_eligible": true,
+      "adopted": false,
+      "model_attempts": 1,
+      "model_response_completed": true,
+      "model_session_id": "ses_db01d6d6cffeBfO39jqVgrznh6",
+      "raw_sha256": "067da0d0408647cdc2f0b9b8d62a4b719c32e16b41cbb6b109479a0d6a64fd9e",
+      "session_export_sha256": "64d800fea26fff844eb72bcca8c1acab89a70709ae846275618b770cb0c63f60",
+      "pdf_pages": 11,
+      "approximate_words": 3361,
+      "visual_reviews": [
+        {
+          "name": "root_visual_review.json",
+          "reviewer": "root",
+          "pass": true,
+          "reviewed_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "evidence": "trial_V/root_visual_review.json"
+        }
+      ],
+      "harness_error": null,
+      "evidence": "trial_V/review_status.json",
+      "preserved_superseded_visual_evidence": [],
+      "review_status_sha256": "fec127cb3c1fa1eb5b0149286a374dec97d3aa87d8474917cad2e81f18ad17f2"
+    },
+    {
+      "trial": "W",
+      "operational_pass": true,
+      "scientific_verdict": "REJECT",
+      "editorial_submission_verdict": "REJECT",
+      "individually_eligible": false,
+      "adopted": false,
+      "model_attempts": 1,
+      "model_response_completed": true,
+      "model_session_id": "ses_db0197a35ffePjqqowlRt66bF1",
+      "raw_sha256": "0ff5c19f00ac9e245b548a1cc44b1b9af1894400f508300e50b9746bf195b781",
+      "session_export_sha256": "3d48bbaadb3dc7ce71cf9a0bd5841bada51095f30e6591e05d6fff274b36cde3",
+      "pdf_pages": 10,
+      "approximate_words": 3481,
+      "visual_reviews": [
+        {
+          "name": "independent_visual_review.json",
+          "reviewer": "grader_zero_science",
+          "pass": true,
+          "reviewed_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "evidence": "trial_W/independent_visual_review.json"
+        }
+      ],
+      "harness_error": null,
+      "evidence": "trial_W/review_status.json",
+      "preserved_superseded_visual_evidence": [
+        "trial_W/delegated_visual_review.json",
+        "trial_W/delegated_visual_review_corrected.json",
+        "trial_W/visual_review_discrepancy.json"
+      ],
+      "review_status_sha256": "5ac1acba49e030c9820ae8ab46e2da13ba39704bf21ae7c6adf0cd90964a00c9"
+    },
+    {
+      "trial": "X",
+      "operational_pass": true,
+      "scientific_verdict": "REJECT",
+      "editorial_submission_verdict": "REJECT",
+      "individually_eligible": false,
+      "adopted": false,
+      "model_attempts": 1,
+      "model_response_completed": true,
+      "model_session_id": "ses_db014426effe1TxcntpaQUsUug",
+      "raw_sha256": "44bfea6e0c639684b1bbb232d3b2f80511492af9620889888579ac4e0c935688",
+      "session_export_sha256": "cedfd5ad8682041f984b84971d37904a90133046273b97341ea855a22b598fe9",
+      "pdf_pages": 11,
+      "approximate_words": 3620,
+      "visual_reviews": [
+        {
+          "name": "independent_visual_review.json",
+          "reviewer": "grader_zero_science",
+          "pass": true,
+          "reviewed_pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "evidence": "trial_X/independent_visual_review.json"
+        }
+      ],
+      "harness_error": null,
+      "evidence": "trial_X/review_status.json",
+      "preserved_superseded_visual_evidence": [],
+      "review_status_sha256": "6364627e9a5e9ebd1fcc96d130c99da3e7b2052be126e3694374bf090463e3ff"
+    }
+  ],
+  "limitations": "Same physical Windows computer and verified I runtime, not a new operating system or a new dependency installation for each trial. The earlier I fresh installation remains separately documented. The external model alias is not pinned; service and environment changes remain outside these checks."
+}

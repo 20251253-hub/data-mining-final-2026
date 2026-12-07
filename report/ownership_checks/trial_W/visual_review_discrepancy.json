@@ -1,0 +1,9 @@
+{
+  "assessor": "root",
+  "invalidated_records": ["delegated_visual_review.json", "delegated_visual_review_corrected.json"],
+  "reason": "Both records assign Figure 3 to page-05.png, Figure 4 to page-06.png and Figure 5 to page-07.png. Root directly inspected page-05.png: it contains Section 4 and Table 3 (E01, E03, E17) with footer 5 and no Figure 3. PDF text extraction places Figures 3, 4 and 5 on pages 6, 7 and 8. The renderer writes GetPage(i) to page-(i+1), with no page offset.",
+  "root_directly_rechecked_pages": [5],
+  "effect": "Neither disputed receipt is valid all-page visual acceptance evidence. Retain both as review failures. A new independent visual review is required.",
+  "replacement": "independent_visual_review.json",
+  "replacement_status_at_assessment": "requested, pending"
+}
