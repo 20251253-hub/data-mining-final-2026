@@ -52,7 +52,11 @@ def main():
         content=json.loads((REPORT/'solar_content.json').read_text(encoding='utf-8'))
         fresh_evidence=json.loads((REPORT/'solar_evidence_digest.json').read_text(encoding='utf-8'))
         check('fresh_Solar_content_hash',sha(REPORT/'solar_content.json')==gen['fresh_content_sha256'])
-        if content.get('schema_version') == 6:
+        if content.get('schema_version') == 7:
+            from compose_report_v7 import compose, composition_matches
+            check('fresh_composition_code_and_dependency_hashes',composition_matches(ROOT,gen))
+            recomposed=compose(content,fresh_evidence)
+        elif content.get('schema_version') == 6:
             from compose_report_v6 import compose, composition_matches
             check('fresh_composition_code_and_dependency_hashes',composition_matches(ROOT,gen))
             recomposed=compose(content,fresh_evidence)

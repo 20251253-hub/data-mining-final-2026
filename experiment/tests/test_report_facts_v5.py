@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from experiment import regenerate_report
-from skill import build_report_digest, compose_report, compose_report_v5, compose_report_v6, run_solar_report
+from skill import build_report_digest, compose_report, compose_report_v5, compose_report_v6, compose_report_v7, run_solar_report
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -45,6 +45,14 @@ class ReportFactsTests(unittest.TestCase):
         report = ROOT / 'report'
         self.content = json.loads((report / 'solar_content.json').read_bytes())
         self.digest = json.loads((report / 'solar_evidence_digest.json').read_bytes())
+        if self.content.get('schema_version') == 7:
+            sections = self.content['sections']
+            for number, title in compose_report_v7.TABLE_TITLES.items():
+                sections[number - 1]['table']['caption'] = title
+            measures = compose_report.source_measures(compose_report.classroom_list_counts())
+            for row in sections[1]['table']['rows']:
+                row['measures'] = [{'count': count, 'unit': unit} for count, unit in measures[row['source']]]
+            sections[5]['paragraphs'].append({'text': 'Fixture reproducibility.', 'citation_ids': []})
         self.digest['report_facts'] = deepcopy(FACTS)
         self.digest['tables']['chembl_form_coverage'] = deepcopy(FORMS)
         self.content.update(schema_version=5, facts=deepcopy(FACTS))
@@ -276,7 +284,115 @@ class ReportFactsTests(unittest.TestCase):
     def test_wrapper_and_core_are_both_mandatory_staged_inputs(self):
         self.assertIn('skill/compose_report_v5.py', regenerate_report.PUBLIC_CODE)
         self.assertIn('skill/compose_report_v6.py', regenerate_report.PUBLIC_CODE)
+        self.assertIn('skill/compose_report_v7.py', regenerate_report.PUBLIC_CODE)
         self.assertIn('skill/compose_report.py', regenerate_report.PUBLIC_CODE)
+
+    def test_schema_seven_rejects_internal_project_keys_in_visible_fields(self):
+        doc = compose_report_v5.compose(self.content, self.digest)
+        content = dict(self.content, schema_version=7)
+        doc['schema_version'] = 7
+        for place in ('title', 'heading', 'column', 'row', 'caption', 'note'):
+            with self.subTest(place=place):
+                bad = deepcopy(doc)
+                source_table = next(b for b in bad['sections'][1]['blocks'] if b['type'] == 'table')
+                if place == 'row':
+                    source_table['rows'][2][2] += ' (chembl_form_coverage)'
+                elif place == 'column':
+                    source_table['columns'][2] += ' figure3_source_scope'
+                elif place in ('note', 'caption'):
+                    source_table[place] = source_table.get(place, 'Source scope') + ' report_facts'
+                elif place == 'heading':
+                    bad['sections'][5]['heading'] += ' design_notes'
+                else:
+                    bad['title'] += ' report_facts'
+                with self.assertRaisesRegex(ValueError, 'internal project field'):
+                    run_solar_report.validate_fresh_response(content, bad)
+
+    def schema_seven_fixture(self):
+        content, digest = self.schema_six_fixture()
+        content['schema_version'] = 7
+        sections = content['sections']
+        sections[5]['paragraphs'].pop()
+        for index in (0, 1, 3):
+            sections[index]['table'].pop('caption')
+        for row in sections[1]['table']['rows']:
+            row.pop('measures')
+        return content, digest
+
+    def test_schema_seven_renders_verified_metadata_without_mutating_research(self):
+        content, digest = self.schema_seven_fixture()
+        content['sections'][0]['table']['caption'] = '  '
+        content['sections'][4]['paragraphs'][0]['text'] += (
+            ' The clinical_precedence channel in MONDO_0008114 supplies association evidence.')
+        snapshot = deepcopy(content)
+        doc = compose_report_v7.compose(content, digest)
+        self.assertEqual(content, snapshot)
+        run_solar_report.validate_fresh_response(content, doc)
+        tables = [b for section in doc['sections'] for b in section['blocks'] if b['type'] == 'table']
+        self.assertEqual(len(tables), 3)
+        for index, (table, title) in enumerate(zip(tables, compose_report_v7.TABLE_TITLES.values(), strict=True), 1):
+            self.assertTrue(table['caption'].startswith(f'Table {index}. {title}'))
+            self.assertEqual(table['caption'].count(f'Table {index}.'), 1)
+        baseline_content, _ = self.schema_six_fixture()
+        baseline = compose_report_v6.compose(baseline_content, digest)
+        baseline_t2 = next(b for b in baseline['sections'][1]['blocks'] if b['type'] == 'table')
+        self.assertEqual(tables[1]['rows'], baseline_t2['rows'])
+        self.assertEqual(len(tables[1]['rows']), 10)
+        footer = doc['sections'][5]['blocks'][-1]['text']
+        self.assertTrue(footer.startswith(compose_report_v7.PROVENANCE_FOOTER))
+        self.assertTrue(all(footer.count(command) == 1 for command in compose_report_v6.OFFLINE_REPORT_COMMANDS))
+        self.assertIn(content['sections'][5]['paragraphs'][0]['text'], doc['sections'][5]['blocks'][0]['text'])
+
+    def test_schema_seven_rejects_competing_authored_metadata(self):
+        content, digest = self.schema_seven_fixture()
+        for change, expected in (
+            ('authored_footer', 'one authored scientific synthesis'),
+            ('table_title', 'omit authored table captions'),
+            ('extra_measures', 'omit authored measures'),
+            ('missing_source', 'one role row for each source'),
+            ('duplicate_source', 'unknown or duplicated'),
+            ('wrong_source', 'unknown or duplicated'),
+        ):
+            with self.subTest(change=change):
+                bad = deepcopy(content)
+                sections = bad['sections']
+                rows = sections[1]['table']['rows']
+                if change == 'authored_footer':
+                    sections[5]['paragraphs'].append({
+                        'text': 'The structured observation design is manuscript content, not a reproduction command.',
+                        'citation_ids': [],
+                    })
+                elif change == 'table_title':
+                    sections[3]['table']['caption'] = 'A model-authored table title'
+                elif change == 'extra_measures':
+                    next(r for r in rows if r['source'] == 'ChEMBL')['measures'] = [
+                        {'count': count, 'unit': 'records'} for count in (820, 397, 276, 93, 54, 147)]
+                elif change == 'missing_source':
+                    rows.pop()
+                elif change == 'duplicate_source':
+                    rows[0]['source'] = rows[1]['source']
+                else:
+                    rows[0]['source'] = 'Unverified database'
+                with self.assertRaisesRegex(ValueError, expected):
+                    compose_report_v7.compose(bad, digest)
+
+    def test_schema_seven_rejects_extra_fields_in_composer_owned_locations(self):
+        content, digest = self.schema_seven_fixture()
+        for location, message in (
+            ('table title', 'table fields'),
+            ('section reproducibility', 'Section 6 fields'),
+            ('synthesis note', 'synthesis paragraph fields'),
+        ):
+            with self.subTest(location=location):
+                candidate = deepcopy(content)
+                if location == 'table title':
+                    candidate['sections'][3]['table']['title'] = 'Substantive model-authored title'
+                elif location == 'section reproducibility':
+                    candidate['sections'][5]['reproducibility'] = 'Substantive model-authored footer'
+                else:
+                    candidate['sections'][5]['paragraphs'][0]['note'] = 'Substantive model-authored footnote'
+                with self.assertRaisesRegex(ValueError, message):
+                    compose_report_v7.compose(candidate, digest)
 
     def schema_six_fixture(self):
         content = deepcopy(self.content)
@@ -460,7 +576,7 @@ class ReportFactsTests(unittest.TestCase):
         # Exercise the real import in fresh isolated Python using synthetic run metadata.
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            for rel in ('experiment/regenerate_report.py', 'skill/compose_report_v6.py',
+            for rel in ('experiment/regenerate_report.py', 'skill/compose_report_v7.py', 'skill/compose_report_v6.py',
                         'skill/compose_report_v5.py', 'skill/compose_report.py'):
                 target = root / rel
                 target.parent.mkdir(exist_ok=True)
@@ -469,7 +585,7 @@ class ReportFactsTests(unittest.TestCase):
             private = project / 'report/private/test'
             private.mkdir(parents=True)
             model = {'providerID': 'upstage', 'id': 'solar-pro4'}
-            raw = '{"schema_version":6}'
+            raw = '{"schema_version":7}'
             (project / 'report/solar_content.json').write_bytes(raw.encode())
             (project / 'report/solar_report.json').write_bytes(b'{}')
             (private / 'solar_response.txt').write_bytes(raw.encode())
@@ -508,6 +624,10 @@ class ReportFactsTests(unittest.TestCase):
             proc = subprocess.run([sys.executable, '-I', '-c', code], cwd=root, capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertEqual(list((root / 'skill').rglob('*.pyc')), [])
+            manifest['response_models'] = [{'providerID': 'upstage', 'id': 'wrong-model'}]
+            (project / 'report/generation_manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'finished Solar Pro4 report'):
+                regenerate_report.output_gate(project.resolve(), 0)
 
     def test_wrapper_and_core_hashes_each_reject_tampering(self):
         with TemporaryDirectory() as tmp:
@@ -541,4 +661,20 @@ class ReportFactsTests(unittest.TestCase):
                 with self.subTest(file=rel):
                     (root / rel).write_bytes(b'altered')
                     self.assertFalse(compose_report_v6.composition_matches(root, manifest))
+                    (root / rel).write_bytes(rel.encode())
+
+    def test_schema_seven_binds_the_adapter_and_all_frozen_composers(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            relatives = (compose_report_v7.COMPOSER_PATH, *compose_report_v7.COMPOSER_DEPENDENCIES)
+            (root / 'skill').mkdir()
+            for rel in relatives:
+                (root / rel).write_bytes(rel.encode())
+            manifest = compose_report_v7.composition_manifest(root)
+            self.assertEqual(len(manifest['fresh_composition_dependency_sha256']), 3)
+            self.assertTrue(compose_report_v7.composition_matches(root, manifest))
+            for rel in relatives:
+                with self.subTest(file=rel):
+                    (root / rel).write_bytes(b'altered')
+                    self.assertFalse(compose_report_v7.composition_matches(root, manifest))
                     (root / rel).write_bytes(rel.encode())

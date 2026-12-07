@@ -1,0 +1,71 @@
+{
+  "pass": true,
+  "checked_at_utc": "2026-12-07T09:36:41.911059+00:00",
+  "analysis_checks": 147,
+  "figure_checks": 20,
+  "unchanged_scientific_outputs": {
+    "analysis_csv": {
+      "count": 24,
+      "mismatches": []
+    },
+    "visualization_csv": {
+      "count": 4,
+      "mismatches": []
+    },
+    "individual_plots": {
+      "count": 16,
+      "mismatches": []
+    }
+  },
+  "unchanged_composer_sha256": {
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0"
+  },
+  "unchanged_prior_manuscript_sha256": {
+    "solar_content.json": "eeb15a75436ca273314063cedc4e93d50bdec315828cb0000fd614a39184ca87",
+    "solar_report.json": "b0c48597594f286383b09d15dd29cf7ab4fe1e56df8599597c0ca8a5d84f9a42",
+    "final_report.pdf": "6ba7d210a90e36731f30ecdd1a3fbaae18829d358b2b711bf167f8532f2754dd",
+    "final_report.docx": "95f6d7addd19a5a8f82b6bd19577c64d50091570a9a60fb778956fc20505574e"
+  },
+  "digest_sha256": "74b7c5897b4a154a8ee50134a6c213d31c237cfad54eb5b6af8c2fc6837f6647",
+  "limitation": "These are code/data checks, not a new model-generation trial.",
+  "validated_at_utc": "2026-12-07T09:40:34.324694+00:00",
+  "schema_version": 7,
+  "review_contract_version": 17,
+  "scope": "Source repair validated; V/W/X have not been run at this frozen checkpoint.",
+  "full_regression_tests": 162,
+  "model_calls_this_round": 0,
+  "manuscript_hand_edited": false,
+  "source_sha256": {
+    "experiment/regenerate_report.py": "29b401e5d331be50ebf42ba6e14dcde8dd67091a0d5ec6305da311285125dae7",
+    "experiment/verify_report.py": "1dcbb457ba052976a98323dc861520128f4ad92b2a72140495b089ced50eb02f",
+    "experiment/tests/test_report_facts_v5.py": "ff5a20dd376c22cb91a331e70d498c19a9bb62283bbbc308e965668e242c313b",
+    "experiment/tests/test_structured_generation.py": "c2b2e99e17dfbac9af44cee739f1d74bff2be7acea1020156e7c14e9c43ab277",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v7.py": "24feacf99bad0d4fd2e4d6f1c3f9eaa8b35499fd92ddb90ed950cbe1f918f5d2",
+    "skill/build_report_digest.py": "15828b7544556cd07e5558b14ce63c907d2600275953d687b0f5c3d8e77dbc22",
+    "skill/run_solar_report.py": "8992fbfcda292b4e67110f982c82f50c822e172ee3e7ed1f39ed701dadbd33ba",
+    "skill/solar_request.md": "bdf2d9d569b11b89ab2e1e9a09cd8375691c271fa08d40dd0c36b0a390dd81a5",
+    "skill/SKILL.md": "ad37a8b3aa529cc778d835f7d7409fa9296fcd9c58afe879af8d85065b36314e",
+    "skill/report_brief.md": "ac58dcf3618f7bde772714edaf9aee3927deb54e1cfb9434a2714b77ccb33d8a",
+    "skill/fresh_review_contract.json": "498616bdcc50c65e91f441afee482a63b1eafbc4dbf6cc4beeb117d0f5d77a43",
+    "report/solar_evidence_digest.json": "74b7c5897b4a154a8ee50134a6c213d31c237cfad54eb5b6af8c2fc6837f6647",
+    "experiment/results/verification.json": "d065ece463c63f3d6dd484f27c10d2482bc44687d64ce978faab2a3b8a0fa4b5"
+  },
+  "evidence_sha256": {
+    "initial_failure.txt": "934099f143b4e173478f5437175aeadea2ead02b9b4c8c0f956fac6cda704703",
+    "review_failure_before.txt": "ebdfe8598132b55d417003d6eb112828dfe0d8d25b6ef10da2671537e6eea8bf",
+    "targeted_regression.txt": "cea0ff77d4bec02a46e47010a9fafa0ac5c1eca4e0892e9c4a35f69c464e13f2",
+    "full_regression.txt": "c48a48349cbc5fc71075a7db314b6c6c8a4710983feeea8d9a469f6d91832fae",
+    "analysis.log": "36c2d4097432c840d60bc209fafd8b8804e242b62d88a9ccf2b4b72fe7391dc3",
+    "figures.log": "b6baa0b4ec249ce37cda6b04251b4c8fae1a6d462db8cf776f095bfc91892ca8",
+    "digest.log": "76adc79fc8fa7d1e56eaaaad3118f8cdebc54f897266329783b72546e6006339",
+    "analysis_validation.json": "8a9d7de64065334f78549c887042bd0f51bc50c842b41e04cace43dd97a791b7",
+    "source_review.json": "06d478469d2ca5cf24818d73cf2f0be50ae8364caf151ee552bb30362139af78"
+  },
+  "scientific_scope": "Only fixed table counts/titles and technical provenance change ownership. Solar still writes research prose, all five figure captions, study findings and interpretations. Existing source-bound clinical limits remain enforced.",
+  "limitations": "Finite tests reject known incorrect claim families. Independent review of each new manuscript remains required."
+}

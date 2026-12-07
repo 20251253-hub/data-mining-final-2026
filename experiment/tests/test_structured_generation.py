@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 from experiment.verify_report import composer_identity_check
-from skill import compose_report, compose_report_v5, compose_report_v6, run_solar_report
+from skill import compose_report, compose_report_v5, compose_report_v6, compose_report_v7, run_solar_report
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,7 +27,10 @@ class StructuredGenerationTests(unittest.TestCase):
     def setUp(self):
         self.content = copy.deepcopy(self.saved_content)
         self.content['schema_version'] = 2
-        if self.saved_content.get('schema_version') in (4, 5, 6):
+        if self.saved_content.get('schema_version') == 7:
+            for number, title in compose_report_v7.TABLE_TITLES.items():
+                self.content['sections'][number - 1]['table']['caption'] = title
+        if self.saved_content.get('schema_version') in (4, 5, 6, 7):
             clinical = next(b for b in self.saved_document['sections'][3]['blocks'] if b['type'] == 'table')
             self.content['sections'][3]['table']['rows'] = copy.deepcopy(clinical['rows'])
         section1, section2 = self.content['sections'][:2]
@@ -74,7 +77,9 @@ class StructuredGenerationTests(unittest.TestCase):
         return next(row for row in self.content['sections'][1]['table']['rows'] if row['source'] == name)
 
     def test_saved_report_recomposes_without_changes(self):
-        if self.saved_content.get('schema_version') == 6:
+        if self.saved_content.get('schema_version') == 7:
+            actual = compose_report_v7.compose(self.saved_content, self.digest)
+        elif self.saved_content.get('schema_version') == 6:
             actual = compose_report_v6.compose(self.saved_content, self.digest)
         elif self.saved_content.get('schema_version') == 5:
             actual = compose_report_v5.compose(self.saved_content, self.digest)

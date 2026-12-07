@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "tested_at_utc": "2026-12-07T09:39:41.044704+00:00",
+  "reviewer": "fresh_failure_design",
+  "recorded_by": "root from the read-only architect's returned review record",
+  "method": "In-memory schema 7 tests, no new model call",
+  "fresh_probe_count": 9,
+  "expected_and_observed_reject": ["table.title", "section6.reproducibility", "conclusion.note"],
+  "other_passed": ["absent_table_caption", "empty_table_caption", "whitespace_table_caption", "clinical_precedence_and_MONDO_0008114_allowed", "entire_raw_input_bytes_unchanged", "all_authored_research_paragraphs_and_five_base_figure_captions_preserved"],
+  "whole_table2_baseline_rows_matched": 10,
+  "hashes": {
+    "skill/compose_report_v7.py": "24feacf99bad0d4fd2e4d6f1c3f9eaa8b35499fd92ddb90ed950cbe1f918f5d2",
+    "skill/compose_report_v6.py": "eaaada79db0fa065637d78d4dd16d3a173bdfa9d700f3b3107bc1318c1bf86e0",
+    "skill/compose_report_v5.py": "360f42d469b35558c02b9be920cb54f602e3e0b61de5e4f2dbf773f45ff5318c",
+    "skill/compose_report.py": "e1dcedea48085b5b94157684847a68d44b3a21ab6632b5ea36b53bb1cc763882",
+    "skill/run_solar_report.py": "8992fbfcda292b4e67110f982c82f50c822e172ee3e7ed1f39ed701dadbd33ba",
+    "skill/solar_request.md": "bdf2d9d569b11b89ab2e1e9a09cd8375691c271fa08d40dd0c36b0a390dd81a5",
+    "skill/fresh_review_contract.json": "498616bdcc50c65e91f441afee482a63b1eafbc4dbf6cc4beeb117d0f5d77a43",
+    "skill/SKILL.md": "ad37a8b3aa529cc778d835f7d7409fa9296fcd9c58afe879af8d85065b36314e",
+    "skill/report_brief.md": "ac58dcf3618f7bde772714edaf9aee3927deb54e1cfb9434a2714b77ccb33d8a",
+    "experiment/regenerate_report.py": "29b401e5d331be50ebf42ba6e14dcde8dd67091a0d5ec6305da311285125dae7",
+    "experiment/verify_report.py": "1dcbb457ba052976a98323dc861520128f4ad92b2a72140495b089ced50eb02f"
+  },
+  "docs_checked": ["Open Targets extra measure historic v5/v6 only", "run count per prospective protocol"],
+  "remaining_material_findings": [],
+  "verdict": "CLEAR",
+  "residual": "These bounded tests do not replace scientific and visual review of each newly generated manuscript."
+}

@@ -467,6 +467,20 @@ def report_claim_text(doc):
                 yield from row
 
 
+INTERNAL_PROJECT_FIELD = re.compile(
+    r'\b(?:chembl_form_coverage|figure3_source_scope|report_facts|design_notes)\b', re.IGNORECASE,
+)
+
+
+def report_visible_text(doc):
+    yield from (doc[key] for key in ('title', 'abstract_heading', 'references_heading'))
+    for section in doc['sections']:
+        yield section['heading']
+        for block in section['blocks']:
+            yield from block.get('columns', [])
+    yield from report_claim_text(doc)
+
+
 def validate_document(doc, expected_figures=None):
     # The default retains the historical four-figure composition contract.
     # New generation explicitly supplies the current five-figure contract.
@@ -544,7 +558,7 @@ def validate_document(doc, expected_figures=None):
         raise ValueError('Expected exactly three report tables; revise the generation instructions.')
     fields = list(report_claim_text(doc))
     for value in fields:
-        validate_claim_boundaries(value, legacy_harm_scope=doc.get('schema_version') != 6)
+        validate_claim_boundaries(value, legacy_harm_scope=doc.get('schema_version') not in (6, 7))
     text = ' '.join(fields)
     cited={n for group in re.findall(r'\[([0-9,;\s]+)\]',text) for n in re.findall(r'\d+',group)}
     if cited!={ref['id'] for ref in refs} or len(cited)<8:
@@ -555,7 +569,7 @@ def validate_document(doc, expected_figures=None):
         # Older saved reports preserve their existing prose-based check.
         if doc.get('schema_version', 1) == 1:
             validate_directional_hypothesis(doc['sections'][5])
-        elif doc.get('schema_version') in (3, 4, 5, 6):
+        elif doc.get('schema_version') in (3, 4, 5, 6, 7):
             validate_pgx_prose(doc['sections'][4])
             validate_reproducibility_paragraph(doc['sections'][5]['blocks'][-1])
         validate_primary_measurement_coverage(doc['sections'][3])
@@ -576,11 +590,14 @@ def validate_fresh_response(content, doc):
     """Checks applied to a new model response, separate from stored replay."""
     validate_document(doc, expected_figures=REPORT_FIGURES)
     validate_fresh_clinical_table_note(content)
+    schema = content.get('schema_version')
+    if schema == 7 and any(INTERNAL_PROJECT_FIELD.search(text) for text in report_visible_text(doc)):
+        raise ValueError('The visible manuscript contains an internal project field name.')
     for field in report_claim_text(doc):
         if affirmative_claim(E03_WRONG_LABEL_ASSERTION, field):
             raise ValueError('E03 is reported in the fluvoxamine product label [15], section 7.2; '
                              'lorazepam is the comparator drug.')
-        if content.get('schema_version') in (5, 6):
+        if schema in (5, 6, 7):
             if affirmative_claim(OT_QUERY_COUNT_AS_RETURNED, field):
                 raise ValueError('The Open Targets query count is not the returned matching ID count.')
             if affirmative_claim(SUMMARY_CHEMBL_SCOPE, field):
@@ -593,7 +610,7 @@ def validate_fresh_response(content, doc):
                 raise ValueError('Remove drafting instructions from the report and state the evidence directly.')
             if affirmative_claim(AC50_ONLY_WHEN_ALLOWED, field, STRICT_AND_AC50_COMPARISON):
                 raise ValueError('Scope the single shared context to the AC50-inclusive profile; the flagged profile has a different context.')
-        if content.get('schema_version') == 6 and any(
+        if schema in (6, 7) and any(
             affirmative_claim(pattern, field, MEASUREMENT_UNCERTAINTY_PREFIX)
             for pattern in (NO_MEASURED_HARM_INCIDENCE, NEITHER_STUDY_ESTIMATED_HARM)
         ):
@@ -601,7 +618,7 @@ def validate_fresh_response(content, doc):
 
 
 def main():
-    from compose_report_v6 import COMPOSER_PATH, COMPOSER_DEPENDENCIES, FRESH_SCHEMA_VERSION, compose, composition_manifest
+    from compose_report_v7 import COMPOSER_PATH, COMPOSER_DEPENDENCIES, FRESH_SCHEMA_VERSION, compose, composition_manifest
 
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--timeout', type=int, default=900)
@@ -622,7 +639,7 @@ def main():
     command=[cli,'run','--standalone','--model',MODEL,'--agent','solar-report',
              '--format','json','--title','INCB English report '+stamp,
              '--file',str(digest),'--file',str(prompt),
-             f'Read both attached files completely. Use schema_version {FRESH_SCHEMA_VERSION} and the NEW CONTENT output contract: the root facts object, structured source rows in section 2, structured clinical rows in section 4, and structured design and design_notes in section 6. Return only the new English content JSON. No tools except reading supplied local evidence.']
+             f'Read both attached files completely. Use schema_version {FRESH_SCHEMA_VERSION} and the NEW CONTENT output contract: the root facts object, source names and linkage roles in section 2, structured clinical rows in section 4, and one authored conclusion with structured design and design_notes in section 6. Return only the new English content JSON. No tools except reading supplied local evidence.']
     meta={'schema_version':1,'status':'started','started_at_utc':stamp,'requested_model':MODEL,
           'official_model_documentation':'https://console.upstage.ai/docs/models/solar-pro-4',
           'cli_documentation':'https://opencode.ai/docs/cli/commands/',
@@ -632,7 +649,7 @@ def main():
           'report_figure_paths':REPORT_FIGURES,
           'private_run_directory':run.relative_to(ROOT).as_posix(),
           'model_version_pinned':False,
-          'authorship_scope':'Solar supplies the title, headings, narrative interpretation, base captions, table text and structured values. Code validates and displays source-bound metadata, including the Figure 3 reviewed-source boundary, and supplies the two verified Section 6 offline commands. Verified ChEMBL form counts supply Table 2 metadata and a matching compact Table 1 list-count annotation may be reformatted. Code supplies layout, numbering, citation brackets and registry metadata. No previous report is an input.'}
+          'authorship_scope':'Solar supplies the report title and headings, research prose, all five figure captions, source linkage roles, clinical and identity table content, and follow-up design. Code supplies generic table titles, Table 2 verified counts, source-scope metadata, the final technical provenance footer and its two checked offline commands. Code supplies layout, numbering and citation formatting. No previous report is an input.'}
     print('Starting Solar Pro4 report generation; private log: '+run.relative_to(ROOT).as_posix(),flush=True)
     try:
         with (run/'events.jsonl').open('wb') as output, (run/'stderr.log').open('wb') as errors:
