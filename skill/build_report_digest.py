@@ -112,6 +112,38 @@ def report_facts(summary, identity, activity_audit, clinical):
     }
 
 
+def pubchem_form_scope(pubchem, identity):
+    """Confirm form coverage in this extract against the existing identity audit."""
+    captured = {row['cid']: row for row in pubchem}
+    if len(pubchem) != 8 or len(captured) != 8 or any(re.fullmatch(r'[1-9][0-9]*', cid) is None for cid in captured):
+        raise ValueError('The PubChem extract must contain eight unique CIDs.')
+    audited = {row['entity_key']: row for row in identity}
+    audited_cids = {row['cid'] for row in identity}
+    anchors = {'alprazolam', 'codeine', 'diazepam', 'lorazepam', 'methadone', 'methylphenidate'}
+    if len(identity) != 7 or len(audited_cids) != 7 or audited.keys() != anchors | {'fluvoxamine'}:
+        raise ValueError('PubChem form coverage needs seven unique audited entities and CIDs.')
+    for name, row in audited.items():
+        compound = captured.get(row['cid'], {})
+        if (compound.get('input_name') != name or not row['inchikey']
+                or compound.get('inchikey') != row['inchikey']):
+            raise ValueError(f'The PubChem name or full InChIKey differs from the {name} identity audit.')
+        if name in anchors and (not row['incb_ids_code'] or row['role'] == 'psychiatric_drug_partner'
+                                or row['source_key_matches_live'] != 'yes' or row['source_inchikey'] != row['inchikey']):
+            raise ValueError(f'The selected {name} anchor needs a verified classroom crosswalk identity.')
+    partner = audited['fluvoxamine']
+    if (partner['cid'] != '5324346' or partner['inchikey'] != 'CJOFXWAVKWHTFT-XSFVSMFZSA-N'
+            or partner['role'] != 'psychiatric_drug_partner' or partner['incb_ids_code']
+            or partner['source_key_matches_live'] != 'not_applicable_external_partner'):
+        raise ValueError('The fluvoxamine free form must be the separate external partner.')
+    salt_cid = '9560989'
+    salt = captured.get(salt_cid, {})
+    if (set(captured) - audited_cids != {salt_cid} or salt.get('input_name') != 'fluvoxamine maleate'
+            or salt.get('inchikey') != 'LFMYNZPAVPMEGP-PIDGMYBPSA-N'):
+        raise ValueError('Only the verified fluvoxamine maleate record may supplement the audited identities.')
+    return {'incb_anchor_count': len(anchors), 'captured_forms_per_anchor': 1, 'pubchem_records': len(captured),
+            'external_partner': 'fluvoxamine', 'external_partner_forms': {'free_form': partner['cid'], 'maleate_salt': salt_cid}}
+
+
 def chembl_form_coverage(molecules, form_coverage, activity_audit, total):
     """Bind form-specific activity counts to verified ChEMBL parent identities."""
     by_source = {r['molecule_chembl_id']: r for r in molecules}
@@ -380,6 +412,7 @@ def build_digest():
     for name in selected:
         tables[name]=rows('data/curated/'+name+'.csv')
     identity=rows('experiment/results/tables/identity_audit.csv')
+    pubchem_forms = pubchem_form_scope(rows('data/processed/public_pubchem.csv', ['cid', 'input_name', 'inchikey']), identity)
     identity_fields=[
         'entity_key','incb_ids_code','incb_schedule','source_pdf_page','source_row','cid','inchikey',
         'identity_status','lookup_date_utc','source_key_matches_live']
@@ -491,9 +524,10 @@ def build_digest():
          'figure3_source_scope':figure3_source_scope(clinical),
          'genotype_reporting_scope':genotype_reporting_scope(clinical, registry),
          'figure_endpoint_ownership':endpoint_ownership,
+         'pubchem_form_scope':pubchem_forms,
          'report_facts':report_facts(summary, identity, tables['activity_filter_audit'], clinical),
          'source_cautions':{'INCB':'373 classroom list rows: Yellow 197 + Green 176. Six selected INCB anchors plus one external partner; seven selected entities are not seven INCB-listed substances.',
-            'PubChem':'Eight identity records include the additional fluvoxamine maleate form (CID 9560989).',
+            'PubChem':'The extract contains one captured record per selected INCB anchor. The external fluvoxamine partner appears as free form and maleate.',
             'ChEMBL':'Fluvoxamine free form CHEMBL814 (93 activities) and maleate CHEMBL1409 (54) remain distinguishable; maleate maps to parent CHEMBL814.',
             'Reactome':'19 protein-pathway membership rows are not necessarily 19 distinct pathways; membership is not activation.',
             'CPIC':'Pair records list drug–gene pairs and recorded evidence fields. Clinical actionability requires evidence from the applicable guideline.',

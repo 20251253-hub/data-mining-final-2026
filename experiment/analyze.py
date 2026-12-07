@@ -424,7 +424,9 @@ def figures(out,tables):
     axes[1].text(0,.80,'No significant PK interaction reported.\nNo larger average cognitive decrement\nthan lorazepam alone.\n\nNumeric effect estimate unavailable here.\nNull result is not equivalence.\n\nDifferent study and protocol;\nno head-to-head comparison.',va='top',linespacing=1.6)
     fig.text(.02,.01,'Sources: PMID 7955810 abstract (left) and DailyMed section 7.2 (right).\nThe abstract does not report confidence intervals or standard deviations.',fontsize=8)
     fig.tight_layout(rect=(0,.06,1,1))
-    done(fig,'02_clinical_context','Observed PK and comparator limitations','clinical_measurement_ratios','Right-panel qualitative source: clinical_evidence E03. Studies cannot be treated as head-to-head; no CI was available for plotted means.')
+    done(fig,'02_clinical_context','Observed PK and comparator limitations','clinical_measurement_ratios',
+         'The left panel shows two ratios calculated from E01 reported means. The E01 abstract does not report '
+         'confidence intervals or standard deviations. The right panel summarizes the separate qualitative E03 comparison.')
     edges=pd.read_csv(tables/'metabolic_gene_edges.csv')
     fig,ax=plt.subplots(figsize=(10,5))
     pos={'diazepam':(0,2.5),'lorazepam':(0,.4),'fluvoxamine':(4,1.5),

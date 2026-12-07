@@ -24,9 +24,15 @@ Solar Pro4가 매 단계에서 영문 원고 전체를 작성한다. 첨부한 �
 
 초록은 질문·방법·결과·의미를 요약하고 1절은 후보 선정의 이유를 전개한다. 초록의 연속 문장을 1절 첫 문단에 복사하지 않는다. 동일한 식별자·핵심 사실을 필요한 곳에 재사용할 수 있지만, 본문은 해당 절에 필요한 새로운 연결과 해석을 제공한다.
 
+초록은 핵심 두 조합의 연구 질문, 실제 ID 연결·assay 비교·출처 제외 방법, 이번 계산 결과와 제한된 결론을 전달한다. 데이터베이스 아홉 곳의 전체 이름과 엄격 필터의 모든 술어는 각각 표 2와 그림 2에 둔다. Alprazolam 확장의 연구별 표본·평가변수 설명은 5절과 표 3에 배치한다. 초록이 이 상세 설명을 다시 수행할 필요는 없다.
+
+모든 위치의 관찰 설명에는 같은 출처 범위를 적용한다. E16은 한 외래환자 표본에서 유전형과 PK를 함께 측정했다. E17은 별도 건강인 표본에서 PK와 정신운동을 함께 측정했다. 두 연구에 모두 PK가 있으므로 유전형과 PK 자체가 서로 다른 표본에서 왔다고 쓰지 않는다. 표 3은 E01의 원래 평균을, 그림 3은 그 평균에서 계산한 두 비율을 표시한다. 그림의 표시 값을 평균이라고 부르지 않는다.
+
+PubChem 연결 역할은 `pubchem_form_scope`의 실제 추출 범위에 근거한다. INCB 기준 물질 여섯 개는 각각 한 형태의 CID·전체 InChIKey를 대조했다. 두 형태를 수집한 대상은 외부 상대약 fluvoxamine이며 유리형 CID 5324346과 maleate CID 9560989를 구별했다. 이 관찰은 다른 염 형태가 존재하지 않는다는 뜻이 아니다.
+
 ## Source and citation discipline
 
-문단·표·캡션의 `citation_ids`에는 `citation_registry`의 문자열 ID를 최소 8종 사용한다. 코드가 번호와 원본 서지정보를 처리한다. 연구별 표 셀에 해당 ID를 넣을 수 있다. 본문에 없는 관련 논문을 덧붙이거나 PMID에서 인용 번호를 유추하지 않는다. 각 인용은 인접한 주장을 직접 지지해야 한다.
+문단·표·캡션의 `citation_ids`에는 `citation_registry`의 문자열 ID를 최소 8종 사용한다. 코드가 번호와 원본 서지정보를 처리한다. 연구별 표 셀에 해당 ID를 넣을 수 있다. 본문에 없는 관련 논문을 덧붙이거나 PMID에서 인용 번호를 유추하지 않는다. 각 인용은 인접한 주장을 직접 지지해야 한다. JSON 예시의 인용 목록은 해당 절의 가능한 출처다. 실제로 설명하지 않은 출처는 문단의 citation_ids에서 제외하고, 여러 주제가 있는 문단은 각 주장에 맞는 번호를 그 문장에 붙인다.
 
 `citation_ids: []`는 프로젝트의 선정 판단·계산·미검증 설계·실행 및 저자성에 사용할 수 있다. 프로젝트 데이터의 집계와 실행 명령에 임상 연구 인용을 붙이지 않는다. 공식 DB 문서는 검색 방법과 해당 데이터 해석을 뒷받침한다. 이번 추출의 건수는 로컬 집계가 근거다.
 
@@ -92,7 +98,7 @@ Alprazolam 확장은 INCB/PubChem과 문헌 근거를 사용한다. 그림 1A는
 
 ## Section 3: assay eligibility and source dependence
 
-이 절은 약 200–260단어의 한 문단으로 구성한다. 맥락 수와 구성원은 `profile_context_counts`, `shared_context_members` 표로 확인한다. 약물별 행 수로 공유 맥락의 구성원을 추측하지 않는다. 본문은 엄격 조건에서 비교 맥락이 사라지는 서로 다른 이유와 조건·출처 의존성을 해석하고, 이 발견이 최종 해석 기준을 어떻게 바꾸는지 연결한다. 그림 2에 보이는 모든 수치를 문장으로 다시 쓰지 않는다. 아래 사실 목록은 검수용이며 모두 본문에 나열할 의무가 없다. 대안 기준의 실제 차이, 공유 맥락이 개별 약물 시험이라는 점, 하나의 출처가 두 결과를 동시에 좌우한다는 연결은 보존한다.
+이 절은 약 160–200단어의 한 문단으로 구성한다. 완전한 엄격 필터 술어는 그림 2에 표시한다. 본문은 약물별 적격 기록 부재와 공유 맥락 불일치의 차이, AC50 맥락과 출처 제외 결과의 연결, 그 연결이 후보 판단에 미치는 의미를 각각 한 번 설명한다. 맥락 수와 구성원은 `profile_context_counts`, `shared_context_members` 표로 확인한다. 약물별 행 수로 공유 맥락의 구성원을 추측하지 않는다. 본문은 엄격 조건에서 비교 맥락이 사라지는 서로 다른 이유와 조건·출처 의존성을 해석하고, 이 발견이 최종 해석 기준을 어떻게 바꾸는지 연결한다. 그림 2에 보이는 모든 수치를 문장으로 다시 쓰지 않는다. 아래 사실 목록은 검수용이며 모두 본문에 나열할 의무가 없다. 대안 기준의 실제 차이, 공유 맥락이 개별 약물 시험이라는 점, 하나의 출처가 두 결과를 동시에 좌우한다는 연결은 보존한다.
 
 - 820 is a coverage count of human-target binding/functional records with mixed activity statuses. It is not an active-hit count or a participant/trial count. Active annotations do exist in these records; never imply that all 820 are inactive.
 - Strict filter: Ki/Kd/IC50/EC50, relation exactly '=', positive values expressed in nM, blank or Manually validated validity status, and potential duplicates excluded. The rule accepts either validity status. All 50 retained records in this extract have blank validity status. There are ZERO comparable individually-tested shared assay contexts. The complete checked predicate appears in Figure 2.
@@ -161,7 +167,15 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 
 그림 3 왼쪽의 두 비율(M01/M02)은 모두 E01의 보고 평균에서 계산했다. E03은 오른쪽의 정성적 비교 관찰이며 수치 비율의 원천이 아니다. 두 패널은 서로 다른 연구를 다루지만 두 계산 비율의 연구 원천은 하나다. E01의 p값은 조건 간 차이에 관한 것이며 비율의 정밀도 지표가 아니다. 그림 3의 캡션은 이 출처와 표시 단위를 유지한다.
 
-그림 5 캡션의 사실: clinical_evidence_matrix의 약물 행은 diazepam, lorazepam, fluvoxamine, alprazolam이다. 열은 pair PK, pair cognition, drug-specific PGx, pair-by-genotype outcome이다. 셀은 근거 유형을 표시한다. E03의 lorazepam PK와 인지 결과는 같은 연구에서 라벨에 보고됐다 [15]. Alprazolam PK 관찰은 E16과 E17에 모두 있고, 정신운동 결과는 E17, 유전형별 농도 변화 변동성은 E16에 속한다 [5,2]. E17의 PK와 정신운동 결과는 같은 연구·표본에서 나왔다 [2]. E16의 PK와 유전형 측정은 별도의 정신과 외래환자 표본에서 나왔다 [5]. Diazepam E01과 lorazepam E03은 서로 다른 약물 조합의 별도 연구이며, alprazolam E16 유전형 표본은 E17 표본과 별개다 [1,15,5,2]. 캡션에는 그림 읽는 법과 이 근거의 범위를 설명한다.
+그림 5는 네 약물과 네 근거 유형의 범주 행렬이다. 행·열과 범례를 읽는 방법을 간단히 설명하고 다음 출처별 공동 측정 관계를 확인한다. 아래는 검수 표이며 세 행을 여러 문장으로 반복 번역하는 지시가 아니다.
+
+| 출처 | 동일 표본에서 관찰한 항목 | 표본의 구분 |
+| --- | --- | --- |
+| E03 [15] | lorazepam PK와 인지 결과 | fluvoxamine 라벨에 기술된 별도 연구 |
+| E16 [5] | alprazolam PK와 CYP2C19 유전형별 농도 변화 변동성 | 정신과 외래환자 23명 |
+| E17 [2] | alprazolam PK와 정신운동 결과 | E16과 다른 건강한 남성 60명 |
+
+캡션은 이 관계와 핵심 조합의 유전형별 임상 위해 미확립을 한 번씩만 설명한다. 이미 설명한 E16/E17 차이를 다시 문장 끝에 덧붙이지 않는다. 다른 상대약 연구·가이드라인 인용 [4,6,10]을 쓰면 개별 약물 PGx 열을 설명하는 바로 그 문구에 붙인다. 그림 4의 결측과 수치 0의 차이도 캡션 한 곳에서만 설명한다.
 
 ## Section 6: conclusions and testable next question
 
@@ -186,8 +200,8 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
   "identity_scope":{"incb_pubchem":["alprazolam","codeine","diazepam","lorazepam","methadone","methylphenidate"],"chembl":["diazepam","fluvoxamine","lorazepam"],"external_partner":"fluvoxamine"}
  },
  "sections":[
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"columns":[], "rows":[], "note":"Identity lookup 2026-11-30 UTC. Yellow List: 197 rows. Green List: 176 rows. Six INCB anchors were selected from 373 list rows. List rows can refer to the same compound. External fluvoxamine (PubChem CID 5324346) has no classroom INCB row. Full InChIKeys match for the selected INCB anchors. Free and salt forms have separate identifiers.", "citation_ids":["16","23","24"]}, "figures":[]},
-  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","20","23","1"]}], "table":{"columns":["Source","Extracted information","Connection/use"], "rows":[
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["1","15","2","5"]},{"text":"", "citation_ids":["3","12","14","13","7"]}], "table":{"columns":[], "rows":[], "note":"Identity lookup 2026-11-30 UTC. Yellow List: 197 rows. Green List: 176 rows. Six INCB anchors were selected from 373 list rows. List rows can refer to the same compound. External fluvoxamine (PubChem CID 5324346) has no classroom INCB row. Full InChIKeys match for the selected INCB anchors. External fluvoxamine has separate free-form (CID 5324346) and maleate (CID 9560989) records.", "citation_ids":["16","23","24"]}, "figures":[]},
+  {"heading":"", "paragraphs":[{"text":"", "citation_ids":["4","16","17","18","19","20","23","24"]}], "table":{"columns":["Source","Extracted information","Connection/use"], "rows":[
    {"source":"Classroom crosswalk","connection":"","citation_ids":["23","24"]},
    {"source":"PubChem","connection":"","citation_ids":["16"]},
    {"source":"ChEMBL","connection":"","citation_ids":["17"]},

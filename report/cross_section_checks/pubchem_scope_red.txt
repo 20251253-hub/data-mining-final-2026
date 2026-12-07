@@ -1,0 +1,77 @@
+EEEEEEEE
+======================================================================
+ERROR: test_base_name_or_full_inchikey_disagreement_rejects (experiment.tests.test_pubchem_form_scope.PubChemFormScopeTests.test_base_name_or_full_inchikey_disagreement_rejects) (field='input_name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_pubchem_form_scope.py", line 46, in test_base_name_or_full_inchikey_disagreement_rejects
+    digest_builder.pubchem_form_scope(source, self.identity)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'skill.build_report_digest' has no attribute 'pubchem_form_scope'
+
+======================================================================
+ERROR: test_base_name_or_full_inchikey_disagreement_rejects (experiment.tests.test_pubchem_form_scope.PubChemFormScopeTests.test_base_name_or_full_inchikey_disagreement_rejects) (field='inchikey')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_pubchem_form_scope.py", line 46, in test_base_name_or_full_inchikey_disagreement_rejects
+    digest_builder.pubchem_form_scope(source, self.identity)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'skill.build_report_digest' has no attribute 'pubchem_form_scope'
+
+======================================================================
+ERROR: test_closing_anchor_crosswalk_identity_is_still_required (experiment.tests.test_pubchem_form_scope.PubChemFormScopeTests.test_closing_anchor_crosswalk_identity_is_still_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_pubchem_form_scope.py", line 63, in test_closing_anchor_crosswalk_identity_is_still_required
+    digest_builder.pubchem_form_scope(self.pubchem, audit)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'skill.build_report_digest' has no attribute 'pubchem_form_scope'
+
+======================================================================
+ERROR: test_missing_or_duplicate_cids_and_audit_rows_reject (experiment.tests.test_pubchem_form_scope.PubChemFormScopeTests.test_missing_or_duplicate_cids_and_audit_rows_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_pubchem_form_scope.py", line 36, in test_missing_or_duplicate_cids_and_audit_rows_reject
+    digest_builder.pubchem_form_scope(source, self.identity)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'skill.build_report_digest' has no attribute 'pubchem_form_scope'
+
+======================================================================
+ERROR: test_one_form_per_anchor_and_two_only_for_external_partner (experiment.tests.test_pubchem_form_scope.PubChemFormScopeTests.test_one_form_per_anchor_and_two_only_for_external_partner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_pubchem_form_scope.py", line 26, in test_one_form_per_anchor_and_two_only_for_external_partner
+    self.assertEqual(digest_builder.pubchem_form_scope(self.pubchem, self.identity), {
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'skill.build_report_digest' has no attribute 'pubchem_form_scope'
+
+======================================================================
+ERROR: test_salt_reassignment_or_partner_list_membership_rejects (experiment.tests.test_pubchem_form_scope.PubChemFormScopeTests.test_salt_reassignment_or_partner_list_membership_rejects) (field='input_name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_pubchem_form_scope.py", line 53, in test_salt_reassignment_or_partner_list_membership_rejects
+    digest_builder.pubchem_form_scope(source, self.identity)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'skill.build_report_digest' has no attribute 'pubchem_form_scope'
+
+======================================================================
+ERROR: test_salt_reassignment_or_partner_list_membership_rejects (experiment.tests.test_pubchem_form_scope.PubChemFormScopeTests.test_salt_reassignment_or_partner_list_membership_rejects) (field='inchikey')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_pubchem_form_scope.py", line 53, in test_salt_reassignment_or_partner_list_membership_rejects
+    digest_builder.pubchem_form_scope(source, self.identity)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'skill.build_report_digest' has no attribute 'pubchem_form_scope'
+
+======================================================================
+ERROR: test_salt_reassignment_or_partner_list_membership_rejects (experiment.tests.test_pubchem_form_scope.PubChemFormScopeTests.test_salt_reassignment_or_partner_list_membership_rejects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\notebook\2-2_epdlxjakdlsld\experiment\tests\test_pubchem_form_scope.py", line 57, in test_salt_reassignment_or_partner_list_membership_rejects
+    digest_builder.pubchem_form_scope(self.pubchem, audit)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'skill.build_report_digest' has no attribute 'pubchem_form_scope'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.031s
+
+FAILED (errors=8)

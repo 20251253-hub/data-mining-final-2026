@@ -67,6 +67,27 @@ UNSUPPORTED_GENOTYPE_ABSENCE = re.compile(
     r'\bNeither\s+E01\s+nor\s+E03\s+(?:measured|tested|assessed)\s+genotyp\w*\b',
     re.IGNORECASE,
 )
+GENOTYPE_PK_SEPARATED = re.compile(
+    r'\balprazolam(?:[- /]fluvoxamine)?\s+(?:genotype\s+and\s+(?:PK|pharmacokinetic)|'
+    r'(?:PK|pharmacokinetic)\s+and\s+genotype)\s+(?:data|observations?|measurements?)\s+'
+    r'(?:(?:come|came|are|were)\s+)?from\s+(?:distinct|different|separate)\s+(?:samples?|cohorts?)\b', re.I,
+)
+FIGURE3_MEANS_REFERENCE = re.compile(
+    r'\b(?:the\s+)?(?:E01\s+)?(?:quantitative|absolute|reported)\s+means'
+    r'(?:\s+(?:for|from)\s+E01)?\s+(?:are|were)\s+'
+    r'(?:(?:presented|shown|plotted|displayed)\s+)?in\s+[^.;!?]{0,70}\bFigure\s+3\b|'
+    r'\bFigure\s+3\s+(?:shows?|plots?|displays?)\s+(?:the\s+)?'
+    r'(?:quantitative|absolute|reported)\s+means\b', re.I,
+)
+PLOTTED_MEANS = re.compile(
+    r'\b(?:confidence\s+intervals?|standard\s+deviations?|uncertainty)\b[^.;!?]{0,110}'
+    r'\bplotted\s+means\b|\bplotted\s+means\b', re.I,
+)
+ANCHOR_FORM_COMPARISON = re.compile(
+    r'\b(?:distinguish(?:es|ed)?|compar(?:e|es|ed)|separat(?:e|es|ed))\s+'
+    r'(?:the\s+)?free[- ]base\s+and\s+salt\s+forms\s+for\s+'
+    r'(?:the\s+)?(?:selected\s+)?INCB\s+(?:anchors|substances|compounds)\b', re.I,
+)
 
 
 def complete_sentences(value):
@@ -284,6 +305,51 @@ def figure_source_issues(content, digest):
                            'both E16 and E17 contribute PK evidence.')
 
 
+def cross_section_source_issues(content, digest):
+    ownership = digest.get('figure_endpoint_ownership', {})
+    endpoints = ownership.get(FIGURE5_PATH, {}).get('endpoints', {})
+    joint_genotype_pk = ('E16' in endpoints.get('pair_pk', [])
+                         and endpoints.get('genotype_pk_variability') == ['E16'])
+    ratios = ownership.get(FIGURE3_PATH, {}).get('ratio_endpoints', [])
+    e01_ratios = len(ratios) == 2 and {row.get('evidence_id') for row in ratios} == {'E01'}
+    forms = digest.get('pubchem_form_scope', {})
+    known_form_scope = (forms.get('captured_forms_per_anchor') == 1
+                        and forms.get('incb_anchor_count') == 6 and forms.get('pubchem_records') == 8
+                        and forms.get('external_partner') == 'fluvoxamine'
+                        and forms.get('external_partner_forms') == {'free_form': '5324346', 'maleate_salt': '9560989'})
+    for path, value in manuscript_fields(content):
+        if joint_genotype_pk and any(affirmative_matches(GENOTYPE_PK_SEPARATED, value)):
+            yield record_issue(path, 'E16 jointly measured alprazolam PK and genotype in the same outpatient '
+                               'sample. E17 adds PK and psychomotor observations in a different sample. '
+                               'Distinguish the studies without separating endpoint types measured together.')
+        wrong_quantity = False
+        if e01_ratios:
+            for clause, match in affirmative_matches(FIGURE3_MEANS_REFERENCE, value):
+                before = clause[:match.start()]
+                if not re.search(r'\bratios?\b|\bnot\s+(?:in\s+)?Figure\s+3\b', match[0], re.I) and not re.search(
+                        r'\bratios?\s+of\s+(?:E01\s+)?$', before, re.I):
+                    wrong_quantity = True
+            if path == 'sections[3].figures[0].caption':
+                wrong_quantity |= any(not re.search(r'\b(?:no|not|without)\s+$', clause[:match.start()], re.I)
+                                      for clause, match in affirmative_matches(PLOTTED_MEANS, value))
+        if wrong_quantity:
+            yield record_issue(path, 'Table 3 gives the original E01 means. Figure 3 plots two ratios '
+                               'calculated from those means and a separate qualitative E03 panel. '
+                               'The E01 abstract does not report CI or SD for its means; do not call the plotted values means.')
+        if known_form_scope:
+            for clause, match in affirmative_matches(ANCHOR_FORM_COMPARISON, value):
+                capability = re.search(r'\b(?:cannot|can\s+not|can|may|could|is able to|can be used to)'
+                                       r'(?:\s+\w+ly)?\s+$|'
+                                       r'\b(?:can|may|could|cannot)\s+[^,;.!?]{1,55}\s+and\s+$',
+                                       clause[:match.start()], re.I)
+                if not capability:
+                    yield record_issue(path, 'The extract captures one PubChem form per INCB anchor. '
+                                       'The paired free-form/maleate records belong to external fluvoxamine '
+                                       '(CIDs 5324346/9560989). General database capability does not establish '
+                                       'a paired-form comparison for the selected anchors.')
+                    break
+
+
 def collect_report_issues(content, digest):
     """Report each recognized issue at its authored field without altering the response."""
     if not isinstance(content, dict) or content.get('schema_version') != 9:
@@ -294,6 +360,7 @@ def collect_report_issues(content, digest):
         issues.append(record_issue('abstract', 'State the published observation and the project result '
                                    'directly; this sentence describes how the manuscript presents findings.'))
     issues.extend(figure_source_issues(content, digest))
+    issues.extend(cross_section_source_issues(content, digest))
     issues.extend(reporting_scope_issues(content, digest))
     issues.extend(repeated_opening_issues(content))
     issues.extend(clinical_role_citation_issues(content, digest))
