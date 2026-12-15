@@ -28,7 +28,7 @@ class DraftWordStatisticsTests(unittest.TestCase):
         sample['sections'][3]['table']['rows'][0]['observed_finding'] = 'Not counted in caption or table prose.'
         sample['sections'][2]['figures'][0]['caption'] = 'Nor are caption words counted in the narrative budget.'
         result = self.diagnostics(sample)
-        self.assertEqual(result['schema_version'], 2)
+        self.assertEqual(result['schema_version'], 3)
         self.assertEqual(result['narrative_word_counts'], {
             'abstract_words': 4, 'section_paragraph_words': [3, 2, 3, 4, 5, 6], 'paragraphs_words': 23,
             'design_notes_words': 7, 'combined_words': 30, 'target_words': {'min': 1200, 'max': 1350},

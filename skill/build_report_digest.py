@@ -29,9 +29,15 @@ ANALYSIS_SCOPE_FACTS = {
     },
     'screened_target_coverage': {
         'unit': 'shared screened target IDs for each drug pair',
-        'check': 'coverage before and after exclusion of one source group from the full screening extract',
-        'scope_limit': 'all screened activity records, including inactive records; separate from the strict-eligible subset',
+        'check': 'coverage before and after exclusion of one study/document group within the ChEMBL extract',
+        'scope_limit': 'all screened activity records, including inactive records; separate from the strict-eligible subset '
+                       'and from deletion of databases in the integrated project',
         'source_tables': ['experiment/results/tables/leave_one_source_group_out.csv'],
+        'exclusion_group': {
+            'unit': 'within-ChEMBL study/document group',
+            'key_precedence': ['PMID', 'DOI', 'ChEMBL document ID'],
+        },
+        'outcome_unit': 'shared screened target IDs for each drug pair',
     },
     'clinical_claim_support': {
         'unit': 'included evidence records supporting each clinical claim',
@@ -185,22 +191,40 @@ def chembl_form_coverage(molecules, form_coverage, activity_audit, total):
     return result
 
 
+def reviewed_figure3_source(clinical, evidence):
+    matching = [row for row in clinical if row['evidence_id'] == evidence]
+    if len(matching) != 1:
+        raise ValueError(f'Expected one reviewed clinical evidence record for {evidence}.')
+    projection = {field: matching[0][field] for field in FIGURE3_REVIEWED_SOURCE_FIELDS}
+    serialized = json.dumps(projection, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    if hashlib.sha256(serialized).hexdigest() != FIGURE3_REVIEWED_SOURCE_HASHES[evidence]:
+        raise ValueError(f'Figure 3 review scope or source provenance changed for {evidence}.')
+    return projection
+
+
 def figure3_source_scope(clinical):
     """Record the limits of the E01 abstract and E03 label excerpts reviewed."""
-    sources = {row['evidence_id']: row for row in clinical}
     result = {}
-    for evidence, reviewed_hash in FIGURE3_REVIEWED_SOURCE_HASHES.items():
-        row = sources[evidence]
-        projection = {field: row[field] for field in FIGURE3_REVIEWED_SOURCE_FIELDS}
-        serialized = json.dumps(projection, sort_keys=True, separators=(',', ':')).encode('utf-8')
-        if hashlib.sha256(serialized).hexdigest() != reviewed_hash:
-            raise ValueError(f'Figure 3 review scope or source provenance changed for {evidence}.')
+    for evidence in FIGURE3_REVIEWED_SOURCE_HASHES:
+        projection = reviewed_figure3_source(clinical, evidence)
         result[evidence] = {
             **{field: projection[field] for field in ('review_scope', 'source_locator', 'citation_id')},
             'clinical_harm_incidence_estimate_available_in_reviewed_source': False,
             'whole_study_measurement': 'unknown',
         }
     return result
+
+
+def clinical_comparison_scope(clinical):
+    """Project the adjudicated statistic of the included E01 abstract without adding a measurement."""
+    reviewed = reviewed_figure3_source(clinical, 'E01')
+    return {'E01': {
+        **{field: reviewed[field] for field in ('citation_id', 'review_scope', 'source_locator', 'source_url')},
+        'reported_comparison': 'between-condition comparison of parent-drug geometric mean peak concentrations',
+        'reported_result': 'did not differ significantly',
+        'ratio_test_reported_in_reviewed_source': False,
+        'whole_study_test_method': 'unknown',
+    }}
 
 
 def genotype_reporting_scope(clinical, registry):
@@ -340,6 +364,9 @@ def analysis_scope_facts(summary, audit, profiles, profile_counts, leaveout):
         raise ValueError('Strict context and activity audit populations disagree.')
     if {row['scope'] for row in leaveout} != {'all_screened_targets_including_inactive'}:
         raise ValueError('Source-group exclusions must use all screened activity records, including inactive records.')
+    if any(not re.fullmatch(r'(?:PMID:\d+|DOI:\S+|DOCUMENT:CHEMBL\d+)', row['excluded_source_group'])
+           for row in leaveout):
+        raise ValueError('Source-group exclusions must identify a PMID, DOI or ChEMBL document group.')
     scope = {name: dict(facts) for name, facts in ANALYSIS_SCOPE_FACTS.items()}
     scope['strict_assay_eligibility']['input_population'] = {
         'human_target_activity_records': screened,
@@ -352,6 +379,7 @@ def analysis_scope_facts(summary, audit, profiles, profile_counts, leaveout):
         'aligned_individual_assay_contexts': 'matched assay contexts',
     }
     scope['screened_target_coverage']['input_population'] = {
+        'source_database': 'ChEMBL',
         'human_target_activity_records': screened,
         'inactive_records_included': True,
         'source_exclusions': len(leaveout),
@@ -524,6 +552,7 @@ def build_digest():
          'analysis_summary':summary,
          'analysis_scope_facts':analysis_scope_facts(summary, tables['activity_filter_audit'], profiles, counts, loo),
          'figure3_source_scope':figure3_source_scope(clinical),
+         'clinical_comparison_scope':clinical_comparison_scope(clinical),
          'genotype_reporting_scope':genotype_reporting_scope(clinical, registry),
          'figure_endpoint_ownership':endpoint_ownership,
          'pubchem_form_scope':pubchem_forms,

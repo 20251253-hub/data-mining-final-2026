@@ -18,13 +18,13 @@ if __package__:
     from .compose_report_v9 import (
         COMPOSER_PATH, COMPOSER_DEPENDENCIES, FRESH_SCHEMA_VERSION, compose, composition_manifest, figure_caption_body,
     )
-    from .report_issue_checks import collect_report_issues
+    from .report_issue_checks import collect_editorial_hints, collect_report_issues
 else:
     import compose_report_v8
     from compose_report_v9 import (
         COMPOSER_PATH, COMPOSER_DEPENDENCIES, FRESH_SCHEMA_VERSION, compose, composition_manifest, figure_caption_body,
     )
-    from report_issue_checks import collect_report_issues
+    from report_issue_checks import collect_editorial_hints, collect_report_issues
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = 'upstage/solar-pro4'
@@ -738,14 +738,16 @@ def draft_diagnostics(raw: bytes, digest_bytes: bytes):
     """Diagnose an authenticated draft without repairing or replacing its text."""
     evidence = json.loads(digest_bytes)
     result = {
-        'schema_version': 2, 'draft_sha256': hashlib.sha256(raw).hexdigest(),
+        'schema_version': 3, 'draft_sha256': hashlib.sha256(raw).hexdigest(),
         'digest_sha256': hashlib.sha256(digest_bytes).hexdigest(), 'status': 'pass', 'issues': [],
-        'narrative_word_counts': None,
+        'narrative_word_counts': None, 'editorial_hints': None,
     }
     phase = 'decode'
     try:
         content = json.loads(raw)
         result['narrative_word_counts'] = narrative_word_counts(content)
+        if result['narrative_word_counts'] is not None:
+            result['editorial_hints'] = collect_editorial_hints(content)
         phase = 'compose'
         result['issues'].extend(collect_report_issues(content, evidence))
         doc = compose(content, evidence)

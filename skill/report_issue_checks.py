@@ -99,7 +99,51 @@ ABSTRACT_PRESENTATION_LEAK = re.compile(
 )
 MANUSCRIPT_FOCUS = re.compile(
     r'\b(?:the|this)\s+(?:text|manuscript|paragraph|section)\s+'
-    r'(?:focuses?|concentrates?)\s+on\b', re.IGNORECASE,
+    r'(?:(?:focuses?|concentrates?)\s+on\b|'
+    r'(?:retains?|selects?|keeps?|presents?)\s+(?:(?:just|only)\s+)?(?:one|a\s+single)\s+'
+    r'(?:channel\s+)?contrast\b)', re.IGNORECASE,
+)
+DATABASE_EXCLUSION = re.compile(
+    r'\bsource[- ](?:group\s+)?exclusions?\s+(?:across|from|of)\s+'
+    r'(?:all\s+)?(?:the\s+)?(?:nine|9)\s+(?:integrated\s+)?(?:sources|databases)\b|'
+    r'\b(?:one\s+of\s+(?:the\s+)?(?:nine|9)|(?:whole|entire))\s+databases?\s+'
+    r'(?:was|were|is|are)\s+(?:removed|excluded)\b|'
+    r'\b(?:remove[ds]?|exclud(?:e[ds]?|ing)|removing)\s+(?:each|one)\s+(?:data\s+)?'
+    r'(?:source|database)\s+(?:(?:in\s+turn|at\s+a\s+time)\s+)?(?:across|from)\s+(?:the\s+)?'
+    r'(?:nine|9)\s+(?:integrated\s+)?(?:sources|databases)\b', re.I,
+)
+DATABASE_EXCLUSION_DENIAL = re.compile(
+    r'\b(?:no|not|rather\s+than|(?:not|never)\s+(?:conduct|perform|run|apply|test|use)|'
+    r'neither\s+(?:the\s+)?(?:methods?|results?)\s+nor\s+(?:the\s+)?(?:methods?|results?)\s+'
+    r'(?:describe[ds]?|report(?:ed|s)?))\s+(?:the\s+)?$', re.I,
+)
+PEAK_CONCENTRATION = (r'(?:(?:parent(?:[- ]drug)?|diazepam)\s+)?'
+                      r'(?:peak(?:\s+(?:plasma\s+)?concentration)?|C\s*max)')
+REPORTED_PEAK_RATIO_TEST = re.compile(
+    rf'\bgeometric[- ]mean\s+ratio\s+(?:of|for)\s+(?:the\s+)?{PEAK_CONCENTRATION}\b'
+    r'\s+(?:(?:was|is)\s+)?(?:not\s+(?:statistically\s+)?significant|'
+    r'(?:statistically\s+)?(?:non[- ]?)?significant)\b|'
+    rf'\b(?:report(?:ed|s)|show(?:ed|s)|found|used)\s+(?:an?\s+)?'
+    r'(?:(?:statistically\s+)?(?:non[- ]?)?significant\s+)?(?:between[- ]condition\s+)?'
+    rf'test\s+of\s+(?:the\s+)?{PEAK_CONCENTRATION}\s+ratio\b', re.I,
+)
+PEAK_RATIO_METHOD_UNCERTAINTY = re.compile(
+    r'\b(?:unclear|unknown|uncertain|unresolved)\s+whether\s+'
+    r'(?:E01|the\s+(?:E01\s+)?(?:study|abstract))\s*$', re.I,
+)
+OTHER_STUDY = re.compile(
+    r'\b(?:(?:another|different|separate) (?:original )?(?:study|trial|analysis)|'
+    r'E(?:03|04|05|06|07|16|17)|(?:lorazepam|alprazolam)(?:[- ]drug)?)\b', re.I,
+)
+CONDITION_P_VALUE = re.compile(
+    r'\bE01(?:\s+abstract\s+reports?)?\s+p[- ]values?\s+(?:for|concern|address|refer\s+to|test)\s+'
+    r'(?:the\s+)?(?:between[- ]condition\s+differences?|condition\s+(?:differences?|comparisons?))\b'
+    r'(?!\s+(?:in|for|of)\b)', re.I,
+)
+METABOLIC_CHANNEL_ONLY = re.compile(
+    r'\b(?:the\s+)?metabolic\s+genes\b(?:(?!\b(?:whereas|but)\b)[^.;!?]){0,85}?'
+    r'\b(?:appear|are|show|have)\s+only\s+(?:in\s+the\s+)?'
+    r'(?:Europe\s*PMC(?:\s+channel)?|literature[- ]channel\s+scores)\b', re.I,
 )
 UNSUPPORTED_GENOTYPE_ABSENCE = re.compile(
     r'\bgenotyp\w+\b[^.;!?]{0,100}?\b(?:was|were|is|are)\s+(?:not|never)\s+'
@@ -422,6 +466,44 @@ def cross_section_source_issues(content, digest):
                     break
 
 
+def authoring_precision_issues(content, digest):
+    coverage = digest.get('analysis_scope_facts', {}).get('screened_target_coverage', {})
+    methods = digest.get('clinical_comparison_scope', {}).get('E01', {})
+    for path, value in manuscript_fields(content):
+        if coverage.get('input_population', {}).get('source_database') == 'ChEMBL' and any(
+                not DATABASE_EXCLUSION_DENIAL.search(clause[:match.start()])
+                for clause, match in scoped_assertions(DATABASE_EXCLUSION, value)):
+            yield record_issue(path, 'Specify the level of the source exclusion. Each test removed one study or '
+                               'document group within the ChEMBL extract and counted shared target IDs; '
+                               'this was separate from the integration of nine data sources.')
+        if methods.get('ratio_test_reported_in_reviewed_source') is False and any(
+                not PEAK_RATIO_METHOD_UNCERTAINTY.search(clause[:match.start()]) and (
+                    re.search(r'\b(?:E01|diazepam|7955810)\b', clause, re.I) or not OTHER_STUDY.search(clause))
+                for clause, match in scoped_assertions(REPORTED_PEAK_RATIO_TEST, value)):
+            yield record_issue(path, 'The included E01 abstract reports a nonsignificant difference between '
+                               'condition-specific parent-drug geometric mean peak concentrations. '
+                               'It does not report a ratio test; the whole-study test method is unknown.')
+        if any(scoped_assertions(MANUSCRIPT_FOCUS, value)):
+            yield record_issue(path, 'This sentence describes a manuscript content decision. State the observed '
+                               'source-channel distribution and its scientific interpretation directly.')
+
+
+def collect_editorial_hints(content):
+    """Identify demonstrated same-field repetition without treating it as a validation error."""
+    hints = []
+    for path, value in manuscript_fields(content):
+        for pattern, name, description in (
+            (CONDITION_P_VALUE, 'p_value_scope_repetition', 'E01 p-values concern condition differences'),
+            (METABOLIC_CHANNEL_ONLY, 'metabolic_channel_repetition', 'the selected metabolic genes have Europe PMC-only scores'),
+        ):
+            matches = sum(1 for _ in scoped_assertions(pattern, value))
+            if matches > 1:
+                hints.append({'path': path, 'kind': name, 'message': (
+                    f'This field states more than once that {description}. Keep one statement '
+                    'and preserve distinct observations and source limitations.')})
+    return sorted(hints, key=lambda hint: (hint['path'], hint['kind']))
+
+
 def collect_report_issues(content, digest):
     """Report each recognized issue at its authored field without altering the response."""
     if not isinstance(content, dict) or content.get('schema_version') != 9:
@@ -436,10 +518,7 @@ def collect_report_issues(content, digest):
     issues.extend(reporting_scope_issues(content, digest))
     issues.extend(repeated_opening_issues(content))
     issues.extend(clinical_role_citation_issues(content, digest))
-    for path, value in manuscript_fields(content):
-        if any(affirmative_matches(MANUSCRIPT_FOCUS, value)):
-            issues.append(record_issue(path, 'This sentence describes the manuscript focus. State the observed '
-                                       'source-channel distribution and its scientific interpretation directly.'))
+    issues.extend(authoring_precision_issues(content, digest))
     denominator = denominator_pattern(digest)
     if denominator:
         pattern, eligible, screened = denominator

@@ -100,7 +100,7 @@ Alprazolam 확장은 INCB/PubChem과 문헌 근거를 사용한다. 그림 1A는
 
 ## Section 3: assay eligibility and source dependence
 
-이 절은 약 160–200단어의 한 문단으로 구성한다. 완전한 엄격 필터 술어는 그림 2에 표시한다. 본문은 약물별 적격 기록 부재와 공유 맥락 불일치의 차이, AC50 맥락과 출처 제외 결과의 연결, 그 연결이 후보 판단에 미치는 의미를 각각 한 번 설명한다. 맥락 수와 구성원은 `profile_context_counts`, `shared_context_members` 표로 확인한다. 약물별 행 수로 공유 맥락의 구성원을 추측하지 않는다. 본문은 엄격 조건에서 비교 맥락이 사라지는 서로 다른 이유와 조건·출처 의존성을 해석하고, 이 발견이 최종 해석 기준을 어떻게 바꾸는지 연결한다. 그림 2에 보이는 모든 수치를 문장으로 다시 쓰지 않는다. 아래 사실 목록은 검수용이며 모두 본문에 나열할 의무가 없다. 대안 기준의 실제 차이, 공유 맥락이 개별 약물 시험이라는 점, 하나의 출처가 두 결과를 동시에 좌우한다는 연결은 보존한다.
+이 절은 약 160–200단어의 한 문단으로 구성한다. 약물별 적격 기록 부재와 공유 맥락 불일치, AC50 맥락과 출처 제외 결과가 연결되는 이유를 해석한다. 맥락 수와 구성원은 `profile_context_counts`, `shared_context_members` 표로 확인하며, 약물별 행 수로 구성원을 추측하지 않는다. 완전한 필터와 상세 수치는 그림 2에 표시된다. 문단의 마지막 판단은 이 출처 의존성이 후보 해석에 주는 의미를 한 번 설명한다. 아래 사실 목록 전체를 본문에서 열거할 필요는 없다.
 
 - 820 is a coverage count of human-target binding/functional records with mixed activity statuses. It is not an active-hit count or a participant/trial count. Active annotations do exist in these records; never imply that all 820 are inactive.
 - Strict filter: Ki/Kd/IC50/EC50, relation exactly '=', positive values expressed in nM, blank or Manually validated validity status, and potential duplicates excluded. The rule accepts either validity status. All 50 retained records in this extract have blank validity status. There are ZERO comparable individually-tested shared assay contexts. The complete checked predicate appears in Figure 2.
@@ -110,7 +110,7 @@ Alprazolam 확장은 INCB/PubChem과 문헌 근거를 사용한다. 그림 1A는
 
 두 대안을 함께 요약할 때는 각각의 `study_key`를 구분한다. AC50 맥락과 공유 표적 겹침 감소의 공통 출처는 PMID 37468498이다. 품질 표지 대안의 맥락은 별도 연구인 PMID 8978853에서 왔다.
 - This analysis groups records of compounds tested individually by assay, target, endpoint, unit and source. Its zero-context result measures the availability of aligned individual-compound measurements under the strict filter. Combination-trial evidence comes from the separate literature and label review in Section 4.
-- Source-group removal is a separate analysis of all 820 screened activity records, including inactive records. For each drug pair it counts shared screened target identifiers before and after a source-group exclusion. Removing PMID 37468498 lowers coverage from 61 to 14 and from 59 to 12 for the two fluvoxamine pairs. This reference also supplies the AC50-profile context. Both analyses start from the same 820 records: strict context matching uses the 50 eligible records, whereas source-group removal uses all 820 and counts shared target identifiers.
+- Source-group removal operates within the ChEMBL extract of all 820 screened activity records, including inactive records. One study/document group is removed at a time, using its PMID, DOI or ChEMBL document key. The outcome is the number of shared screened target IDs for each drug pair. This is distinct from integrating nine online data sources. Removing PMID 37468498 lowers the two fluvoxamine-pair target overlaps from 61 to 14 and from 59 to 12; that study also supplies the AC50-profile context. Strict assay alignment and this coverage analysis use different eligibility rules.
 
 정량 비교 가능성, 전체 스크리닝 집합의 출처 의존성, 대사 기전과 직접 사람 병용 관찰이 각각 후보 판단에 어떤 정보를 제공하는지 설명한다.
 
@@ -144,21 +144,21 @@ E01의 정량 결과 두 건은 `measurements`의 객체로만 입력한다. `me
 | M01 / E01 | apparent oral clearance | 0.40 | 0.14 | mL/min/kg | p<0.01 |
 | M02 / E01 | elimination half-life | 51 | 118 | hours | p<0.01 |
 
-E01 사실: 건강인 8명의 피험자 내 비교에서 활성 대사체 노출이 증가했다. 모약물 최고 농도의 기하평균 차이는 통계적으로 유의하지 않았다. 이는 값이 변하지 않았거나 동일하다는 관찰·동등성 판정이 아니다. 이 결과를 초록·본문·표·캡션·결론에서 언급할 때마다 통계적 유의성의 범위를 유지한다. 초록에는 평균과 p값이 있고 CI·SD·개별 자료는 없다. 그림 3은 E01의 보고 평균으로 계산한 0.35와 약 2.31의 비율을 보여준다. E02는 같은 E01 연구를 요약한 라벨 기록이다.
+E01 사실: 건강인 8명의 피험자 내 비교에서 활성 대사체 노출이 증가했다. 두 조건의 모약물 최고 농도 기하평균을 비교한 차이는 통계적으로 유의하지 않았다. 검토한 초록은 최고농도 기하평균비의 추정치나 검정 방법·결과를 보고하지 않았다. 불변이나 동등성도 확립되지 않는다. 그림 3에서 계산한 0.35와 약 2.31은 각각 청소율과 반감기 평균의 비율이다. E02는 같은 E01 연구를 재인용한다.
 
 E03: fluvoxamine 제품 라벨 §7.2 [15]가 기술한 별도 건강한 남성 12명 연구다. 약동학적 상호작용은 유의하지 않았다. 병용 시 인지 기능 저하의 관찰 평균은 lorazepam 단독보다 크지 않았다. 이 기술은 두 평균이 같은 경우를 포함하며 인지 저하가 더 작았거나 인지 기능이 향상되었다는 결과를 뜻하지 않는다. Lorazepam 단독에서 인지 기능 저하가 관찰됐다. 원논문 미확인, 동등성·안전성 또는 diazepam 대비 임상 위해는 추정할 수 없다.
 
 E17: 건강한 남성 60명, 20명씩 독립된 세 군에서 alprazolam PK와 정신운동 수행 변화 관찰, 초록에 유전형 층화 결과 미보고. E16: 일본인 정신과 외래환자 23명에서 CYP2C19 대립유전자군과 두 약물 농도 측정. 유전형군별로 달랐던 변동성은 alprazolam의 농도 변화에 해당한다. 평균의 유전형–치료 상호작용 계수와 유전형별 임상 위해는 이 결과와 구별한다. E16과 E17의 참여자 집단은 서로 다르다.
 
-그림 3 왼쪽은 E01의 보고 평균에서 계산한 diazepam 비율이고 오른쪽은 fluvoxamine 제품 라벨 §7.2에서 기술한 별도 lorazepam 비교 결과다 [1,15]. 두 패널은 서로 다른 연구의 결과다. E01 초록의 p값은 두 결과의 통계적 유의성에 관한 값이며 평균이나 비율의 정밀도는 CI·SD가 없어 확인할 수 없다.
+그림 3 왼쪽의 두 비율은 E01의 청소율·반감기 평균에서 계산했다. 오른쪽은 fluvoxamine 제품 라벨 §7.2의 별도 lorazepam 정성 비교 결과다 [1,15]. E01의 p값은 조건 간 차이에 관한 값이고 비율의 정밀도 검정이 아니다. 검토한 초록은 CI·SD·개별 자료를 보고하지 않는다. 캡션에는 이 세 사실을 각각 한 번 설명한다.
 
 ## Section 5: psychiatric and individual-difference interpretation
 
-두 문단 약 220–270단어와 그림 4·5 캡션으로 구성한다. 첫 문단의 주제는 OCD 적응증, 점수·근거의 별도 조회, 채널 대비 한 가지와 해석 범위다. 둘째 문단의 주제는 연구별 PGx 근거와 빈틈이다. E05 [4], E04 [6], E06 [10]의 약물–유전자–근거 관계를 본문 문장으로 설명하고 각 출처를 같은 문단에 붙인다. 이어서 E16 [5]와 E17 [2]의 서로 다른 연구 집단과 결과를 연결하되, 같은 참여자의 유전형별 임상 위해로 해석하지 않는다. 그림 5의 행·열·범례 설명은 캡션에만 둔다. 첫 문단에는 대사 유전자와 GABA 유전자의 채널 대비 한 가지를 선택하고 전체 유전자·점수 목록은 그림 4에 맡긴다.
+두 문단 약 220–270단어와 그림 4·5 캡션으로 구성한다. 첫 문단은 OCD 적응증과 Open Targets의 채널별 근거 분포가 뜻하는 바를 해석한다. 둘째 문단은 E05 [4], E04 [6], E06 [10]의 약물–유전자–근거 관계를 설명하고 각 출처를 붙인다. 이어 E16 [5]와 E17 [2]의 서로 다른 참여자·평가변수를 구분한다. 그림 4 캡션은 축·척도·결측과 해석 한계, 그림 5 캡션은 범주 행렬과 연구별 공동 측정 관계를 설명한다. 글의 분량이나 편집상 선택을 연구 결과처럼 서술하지 않는다.
 
 The OCD indication comes from [15]. For MONDO_0008114, Open Targets association datasourceScores and individual evidence records were retrieved through separate API queries [20]. The project retained 302 evidence records; it used the separately retrieved scores as supplied by Open Targets. The project did not calculate those scores from the 302 records or establish that these records are their complete scoring inputs. Scores summarize database associations; evidence-row counts describe the retrieved subset. Neither gives causal probabilities or adverse-event risks. Missing scores remain missing. Clinical precedent can reuse indication/target evidence. Figure 4 has four source columns: clinical_precedence, europepmc, eva and impc.
 
-유전자별 해석은 반환된 채널과 점수의 관찰 범위에 한정한다. CYP2C19, CYP2D6, CYP3A4, UGT2B15의 점수는 이번 추출에서 Europe PMC 채널에만 있다. GABRG2/GABRA1/GABRA2는 낮은 Europe PMC 점수가 있고, GABRB2/GABRA3/GABRA5는 Europe PMC 채널의 반환 점수가 없다. 이 여섯 GABA 유전자 모두 clinical_precedence 채널의 점수는 약 0.5573이다. 채널별로 낮은 값과 결측을 구별한다. SLC6A4의 여러 채널과 대사 유전자의 문헌 채널 차이는 데이터베이스 근거의 분포를 보여준다. 반환된 채널의 차이는 이 추출에서 확보한 근거 분포의 차이다. 낮은 점수나 미반환 값만으로 그 원인, 감수성 좌위의 지위, 개인별 부작용 위험을 판단할 수 없다. 본문은 한 가지 채널 대비와 그 해석을 담고, 그림에 있는 유전자별 값 전체는 다시 나열하지 않는다.
+유전자별 해석은 반환된 채널과 점수의 관찰 범위에 한정한다. CYP2C19, CYP2D6, CYP3A4, UGT2B15는 이번 추출에서 Europe PMC 점수만 반환됐다. GABRG2/GABRA1/GABRA2에는 낮은 Europe PMC 점수가 있고, GABRB2/GABRA3/GABRA5에는 이 채널의 반환 점수가 없다. 여섯 GABA 유전자의 clinical_precedence 점수는 약 0.5573이다. SLC6A4에는 여러 채널의 점수가 있다. 이 분포는 포착한 근거 채널의 차이를 보여주며, 낮은 점수나 결측만으로 원인·감수성 좌위 지위·개인별 부작용 위험을 판단할 수 없다. 같은 문단 안에서 대사 유전자의 단일 채널 관찰을 다른 말로 다시 선언하지 않는다.
 
 둘째 문단의 근거 관계:
 - E05 [4]: diazepam + diltiazem. CYP2C19는 유전형을 분석했고, CYP3A4는 diltiazem의 약리학적 억제 대상이었다.
@@ -167,7 +167,7 @@ The OCD indication comes from [15]. For MONDO_0008114, Open Targets association 
 - E16 [5]과 E17 [2]는 모두 alprazolam–fluvoxamine을 다룬다. E16은 CYP2C19 유전형을 분석한 정신과 외래환자의 농도 변화 변동성이다. 두 약물 농도를 측정했으나 유전형군별 변동성 결과는 alprazolam 농도 변화에 한정되며 유전형별 임상 위해는 초록에 보고되지 않았다. E17은 별도 건강인 표본의 PK·정신운동 결과이며 유전형 층화는 초록에 보고되지 않았다.
 - 핵심 두 조합에서 유전형별 임상 위해는 이번 추출의 근거로 확립되지 않았다. 다른 상대약 연구와 단일 약물 PGx는 해당 조합의 개인별 위해를 추정하는 자료가 아니다.
 
-그림 3 왼쪽의 두 비율(M01/M02)은 모두 E01의 보고 평균에서 계산했다. E03은 오른쪽의 정성적 비교 관찰이며 수치 비율의 원천이 아니다. 두 패널은 서로 다른 연구를 다루지만 두 계산 비율의 연구 원천은 하나다. E01의 p값은 조건 간 차이에 관한 것이며 비율의 정밀도 지표가 아니다. 그림 3의 캡션은 이 출처와 표시 단위를 유지한다.
+
 
 그림 5는 네 약물과 네 근거 유형의 범주 행렬이다. 행·열과 범례를 읽는 방법을 간단히 설명하고 다음 출처별 공동 측정 관계를 확인한다. 아래는 검수 표이며 세 행을 여러 문장으로 반복 번역하는 지시가 아니다.
 

@@ -418,8 +418,12 @@ class ReportFactsTests(unittest.TestCase):
         coverage = scope['screened_target_coverage']['input_population']
         self.assertEqual(assay, {'human_target_activity_records': 820, 'strict_eligible_records': 50,
                                   'aligned_individual_assay_contexts': 0})
-        self.assertEqual(coverage, {'human_target_activity_records': 820, 'inactive_records_included': True,
+        self.assertEqual(coverage, {'source_database': 'ChEMBL', 'human_target_activity_records': 820, 'inactive_records_included': True,
                                      'source_exclusions': 127})
+        self.assertEqual(scope['screened_target_coverage']['exclusion_group'], {
+            'unit': 'within-ChEMBL study/document group', 'key_precedence': ['PMID', 'DOI', 'ChEMBL document ID'],
+        })
+        self.assertEqual(scope['screened_target_coverage']['outcome_unit'], 'shared screened target IDs for each drug pair')
 
     def test_scope_facts_reject_inconsistent_source_population(self):
         digest = build_report_digest.build_digest()
@@ -432,6 +436,10 @@ class ReportFactsTests(unittest.TestCase):
         bad_exclusions = deepcopy(exclusions)
         bad_exclusions[0]['scope'] = 'quantitative_eligible'
         with self.assertRaisesRegex(ValueError, 'all screened activity records'):
+            build_report_digest.analysis_scope_facts(summary, audit, profiles, profile_counts, bad_exclusions)
+        bad_exclusions = deepcopy(exclusions)
+        bad_exclusions[0]['excluded_source_group'] = 'DATABASE:PubChem'
+        with self.assertRaisesRegex(ValueError, 'PMID, DOI or ChEMBL document'):
             build_report_digest.analysis_scope_facts(summary, audit, profiles, profile_counts, bad_exclusions)
         with self.assertRaisesRegex(ValueError, 'audit populations disagree'):
             build_report_digest.analysis_scope_facts(summary, audit, profiles,
